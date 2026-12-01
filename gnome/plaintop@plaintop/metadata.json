@@ -1,0 +1,10 @@
+{
+  "uuid": "plaintop@plaintop",
+  "name": "plaintop",
+  "description": "A minimal text system monitor on the desktop",
+  "shell-version": [
+    "51"
+  ],
+  "url": "https://github.com/highscrren-dotcom/plaintop",
+  "settings-schema": "org.gnome.shell.extensions.plaintop"
+}
