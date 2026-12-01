@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plaintop\n"
 "Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
-"POT-Creation-Date: 2026-10-05 06:36+0000\n"
+"POT-Creation-Date: 2026-11-24 21:06+0500\n"
 "PO-Revision-Date: 2026-09-22 13:25+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -18,154 +18,183 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: monitor/package/contents/config/config.qml:7 win/host/settings.qml:45
-#: win/host/settings.qml:53 win/host/settings.qml:57 win/host/settings.qml:62
+#: monitor/package/contents/config/config.qml:7
 msgctxt "settings page"
-msgid "General"
-msgstr "Общее"
+msgid "Appearance"
+msgstr "Внешний вид"
 
 #: monitor/package/contents/config/config.qml:13 win/host/settings.qml:46
 msgctxt "settings page"
 msgid "Blocks"
 msgstr "Блоки"
 
-#: monitor/package/contents/ui/ActionMenu.qml:70
+#: monitor/package/contents/config/config.qml:19
+msgctxt "settings page"
+msgid "Interaction"
+msgstr "Взаимодействие"
+
+#: monitor/package/contents/ui/ActionMenu.qml:55
+msgctxt "line action: open the widget's settings dialog"
+msgid "widget settings…"
+msgstr "настройки виджета…"
+
+#: monitor/package/contents/ui/ActionMenu.qml:64
 msgctxt "the question before a destructive action: proceed"
 msgid "yes"
 msgstr "да"
 
-#: monitor/package/contents/ui/ActionMenu.qml:71
+#: monitor/package/contents/ui/ActionMenu.qml:65
 msgctxt "the question before a destructive action: leave it"
 msgid "no"
 msgstr "нет"
 
-#: monitor/package/contents/ui/ActionMenu.qml:72
+#: monitor/package/contents/ui/ActionMenu.qml:66
 msgctxt "closes a notice"
 msgid "ok"
 msgstr "ок"
 
-#: monitor/package/contents/ui/configBlocks.qml:55
+#: monitor/package/contents/ui/configBlocks.qml:56
 #: win/host/settings/MonitorBlocks.qml:72
 msgctxt "the block is in the second column"
 msgid "(right column)"
 msgstr "(правая колонка)"
 
-#: monitor/package/contents/ui/configBlocks.qml:152
+#: monitor/package/contents/ui/configBlocks.qml:153
 #: win/host/settings/MonitorBlocks.qml:170
 #, kde-format
 msgid "Not valid JSON: %1"
 msgstr "Это не JSON: %1"
 
-#: monitor/package/contents/ui/configBlocks.qml:156
+#: monitor/package/contents/ui/configBlocks.qml:157
 #: win/host/settings/MonitorBlocks.qml:174
 msgid "The layout must be a list of blocks"
 msgstr "Раскладка должна быть списком блоков"
 
-#: monitor/package/contents/ui/configBlocks.qml:163
+#: monitor/package/contents/ui/configBlocks.qml:164
 #: win/host/settings/MonitorBlocks.qml:181
 #, kde-format
 msgid "Block %1 needs an id and a type"
 msgstr "Блоку %1 нужны id и type"
 
-#: monitor/package/contents/ui/configBlocks.qml:167
+#: monitor/package/contents/ui/configBlocks.qml:168
 #: win/host/settings/MonitorBlocks.qml:185
 #, kde-format
 msgid "Block %1: unknown type “%2”"
 msgstr "Блок %1: неизвестный тип «%2»"
 
-#: monitor/package/contents/ui/configBlocks.qml:171
+#: monitor/package/contents/ui/configBlocks.qml:172
 #: win/host/settings/MonitorBlocks.qml:189
 #, kde-format
 msgid "Block %1: the id “%2” is used twice"
 msgstr "Блок %1: id «%2» встречается дважды"
 
-#: monitor/package/contents/ui/configBlocks.qml:258
-#: win/host/settings/MonitorBlocks.qml:246
-msgid ""
-"The blocks and their order. The default layout comes from schema/widget.json."
-msgstr ""
-"Порядок и набор блоков. Раскладка по умолчанию берётся из schema/widget.json."
+#: monitor/package/contents/ui/configBlocks.qml:283
+msgctxt "settings section"
+msgid "Quick Layout Presets"
+msgstr "Быстрые пресеты разметки"
 
-#: monitor/package/contents/ui/configBlocks.qml:314
+#: monitor/package/contents/ui/configBlocks.qml:284
+msgid ""
+"Switch between clean desktop layouts or customize individual sensor blocks "
+"below."
+msgstr "Переключайтесь между готовыми раскладками или настраивайте блоки ниже."
+
+#: monitor/package/contents/ui/configBlocks.qml:290
+msgid "Classic"
+msgstr "Классический"
+
+#: monitor/package/contents/ui/configBlocks.qml:291
+msgid "Minimal Essential"
+msgstr "Минимальный набор"
+
+#: monitor/package/contents/ui/configBlocks.qml:292
+msgid "Two-Column Balanced"
+msgstr "Две колонки (баланс)"
+
+#: monitor/package/contents/ui/configBlocks.qml:293
+msgid "Full Diagnostics"
+msgstr "Полная диагностика"
+
+#: monitor/package/contents/ui/configBlocks.qml:350
 #: win/host/settings/MonitorBlocks.qml:306
 msgid "Up"
 msgstr "Выше"
 
-#: monitor/package/contents/ui/configBlocks.qml:321
+#: monitor/package/contents/ui/configBlocks.qml:357
 #: win/host/settings/MonitorBlocks.qml:312
 msgid "Down"
 msgstr "Ниже"
 
-#: monitor/package/contents/ui/configBlocks.qml:328
+#: monitor/package/contents/ui/configBlocks.qml:364
 #: win/host/settings/MonitorBlocks.qml:318
 msgid "Duplicate"
 msgstr "Дублировать"
 
-#: monitor/package/contents/ui/configBlocks.qml:335
+#: monitor/package/contents/ui/configBlocks.qml:371
 #: win/host/settings/MonitorBlocks.qml:324
 msgid "Remove"
 msgstr "Убрать"
 
-#: monitor/package/contents/ui/configBlocks.qml:342
+#: monitor/package/contents/ui/configBlocks.qml:378
 #: win/host/settings/MonitorBlocks.qml:330
 msgid "Reset"
 msgstr "Сбросить"
 
-#: monitor/package/contents/ui/configBlocks.qml:360
+#: monitor/package/contents/ui/configBlocks.qml:396
 #: win/host/settings/MonitorBlocks.qml:348
 msgid "Add block"
 msgstr "Добавить блок"
 
-#: monitor/package/contents/ui/configBlocks.qml:373
+#: monitor/package/contents/ui/configBlocks.qml:409
 #: win/host/settings/MonitorBlocks.qml:362
 msgid "Name:"
 msgstr "Имя:"
 
-#: monitor/package/contents/ui/configBlocks.qml:376
+#: monitor/package/contents/ui/configBlocks.qml:412
 #: win/host/settings/MonitorBlocks.qml:366
 msgctxt "placeholder for the block's own name"
 msgid "optional, shown in the list"
 msgstr "необязательно, видно в списке"
 
-#: monitor/package/contents/ui/configBlocks.qml:381
+#: monitor/package/contents/ui/configBlocks.qml:417
 #: win/host/settings/MonitorBlocks.qml:371
 msgid "Column:"
 msgstr "Колонка:"
 
-#: monitor/package/contents/ui/configBlocks.qml:382
+#: monitor/package/contents/ui/configBlocks.qml:418
 #: win/host/settings/MonitorBlocks.qml:373
 msgctxt "the widget's column"
 msgid "left"
 msgstr "левая"
 
-#: monitor/package/contents/ui/configBlocks.qml:382
+#: monitor/package/contents/ui/configBlocks.qml:418
 #: win/host/settings/MonitorBlocks.qml:373
 msgctxt "the widget's column"
 msgid "right"
 msgstr "правая"
 
-#: monitor/package/contents/ui/configBlocks.qml:391
+#: monitor/package/contents/ui/configBlocks.qml:427
 #: win/host/settings/MonitorBlocks.qml:382
 msgid "Active:"
 msgstr "Активный:"
 
-#: monitor/package/contents/ui/configBlocks.qml:392
+#: monitor/package/contents/ui/configBlocks.qml:428
 #: win/host/settings/MonitorBlocks.qml:384
 msgid "the block's lines take clicks"
 msgstr "строки блока принимают клики"
 
-#: monitor/package/contents/ui/configBlocks.qml:398
+#: monitor/package/contents/ui/configBlocks.qml:434
 #: win/host/settings/MonitorBlocks.qml:390
 msgid "Click:"
 msgstr "Клик:"
 
-#: monitor/package/contents/ui/configBlocks.qml:401
+#: monitor/package/contents/ui/configBlocks.qml:437
 #: win/host/settings/MonitorBlocks.qml:394
 msgctxt "placeholder for the block's own click command"
 msgid "a command of your own; {name} {pid} {path} {unit} {value} are filled in"
 msgstr "своя команда; {name} {pid} {path} {unit} {value} подставляются"
 
-#: monitor/package/contents/ui/configBlocks.qml:470
+#: monitor/package/contents/ui/configBlocks.qml:506
 #, kde-format
 msgctxt "pick list: how many the machine offers"
 msgid "pick from %1…"
@@ -174,457 +203,392 @@ msgstr[0] "выбрать из %1…"
 msgstr[1] "выбрать из %1…"
 msgstr[2] "выбрать из %1…"
 
-#: monitor/package/contents/ui/configBlocks.qml:471
+#: monitor/package/contents/ui/configBlocks.qml:507
 msgctxt "pick list: the machine offers nothing"
 msgid "nothing found"
 msgstr "ничего не найдено"
 
-#: monitor/package/contents/ui/configBlocks.qml:492
-#: win/host/settings/MonitorBlocks.qml:458
-msgid "The layout as JSON — edit here, or paste one from another machine:"
-msgstr "Раскладка как JSON — правьте здесь или вставьте с другой машины:"
+#: monitor/package/contents/ui/configBlocks.qml:528
+msgid "Layout JSON (Import / Export)"
+msgstr "JSON-разметка (импорт / экспорт)"
 
-#: monitor/package/contents/ui/configBlocks.qml:515
+#: monitor/package/contents/ui/configBlocks.qml:529
+msgid "Inspect or paste a complete layout configuration"
+msgstr "Просмотр или вставка всей конфигурации блоков"
+
+#: monitor/package/contents/ui/configBlocks.qml:549
 #: win/host/settings/MonitorBlocks.qml:482
 msgid "Apply JSON"
 msgstr "Применить JSON"
 
-#: monitor/package/contents/ui/configBlocks.qml:521
+#: monitor/package/contents/ui/configBlocks.qml:555
 #: win/host/settings/MonitorBlocks.qml:486
 msgid "Reload from the list"
 msgstr "Перечитать из списка"
 
-#: monitor/package/contents/ui/configGeneral.qml:46
-#: win/host/settings/MonitorGeneral.qml:12
-msgid "Font:"
-msgstr "Шрифт:"
-
-#: monitor/package/contents/ui/configGeneral.qml:52
-#: win/host/settings/MonitorGeneral.qml:16
-msgctxt "font size"
-msgid "Size:"
-msgstr "Кегль:"
-
-#: monitor/package/contents/ui/configGeneral.qml:59
-#: win/host/settings/MonitorGeneral.qml:20
-msgid "Left padding, px:"
-msgstr "Отступ слева, px:"
-
-#: monitor/package/contents/ui/configGeneral.qml:67
-#: win/host/settings/MonitorGeneral.qml:24
-msgid "Top padding, px:"
-msgstr "Отступ сверху, px:"
-
-#: monitor/package/contents/ui/configGeneral.qml:75
-#: win/host/settings/MonitorGeneral.qml:28
-msgid "Width, px:"
-msgstr "Ширина, px:"
-
-#: monitor/package/contents/ui/configGeneral.qml:83
-#: win/host/settings/MonitorGeneral.qml:32
-msgid "Height, px:"
-msgstr "Высота, px:"
-
-#: monitor/package/contents/ui/configGeneral.qml:90
+#: monitor/package/contents/ui/configGeneral.qml:81
 #: win/host/settings/MonitorGeneral.qml:37
 msgctxt "palette: colour of"
 msgid "Main text:"
 msgstr "Основной текст:"
 
-#: monitor/package/contents/ui/configGeneral.qml:96
+#: monitor/package/contents/ui/configGeneral.qml:84
 #: win/host/settings/MonitorGeneral.qml:41
 msgctxt "palette: colour of"
 msgid "Header and clock:"
 msgstr "Заголовок и часы:"
 
-#: monitor/package/contents/ui/configGeneral.qml:102
+#: monitor/package/contents/ui/configGeneral.qml:87
 #: win/host/settings/MonitorGeneral.qml:45
 msgctxt "palette: colour of"
 msgid "Secondary:"
 msgstr "Второстепенное:"
 
-#: monitor/package/contents/ui/configGeneral.qml:108
+#: monitor/package/contents/ui/configGeneral.qml:90
 #: win/host/settings/MonitorGeneral.qml:49
 msgctxt "palette: colour of"
 msgid "Values:"
 msgstr "Значения:"
 
-#: monitor/package/contents/ui/configGeneral.qml:115
-#: win/host/settings/MonitorGeneral.qml:54 win/host/settings/MousePage.qml:15
-msgid "Mouse:"
-msgstr "Мышь:"
+#: monitor/package/contents/ui/configGeneral.qml:93
+msgctxt "palette: colour of"
+msgid "Card / menu backdrop:"
+msgstr "Подложка карточки / меню:"
 
-#: monitor/package/contents/ui/configGeneral.qml:116
-#: win/host/settings/MonitorGeneral.qml:55 win/host/settings/MousePage.qml:16
-msgid "let clicks through to the desktop"
-msgstr "пропускать клики на рабочий стол"
+#: monitor/package/contents/ui/configGeneral.qml:96
+msgid "Backdrop opacity, %:"
+msgstr "Непрозрачность фона, %:"
+
+#: monitor/package/contents/ui/configGeneral.qml:112
+msgctxt "settings section"
+msgid "Layout & Dimensions"
+msgstr "Расположение и размеры"
 
 #: monitor/package/contents/ui/configGeneral.qml:120
-msgid ""
-"While clicks go through, both buttons land on the desktop everywhere but on\n"
-"the active lines, which keep theirs. With those off too, the widget takes "
-"the\n"
-"mouse only in the desktop's edit mode — where its settings are\n"
-"(or ./install.sh with the clicks off switch)."
-msgstr ""
-"Пока клики проходят сквозь, обе кнопки попадают на стол везде, кроме "
-"активных\n"
-"строк — те свои клики оставляют. Если выключены и они, виджет берёт мышь "
-"только\n"
-"в режиме правки рабочего стола — там же и его настройки\n"
-"(или ./install.sh с ключом clicks-off)."
+#: win/host/settings/MonitorGeneral.qml:28
+msgid "Width, px:"
+msgstr "Ширина, px:"
 
-#: monitor/package/contents/ui/configGeneral.qml:127
-#: win/host/settings/MonitorGeneral.qml:62
-msgid "Active lines:"
-msgstr "Активные строки:"
+#: monitor/package/contents/ui/configGeneral.qml:123
+#: win/host/settings/MonitorGeneral.qml:32
+msgid "Height, px:"
+msgstr "Высота, px:"
 
-#: monitor/package/contents/ui/configGeneral.qml:128
-#: win/host/settings/MonitorGeneral.qml:63
-msgid "a click runs the line's action, the right button lists them"
-msgstr "клик выполняет действие строки, правая кнопка показывает их список"
+#: monitor/package/contents/ui/configGeneral.qml:126
+#: win/host/settings/MonitorGeneral.qml:20
+msgid "Left padding, px:"
+msgstr "Отступ слева, px:"
+
+#: monitor/package/contents/ui/configGeneral.qml:129
+#: win/host/settings/MonitorGeneral.qml:24
+msgid "Top padding, px:"
+msgstr "Отступ сверху, px:"
 
 #: monitor/package/contents/ui/configGeneral.qml:132
-#: win/host/settings/MonitorGeneral.qml:66
-msgid ""
-"A bar opens System Monitor, a disk its folder, a unit its status, a process\n"
-"asks before it is ended, the header opens these settings. The Blocks page\n"
-"switches a block's lines off or gives them a command of your own."
-msgstr ""
-"Полоска открывает «Системный монитор», диск — свою папку, юнит — свой "
-"статус,\n"
-"процесс спрашивает, прежде чем завершиться, заголовок открывает эти "
-"настройки.\n"
-"Страница «Блоки» выключает строки блока или даёт им свою команду."
+#: win/host/settings/MonitorGeneral.qml:121
+msgid "Second column at, px:"
+msgstr "Вторая колонка от, px:"
 
-#: monitor/package/contents/ui/configGeneral.qml:139
-#: win/host/settings/MonitorGeneral.qml:70
-msgid "Terminal:"
-msgstr "Терминал:"
+#: monitor/package/contents/ui/configGeneral.qml:137
+msgid ""
+"Where the second column starts; 0 is half the width. Assign a block to "
+"column 2 on the Blocks page."
+msgstr "Начало второй колонки в пикселях (0 — половина ширины). Назначить блок во вторую колонку можно на странице «Блоки»."
 
 #: monitor/package/contents/ui/configGeneral.qml:146
-#: win/host/settings/MonitorGeneral.qml:74
-msgid "Editor:"
-msgstr "Редактор:"
-
-#: monitor/package/contents/ui/configGeneral.qml:153
-#: win/host/settings/MonitorGeneral.qml:78
-msgid "Menu frame:"
-msgstr "Рамка меню:"
-
-#: monitor/package/contents/ui/configGeneral.qml:160
-#: win/host/settings/MonitorGeneral.qml:82
-msgctxt "palette: colour of"
-msgid "Menu paper:"
-msgstr "Бумага меню:"
-
-#: monitor/package/contents/ui/configGeneral.qml:167
-#: win/host/settings/MonitorGeneral.qml:86
-msgid "Paper opacity, %:"
-msgstr "Непрозрачность бумаги, %:"
-
-#: monitor/package/contents/ui/configGeneral.qml:172
-#: win/host/settings/MonitorGeneral.qml:90
 msgctxt "settings section"
-msgid "Lines"
-msgstr "Строки"
+msgid "Bars, Separators & Refresh"
+msgstr "Шкалы, разделители и частота опроса"
 
-#: monitor/package/contents/ui/configGeneral.qml:176
+#: monitor/package/contents/ui/configGeneral.qml:147
+msgid "Text glyphs, sparklines, and sensor polling rates"
+msgstr "Символы шкал, спарклайны и интервалы опроса датчиков"
+
+#: monitor/package/contents/ui/configGeneral.qml:155
 #: win/host/settings/MonitorGeneral.qml:93
 msgid "Bar width, characters:"
 msgstr "Ширина полоски, знаков:"
 
-#: monitor/package/contents/ui/configGeneral.qml:182
+#: monitor/package/contents/ui/configGeneral.qml:158
 #: win/host/settings/MonitorGeneral.qml:97
 msgid "Bar characters:"
 msgstr "Символы полоски:"
 
-#: monitor/package/contents/ui/configGeneral.qml:195
+#: monitor/package/contents/ui/configGeneral.qml:161
 #: win/host/settings/MonitorGeneral.qml:103
 msgctxt "placeholder: the empty part of a bar is a space"
 msgid "space"
 msgstr "пробел"
 
-#: monitor/package/contents/ui/configGeneral.qml:200
-#: win/host/settings/MonitorGeneral.qml:106
-msgid ""
-"The filled and the empty part of a bar. Empty fields mean the slash and a "
-"space."
-msgstr ""
-"Заполненная и пустая часть полоски. Пустые поля — косая черта и пробел."
-
-#: monitor/package/contents/ui/configGeneral.qml:206
+#: monitor/package/contents/ui/configGeneral.qml:164
 #: win/host/settings/MonitorGeneral.qml:109
 msgid "Separator:"
 msgstr "Разделитель:"
 
-#: monitor/package/contents/ui/configGeneral.qml:224
+#: monitor/package/contents/ui/configGeneral.qml:170
 #: win/host/settings/MonitorGeneral.qml:114
 msgid "Sparkline glyphs:"
 msgstr "Символы спарклайна:"
 
-#: monitor/package/contents/ui/configGeneral.qml:230
-#: win/host/settings/MonitorGeneral.qml:118
-msgid ""
-"From lowest to highest, for the “History” parameter of the bar blocks.\n"
-"Any run of characters works, say “ .:-=+*#”."
-msgstr ""
-"От низшего к высшему, для параметра «История» у блоков с полоской.\n"
-"Подойдёт любой ряд знаков, например « .:-=+*#»."
-
-#: monitor/package/contents/ui/configGeneral.qml:237
-#: win/host/settings/MonitorGeneral.qml:121
-msgid "Second column at, px:"
-msgstr "Вторая колонка от, px:"
-
-#: monitor/package/contents/ui/configGeneral.qml:244
-#: win/host/settings/MonitorGeneral.qml:125
-msgid ""
-"Where the second column starts; 0 is half the width. A block goes\n"
-"there by its “Column” field on the Blocks page."
-msgstr ""
-"Где начинается вторая колонка; 0 — половина ширины. Блок попадает\n"
-"туда по полю «Колонка» на странице «Блоки»."
-
-#: monitor/package/contents/ui/configGeneral.qml:249
-#: win/host/settings/MonitorGeneral.qml:128
-msgctxt "settings section"
-msgid "Updates"
-msgstr "Обновление"
-
-#: monitor/package/contents/ui/configGeneral.qml:253
+#: monitor/package/contents/ui/configGeneral.qml:173
 #: win/host/settings/MonitorGeneral.qml:131
 msgid "Interval, ms:"
 msgstr "Интервал, мс:"
 
-#: monitor/package/contents/ui/configGeneral.qml:261
-#: win/host/settings/MonitorGeneral.qml:135
+#: monitor/package/contents/ui/configGeneral.qml:176
+#: win/host/settings/MonitorGeneral.qml:138
 msgid "Top processes, every … s:"
 msgstr "Топ процессов, раз в … с:"
 
-#: monitor/package/contents/ui/configGeneral.qml:267
-#: win/host/settings/MonitorGeneral.qml:139
+#: monitor/package/contents/ui/configGeneral.qml:181
 msgid ""
-"The process list is the most expensive thing collected: every 2 s\n"
-"about 3% of a core, every 10 s about 1.3%"
-msgstr ""
-"Список процессов — самое дорогое в сборе: раз в 2 с\n"
-"около 3 % ядра, раз в 10 с — около 1,3 %"
+"The process list is the most expensive collector: every 2 s uses about 3% of "
+"a core, every 10 s about 1.3%."
+msgstr "Список процессов — самый ресурсоёмкий сборщик: каждые 2 с — около 3% ядра, каждые 10 с — около 1,3%."
 
-#: monitor/package/contents/ui/main.qml:177 win/host/monitor.qml:132
+#: monitor/package/contents/ui/configMouse.qml:33
+msgctxt "settings section"
+msgid "Active Lines & Action Menu"
+msgstr "Интерактивные строки и меню действий"
+
+#: monitor/package/contents/ui/configMouse.qml:37
+msgid "A click runs the line's action, right-click opens its action menu"
+msgstr "ЛКМ запускает действие строки, ПКМ открывает меню действий"
+
+#: monitor/package/contents/ui/configMouse.qml:41
+msgid ""
+"Bars open System Monitor, disks open folders, services open logs or control "
+"actions, processes offer termination confirmation, and headers open settings."
+msgstr "Шкалы открывают Монитор системы, диски — папки, службы — журнал и управление, процессы просят подтверждения перед завершением, а заголовки открывают настройки."
+
+#: monitor/package/contents/ui/configMouse.qml:54
+#: win/host/settings/MonitorGeneral.qml:70
+msgid "Terminal:"
+msgstr "Терминал:"
+
+#: monitor/package/contents/ui/configMouse.qml:57
+#: win/host/settings/MonitorGeneral.qml:74
+msgid "Editor:"
+msgstr "Редактор:"
+
+#: monitor/package/contents/ui/configMouse.qml:60
+msgid "ASCII menu frame:"
+msgstr "Рамка меню (ASCII):"
+
+#: monitor/package/contents/ui/main.qml:105 win/host/monitor.qml:142
 #, kde-format
 msgctxt "a line action failed: its exit code"
 msgid "exit code %1"
 msgstr "код выхода %1"
 
-#: monitor/shared/MonitorData.qml:878
+#: monitor/shared/MonitorData.qml:907
 #, kde-format
 msgctxt "uptime: days, abbreviated"
 msgid "%1d"
 msgstr "%1д"
 
-#: monitor/shared/MonitorData.qml:879
+#: monitor/shared/MonitorData.qml:908
 #, kde-format
 msgctxt "uptime: hours, abbreviated"
 msgid "%1h"
 msgstr "%1ч"
 
-#: monitor/shared/MonitorData.qml:880
+#: monitor/shared/MonitorData.qml:909
 #, kde-format
 msgctxt "uptime: minutes, abbreviated"
 msgid "%1m"
 msgstr "%1м"
 
-#: monitor/shared/MonitorData.qml:887
+#: monitor/shared/MonitorData.qml:916
 #, kde-format
 msgctxt "battery: hours and minutes of an estimate"
 msgid "%1h %2m"
 msgstr "%1ч %2м"
 
-#: monitor/shared/MonitorData.qml:904
+#: monitor/shared/MonitorData.qml:933
 msgctxt "battery: no current flowing, charged"
 msgid "full"
 msgstr "заряжена"
 
-#: monitor/shared/MonitorData.qml:905
+#: monitor/shared/MonitorData.qml:934
 msgctxt "battery: no current flowing"
 msgid "idle"
 msgstr "покой"
 
-#: monitor/shared/MonitorData.qml:908
+#: monitor/shared/MonitorData.qml:937
 #, kde-format
 msgctxt "battery: charging; the power and the time to full"
 msgid "charging  %1 W  %2 to full"
 msgstr "заряжается  %1 Вт  %2 до полной"
 
-#: monitor/shared/MonitorData.qml:912
+#: monitor/shared/MonitorData.qml:941
 #, kde-format
 msgctxt "battery: discharging; the power and the time left"
 msgid "discharging  %1 W  %2 left"
 msgstr "разряжается  %1 Вт  осталось %2"
 
-#: monitor/shared/MonitorData.qml:915
+#: monitor/shared/MonitorData.qml:944
 #, kde-format
 msgctxt "battery: wear, a percentage"
 msgid "health %1"
 msgstr "здоровье %1"
 
-#: monitor/shared/MonitorData.qml:987
+#: monitor/shared/MonitorData.qml:1016
 #, kde-format
 msgctxt "line action: the block's own command"
 msgid "run %1"
 msgstr "выполнить %1"
 
-#: monitor/shared/MonitorData.qml:994
+#: monitor/shared/MonitorData.qml:1023
 msgctxt "line action: open Plasma's System Monitor"
 msgid "System Monitor"
 msgstr "Системный монитор"
 
-#: monitor/shared/MonitorData.qml:998
+#: monitor/shared/MonitorData.qml:1027
 msgctxt "line action: open Plasma's Info Center"
 msgid "system information"
 msgstr "сведения о системе"
 
-#: monitor/shared/MonitorData.qml:1004
+#: monitor/shared/MonitorData.qml:1033
 msgctxt "line action"
 msgid "date and time settings"
 msgstr "настройки даты и времени"
 
-#: monitor/shared/MonitorData.qml:1007
+#: monitor/shared/MonitorData.qml:1036
 msgctxt "line action"
 msgid "open in a terminal"
 msgstr "открыть в терминале"
 
-#: monitor/shared/MonitorData.qml:1011
+#: monitor/shared/MonitorData.qml:1040
 msgctxt "line action"
 msgid "open in the file manager"
 msgstr "открыть в файловом менеджере"
 
-#: monitor/shared/MonitorData.qml:1017
+#: monitor/shared/MonitorData.qml:1046
 msgctxt "line action"
 msgid "lock the screen"
 msgstr "заблокировать экран"
 
-#: monitor/shared/MonitorData.qml:1018
+#: monitor/shared/MonitorData.qml:1047
 msgctxt "line action"
 msgid "log out"
 msgstr "выйти из сеанса"
 
-#: monitor/shared/MonitorData.qml:1021
+#: monitor/shared/MonitorData.qml:1050
 msgctxt "line action"
 msgid "reboot"
 msgstr "перезагрузить"
 
-#: monitor/shared/MonitorData.qml:1022
+#: monitor/shared/MonitorData.qml:1051
 msgctxt "line action"
 msgid "power off"
 msgstr "выключить"
 
-#: monitor/shared/MonitorData.qml:1027
+#: monitor/shared/MonitorData.qml:1056
 #, kde-format
 msgctxt "line action: send SIGTERM to the process"
 msgid "terminate %1"
 msgstr "завершить %1"
 
-#: monitor/shared/MonitorData.qml:1029
+#: monitor/shared/MonitorData.qml:1058
 #, kde-format
 msgctxt "line action: send SIGKILL to the process"
 msgid "kill %1"
 msgstr "убить %1"
 
-#: monitor/shared/MonitorData.qml:1036
+#: monitor/shared/MonitorData.qml:1065
 msgctxt "line action: the package manager's update in a terminal"
 msgid "update in a terminal"
 msgstr "обновить в терминале"
 
-#: monitor/shared/MonitorData.qml:1043
+#: monitor/shared/MonitorData.qml:1072
 msgctxt "line action: list the containers in a terminal"
 msgid "containers in a terminal"
 msgstr "контейнеры в терминале"
 
-#: monitor/shared/MonitorData.qml:1046
+#: monitor/shared/MonitorData.qml:1075
 msgctxt "line action: list ollama's models in a terminal"
 msgid "models in a terminal"
 msgstr "модели в терминале"
 
-#: monitor/shared/MonitorData.qml:1049
+#: monitor/shared/MonitorData.qml:1078
 msgctxt "line action: open virt-manager"
 msgid "Virtual Machine Manager"
 msgstr "менеджер виртуальных машин"
 
-#: monitor/shared/MonitorData.qml:1061
+#: monitor/shared/MonitorData.qml:1090
 msgctxt "line action: systemctl status in a terminal"
 msgid "status"
 msgstr "статус"
 
-#: monitor/shared/MonitorData.qml:1062
+#: monitor/shared/MonitorData.qml:1091
 msgctxt "line action: systemctl start"
 msgid "start"
 msgstr "запустить"
 
-#: monitor/shared/MonitorData.qml:1063
+#: monitor/shared/MonitorData.qml:1092
 msgctxt "line action: systemctl stop"
 msgid "stop"
 msgstr "остановить"
 
-#: monitor/shared/MonitorData.qml:1064
+#: monitor/shared/MonitorData.qml:1093
 msgctxt "line action: systemctl restart"
 msgid "restart"
 msgstr "перезапустить"
 
-#: monitor/shared/MonitorData.qml:1065
+#: monitor/shared/MonitorData.qml:1094
 msgctxt "line action: the unit's journal in a terminal"
 msgid "journal"
 msgstr "журнал"
 
-#: monitor/shared/MonitorData.qml:1070
+#: monitor/shared/MonitorData.qml:1099
 msgctxt "line action"
 msgid "unmute"
 msgstr "включить звук"
 
-#: monitor/shared/MonitorData.qml:1070
+#: monitor/shared/MonitorData.qml:1099
 msgctxt "line action"
 msgid "mute"
 msgstr "выключить звук"
 
-#: monitor/shared/MonitorData.qml:1072
+#: monitor/shared/MonitorData.qml:1101
 msgctxt "line action"
 msgid "sound settings"
 msgstr "настройки звука"
 
-#: monitor/shared/MonitorData.qml:1076
+#: monitor/shared/MonitorData.qml:1105
 msgctxt "line action"
 msgid "open in the editor"
 msgstr "открыть в редакторе"
 
-#: monitor/shared/MonitorData.qml:1077
+#: monitor/shared/MonitorData.qml:1106
 msgctxt "line action: git pull in a terminal"
 msgid "git pull"
 msgstr "git pull"
 
-#: monitor/shared/MonitorData.qml:1082
+#: monitor/shared/MonitorData.qml:1111
 #, kde-format
 msgctxt "line action: this program's journal in a terminal"
 msgid "journal of %1"
 msgstr "журнал %1"
 
-#: monitor/shared/MonitorData.qml:1084
+#: monitor/shared/MonitorData.qml:1113
 msgctxt "line action: the journal's errors in a terminal"
 msgid "errors in a terminal"
 msgstr "ошибки в терминале"
 
-#: monitor/shared/MonitorData.qml:1107
+#: monitor/shared/MonitorData.qml:1136
 msgctxt "docker: the user is not in the docker group yet"
 msgid "needs re-login"
 msgstr "нужен перелогин"
 
-#: monitor/shared/MonitorData.qml:1108 monitor/shared/MonitorData.qml:1118
+#: monitor/shared/MonitorData.qml:1137 monitor/shared/MonitorData.qml:1147
 #, kde-format
 msgctxt "docker: running containers of all containers"
 msgid "%1 of %2"
 msgstr "%1 из %2"
 
-#: monitor/shared/MonitorData.qml:1114
+#: monitor/shared/MonitorData.qml:1143
 #, kde-format
 msgctxt "ollama: no model loaded; how many are installed"
 msgid "idle, %1 model"
@@ -633,18 +597,18 @@ msgstr[0] "простаивает, %1 модель"
 msgstr[1] "простаивает, %1 модели"
 msgstr[2] "простаивает, %1 моделей"
 
-#: monitor/shared/MonitorData.qml:1117
+#: monitor/shared/MonitorData.qml:1146
 msgctxt "podman: it cannot be reached"
 msgid "no access"
 msgstr "нет доступа"
 
-#: monitor/shared/MonitorData.qml:1121
+#: monitor/shared/MonitorData.qml:1150
 #, kde-format
 msgctxt "libvirt: running virtual machines of all"
 msgid "%1 of %2"
 msgstr "%1 из %2"
 
-#: monitor/shared/MonitorData.qml:1129
+#: monitor/shared/MonitorData.qml:1158
 #, kde-format
 msgctxt "pacman: pending updates"
 msgid "%1 update"
@@ -653,199 +617,429 @@ msgstr[0] "%1 обновление"
 msgstr[1] "%1 обновления"
 msgstr[2] "%1 обновлений"
 
-#: monitor/shared/MonitorData.qml:1138
+#: monitor/shared/MonitorData.qml:1167
 msgctxt "systemd unit state"
 msgid "active"
 msgstr "активен"
 
-#: monitor/shared/MonitorData.qml:1139
+#: monitor/shared/MonitorData.qml:1168
 msgctxt "systemd unit state"
 msgid "inactive"
 msgstr "остановлен"
 
-#: monitor/shared/MonitorData.qml:1140
+#: monitor/shared/MonitorData.qml:1169
 msgctxt "systemd unit state"
 msgid "failed"
 msgstr "упал"
 
-#: monitor/shared/MonitorData.qml:1141
+#: monitor/shared/MonitorData.qml:1170
 msgctxt "systemd unit state"
 msgid "starting"
 msgstr "запускается"
 
-#: monitor/shared/MonitorData.qml:1142
+#: monitor/shared/MonitorData.qml:1171
 msgctxt "systemd unit state"
 msgid "stopping"
 msgstr "останавливается"
 
-#: monitor/shared/MonitorData.qml:1143
+#: monitor/shared/MonitorData.qml:1172
 msgctxt "systemd unit state"
 msgid "reloading"
 msgstr "перечитывает"
 
-#: monitor/shared/MonitorData.qml:1144
+#: monitor/shared/MonitorData.qml:1173
 msgctxt "systemd unit state: no answer"
 msgid "unknown"
 msgstr "неизвестно"
 
-#: monitor/shared/MonitorData.qml:1185
+#: monitor/shared/MonitorData.qml:1214
 msgctxt "line action: open the widget's settings dialog"
 msgid "settings…"
 msgstr "настройки…"
 
-#: monitor/shared/MonitorData.qml:1207
+#: monitor/shared/MonitorData.qml:1236
 msgctxt "date line: a Qt date pattern, no year"
 msgid "dddd, MMMM d"
 msgstr "dddd, d MMMM"
 
-#: monitor/shared/MonitorData.qml:1279
+#: monitor/shared/MonitorData.qml:1308
 #, kde-format
 msgctxt "load average over 1, 5 and 15 minutes"
 msgid "load %1  %2  %3"
 msgstr "нагрузка %1  %2  %3"
 
-#: monitor/shared/MonitorData.qml:1299
+#: monitor/shared/MonitorData.qml:1328
 #, kde-format
 msgctxt "pressure: time every task stalled, memory and I/O"
 msgid "full  mem %1  io %2"
 msgstr "full  mem %1  io %2"
 
-#: monitor/shared/MonitorData.qml:1375
+#: monitor/shared/MonitorData.qml:1404
 msgctxt "disks: a configured mount point is absent"
 msgid "not mounted"
 msgstr "не смонтирован"
 
-#: monitor/shared/MonitorData.qml:1383
+#: monitor/shared/MonitorData.qml:1412
 #, kde-format
 msgctxt "uptime line"
 msgid "uptime %1"
 msgstr "аптайм %1"
 
-#: monitor/shared/MonitorData.qml:1391
+#: monitor/shared/MonitorData.qml:1420
 msgctxt "line action"
 msgid "network settings"
 msgstr "настройки сети"
 
-#: monitor/shared/MonitorData.qml:1392
+#: monitor/shared/MonitorData.qml:1421
 msgctxt "line action: ip addr in a terminal"
 msgid "addresses in a terminal"
 msgstr "адреса в терминале"
 
-#: monitor/shared/MonitorData.qml:1406
+#: monitor/shared/MonitorData.qml:1435
 #, kde-format
 msgctxt "network: traffic since boot, down and up"
 msgid "total %1 down, %2 up"
 msgstr "всего %1 вниз, %2 вверх"
 
-#: monitor/shared/MonitorData.qml:1410
+#: monitor/shared/MonitorData.qml:1439
 #, kde-format
 msgctxt "network: Wi-Fi signal strength"
 msgid "signal %1"
 msgstr "сигнал %1"
 
-#: monitor/shared/MonitorData.qml:1419
+#: monitor/shared/MonitorData.qml:1448
 #, kde-format
 msgctxt "disk I/O: read and write rates"
 msgid "I/O  R %1  W %2"
 msgstr "I/O  Чт %1  Зп %2"
 
-#: monitor/shared/MonitorData.qml:1463
+#: monitor/shared/MonitorData.qml:1492
 msgctxt "line action"
 msgid "energy settings"
 msgstr "настройки энергосбережения"
 
-#: monitor/shared/MonitorData.qml:1484
+#: monitor/shared/MonitorData.qml:1513
 msgctxt "health: failed systemd units"
 msgid "failed units"
 msgstr "упавшие юниты"
 
-#: monitor/shared/MonitorData.qml:1487 monitor/shared/MonitorData.qml:1499
+#: monitor/shared/MonitorData.qml:1516 monitor/shared/MonitorData.qml:1528
 #, kde-format
 msgctxt "health: a count for the system and one for the user session"
 msgid "%1 system, %2 user"
 msgstr "система %1, сессия %2"
 
-#: monitor/shared/MonitorData.qml:1489
+#: monitor/shared/MonitorData.qml:1518
 msgctxt "line action: systemctl --failed in a terminal"
 msgid "failed units in a terminal"
 msgstr "упавшие юниты в терминале"
 
-#: monitor/shared/MonitorData.qml:1494
+#: monitor/shared/MonitorData.qml:1523
 msgctxt "health: journal entries of priority error or worse"
 msgid "errors since boot"
 msgstr "ошибок с загрузки"
 
-#: monitor/shared/MonitorData.qml:1497
+#: monitor/shared/MonitorData.qml:1526
 msgctxt "health: the system journal cannot be read by this user"
 msgid "no access"
 msgstr "нет доступа"
 
-#: monitor/shared/MonitorData.qml:1503
+#: monitor/shared/MonitorData.qml:1532
 msgctxt "health: a kernel newer than the running one is installed"
 msgid "reboot"
 msgstr "перезагрузка"
 
-#: monitor/shared/MonitorData.qml:1504
+#: monitor/shared/MonitorData.qml:1533
 msgctxt "health: a reboot is pending"
 msgid "pending"
 msgstr "требуется"
 
-#: monitor/shared/MonitorData.qml:1505
+#: monitor/shared/MonitorData.qml:1534
 msgctxt "line action"
 msgid "reboot now"
 msgstr "перезагрузить сейчас"
 
-#: monitor/shared/MonitorData.qml:1510
+#: monitor/shared/MonitorData.qml:1539
 msgctxt "line action: menu title for a journal line"
 msgid "journal"
 msgstr "журнал"
 
-#: monitor/shared/MonitorData.qml:1539
+#: monitor/shared/MonitorData.qml:1568
 msgctxt "peripheral battery: charging"
 msgid "charging"
 msgstr "заряжается"
 
-#: monitor/shared/MonitorData.qml:1542
+#: monitor/shared/MonitorData.qml:1571
 msgctxt "line action"
 msgid "Bluetooth settings"
 msgstr "настройки Bluetooth"
 
-#: monitor/shared/MonitorData.qml:1560
+#: monitor/shared/MonitorData.qml:1589
 msgctxt "sound: the device is muted"
 msgid "muted"
 msgstr "без звука"
 
-#: monitor/shared/MonitorData.qml:1583
+#: monitor/shared/MonitorData.qml:1612
 msgctxt "repos: the path is not a git repository"
 msgid "not a repository"
 msgstr "не репозиторий"
 
-#: monitor/shared/MonitorData.qml:1604
+#: monitor/shared/MonitorData.qml:1633
 msgctxt "line action: the block's command, in a terminal"
 msgid "run in a terminal"
 msgstr "выполнить в терминале"
 
-#: win/host/imports/plaintop/WidgetWindow.qml:161
+#: shared/Styles.js:11
+msgctxt "design style name"
+msgid "PlainExt (Default)"
+msgstr "PlainExt (по умолчанию)"
+
+#: shared/Styles.js:12
+msgctxt "design style hint"
+msgid "Original bare monospace text directly on the wallpaper"
+msgstr "Оригинальный чистый моноширинный текст прямо на обоях рабочего стола"
+
+#: shared/Styles.js:45
+msgctxt "design style name"
+msgid "Frosted Glass"
+msgstr "Матовое стекло"
+
+#: shared/Styles.js:46
+msgctxt "design style hint"
+msgid "Translucent smoked card with specular border and soft pill bars"
+msgstr "Полупрозрачное дымчатое стекло с бликом грани и мягкими капсулами"
+
+#: shared/Styles.js:79
+msgctxt "design style name"
+msgid "Terminal Box"
+msgstr "Терминал"
+
+#: shared/Styles.js:80
+msgctxt "design style hint"
+msgid "Crisp TUI frame with block progress bars and double rules"
+msgstr "Чёткая псевдографическая рамка TUI с блочными шкалами и двойными линиями"
+
+#: shared/Styles.js:113
+msgctxt "design style name"
+msgid "Cyber HUD"
+msgstr "Кибер-HUD"
+
+#: shared/Styles.js:114
+msgctxt "design style hint"
+msgid "Tactical HUD brackets, segmented meters and dual radar rings"
+msgstr "Тактические уголки HUD, сегментные индикаторы и двойное кольцо радара"
+
+#: shared/Styles.js:147
+msgctxt "design style name"
+msgid "Breeze Card"
+msgstr "Карточка Breeze"
+
+#: shared/Styles.js:148
+msgctxt "design style hint"
+msgid "Elevated matte Plasma card with clean thin meters and rounded badges"
+msgstr "Матовая карточка Plasma с аккуратными тонкими шкалами и значками"
+
+#: shared/Styles.js:181
+msgctxt "design style name"
+msgid "Editorial Paper"
+msgstr "Типографика"
+
+#: shared/Styles.js:182
+msgctxt "design style hint"
+msgid "Typographic sheet with top accent rule and ultra-fine progress lines"
+msgstr "Типографический лист с верхней акцентной линейкой и тонкими нитями шкал"
+
+#: shared/Styles.js:215
+msgctxt "design style name"
+msgid "Floating Pills"
+msgstr "Капсулы"
+
+#: shared/Styles.js:216
+msgctxt "design style hint"
+msgid "Soft capsule frame with plump capsule bars and rounded highlights"
+msgstr "Мягкий контур-капсула с крупными скруглёнными полосами и подсветкой"
+
+#: shared/Styles.js:249
+msgctxt "design style name"
+msgid "Neon Glow"
+msgstr "Неоновое свечение"
+
+#: shared/Styles.js:250
+msgctxt "design style hint"
+msgid "Smoked dark glass with luminous accent rim and outer halo"
+msgstr "Дымчатое тёмное стекло со светящейся акцентной кромкой и ореолом"
+
+#: shared/Styles.js:283
+msgctxt "design style name"
+msgid "Ultra Minimal"
+msgstr "Ультраминимал"
+
+#: shared/Styles.js:284
+msgctxt "design style hint"
+msgid "No card background, whisper-thin hairline meters and quiet dividers"
+msgstr "Без подложки карточки, ультратонкие шкалы и деликатные разделители"
+
+#: shared/Styles.js:317
+msgctxt "design style name"
+msgid "Retro CRT"
+msgstr "Ретро ЭЛТ"
+
+#: shared/Styles.js:318
+msgctxt "design style hint"
+msgid "CRT monitor bezel with subtle scanlines and phosphor block bars"
+msgstr "Рамка ЭЛТ-монитора со сканлайнами и фосфорными блоками"
+
+#: shared/Styles.js:351
+msgctxt "design style name"
+msgid "Accent Rail"
+msgstr "Акцентная полоса"
+
+#: shared/Styles.js:352
+msgctxt "design style hint"
+msgid "Translucent panel anchored by a bold vertical accent stripe"
+msgstr "Полупрозрачная панель с выразительной вертикальной акцентной полосой"
+
+#: shared/config/ConfigMousePage.qml:17
+msgctxt "settings section"
+msgid "Desktop Mouse Behavior"
+msgstr "Поведение мыши на рабочем столе"
+
+#: shared/config/ConfigMousePage.qml:22
+msgid ""
+"Clicks outside the playback controls pass straight through to the desktop or "
+"windows behind the widget. Playback buttons and right-click on the controls "
+"stay clickable; in Plasma Edit Mode the entire widget becomes draggable."
+msgstr "Клики вне кнопок управления проходят сквозь виджет на рабочий стол и окна под ним. Кнопки плеера и ПКМ по ним остаются кликабельными; в режиме редактирования Plasma можно перетаскивать весь виджет."
+
+#: shared/config/ConfigMousePage.qml:24
+msgid ""
+"Empty areas and passive lines let mouse clicks pass through to the desktop. "
+"Interactive lines configured with click actions stay clickable, and Plasma "
+"Edit Mode always restores full move/configure handles."
+msgstr "Пустые области и пассивные строки пропускают клики на рабочий стол. Интерактивные строки с действиями остаются кликабельными, а режим редактирования Plasma всегда возвращает управление размером и положением."
+
+#: shared/config/ConfigMousePage.qml:26
+msgid ""
+"Empty spacing lets clicks pass through to the desktop. When notes are "
+"enabled, calendar day cells remain clickable to open day stickers; in Plasma "
+"Edit Mode the whole widget can always be dragged or configured."
+msgstr "Пустое пространство пропускает клики на рабочий стол. Когда заметки включены, ячейки дней остаются кликабельными для открытия стикера; в режиме редактирования Plasma можно перемещать весь виджет."
+
+#: shared/config/ConfigMousePage.qml:28
+msgid ""
+"All mouse clicks and scrolling pass through the widget directly to the "
+"desktop wallpaper or icons underneath. To move, resize, or open settings "
+"again, enter Plasma Edit Mode on your desktop."
+msgstr "Все нажатия мыши и прокрутка проходят сквозь виджет на обои и значки рабочего стола. Чтобы переместить виджет или открыть настройки, включите режим редактирования Plasma."
+
+#: shared/config/ConfigMousePage.qml:34
+msgid "Let clicks pass through to the desktop"
+msgstr "Пропускать клики на рабочий стол"
+
+#: shared/config/FontPicker.qml:23
+msgctxt "settings section"
+msgid "Typography"
+msgstr "Шрифт и типографика"
+
+#: shared/config/FontPicker.qml:24
+msgid "Monospace fonts keep columns and progress bars aligned."
+msgstr "Моноширинные шрифты сохраняют ровные колонки и шкалы."
+
+#: shared/config/FontPicker.qml:36
+msgid "Font family:"
+msgstr "Гарнитура:"
+
+#: shared/config/FontPicker.qml:53
+msgid "Include proportional fonts (all system fonts)"
+msgstr "Показать пропорциональные шрифты (все системные)"
+
+#: shared/config/FontPicker.qml:59 win/host/settings/MonitorGeneral.qml:16
+msgctxt "font size"
+msgid "Size:"
+msgstr "Кегль:"
+
+#: shared/config/PaletteGallery.qml:21
+msgctxt "settings section"
+msgid "Color Palette"
+msgstr "Цветовая палитра"
+
+#: shared/config/PaletteGallery.qml:22
+msgid "Choose a cohesive color scheme or customize individual colors below."
+msgstr "Выберите готовую цветовую схему или настройте отдельные цвета ниже."
+
+#: shared/config/PaletteGallery.qml:68
+msgid "Applied palette to all active Plain widgets."
+msgstr "Палитра применена ко всем активным виджетам Plain."
+
+#: shared/config/PaletteGallery.qml:72 shared/config/StyleGallery.qml:46
+msgid "Could not reach Plasma shell via DBus."
+msgstr "Не удалось связаться с оболочкой Plasma через DBus."
+
+#: shared/config/PaletteGallery.qml:112
+msgid "Filter 25 palettes…"
+msgstr "Поиск по 25 палитрам…"
+
+#: shared/config/PaletteGallery.qml:226
+msgid "Apply palette to all Plain widgets"
+msgstr "Применить палитру ко всем виджетам Plain"
+
+#: shared/config/PaletteGallery.qml:231
+msgid "Custom palette"
+msgstr "Своя палитра"
+
+#: shared/config/PaletteGallery.qml:247
+msgid "Custom Colors & Backdrop"
+msgstr "Свои цвета и подложка"
+
+#: shared/config/PaletteGallery.qml:248
+msgid "Fine-tune individual text, accent, and card colors"
+msgstr "Подстроить цвета текста, акцентов и карточки вручную"
+
+#: shared/config/StyleGallery.qml:26
+msgctxt "settings section"
+msgid "Visual Design Style"
+msgstr "Стиль оформления"
+
+#: shared/config/StyleGallery.qml:27
+msgid ""
+"11 unified looks shared across Monitor, Spectrum, Player, Weather, and "
+"Calendar."
+msgstr "11 единых стилей оформления для Монитора, Спектра, Плеера, Погоды и Календаря."
+
+#: shared/config/StyleGallery.qml:41
+#, kde-format
+msgid "Applied \"%1\" to all active Plain widgets."
+msgstr "Стиль «%1» применён ко всем активным виджетам Plain."
+
+#: shared/config/StyleGallery.qml:223
+msgid "Active"
+msgstr "Активен"
+
+#: shared/config/StyleGallery.qml:253
+msgid "Apply style to all Plain widgets"
+msgstr "Применить стиль ко всем виджетам Plain"
+
+#: win/host/imports/plaintop/WidgetWindow.qml:178
 msgctxt "the widget's window menu"
 msgid "Settings…"
 msgstr "Настройки…"
 
-#: win/host/imports/plaintop/WidgetWindow.qml:165
+#: win/host/imports/plaintop/WidgetWindow.qml:182
 msgctxt "the widget's window menu"
 msgid "Let clicks through"
 msgstr "Пропускать клики"
 
-#: win/host/imports/plaintop/WidgetWindow.qml:171
+#: win/host/imports/plaintop/WidgetWindow.qml:188
 msgctxt "the widget's window menu"
 msgid "Behind the desktop icons"
 msgstr "За значками стола"
 
-#: win/host/imports/plaintop/WidgetWindow.qml:178
+#: win/host/imports/plaintop/WidgetWindow.qml:195
 msgctxt "the widget's window menu"
 msgid "Close"
 msgstr "Закрыть"
 
-#: win/host/monitor.qml:110
+#: win/host/monitor.qml:120
 #, kde-format
 msgid ""
 "no data: the plaintop service does not answer\n"
@@ -853,6 +1047,12 @@ msgid ""
 msgstr ""
 "нет данных: служба plaintop не отвечает\n"
 "порт %1"
+
+#: win/host/settings.qml:45 win/host/settings.qml:53 win/host/settings.qml:57
+#: win/host/settings.qml:62
+msgctxt "settings page"
+msgid "General"
+msgstr "Общее"
 
 #: win/host/settings.qml:49
 msgctxt "settings page"
@@ -894,10 +1094,32 @@ msgctxt "the settings window: the service does not answer"
 msgid "The plaintop service does not answer — nothing changed here is saved."
 msgstr "Служба plaintop не отвечает — изменённое здесь не сохраняется."
 
+#: win/host/settings/MonitorBlocks.qml:246
+msgid ""
+"The blocks and their order. The default layout comes from schema/widget.json."
+msgstr ""
+"Порядок и набор блоков. Раскладка по умолчанию берётся из schema/widget.json."
+
 #: win/host/settings/MonitorBlocks.qml:441
 msgctxt "Windows: placeholder of a sensor, interface or mount field"
 msgid "empty — found on this machine"
 msgstr "пусто — найдётся на этой машине"
+
+#: win/host/settings/MonitorBlocks.qml:458
+msgid "The layout as JSON — edit here, or paste one from another machine:"
+msgstr "Раскладка как JSON — правьте здесь или вставьте с другой машины:"
+
+#: win/host/settings/MonitorGeneral.qml:12
+msgid "Font:"
+msgstr "Шрифт:"
+
+#: win/host/settings/MonitorGeneral.qml:54 win/host/settings/MousePage.qml:15
+msgid "Mouse:"
+msgstr "Мышь:"
+
+#: win/host/settings/MonitorGeneral.qml:55 win/host/settings/MousePage.qml:16
+msgid "let clicks through to the desktop"
+msgstr "пропускать клики на рабочий стол"
 
 #: win/host/settings/MonitorGeneral.qml:58
 msgctxt "Windows: the monitor's mouse hint"
@@ -914,6 +1136,136 @@ msgstr ""
 "значка\n"
 "в трее или собственное меню виджета: правая кнопка на нём, пока клики не "
 "проходят."
+
+#: win/host/settings/MonitorGeneral.qml:62
+msgid "Active lines:"
+msgstr "Активные строки:"
+
+#: win/host/settings/MonitorGeneral.qml:63
+msgid "a click runs the line's action, the right button lists them"
+msgstr "клик выполняет действие строки, правая кнопка показывает их список"
+
+#: win/host/settings/MonitorGeneral.qml:66
+msgid ""
+"A bar opens System Monitor, a disk its folder, a unit its status, a process\n"
+"asks before it is ended, the header opens these settings. The Blocks page\n"
+"switches a block's lines off or gives them a command of your own."
+msgstr ""
+"Полоска открывает «Системный монитор», диск — свою папку, юнит — свой "
+"статус,\n"
+"процесс спрашивает, прежде чем завершиться, заголовок открывает эти "
+"настройки.\n"
+"Страница «Блоки» выключает строки блока или даёт им свою команду."
+
+#: win/host/settings/MonitorGeneral.qml:78
+msgid "Menu frame:"
+msgstr "Рамка меню:"
+
+#: win/host/settings/MonitorGeneral.qml:82
+msgctxt "palette: colour of"
+msgid "Menu paper:"
+msgstr "Бумага меню:"
+
+#: win/host/settings/MonitorGeneral.qml:86
+msgid "Paper opacity, %:"
+msgstr "Непрозрачность бумаги, %:"
+
+#: win/host/settings/MonitorGeneral.qml:90
+msgctxt "settings section"
+msgid "Lines"
+msgstr "Строки"
+
+#: win/host/settings/MonitorGeneral.qml:106
+msgid ""
+"The filled and the empty part of a bar. Empty fields mean the slash and a "
+"space."
+msgstr ""
+"Заполненная и пустая часть полоски. Пустые поля — косая черта и пробел."
+
+#: win/host/settings/MonitorGeneral.qml:118
+msgid ""
+"From lowest to highest, for the “History” parameter of the bar blocks.\n"
+"Any run of characters works, say “ .:-=+*#”."
+msgstr ""
+"От низшего к высшему, для параметра «История» у блоков с полоской.\n"
+"Подойдёт любой ряд знаков, например « .:-=+*#»."
+
+#: win/host/settings/MonitorGeneral.qml:125
+msgid ""
+"Where the second column starts; 0 is half the width. A block goes\n"
+"there by its “Column” field on the Blocks page."
+msgstr ""
+"Где начинается вторая колонка; 0 — половина ширины. Блок попадает\n"
+"туда по полю «Колонка» на странице «Блоки»."
+
+#: win/host/settings/MonitorGeneral.qml:128
+msgctxt "settings section"
+msgid "Updates"
+msgstr "Обновление"
+
+#: win/host/settings/MonitorGeneral.qml:135
+msgid ""
+"How often the lines are drawn and the sensors are asked for: 1000 ms is\n"
+"one reading a second, and the clock's seconds land on the second from about "
+"500 ms\n"
+"down. Lower means a fresher monitor and more work for the service."
+msgstr ""
+"Как часто перерисовываются строки и запрашиваются датчики: 1000 мс — одно\n"
+"чтение в секунду; примерно с 500 мс секунды на часах попадают в секунду. "
+"Меньше —\n"
+"свежее монитор и больше работы службе."
+
+#: win/host/settings/MonitorGeneral.qml:142
+msgid ""
+"The process list is the dearest reading: about 1% of a core every second\n"
+"on a machine of some 370 processes, a fifth of that every five. Nothing at "
+"all is read\n"
+"while no block shows a list or the monitor is off screen."
+msgstr ""
+"Список процессов — самое дорогое чтение: около 1 % ядра раз в секунду на "
+"машине\n"
+"примерно с 370 процессами, пятая часть от этого — раз в пять секунд. Ничего "
+"не\n"
+"читается вовсе, когда ни один блок не рисует список или монитор скрыт."
+
+#: win/host/settings/MonitorGeneral.qml:145
+msgctxt "settings section"
+msgid "The service's rates"
+msgstr "Частоты службы"
+
+#: win/host/settings/MonitorGeneral.qml:148
+msgid "Sensors, every … s:"
+msgstr "Датчики, раз в … с:"
+
+#: win/host/settings/MonitorGeneral.qml:152
+msgid "Network, every … s:"
+msgstr "Сеть, раз в … с:"
+
+#: win/host/settings/MonitorGeneral.qml:156
+msgid "GPU, every … s:"
+msgstr "GPU, раз в … с:"
+
+#: win/host/settings/MonitorGeneral.qml:160
+msgid "Temperatures and fans, every … s:"
+msgstr "Температуры и вентиляторы, раз в … с:"
+
+#: win/host/settings/MonitorGeneral.qml:164
+msgid ""
+"What the plaintop service itself reads at, and how fresh the values\n"
+"under “Interval” can be at all: reading faster than the service does shows "
+"the\n"
+"same numbers again. The network counters and the GPU counters are the two "
+"most\n"
+"expensive of the four; the temperatures need LibreHardwareMonitor. A change "
+"is\n"
+"felt within a second, without restarting anything."
+msgstr ""
+"То, с какой частотой читает сама служба plaintop, и насколько вообще "
+"свежими\n"
+"могут быть значения «Интервала»: читать чаще службы — видеть те же числа. "
+"Сетевые\n"
+"счётчики и счётчики GPU — два самых дорогих из четырёх; температурам нужен\n"
+"LibreHardwareMonitor. Изменение заметно в течение секунды, без перезапуска."
 
 #: win/host/settings/MousePage.qml:21
 msgctxt "Windows: the player's mouse hint"
@@ -1517,56 +1869,18 @@ msgctxt "schema: parameter name"
 msgid "Alert from (0 — never)"
 msgstr "Тревога от (0 — никогда)"
 
-#: win/host/settings/MonitorGeneral.qml
-msgid ""
-"How often the lines are drawn and the sensors are asked for: 1000 ms is\n"
-"one reading a second, and the clock's seconds land on the second from about 500 ms\n"
-"down. Lower means a fresher monitor and more work for the service."
-msgstr ""
-"Как часто перерисовываются строки и запрашиваются датчики: 1000 мс — одно\n"
-"чтение в секунду; примерно с 500 мс секунды на часах попадают в секунду. Меньше —\n"
-"свежее монитор и больше работы службе."
+#~ msgid ""
+#~ "While clicks go through, both buttons land on the desktop everywhere but "
+#~ "on\n"
+#~ "the active lines, which keep theirs. With those off too, the widget takes "
+#~ "the\n"
+#~ "mouse only in the desktop's edit mode — where its settings are\n"
+#~ "(or ./install.sh with the clicks off switch)."
+#~ msgstr ""
+#~ "Пока клики проходят сквозь, обе кнопки попадают на стол везде, кроме "
+#~ "активных\n"
+#~ "строк — те свои клики оставляют. Если выключены и они, виджет берёт мышь "
+#~ "только\n"
+#~ "в режиме правки рабочего стола — там же и его настройки\n"
+#~ "(или ./install.sh с ключом clicks-off)."
 
-#: win/host/settings/MonitorGeneral.qml
-msgid ""
-"The process list is the dearest reading: about 1% of a core every second\n"
-"on a machine of some 370 processes, a fifth of that every five. Nothing at all is read\n"
-"while no block shows a list or the monitor is off screen."
-msgstr ""
-"Список процессов — самое дорогое чтение: около 1 % ядра раз в секунду на машине\n"
-"примерно с 370 процессами, пятая часть от этого — раз в пять секунд. Ничего не\n"
-"читается вовсе, когда ни один блок не рисует список или монитор скрыт."
-
-#: win/host/settings/MonitorGeneral.qml
-msgid "Sensors, every … s:"
-msgstr "Датчики, раз в … с:"
-
-#: win/host/settings/MonitorGeneral.qml
-msgid "Network, every … s:"
-msgstr "Сеть, раз в … с:"
-
-#: win/host/settings/MonitorGeneral.qml
-msgid "GPU, every … s:"
-msgstr "GPU, раз в … с:"
-
-#: win/host/settings/MonitorGeneral.qml
-msgid "Temperatures and fans, every … s:"
-msgstr "Температуры и вентиляторы, раз в … с:"
-
-#: win/host/settings/MonitorGeneral.qml
-msgid ""
-"What the plaintop service itself reads at, and how fresh the values\n"
-"under “Interval” can be at all: reading faster than the service does shows the\n"
-"same numbers again. The network counters and the GPU counters are the two most\n"
-"expensive of the four; the temperatures need LibreHardwareMonitor. A change is\n"
-"felt within a second, without restarting anything."
-msgstr ""
-"То, с какой частотой читает сама служба plaintop, и насколько вообще свежими\n"
-"могут быть значения «Интервала»: читать чаще службы — видеть те же числа. Сетевые\n"
-"счётчики и счётчики GPU — два самых дорогих из четырёх; температурам нужен\n"
-"LibreHardwareMonitor. Изменение заметно в течение секунды, без перезапуска."
-
-#: win/host/settings/MonitorGeneral.qml
-msgctxt "settings section"
-msgid "The service's rates"
-msgstr "Частоты службы"

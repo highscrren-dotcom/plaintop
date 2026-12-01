@@ -6,6 +6,7 @@ import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
 
 import "Sources.js" as Sources
+import "config" as SharedCfg
 
 // Which source, where, in what units, how many days. The place is looked up through
 // Open-Meteo's geocoder from here whatever the source — the same permission the widget
@@ -137,147 +138,154 @@ KCM.SimpleKCM {
     }
 
     ColumnLayout {
-        anchors.left: parent.left
-        anchors.right: parent.right
-        spacing: Kirigami.Units.smallSpacing
+        anchors {
+            left: parent.left
+            right: parent.right
+        }
+        spacing: Kirigami.Units.largeSpacing
 
-        Kirigami.FormLayout {
-            id: sourceForm
-            Layout.fillWidth: true
-            twinFormLayouts: [placeForm, forecastForm]
+        SharedCfg.ConfigSection {
+            title: i18nc("settings section", "Weather Provider")
 
-            Item { Kirigami.FormData.isSection: true; Kirigami.FormData.label: i18nc("settings section", "Source") }
-
-            ComboBox {
-                id: sourceBox
-                Kirigami.FormData.label: i18n("Source:")
-                model: [i18nc("weather source", "Open-Meteo"), i18nc("weather source", "MET Norway"),
-                        i18nc("weather source", "WeatherAPI.com"), i18nc("weather source", "Visual Crossing")]
-                // On a click, not on every index change: the index also follows cfg_source.
-                onActivated: function(index) { page.cfg_source = page.sourceIds[index] }
-            }
-
-            TextField {
-                id: keyField
-                Kirigami.FormData.label: i18n("API key:")
+            Kirigami.FormLayout {
+                id: sourceForm
                 Layout.fillWidth: true
-                visible: page.needsKey
-                placeholderText: i18nc("API key field placeholder", "paste the key here")
-            }
+                twinFormLayouts: [placeForm, forecastForm]
 
-            Label {
-                visible: page.needsKey
-                text: page.cfg_source === "weatherapi"
-                    ? i18nc("where the key comes from", "A free key: weatherapi.com/signup")
-                    : i18nc("where the key comes from", "A free key: visualcrossing.com/sign-up")
-                opacity: 0.7
-                font: Kirigami.Theme.smallFont
+                ComboBox {
+                    id: sourceBox
+                    Kirigami.FormData.label: i18n("Source:")
+                    model: [i18nc("weather source", "Open-Meteo"), i18nc("weather source", "MET Norway"),
+                            i18nc("weather source", "WeatherAPI.com"), i18nc("weather source", "Visual Crossing")]
+                    onActivated: function(index) { page.cfg_source = page.sourceIds[index] }
+                }
+
+                TextField {
+                    id: keyField
+                    Kirigami.FormData.label: i18n("API key:")
+                    Layout.fillWidth: true
+                    visible: page.needsKey
+                    placeholderText: i18nc("API key field placeholder", "paste the key here")
+                }
+
+                Label {
+                    visible: page.needsKey
+                    text: page.cfg_source === "weatherapi"
+                        ? i18nc("where the key comes from", "A free key: weatherapi.com/signup")
+                        : i18nc("where the key comes from", "A free key: visualcrossing.com/sign-up")
+                    opacity: 0.7
+                    font: Kirigami.Theme.smallFont
+                }
             }
         }
 
-        Kirigami.FormLayout {
-            id: placeForm
-            Layout.fillWidth: true
-            twinFormLayouts: [sourceForm, forecastForm]
+        SharedCfg.ConfigSection {
+            title: i18nc("settings section", "Location")
 
-            Item { Kirigami.FormData.isSection: true; Kirigami.FormData.label: i18nc("settings section", "Location") }
-
-            RowLayout {
-                Kirigami.FormData.label: i18n("Place:")
+            Kirigami.FormLayout {
+                id: placeForm
                 Layout.fillWidth: true
+                twinFormLayouts: [sourceForm, forecastForm]
 
-                TextField {
-                    id: searchField
+                RowLayout {
+                    Kirigami.FormData.label: i18n("Place:")
                     Layout.fillWidth: true
-                    placeholderText: i18nc("search field placeholder", "a city, or latitude, longitude")
-                    onAccepted: page.search()
+
+                    TextField {
+                        id: searchField
+                        Layout.fillWidth: true
+                        placeholderText: i18nc("search field placeholder", "a city, or latitude, longitude")
+                        onAccepted: page.search()
+                    }
+
+                    Button {
+                        icon.name: "search"
+                        text: i18nc("look the place up", "Search")
+                        enabled: searchField.text.trim().length > 0
+                        onClicked: page.search()
+                    }
+                }
+
+                Label {
+                    Kirigami.FormData.label: i18n("Current:")
+                    text: page.cfg_latitude.length > 0
+                        ? (page.cfg_placeName.length > 0
+                            ? i18nc("stored place: name (latitude, longitude)", "%1 (%2, %3)", page.cfg_placeName, page.cfg_latitude, page.cfg_longitude)
+                            : page.cfg_latitude + ", " + page.cfg_longitude)
+                        : i18nc("no place stored", "not set — guessed from the time zone")
                 }
 
                 Button {
-                    icon.name: "search"
-                    text: i18nc("look the place up", "Search")
-                    enabled: searchField.text.trim().length > 0
-                    onClicked: page.search()
+                    icon.name: "edit-clear"
+                    text: i18nc("forget the stored place", "Clear")
+                    enabled: page.cfg_latitude.length > 0 || page.cfg_placeName.length > 0
+                    onClicked: page.choose("", "", "", "")
                 }
             }
 
             Label {
-                Kirigami.FormData.label: i18n("Current:")
-                text: page.cfg_latitude.length > 0
-                    ? (page.cfg_placeName.length > 0
-                        ? i18nc("stored place: name (latitude, longitude)", "%1 (%2, %3)", page.cfg_placeName, page.cfg_latitude, page.cfg_longitude)
-                        : page.cfg_latitude + ", " + page.cfg_longitude)
-                    : i18nc("no place stored", "not set — guessed from the time zone")
-            }
-
-            Button {
-                icon.name: "edit-clear"
-                text: i18nc("forget the stored place", "Clear")
-                enabled: page.cfg_latitude.length > 0 || page.cfg_placeName.length > 0
-                onClicked: page.choose("", "", "", "")
-            }
-        }
-
-        Label {
-            visible: page.note.length > 0
-            text: page.note
-            opacity: 0.7
-            font: Kirigami.Theme.smallFont
-            Layout.leftMargin: Kirigami.Units.largeSpacing
-        }
-
-        // The geocoder's answers; a click stores one. Sized by its rows: the page scrolls,
-        // the list does not.
-        ListView {
-            id: list
-            visible: page.results.length > 0
-            model: page.results
-            interactive: false
-            Layout.fillWidth: true
-            implicitHeight: contentHeight
-
-            delegate: ItemDelegate {
-                required property var modelData
-                width: list.width
-                icon.name: "mark-location"
-                text: page.describe(modelData)
-                onClicked: {
-                    page.choose(modelData.latitude, modelData.longitude, modelData.name, modelData.timezone || "")
-                    page.results = []
-                }
-            }
-        }
-
-        Kirigami.FormLayout {
-            id: forecastForm
-            Layout.fillWidth: true
-            twinFormLayouts: [sourceForm, placeForm]
-
-            Item { Kirigami.FormData.isSection: true; Kirigami.FormData.label: i18nc("settings section", "Forecast") }
-
-            ComboBox {
-                id: unitsBox
-                Kirigami.FormData.label: i18n("Units:")
-                model: [i18nc("units: follow the locale's measurement system", "by locale"), "°C, km/h", "°C, m/s", "°F, mph"]
-            }
-
-            SpinBox {
-                id: daysField
-                Kirigami.FormData.label: i18n("Days:")
-                from: 0
-                to: 7
-            }
-
-            CheckBox {
-                id: attributionBox
-                Kirigami.FormData.label: i18n("Attribution:")
-                text: i18n("show the source's line")
-            }
-
-            Label {
-                text: page.terms()
+                visible: page.note.length > 0
+                text: page.note
                 opacity: 0.7
                 font: Kirigami.Theme.smallFont
+                Layout.fillWidth: true
+            }
+
+            ListView {
+                id: list
+                visible: page.results.length > 0
+                model: page.results
+                interactive: false
+                Layout.fillWidth: true
+                implicitHeight: contentHeight
+
+                delegate: ItemDelegate {
+                    required property var modelData
+                    width: list.width
+                    icon.name: "mark-location"
+                    text: page.describe(modelData)
+                    onClicked: {
+                        page.choose(modelData.latitude, modelData.longitude, modelData.name, modelData.timezone || "")
+                        page.results = []
+                    }
+                }
+            }
+        }
+
+        SharedCfg.ConfigSection {
+            title: i18nc("settings section", "Forecast & Units")
+
+            Kirigami.FormLayout {
+                id: forecastForm
+                Layout.fillWidth: true
+                twinFormLayouts: [sourceForm, placeForm]
+
+                ComboBox {
+                    id: unitsBox
+                    Kirigami.FormData.label: i18n("Units:")
+                    model: [i18nc("units: follow the locale's measurement system", "by locale"), "°C, km/h", "°C, m/s", "°F, mph"]
+                }
+
+                SpinBox {
+                    id: daysField
+                    Kirigami.FormData.label: i18n("Days:")
+                    from: 0
+                    to: 7
+                }
+
+                CheckBox {
+                    id: attributionBox
+                    Kirigami.FormData.label: i18n("Attribution:")
+                    text: i18n("show the source's line")
+                }
+
+                Label {
+                    text: page.terms()
+                    opacity: 0.7
+                    font: Kirigami.Theme.smallFont
+                    wrapMode: Text.Wrap
+                    Layout.fillWidth: true
+                }
             }
         }
     }

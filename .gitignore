@@ -39,6 +39,20 @@ monitor/package/contents/ui/SensorRegistry.qml
 player/package/contents/ui/PlayerView.qml
 spectrum/package/contents/ui/PlayerView.qml
 
+# Копии общей библиотеки стилей, палитр и настроек: источник — shared/ и shared/config/
+*/package/contents/ui/Styles.js
+*/package/contents/ui/Palettes.js
+*/package/contents/ui/FontHelper.js
+*/package/contents/ui/StyleChrome.qml
+*/package/contents/ui/StyleBar.qml
+*/package/contents/ui/Passthrough.qml
+*/package/contents/ui/Sheet.qml
+*/package/contents/ui/config/
+
+# Копии сервиса реле в пакете визуализатора: источник — spectrum/
+spectrum/package/contents/code/relay.py
+spectrum/package/contents/code/plainspectrum-relay.service
+
 # The Windows hosts' copies of the shared QML and the compiled catalogs: win/build.py
 win/host/monitor/
 win/host/spectrum/

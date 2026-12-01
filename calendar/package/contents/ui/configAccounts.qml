@@ -162,6 +162,36 @@ KCM.SimpleKCM {
         })
     }
 
+    // Saves first, then runs Google OAuth interactive browser sign-in via notes.py.
+    function signInGoogle() {
+        if (form.id.trim().length === 0) {
+            status = i18n("Enter an account id first (for example \"google\").")
+            failed = true
+            return
+        }
+        const a = { id: form.id.trim(), name: form.name.trim() || form.id.trim(), kind: form.kind,
+                    url: form.url.trim(), user: form.user.trim(), password: form.password,
+                    calendar: form.calendar.trim(), client_id: form.clientId.trim(), client_secret: form.clientSecret }
+        status = i18n("Opening browser for Google sign-in…")
+        failed = false
+        runner.run(cmd("account-save " + b64(stash(a))), function(out) {
+            page.answer(out, function(list) {
+                page.accounts = list
+                runner.run(cmd("google-auth '" + a.id.replace(/'/g, "'\\''") + "'"), function(out2, err2) {
+                    const combined = (out2 + "\n" + err2).trim()
+                    if (combined.indexOf("signed in") >= 0 || combined.indexOf("✓") >= 0) {
+                        page.failed = false
+                        page.status = i18n("Signed in cleanly! Refreshing account status…")
+                        page.reload()
+                    } else {
+                        page.failed = true
+                        page.status = combined.length > 0 ? combined : i18n("Google sign-in did not complete.")
+                    }
+                })
+            })
+        })
+    }
+
     // Saves first, so the check runs with what is in the form, then asks the server.
     function check() {
         if (form.id.trim().length === 0) return
@@ -212,7 +242,10 @@ KCM.SimpleKCM {
     }
 
     ColumnLayout {
-        anchors.fill: parent
+        anchors {
+            left: parent.left
+            right: parent.right
+        }
         spacing: Kirigami.Units.largeSpacing
 
         Kirigami.InlineMessage {
@@ -368,7 +401,7 @@ KCM.SimpleKCM {
 
             Label {
                 visible: form.kind === "google"
-                text: i18n("A “Desktop app” OAuth client from console.cloud.google.com, with the Calendar API\nenabled. Save, then sign in once from a terminal:\npython3 %1 google-auth %2", page.script, form.id.length > 0 ? form.id : "ID")
+                text: i18n("Requires a Desktop app OAuth client from console.cloud.google.com with the Google Calendar API enabled. Click Sign in in Browser below after entering your credentials.")
                 opacity: 0.7
                 font: Kirigami.Theme.smallFont
                 wrapMode: Text.Wrap
@@ -397,6 +430,12 @@ KCM.SimpleKCM {
                     icon.name: "document-save"
                     text: i18n("Save")
                     onClicked: page.save()
+                }
+                Button {
+                    visible: form.kind === "google"
+                    icon.name: "internet-web-browser"
+                    text: i18n("Sign in in Browser")
+                    onClicked: page.signInGoogle()
                 }
                 Button {
                     icon.name: "network-connect"

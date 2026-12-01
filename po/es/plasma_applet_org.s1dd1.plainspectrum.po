@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plaintop\n"
 "Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
-"POT-Creation-Date: 2026-10-05 06:36+0000\n"
+"POT-Creation-Date: 2026-11-24 21:04+0500\n"
 "PO-Revision-Date: 2026-09-22 13:49+0500\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Spanish\n"
@@ -18,502 +18,751 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: player/shared/PlayerView.qml:182
+#: player/shared/PlayerView.qml:229
 msgctxt "the widget's header line"
 msgid "NOW PLAYING"
 msgstr "REPRODUCIENDO"
 
-#: player/shared/PlayerView.qml:187
+#: player/shared/PlayerView.qml:234
 msgctxt "no MPRIS player on the bus"
 msgid "no player"
 msgstr "sin reproductor"
 
-#: player/shared/PlayerView.qml:203
+#: player/shared/PlayerView.qml:255
 msgctxt "playback status"
 msgid "stopped"
 msgstr "detenido"
 
-#: player/shared/PlayerView.qml:207 player/shared/PlayerView.qml:340
+#: player/shared/PlayerView.qml:259 player/shared/PlayerView.qml:506
 msgctxt "playback status"
 msgid "paused"
 msgstr "en pausa"
 
-#: player/shared/PlayerView.qml:339
+#: player/shared/PlayerView.qml:505
 msgctxt "playback status"
 msgid "playing"
 msgstr ""
 
-#: spectrum/package/contents/config/config.qml:7 win/host/settings.qml:49
+#: shared/Styles.js:11
+msgctxt "design style name"
+msgid "PlainExt (Default)"
+msgstr ""
+
+#: shared/Styles.js:12
+msgctxt "design style hint"
+msgid "Original bare monospace text directly on the wallpaper"
+msgstr ""
+
+#: shared/Styles.js:45
+msgctxt "design style name"
+msgid "Frosted Glass"
+msgstr ""
+
+#: shared/Styles.js:46
+msgctxt "design style hint"
+msgid "Translucent smoked card with specular border and soft pill bars"
+msgstr ""
+
+#: shared/Styles.js:79
+msgctxt "design style name"
+msgid "Terminal Box"
+msgstr ""
+
+#: shared/Styles.js:80
+msgctxt "design style hint"
+msgid "Crisp TUI frame with block progress bars and double rules"
+msgstr ""
+
+#: shared/Styles.js:113
+msgctxt "design style name"
+msgid "Cyber HUD"
+msgstr ""
+
+#: shared/Styles.js:114
+msgctxt "design style hint"
+msgid "Tactical HUD brackets, segmented meters and dual radar rings"
+msgstr ""
+
+#: shared/Styles.js:147
+msgctxt "design style name"
+msgid "Breeze Card"
+msgstr ""
+
+#: shared/Styles.js:148
+msgctxt "design style hint"
+msgid "Elevated matte Plasma card with clean thin meters and rounded badges"
+msgstr ""
+
+#: shared/Styles.js:181
+msgctxt "design style name"
+msgid "Editorial Paper"
+msgstr ""
+
+#: shared/Styles.js:182
+msgctxt "design style hint"
+msgid "Typographic sheet with top accent rule and ultra-fine progress lines"
+msgstr ""
+
+#: shared/Styles.js:215
+msgctxt "design style name"
+msgid "Floating Pills"
+msgstr ""
+
+#: shared/Styles.js:216
+msgctxt "design style hint"
+msgid "Soft capsule frame with plump capsule bars and rounded highlights"
+msgstr ""
+
+#: shared/Styles.js:249
+msgctxt "design style name"
+msgid "Neon Glow"
+msgstr ""
+
+#: shared/Styles.js:250
+msgctxt "design style hint"
+msgid "Smoked dark glass with luminous accent rim and outer halo"
+msgstr ""
+
+#: shared/Styles.js:283
+msgctxt "design style name"
+msgid "Ultra Minimal"
+msgstr ""
+
+#: shared/Styles.js:284
+msgctxt "design style hint"
+msgid "No card background, whisper-thin hairline meters and quiet dividers"
+msgstr ""
+
+#: shared/Styles.js:317
+msgctxt "design style name"
+msgid "Retro CRT"
+msgstr ""
+
+#: shared/Styles.js:318
+msgctxt "design style hint"
+msgid "CRT monitor bezel with subtle scanlines and phosphor block bars"
+msgstr ""
+
+#: shared/Styles.js:351
+msgctxt "design style name"
+msgid "Accent Rail"
+msgstr ""
+
+#: shared/Styles.js:352
+msgctxt "design style hint"
+msgid "Translucent panel anchored by a bold vertical accent stripe"
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:17
+msgctxt "settings section"
+msgid "Desktop Mouse Behavior"
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:22
+msgid ""
+"Clicks outside the playback controls pass straight through to the desktop or "
+"windows behind the widget. Playback buttons and right-click on the controls "
+"stay clickable; in Plasma Edit Mode the entire widget becomes draggable."
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:24
+msgid ""
+"Empty areas and passive lines let mouse clicks pass through to the desktop. "
+"Interactive lines configured with click actions stay clickable, and Plasma "
+"Edit Mode always restores full move/configure handles."
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:26
+msgid ""
+"Empty spacing lets clicks pass through to the desktop. When notes are "
+"enabled, calendar day cells remain clickable to open day stickers; in Plasma "
+"Edit Mode the whole widget can always be dragged or configured."
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:28
+msgid ""
+"All mouse clicks and scrolling pass through the widget directly to the "
+"desktop wallpaper or icons underneath. To move, resize, or open settings "
+"again, enter Plasma Edit Mode on your desktop."
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:34
+#, fuzzy
+msgid "Let clicks pass through to the desktop"
+msgstr "dejar pasar los clics al escritorio"
+
+#: shared/config/FontPicker.qml:23
+msgctxt "settings section"
+msgid "Typography"
+msgstr ""
+
+#: shared/config/FontPicker.qml:24
+msgid "Monospace fonts keep columns and progress bars aligned."
+msgstr ""
+
+#: shared/config/FontPicker.qml:36
+msgid "Font family:"
+msgstr ""
+
+#: shared/config/FontPicker.qml:53
+msgid "Include proportional fonts (all system fonts)"
+msgstr ""
+
+#: shared/config/FontPicker.qml:59 win/host/settings/SpectrumPlayer.qml:27
+msgctxt "font size"
+msgid "Size:"
+msgstr "Tamaño:"
+
+#: shared/config/PaletteGallery.qml:21
+#, fuzzy
+msgctxt "settings section"
+msgid "Color Palette"
+msgstr "Paleta"
+
+#: shared/config/PaletteGallery.qml:22
+msgid "Choose a cohesive color scheme or customize individual colors below."
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:68
+msgid "Applied palette to all active Plain widgets."
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:72 shared/config/StyleGallery.qml:46
+msgid "Could not reach Plasma shell via DBus."
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:112
+msgid "Filter 25 palettes…"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:226
+msgid "Apply palette to all Plain widgets"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:231
+msgid "Custom palette"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:247
+msgid "Custom Colors & Backdrop"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:248
+msgid "Fine-tune individual text, accent, and card colors"
+msgstr ""
+
+#: shared/config/StyleGallery.qml:26
+msgctxt "settings section"
+msgid "Visual Design Style"
+msgstr ""
+
+#: shared/config/StyleGallery.qml:27
+msgid ""
+"11 unified looks shared across Monitor, Spectrum, Player, Weather, and "
+"Calendar."
+msgstr ""
+
+#: shared/config/StyleGallery.qml:41
+#, kde-format
+msgid "Applied \"%1\" to all active Plain widgets."
+msgstr ""
+
+#: shared/config/StyleGallery.qml:223
+msgid "Active"
+msgstr ""
+
+#: shared/config/StyleGallery.qml:253
+msgid "Apply style to all Plain widgets"
+msgstr ""
+
+#: spectrum/package/contents/config/config.qml:7
+#, fuzzy
 msgctxt "settings page"
-msgid "Ring"
-msgstr "Anillo"
+msgid "Appearance"
+msgstr "Apariencia"
 
 #: spectrum/package/contents/config/config.qml:13 win/host/settings.qml:50
 msgctxt "settings page"
 msgid "Player"
 msgstr "Reproductor"
 
-#: spectrum/package/contents/ui/configGeneral.qml:51
-#: win/host/settings/SpectrumGeneral.qml:16
-msgctxt "settings section"
-msgid "Shape"
-msgstr "Forma"
+#: spectrum/package/contents/config/config.qml:19
+msgctxt "settings page"
+msgid "Interaction & Audio"
+msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:55
-#: win/host/settings/SpectrumGeneral.qml:19
+#: spectrum/package/contents/ui/configGeneral.qml:120
+msgid "Primary bar color:"
+msgstr ""
+
+#: spectrum/package/contents/ui/configGeneral.qml:123
+#, fuzzy
+msgid "High-frequency color:"
+msgstr "Color de las frecuencias altas:"
+
+#: spectrum/package/contents/ui/configGeneral.qml:133
+msgctxt "high-frequency colour"
+msgid "custom gradient"
+msgstr ""
+
+#: spectrum/package/contents/ui/configGeneral.qml:139
+#, fuzzy
+msgid "Bar opacity, %:"
+msgstr "Opacidad, %:"
+
+#: spectrum/package/contents/ui/configGeneral.qml:142
+msgctxt "palette: colour of"
+msgid "Card / disc backdrop:"
+msgstr ""
+
+#: spectrum/package/contents/ui/configGeneral.qml:145
+#, fuzzy
+msgid "Backdrop opacity, %:"
+msgstr "Opacidad, %:"
+
+#: spectrum/package/contents/ui/configGeneral.qml:151
+msgctxt "settings section"
+msgid "Shape Presets & Geometry"
+msgstr ""
+
+#: spectrum/package/contents/ui/configGeneral.qml:152
+msgid "Start from a preset shape or fine-tune geometry manually."
+msgstr ""
+
+#: spectrum/package/contents/ui/configGeneral.qml:158
+msgid "Classic Ring"
+msgstr ""
+
+#: spectrum/package/contents/ui/configGeneral.qml:159
+msgid "Minimal Arc"
+msgstr ""
+
+#: spectrum/package/contents/ui/configGeneral.qml:160
+msgid "Bottom Equalizer"
+msgstr ""
+
+#: spectrum/package/contents/ui/configGeneral.qml:161
+#, fuzzy
+msgid "LED Blocks"
+msgstr "Bloques"
+
+#: spectrum/package/contents/ui/configGeneral.qml:170
+#: win/host/settings/SpectrumGeneral.qml:52
 msgid "Layout:"
 msgstr "Disposición:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:56
-#: win/host/settings/SpectrumGeneral.qml:20
+#: spectrum/package/contents/ui/configGeneral.qml:171
+#: win/host/settings/SpectrumGeneral.qml:53
 msgctxt "layout"
 msgid "Ring"
 msgstr "Anillo"
 
-#: spectrum/package/contents/ui/configGeneral.qml:56
-#: win/host/settings/SpectrumGeneral.qml:20
+#: spectrum/package/contents/ui/configGeneral.qml:171
+#: win/host/settings/SpectrumGeneral.qml:53
 msgctxt "layout"
 msgid "Line"
 msgstr "Línea"
 
-#: spectrum/package/contents/ui/configGeneral.qml:61
-#: win/host/settings/SpectrumGeneral.qml:23
+#: spectrum/package/contents/ui/configGeneral.qml:173
+#: win/host/settings/SpectrumGeneral.qml:56
 msgid "Bars:"
 msgstr "Barras:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:69
-#: win/host/settings/SpectrumGeneral.qml:27
+#: spectrum/package/contents/ui/configGeneral.qml:176
+#: win/host/settings/SpectrumGeneral.qml:60
 msgid "Radius, px:"
 msgstr "Radio, px:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:78
-#: win/host/settings/SpectrumGeneral.qml:32
+#: spectrum/package/contents/ui/configGeneral.qml:179
+#: win/host/settings/SpectrumGeneral.qml:65
 msgid "Span, °:"
 msgstr "Amplitud, °:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:87
-#: win/host/settings/SpectrumGeneral.qml:37
+#: spectrum/package/contents/ui/configGeneral.qml:182
+#: win/host/settings/SpectrumGeneral.qml:70
 msgid "Start angle, °:"
 msgstr "Ángulo inicial, °:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:96
-#: win/host/settings/SpectrumGeneral.qml:42
+#: spectrum/package/contents/ui/configGeneral.qml:185
+#: win/host/settings/SpectrumGeneral.qml:75
 msgid "Gap between bars, px:"
 msgstr "Separación entre barras, px:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:104
-#: win/host/settings/SpectrumGeneral.qml:47
+#: spectrum/package/contents/ui/configGeneral.qml:188
+#: win/host/settings/SpectrumGeneral.qml:80
 msgid "Bar thickness, px:"
 msgstr "Grosor de barra, px:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:111
-#: win/host/settings/SpectrumGeneral.qml:51
+#: spectrum/package/contents/ui/configGeneral.qml:191
+#: win/host/settings/SpectrumGeneral.qml:84
 msgid "Length at silence, px:"
 msgstr "Longitud en silencio, px:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:119
-#: win/host/settings/SpectrumGeneral.qml:55
-msgid "Extra length at maximum, px:"
+#: spectrum/package/contents/ui/configGeneral.qml:194
+#, fuzzy
+msgid "Extra length at peak, px:"
 msgstr "Longitud extra al máximo, px:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:127
-#: win/host/settings/SpectrumGeneral.qml:59
+#: spectrum/package/contents/ui/configGeneral.qml:197
+#: win/host/settings/SpectrumGeneral.qml:92
 msgid "Growth:"
 msgstr "Crecimiento:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:129
-#: win/host/settings/SpectrumGeneral.qml:63
+#: spectrum/package/contents/ui/configGeneral.qml:201
+#: win/host/settings/SpectrumGeneral.qml:96
 msgctxt "growth"
 msgid "outward"
 msgstr "hacia fuera"
 
-#: spectrum/package/contents/ui/configGeneral.qml:129
-#: win/host/settings/SpectrumGeneral.qml:63
+#: spectrum/package/contents/ui/configGeneral.qml:201
+#: win/host/settings/SpectrumGeneral.qml:96
 msgctxt "growth"
 msgid "inward"
 msgstr "hacia dentro"
 
-#: spectrum/package/contents/ui/configGeneral.qml:129
-#: spectrum/package/contents/ui/configGeneral.qml:130
-#: win/host/settings/SpectrumGeneral.qml:63
-#: win/host/settings/SpectrumGeneral.qml:64
+#: spectrum/package/contents/ui/configGeneral.qml:201
+#: spectrum/package/contents/ui/configGeneral.qml:202
+#: win/host/settings/SpectrumGeneral.qml:96
+#: win/host/settings/SpectrumGeneral.qml:97
 msgctxt "growth"
 msgid "both ways"
 msgstr "en ambos sentidos"
 
-#: spectrum/package/contents/ui/configGeneral.qml:130
-#: win/host/settings/SpectrumGeneral.qml:64
+#: spectrum/package/contents/ui/configGeneral.qml:202
+#: win/host/settings/SpectrumGeneral.qml:97
 msgctxt "growth"
 msgid "up"
 msgstr "hacia arriba"
 
-#: spectrum/package/contents/ui/configGeneral.qml:130
-#: win/host/settings/SpectrumGeneral.qml:64
+#: spectrum/package/contents/ui/configGeneral.qml:202
+#: win/host/settings/SpectrumGeneral.qml:97
 msgctxt "growth"
 msgid "down"
 msgstr "hacia abajo"
 
-#: spectrum/package/contents/ui/configGeneral.qml:135
-#: win/host/settings/SpectrumGeneral.qml:68
-msgid "Order:"
-msgstr "Orden:"
-
-#: spectrum/package/contents/ui/configGeneral.qml:136
-#: win/host/settings/SpectrumGeneral.qml:69
-msgid "mirrored (low frequencies at the edges)"
-msgstr "en espejo (frecuencias bajas en los extremos)"
-
-#: spectrum/package/contents/ui/configGeneral.qml:141
-#: win/host/settings/SpectrumGeneral.qml:72
-msgid "reverse band order"
-msgstr "orden de bandas invertido"
-
-#: spectrum/package/contents/ui/configGeneral.qml:146
-#: win/host/settings/SpectrumGeneral.qml:75
-msgid "Channels:"
-msgstr "Canales:"
-
-#: spectrum/package/contents/ui/configGeneral.qml:147
-#: win/host/settings/SpectrumGeneral.qml:76
-msgid "one spectrum around the whole ring, both channels averaged"
-msgstr "un solo espectro en todo el anillo, ambos canales promediados"
-
-#: spectrum/package/contents/ui/configGeneral.qml:151
-#: win/host/settings/SpectrumGeneral.qml:79
-msgid ""
-"Off: as cava gives it — the left channel from high to low, then the right\n"
-"from low to high, so the ring is mirrored about its middle."
-msgstr ""
-"Desactivado: tal como lo da cava — el canal izquierdo de agudos a graves, "
-"luego el derecho\n"
-"de graves a agudos, así que el anillo queda reflejado respecto a su mitad."
-
-#: spectrum/package/contents/ui/configGeneral.qml:156
-#: win/host/settings/SpectrumGeneral.qml:82
-msgctxt "settings section"
-msgid "Appearance"
-msgstr "Apariencia"
-
-#: spectrum/package/contents/ui/configGeneral.qml:160
-#: win/host/settings/SpectrumGeneral.qml:85
+#: spectrum/package/contents/ui/configGeneral.qml:205
+#: win/host/settings/SpectrumGeneral.qml:118
 msgid "Element:"
 msgstr "Elemento:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:161
-#: win/host/settings/SpectrumGeneral.qml:86
+#: spectrum/package/contents/ui/configGeneral.qml:206
 msgctxt "element shape"
-msgid "Bar"
-msgstr "Barra"
+msgid "Solid bar"
+msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:161
-#: win/host/settings/SpectrumGeneral.qml:86
+#: spectrum/package/contents/ui/configGeneral.qml:206
 msgctxt "element shape"
-msgid "Blocks"
-msgstr "Bloques"
+msgid "Segmented blocks"
+msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:166
-#: win/host/settings/SpectrumGeneral.qml:89
-msgid "Block, px:"
-msgstr "Bloque, px:"
+#: spectrum/package/contents/ui/configGeneral.qml:208
+#, fuzzy
+msgid "Block height, px:"
+msgstr "Separación de bloques, px:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:174
-#: win/host/settings/SpectrumGeneral.qml:94
+#: spectrum/package/contents/ui/configGeneral.qml:211
+#: win/host/settings/SpectrumGeneral.qml:127
 msgid "Block gap, px:"
 msgstr "Separación de bloques, px:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:182
-#: win/host/settings/SpectrumGeneral.qml:99
-msgid "Ends:"
-msgstr "Extremos:"
+#: spectrum/package/contents/ui/configGeneral.qml:215
+msgid "Rounded bar ends"
+msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:183
-#: win/host/settings/SpectrumGeneral.qml:100
-msgctxt "bar ends"
-msgid "rounded"
-msgstr "redondeados"
-
-#: spectrum/package/contents/ui/configGeneral.qml:188
-#: win/host/settings/SpectrumGeneral.qml:103
-msgid "Colour:"
-msgstr "Color:"
-
-#: spectrum/package/contents/ui/configGeneral.qml:194
-#: win/host/settings/SpectrumGeneral.qml:107
-msgid "High-frequency colour:"
-msgstr "Color de las frecuencias altas:"
-
-#: spectrum/package/contents/ui/configGeneral.qml:205
-#: win/host/settings/SpectrumGeneral.qml:116
-msgctxt "high-frequency colour"
-msgid "custom"
-msgstr "personalizado"
-
-#: spectrum/package/contents/ui/configGeneral.qml:213
-#: win/host/settings/SpectrumGeneral.qml:122
-msgid "Opacity, %:"
-msgstr "Opacidad, %:"
-
-#: spectrum/package/contents/ui/configGeneral.qml:221
-#: win/host/settings/SpectrumGeneral.qml:126
-msgid "Circle:"
-msgstr "Círculo:"
-
-#: spectrum/package/contents/ui/configGeneral.qml:223
-#: win/host/settings/SpectrumGeneral.qml:128
-msgid "a thin guide under the bars"
+#: spectrum/package/contents/ui/configGeneral.qml:216
+#, fuzzy
+msgid "Thin guide circle under bars"
 msgstr "una guía fina bajo las barras"
 
-#: spectrum/package/contents/ui/configGeneral.qml:226
-#: win/host/settings/SpectrumGeneral.qml:131
-msgctxt "settings section"
-msgid "Behaviour"
-msgstr "Comportamiento"
+#: spectrum/package/contents/ui/configGeneral.qml:217
+msgid "Mirror bands symmetrically around center"
+msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:230
-#: win/host/settings/SpectrumGeneral.qml:134
+#: spectrum/package/contents/ui/configGeneral.qml:218
+#, fuzzy
+msgid "Reverse band direction"
+msgstr "orden de bandas invertido"
+
+#: spectrum/package/contents/ui/configGeneral.qml:219
+msgid "Average left and right channels into one low-to-high sweep"
+msgstr ""
+
+#: spectrum/package/contents/ui/configGeneral.qml:223
+msgctxt "settings section"
+msgid "Performance & Silence"
+msgstr ""
+
+#: spectrum/package/contents/ui/configGeneral.qml:229
+msgid "Frame profile:"
+msgstr ""
+
+#: spectrum/package/contents/ui/configGeneral.qml:231
+msgid "Eco (15 FPS)"
+msgstr ""
+
+#: spectrum/package/contents/ui/configGeneral.qml:236
+msgid "Balanced (24 FPS)"
+msgstr ""
+
+#: spectrum/package/contents/ui/configGeneral.qml:241
+msgid "Smooth (30 FPS)"
+msgstr ""
+
+#: spectrum/package/contents/ui/configGeneral.qml:247
+msgid "Fade out cleanly when no audio is playing"
+msgstr ""
+
+#: spectrum/package/contents/ui/configGeneral.qml:250
+msgid "Fine-tune Dynamics & Silence Timers"
+msgstr ""
+
+#: spectrum/package/contents/ui/configGeneral.qml:251
+msgid "FPS, smoothing, and fade-out thresholds"
+msgstr ""
+
+#: spectrum/package/contents/ui/configGeneral.qml:259
+#: win/host/settings/SpectrumGeneral.qml:195
 msgid "Data frames per second:"
 msgstr "Fotogramas de datos por segundo:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:238
-#: win/host/settings/SpectrumGeneral.qml:138
-msgid "Smoothing, ms:"
+#: spectrum/package/contents/ui/configGeneral.qml:262
+#, fuzzy
+msgid "Bar smoothing, ms:"
 msgstr "Suavizado, ms:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:246
-#: win/host/settings/MousePage.qml:15 win/host/settings/SpectrumGeneral.qml:142
-msgid "Mouse:"
-msgstr "Ratón:"
-
-#: spectrum/package/contents/ui/configGeneral.qml:247
-#: win/host/settings/MousePage.qml:16 win/host/settings/SpectrumGeneral.qml:143
-msgid "let clicks through to the desktop"
-msgstr "dejar pasar los clics al escritorio"
-
-#: spectrum/package/contents/ui/configGeneral.qml:250
-#: win/host/settings/SpectrumGeneral.qml:149
-msgctxt "settings section"
-msgid "Silence"
-msgstr "Silencio"
-
-#: spectrum/package/contents/ui/configGeneral.qml:254
-#: win/host/settings/SpectrumGeneral.qml:152
-msgid "In silence:"
-msgstr "En silencio:"
-
-#: spectrum/package/contents/ui/configGeneral.qml:255
-#: win/host/settings/SpectrumGeneral.qml:153
-msgid "dissolve the ring"
-msgstr "disolver el anillo"
-
-#: spectrum/package/contents/ui/configGeneral.qml:260
-#: win/host/settings/SpectrumGeneral.qml:156
+#: spectrum/package/contents/ui/configGeneral.qml:265
+#: win/host/settings/SpectrumGeneral.qml:217
 msgid "Silence threshold, %:"
 msgstr "Umbral de silencio, %:"
 
 #: spectrum/package/contents/ui/configGeneral.qml:268
-#: win/host/settings/SpectrumGeneral.qml:161
-msgid "Wait before vanishing, ms:"
+#, fuzzy
+msgid "Wait before hiding, ms:"
 msgstr "Espera antes de desaparecer, ms:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:277
-#: win/host/settings/SpectrumGeneral.qml:166
-msgid "Fade in and out, ms:"
+#: spectrum/package/contents/ui/configGeneral.qml:271
+#, fuzzy
+msgid "Fade duration, ms:"
 msgstr "Fundido de entrada y salida, ms:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:286
-#: win/host/settings/SpectrumGeneral.qml:171
-msgid "Polls per second in silence:"
+#: spectrum/package/contents/ui/configGeneral.qml:274
+#, fuzzy
+msgid "Idle polls per second:"
 msgstr "Sondeos por segundo en silencio:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:293
-#: win/host/settings/SpectrumGeneral.qml:176
-msgid ""
-"The bars grow out of the ring itself, so a “length at silence” of 0\n"
-"makes them appear out of literally nothing."
+#: spectrum/package/contents/ui/configMouse.qml:17
+msgid "Checking local audio relay…"
 msgstr ""
-"Las barras crecen del propio anillo, así que una «longitud en silencio» de "
-"0\n"
-"las hace aparecer literalmente de la nada."
 
-#: spectrum/package/contents/ui/configGeneral.qml:300
-#: win/host/settings/SpectrumGeneral.qml:179
+#: spectrum/package/contents/ui/configMouse.qml:45
+msgid "Relay is running, but the \"cava\" binary was not found in PATH."
+msgstr ""
+
+#: spectrum/package/contents/ui/configMouse.qml:48
+#, kde-format
+msgid "Backend: %1 · %2"
+msgstr ""
+
+#: spectrum/package/contents/ui/configMouse.qml:51
+#, kde-format
+msgid "Connected · backend %1 (%2) · %3 frames"
+msgstr ""
+
+#: spectrum/package/contents/ui/configMouse.qml:59
+#, kde-format
+msgid "Relay answered with unexpected data on port %1."
+msgstr ""
+
+#: spectrum/package/contents/ui/configMouse.qml:64
+#, kde-format
+msgid "Relay is offline on port %1. Click \"Enable & Start Relay\" below."
+msgstr ""
+
+#: spectrum/package/contents/ui/configMouse.qml:91
+msgid ""
+"Please install \"cava\" first using your distribution package manager below, "
+"then start the relay."
+msgstr ""
+
+#: spectrum/package/contents/ui/configMouse.qml:94
+msgid "Audio relay user service enabled and started."
+msgstr ""
+
+#: spectrum/package/contents/ui/configMouse.qml:97
+#, kde-format
+msgid "Service setup exited with code %1."
+msgstr ""
+
+#: spectrum/package/contents/ui/configMouse.qml:152
+msgctxt "settings section"
+msgid "Audio Relay Service"
+msgstr ""
+
+#: spectrum/package/contents/ui/configMouse.qml:153
+msgid ""
+"Reads live system audio via PipeWire or PulseAudio through a lightweight "
+"user service powered by cava."
+msgstr ""
+
+#: spectrum/package/contents/ui/configMouse.qml:168
+msgid "Enable & Start Relay"
+msgstr ""
+
+#: spectrum/package/contents/ui/configMouse.qml:173
+msgid "Restart Relay"
+msgstr ""
+
+#: spectrum/package/contents/ui/configMouse.qml:191
+msgid ""
+"Install cava: Arch/CachyOS: sudo pacman -S cava · Debian/Ubuntu: sudo apt "
+"install cava · Fedora: sudo dnf install cava"
+msgstr ""
+
+#: spectrum/package/contents/ui/configMouse.qml:195
+msgid "Relay Port & Environment"
+msgstr ""
+
+#: spectrum/package/contents/ui/configMouse.qml:196
+msgid "Local HTTP port and audio override file"
+msgstr ""
+
+#: spectrum/package/contents/ui/configMouse.qml:204
+#: win/host/settings/SpectrumGeneral.qml:240
 msgid "Relay port:"
 msgstr "Puerto del relé:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:307
-#: win/host/settings/SpectrumGeneral.qml:183
-msgid "Source:"
-msgstr "Fuente:"
-
-#: spectrum/package/contents/ui/configGeneral.qml:308
+#: spectrum/package/contents/ui/configMouse.qml:209
 msgid ""
-"the spectrum is computed by cava in the plainspectrum-relay service;\n"
-"the frequencies and the device are set in ~/.config/plainspectrum/relay.env"
+"Optional audio overrides (device source, frequency range) live in ~/.config/"
+"plainspectrum/relay.env."
 msgstr ""
-"el espectro lo calcula cava en el servicio plainspectrum-relay;\n"
-"las frecuencias y el dispositivo se definen en ~/.config/plainspectrum/relay."
-"env"
 
-#: spectrum/package/contents/ui/configPlayer.qml:34
-#: win/host/settings/SpectrumPlayer.qml:12
-msgctxt "the player drawn inside the visualizer"
-msgid "In the ring:"
-msgstr "En el anillo:"
-
-#: spectrum/package/contents/ui/configPlayer.qml:35
-#: win/host/settings/SpectrumPlayer.qml:13
-msgid "show the player in the centre of the ring"
-msgstr "mostrar el reproductor en el centro del anillo"
-
-#: spectrum/package/contents/ui/configPlayer.qml:39
-#: win/host/settings/SpectrumPlayer.qml:16
-msgid ""
-"The track, the position bar and the controls of the player widget,\n"
-"drawn over the free disc inside the bars. On a line they go along\n"
-"the edge the bars reach last. The ring keeps its size."
-msgstr ""
-"La pista, la barra de posición y los controles del widget del reproductor,\n"
-"dibujados sobre el disco libre dentro de las barras. En una línea van por\n"
-"el borde que las barras alcanzan al final. El anillo conserva su tamaño."
-
-#: spectrum/package/contents/ui/configPlayer.qml:44
-#: win/host/settings/SpectrumPlayer.qml:19
-msgctxt "settings section"
-msgid "Text"
-msgstr "Texto"
-
-#: spectrum/package/contents/ui/configPlayer.qml:48
-#: win/host/settings/SpectrumPlayer.qml:22
-msgid "Font:"
-msgstr "Tipo de letra:"
-
-#: spectrum/package/contents/ui/configPlayer.qml:55
-#: win/host/settings/SpectrumPlayer.qml:27
-msgctxt "font size"
-msgid "Size:"
-msgstr "Tamaño:"
-
-#: spectrum/package/contents/ui/configPlayer.qml:63
-#: win/host/settings/SpectrumPlayer.qml:32
-msgid "Width, characters:"
-msgstr "Ancho, caracteres:"
-
-#: spectrum/package/contents/ui/configPlayer.qml:70
-#: win/host/settings/SpectrumPlayer.qml:37
-msgid ""
-"The player is this many characters wide and five lines tall;\n"
-"a longer title is cut with an ellipsis."
-msgstr ""
-"El reproductor tiene este ancho en caracteres y cinco líneas de alto;\n"
-"un título más largo se corta con puntos suspensivos."
+#: spectrum/package/contents/ui/configPlayer.qml:47
+#, fuzzy
+msgctxt "player picker: follow active"
+msgid "Automatic — whoever is playing"
+msgstr "el que reproduzca"
 
 #: spectrum/package/contents/ui/configPlayer.qml:75
-#: win/host/settings/SpectrumPlayer.qml:40
 msgctxt "settings section"
-msgid "Palette"
-msgstr "Paleta"
+msgid "Embedded Player"
+msgstr ""
 
-#: spectrum/package/contents/ui/configPlayer.qml:78
-#: win/host/settings/SpectrumPlayer.qml:43
-msgctxt "palette: colour of"
-msgid "Main text:"
-msgstr "Texto principal:"
+#: spectrum/package/contents/ui/configPlayer.qml:79
+msgid "Show now-playing info inside the visualizer"
+msgstr ""
 
-#: spectrum/package/contents/ui/configPlayer.qml:85
-#: win/host/settings/SpectrumPlayer.qml:48
-msgctxt "palette: colour of"
-msgid "Title:"
-msgstr "Título:"
+#: spectrum/package/contents/ui/configPlayer.qml:83
+msgid ""
+"Appears inside the ring (or above/below the linear spectrum) whenever a "
+"player is active. Controls stay clickable even when click-through is enabled."
+msgstr ""
 
-#: spectrum/package/contents/ui/configPlayer.qml:92
-#: win/host/settings/SpectrumPlayer.qml:53
-msgctxt "palette: colour of"
-msgid "Secondary:"
-msgstr "Secundario:"
+#: spectrum/package/contents/ui/configPlayer.qml:97
+#, fuzzy
+msgid "Running players:"
+msgstr "sin reproductor"
 
-#: spectrum/package/contents/ui/configPlayer.qml:98
-#: win/host/settings/SpectrumPlayer.qml:58
-msgctxt "settings section"
-msgid "Player"
-msgstr "Reproductor"
+#: spectrum/package/contents/ui/configPlayer.qml:116
+msgid "Custom filter:"
+msgstr ""
 
-#: spectrum/package/contents/ui/configPlayer.qml:102
-#: win/host/settings/SpectrumPlayer.qml:61
-msgid "Player:"
-msgstr "Reproductor:"
-
-#: spectrum/package/contents/ui/configPlayer.qml:105
+#: spectrum/package/contents/ui/configPlayer.qml:120
 #: win/host/settings/SpectrumPlayer.qml:66
 msgctxt "player field placeholder"
 msgid "whoever is playing"
 msgstr "el que reproduzca"
 
-#: spectrum/package/contents/ui/configPlayer.qml:109
-#: win/host/settings/SpectrumPlayer.qml:70
-msgid ""
-"Empty: whoever is playing. Otherwise a part of the player's name\n"
-"or desktop entry — vlc, spotify, strawberry; when no player matches,\n"
-"back to whoever is playing."
-msgstr ""
-"Vacío: el que reproduzca. Si no, parte del nombre del reproductor\n"
-"o de su entrada desktop — vlc, spotify, strawberry; si ninguno coincide,\n"
-"vuelve al que reproduzca."
-
-#: spectrum/package/contents/ui/configPlayer.qml:116
-#: win/host/settings/SpectrumPlayer.qml:73
-msgid "Album:"
-msgstr "Álbum:"
-
-#: spectrum/package/contents/ui/configPlayer.qml:118
-#: win/host/settings/SpectrumPlayer.qml:75
-msgid "show the album line"
-msgstr "mostrar la línea del álbum"
-
 #: spectrum/package/contents/ui/configPlayer.qml:123
-#: win/host/settings/SpectrumPlayer.qml:78
-msgid "Controls:"
-msgstr "Controles:"
+msgid "Header name display:"
+msgstr ""
 
-#: spectrum/package/contents/ui/configPlayer.qml:125
-#: win/host/settings/SpectrumPlayer.qml:80
-msgid "show the previous, play/pause and next row"
-msgstr "mostrar la fila anterior, reproducir/pausa y siguiente"
+#: spectrum/package/contents/ui/configPlayer.qml:128
+msgctxt "player name display mode"
+msgid "Full player name (e.g. Mozilla LibreWolf)"
+msgstr ""
 
 #: spectrum/package/contents/ui/configPlayer.qml:129
-#: win/host/settings/SpectrumPlayer.qml:83
-msgid ""
-"With no player on the bus the centre of the ring stays empty.\n"
-"The controls take the mouse even while the rest passes clicks through."
+msgctxt "player name display mode"
+msgid "Clean browser prefix (e.g. LibreWolf)"
 msgstr ""
-"Sin reproductor en el bus el centro del anillo queda vacío.\n"
-"Los controles toman el ratón aunque el resto deje pasar los clics."
 
-#: spectrum/package/contents/ui/main.qml:238 win/host/spectrum.qml:149
+#: spectrum/package/contents/ui/configPlayer.qml:130
+msgctxt "player name display mode"
+msgid "Hide player name (keep NOW PLAYING)"
+msgstr ""
+
+#: spectrum/package/contents/ui/configPlayer.qml:131
+msgctxt "player name display mode"
+msgid "Hide header line completely"
+msgstr ""
+
+#: spectrum/package/contents/ui/configPlayer.qml:135
+#: win/host/settings/SpectrumPlayer.qml:32
+msgid "Width, characters:"
+msgstr "Ancho, caracteres:"
+
+#: spectrum/package/contents/ui/configPlayer.qml:139
+#, fuzzy
+msgid "Show the album title"
+msgstr "mostrar la línea del álbum"
+
+#: spectrum/package/contents/ui/configPlayer.qml:140
+#, fuzzy
+msgid "Show previous, play/pause, and next controls"
+msgstr "mostrar la fila anterior, reproducir/pausa y siguiente"
+
+#: spectrum/package/contents/ui/configPlayer.qml:155
+msgctxt "settings section"
+msgid "Embedded Player Colors"
+msgstr ""
+
+#: spectrum/package/contents/ui/configPlayer.qml:156
+msgid "Override text, title, and muted colors separately"
+msgstr ""
+
+#: spectrum/package/contents/ui/configPlayer.qml:164
+#: win/host/settings/SpectrumPlayer.qml:43
+msgctxt "palette: colour of"
+msgid "Main text:"
+msgstr "Texto principal:"
+
+#: spectrum/package/contents/ui/configPlayer.qml:167
+#: win/host/settings/SpectrumPlayer.qml:48
+msgctxt "palette: colour of"
+msgid "Title:"
+msgstr "Título:"
+
+#: spectrum/package/contents/ui/configPlayer.qml:170
+#: win/host/settings/SpectrumPlayer.qml:53
+msgctxt "palette: colour of"
+msgid "Secondary:"
+msgstr "Secundario:"
+
+#: spectrum/package/contents/ui/main.qml:242
 #, kde-format
 msgid ""
-"no data: the plainspectrum-relay service does not answer\n"
-"port %1"
+"Audio relay offline (port %1)\n"
+"Open Configure → Interaction & Audio to enable"
 msgstr ""
-"sin datos: el servicio plainspectrum-relay no responde\n"
-"puerto %1"
 
-#: win/host/imports/plaintop/WidgetWindow.qml:161
+#: win/host/imports/plaintop/WidgetWindow.qml:178
 msgctxt "the widget's window menu"
 msgid "Settings…"
 msgstr ""
 
-#: win/host/imports/plaintop/WidgetWindow.qml:165
+#: win/host/imports/plaintop/WidgetWindow.qml:182
 #, fuzzy
 msgctxt "the widget's window menu"
 msgid "Let clicks through"
 msgstr "dejar pasar los clics al escritorio"
 
-#: win/host/imports/plaintop/WidgetWindow.qml:171
+#: win/host/imports/plaintop/WidgetWindow.qml:188
 msgctxt "the widget's window menu"
 msgid "Behind the desktop icons"
 msgstr ""
 
-#: win/host/imports/plaintop/WidgetWindow.qml:178
+#: win/host/imports/plaintop/WidgetWindow.qml:195
 msgctxt "the widget's window menu"
 msgid "Close"
 msgstr ""
@@ -529,6 +778,11 @@ msgstr ""
 msgctxt "settings page"
 msgid "Blocks"
 msgstr "Bloques"
+
+#: win/host/settings.qml:49
+msgctxt "settings page"
+msgid "Ring"
+msgstr "Anillo"
 
 #: win/host/settings.qml:54 win/host/settings.qml:59 win/host/settings.qml:66
 #, fuzzy
@@ -561,6 +815,14 @@ msgctxt "the settings window: the service does not answer"
 msgid "The plaintop service does not answer — nothing changed here is saved."
 msgstr ""
 
+#: win/host/settings/MousePage.qml:15 win/host/settings/SpectrumGeneral.qml:203
+msgid "Mouse:"
+msgstr "Ratón:"
+
+#: win/host/settings/MousePage.qml:16 win/host/settings/SpectrumGeneral.qml:204
+msgid "let clicks through to the desktop"
+msgstr "dejar pasar los clics al escritorio"
+
 #: win/host/settings/MousePage.qml:21
 msgctxt "Windows: the player's mouse hint"
 msgid ""
@@ -571,7 +833,7 @@ msgid ""
 "on it while clicks are not passing — the controls work then as well."
 msgstr ""
 
-#: win/host/settings/MousePage.qml:22 win/host/settings/SpectrumGeneral.qml:146
+#: win/host/settings/MousePage.qml:22 win/host/settings/SpectrumGeneral.qml:207
 msgctxt "Windows: the mouse hint"
 msgid ""
 "While clicks go through, both mouse buttons land on the desktop.\n"
@@ -579,7 +841,178 @@ msgid ""
 "the right button on it while clicks are not passing."
 msgstr ""
 
-#: win/host/settings/SpectrumGeneral.qml:186
+#: win/host/settings/SpectrumGeneral.qml:29
+msgid "Quiet — 10 frames a second, 96 bars, no smoothing"
+msgstr ""
+
+#: win/host/settings/SpectrumGeneral.qml:30
+msgid "Balanced — 20 frames a second, 160 bars, no smoothing"
+msgstr ""
+
+#: win/host/settings/SpectrumGeneral.qml:31
+msgid "Smooth — 30 frames a second, 160 bars, smoothed"
+msgstr ""
+
+#: win/host/settings/SpectrumGeneral.qml:32
+msgid "Custom — the numbers below"
+msgstr ""
+
+#: win/host/settings/SpectrumGeneral.qml:49
+msgctxt "settings section"
+msgid "Shape"
+msgstr "Forma"
+
+#: win/host/settings/SpectrumGeneral.qml:88
+msgid "Extra length at maximum, px:"
+msgstr "Longitud extra al máximo, px:"
+
+#: win/host/settings/SpectrumGeneral.qml:101
+msgid "Order:"
+msgstr "Orden:"
+
+#: win/host/settings/SpectrumGeneral.qml:102
+msgid "mirrored (low frequencies at the edges)"
+msgstr "en espejo (frecuencias bajas en los extremos)"
+
+#: win/host/settings/SpectrumGeneral.qml:105
+msgid "reverse band order"
+msgstr "orden de bandas invertido"
+
+#: win/host/settings/SpectrumGeneral.qml:108
+msgid "Channels:"
+msgstr "Canales:"
+
+#: win/host/settings/SpectrumGeneral.qml:109
+msgid "one spectrum around the whole ring, both channels averaged"
+msgstr "un solo espectro en todo el anillo, ambos canales promediados"
+
+#: win/host/settings/SpectrumGeneral.qml:112
+msgid ""
+"Off: as cava gives it — the left channel from high to low, then the right\n"
+"from low to high, so the ring is mirrored about its middle."
+msgstr ""
+"Desactivado: tal como lo da cava — el canal izquierdo de agudos a graves, "
+"luego el derecho\n"
+"de graves a agudos, así que el anillo queda reflejado respecto a su mitad."
+
+#: win/host/settings/SpectrumGeneral.qml:115
+msgctxt "settings section"
+msgid "Appearance"
+msgstr "Apariencia"
+
+#: win/host/settings/SpectrumGeneral.qml:119
+msgctxt "element shape"
+msgid "Bar"
+msgstr "Barra"
+
+#: win/host/settings/SpectrumGeneral.qml:119
+msgctxt "element shape"
+msgid "Blocks"
+msgstr "Bloques"
+
+#: win/host/settings/SpectrumGeneral.qml:122
+msgid "Block, px:"
+msgstr "Bloque, px:"
+
+#: win/host/settings/SpectrumGeneral.qml:132
+msgid "Ends:"
+msgstr "Extremos:"
+
+#: win/host/settings/SpectrumGeneral.qml:133
+msgctxt "bar ends"
+msgid "rounded"
+msgstr "redondeados"
+
+#: win/host/settings/SpectrumGeneral.qml:136
+msgid "Colour:"
+msgstr "Color:"
+
+#: win/host/settings/SpectrumGeneral.qml:140
+msgid "High-frequency colour:"
+msgstr "Color de las frecuencias altas:"
+
+#: win/host/settings/SpectrumGeneral.qml:149
+msgctxt "high-frequency colour"
+msgid "custom"
+msgstr "personalizado"
+
+#: win/host/settings/SpectrumGeneral.qml:155
+msgid "Opacity, %:"
+msgstr "Opacidad, %:"
+
+#: win/host/settings/SpectrumGeneral.qml:159
+msgid "Circle:"
+msgstr "Círculo:"
+
+#: win/host/settings/SpectrumGeneral.qml:161
+msgid "a thin guide under the bars"
+msgstr "una guía fina bajo las barras"
+
+#: win/host/settings/SpectrumGeneral.qml:164
+msgctxt "settings section"
+msgid "Behaviour"
+msgstr "Comportamiento"
+
+#: win/host/settings/SpectrumGeneral.qml:167
+msgid "Performance:"
+msgstr ""
+
+#: win/host/settings/SpectrumGeneral.qml:191
+msgid ""
+"One click writes the four numbers below. The smoothing animation is what "
+"the\n"
+"ring costs most — about a quarter of one core on the machine the idle budget "
+"was\n"
+"taken on, half that without it — and “Data frames a second” is what the "
+"service's own\n"
+"capture follows. The bars' count is the other lever. Pick by how it looks "
+"and by the\n"
+"fan."
+msgstr ""
+
+#: win/host/settings/SpectrumGeneral.qml:199
+msgid "Smoothing, ms:"
+msgstr "Suavizado, ms:"
+
+#: win/host/settings/SpectrumGeneral.qml:210
+msgctxt "settings section"
+msgid "Silence"
+msgstr "Silencio"
+
+#: win/host/settings/SpectrumGeneral.qml:213
+msgid "In silence:"
+msgstr "En silencio:"
+
+#: win/host/settings/SpectrumGeneral.qml:214
+msgid "dissolve the ring"
+msgstr "disolver el anillo"
+
+#: win/host/settings/SpectrumGeneral.qml:222
+msgid "Wait before vanishing, ms:"
+msgstr "Espera antes de desaparecer, ms:"
+
+#: win/host/settings/SpectrumGeneral.qml:227
+msgid "Fade in and out, ms:"
+msgstr "Fundido de entrada y salida, ms:"
+
+#: win/host/settings/SpectrumGeneral.qml:232
+msgid "Polls per second in silence:"
+msgstr "Sondeos por segundo en silencio:"
+
+#: win/host/settings/SpectrumGeneral.qml:237
+msgid ""
+"The bars grow out of the ring itself, so a “length at silence” of 0\n"
+"makes them appear out of literally nothing."
+msgstr ""
+"Las barras crecen del propio anillo, así que una «longitud en silencio» de "
+"0\n"
+"las hace aparecer literalmente de la nada."
+
+#: win/host/settings/SpectrumGeneral.qml:244
+msgid "Source:"
+msgstr "Fuente:"
+
+#: win/host/settings/SpectrumGeneral.qml:247
 msgctxt "Windows: where the visualizer's data comes from"
 msgid ""
 "the spectrum is computed by the plaintop service from what the default "
@@ -588,8 +1021,110 @@ msgid ""
 "service's own"
 msgstr ""
 
-#: win/host/spectrum.qml:132
+#: win/host/settings/SpectrumPlayer.qml:12
+msgctxt "the player drawn inside the visualizer"
+msgid "In the ring:"
+msgstr "En el anillo:"
+
+#: win/host/settings/SpectrumPlayer.qml:13
+msgid "show the player in the centre of the ring"
+msgstr "mostrar el reproductor en el centro del anillo"
+
+#: win/host/settings/SpectrumPlayer.qml:16
+msgid ""
+"The track, the position bar and the controls of the player widget,\n"
+"drawn over the free disc inside the bars. On a line they go along\n"
+"the edge the bars reach last. The ring keeps its size."
+msgstr ""
+"La pista, la barra de posición y los controles del widget del reproductor,\n"
+"dibujados sobre el disco libre dentro de las barras. En una línea van por\n"
+"el borde que las barras alcanzan al final. El anillo conserva su tamaño."
+
+#: win/host/settings/SpectrumPlayer.qml:19
+msgctxt "settings section"
+msgid "Text"
+msgstr "Texto"
+
+#: win/host/settings/SpectrumPlayer.qml:22
+msgid "Font:"
+msgstr "Tipo de letra:"
+
+#: win/host/settings/SpectrumPlayer.qml:37
+msgid ""
+"The player is this many characters wide and five lines tall;\n"
+"a longer title is cut with an ellipsis."
+msgstr ""
+"El reproductor tiene este ancho en caracteres y cinco líneas de alto;\n"
+"un título más largo se corta con puntos suspensivos."
+
+#: win/host/settings/SpectrumPlayer.qml:40
+msgctxt "settings section"
+msgid "Palette"
+msgstr "Paleta"
+
+#: win/host/settings/SpectrumPlayer.qml:58
+msgctxt "settings section"
+msgid "Player"
+msgstr "Reproductor"
+
+#: win/host/settings/SpectrumPlayer.qml:61
+msgid "Player:"
+msgstr "Reproductor:"
+
+#: win/host/settings/SpectrumPlayer.qml:70
+msgid ""
+"Empty: whoever is playing. Otherwise a part of the player's name\n"
+"or desktop entry — vlc, spotify, strawberry; when no player matches,\n"
+"back to whoever is playing."
+msgstr ""
+"Vacío: el que reproduzca. Si no, parte del nombre del reproductor\n"
+"o de su entrada desktop — vlc, spotify, strawberry; si ninguno coincide,\n"
+"vuelve al que reproduzca."
+
+#: win/host/settings/SpectrumPlayer.qml:73
+msgid "Album:"
+msgstr "Álbum:"
+
+#: win/host/settings/SpectrumPlayer.qml:75
+msgid "show the album line"
+msgstr "mostrar la línea del álbum"
+
+#: win/host/settings/SpectrumPlayer.qml:78
+msgid "Controls:"
+msgstr "Controles:"
+
+#: win/host/settings/SpectrumPlayer.qml:80
+msgid "show the previous, play/pause and next row"
+msgstr "mostrar la fila anterior, reproducir/pausa y siguiente"
+
+#: win/host/settings/SpectrumPlayer.qml:83
+msgid ""
+"With no player on the bus the centre of the ring stays empty.\n"
+"The controls take the mouse even while the rest passes clicks through."
+msgstr ""
+"Sin reproductor en el bus el centro del anillo queda vacío.\n"
+"Los controles toman el ratón aunque el resto deje pasar los clics."
+
+#: win/host/spectrum.qml:137
 msgid ""
 "no sound capture: the service has no WASAPI loopback\n"
 "(the soundcard package is not inside)"
 msgstr ""
+
+#: win/host/spectrum.qml:154
+#, kde-format
+msgid ""
+"no data: the plainspectrum-relay service does not answer\n"
+"port %1"
+msgstr ""
+"sin datos: el servicio plainspectrum-relay no responde\n"
+"puerto %1"
+
+#~ msgid ""
+#~ "the spectrum is computed by cava in the plainspectrum-relay service;\n"
+#~ "the frequencies and the device are set in ~/.config/plainspectrum/"
+#~ "relay.env"
+#~ msgstr ""
+#~ "el espectro lo calcula cava en el servicio plainspectrum-relay;\n"
+#~ "las frecuencias y el dispositivo se definen en ~/.config/plainspectrum/"
+#~ "relay.env"

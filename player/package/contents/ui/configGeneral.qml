@@ -6,98 +6,108 @@ import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
 import org.kde.kquickcontrols as KQuickControls
 
+import "config" as SharedCfg
+
 KCM.SimpleKCM {
     id: page
 
-    property alias cfg_fontFamily: fontField.text
-    property alias cfg_fontSize: sizeField.value
-    property alias cfg_columns: columnsField.value
-    property alias cfg_player: playerField.text
-    property alias cfg_album: albumBox.checked
-    property alias cfg_controls: controlsBox.checked
-
-    // Colours are stored as strings, while ColorButton works with a color: converted in place.
+    property string cfg_designStyle: "plainext"
     property string cfg_colorFg: "#C8CCD4"
     property string cfg_colorAccent: "#E05561"
     property string cfg_colorDim: "#6B7280"
+    property string cfg_colorPaper: "#141820"
+    property alias cfg_paperOpacity: paperField.value
 
-    Kirigami.FormLayout {
-        anchors.left: parent.left
-        anchors.right: parent.right
+    property string cfg_fontFamily: "JetBrainsMono Nerd Font Mono"
+    property int cfg_fontSize: 10
+    property alias cfg_columns: columnsField.value
 
-        Item { Kirigami.FormData.isSection: true; Kirigami.FormData.label: i18nc("settings section", "Text") }
+    ColumnLayout {
+        anchors {
+            left: parent.left
+            right: parent.right
+        }
+        spacing: Kirigami.Units.largeSpacing
 
-        TextField {
-            id: fontField
-            Kirigami.FormData.label: i18n("Font:")
-            Layout.fillWidth: true
+        SharedCfg.StyleGallery {
+            selectedStyle: page.cfg_designStyle
+            colorFg: page.cfg_colorFg
+            colorAccent: page.cfg_colorAccent
+            colorDim: page.cfg_colorDim
+            colorValue: page.cfg_colorAccent
+            colorPaper: page.cfg_colorPaper
+            paperOpacity: page.cfg_paperOpacity
+            onStylePicked: id => page.cfg_designStyle = id
         }
 
-        SpinBox {
-            id: sizeField
-            Kirigami.FormData.label: i18nc("font size", "Size:")
-            from: 6
-            to: 32
+        SharedCfg.PaletteGallery {
+            pluginId: "org.s1dd1.plainplayer"
+            currentColors: ({
+                colorFg: page.cfg_colorFg,
+                colorAccent: page.cfg_colorAccent,
+                colorDim: page.cfg_colorDim,
+                colorPaper: page.cfg_colorPaper
+            })
+            onPalettePicked: (id, colors) => {
+                if (colors.colorFg !== undefined) page.cfg_colorFg = colors.colorFg
+                if (colors.colorAccent !== undefined) page.cfg_colorAccent = colors.colorAccent
+                if (colors.colorDim !== undefined) page.cfg_colorDim = colors.colorDim
+                if (colors.colorPaper !== undefined) page.cfg_colorPaper = colors.colorPaper
+            }
+
+            GridLayout {
+                Layout.fillWidth: true
+                columns: 2
+                columnSpacing: Kirigami.Units.largeSpacing
+                rowSpacing: Kirigami.Units.smallSpacing
+
+                Label { text: i18nc("palette: colour of", "Main text:"); Layout.alignment: Qt.AlignRight | Qt.AlignVCenter }
+                KQuickControls.ColorButton { color: page.cfg_colorFg; onColorChanged: page.cfg_colorFg = color.toString() }
+
+                Label { text: i18nc("palette: colour of", "Title:"); Layout.alignment: Qt.AlignRight | Qt.AlignVCenter }
+                KQuickControls.ColorButton { color: page.cfg_colorAccent; onColorChanged: page.cfg_colorAccent = color.toString() }
+
+                Label { text: i18nc("palette: colour of", "Secondary:"); Layout.alignment: Qt.AlignRight | Qt.AlignVCenter }
+                KQuickControls.ColorButton { color: page.cfg_colorDim; onColorChanged: page.cfg_colorDim = color.toString() }
+
+                Label { text: i18nc("palette: colour of", "Card backdrop:"); Layout.alignment: Qt.AlignRight | Qt.AlignVCenter }
+                KQuickControls.ColorButton { color: page.cfg_colorPaper; onColorChanged: page.cfg_colorPaper = color.toString() }
+
+                Label { text: i18n("Backdrop opacity, %:"); Layout.alignment: Qt.AlignRight | Qt.AlignVCenter }
+                SpinBox { id: paperField; from: 0; to: 100 }
+            }
         }
 
-        SpinBox {
-            id: columnsField
-            Kirigami.FormData.label: i18n("Width, characters:")
-            from: 22
-            to: 200
+        SharedCfg.FontPicker {
+            family: page.cfg_fontFamily
+            pointSize: page.cfg_fontSize
+            samplePaper: page.cfg_colorPaper
+            sampleFg: page.cfg_colorFg
+            sampleAccent: page.cfg_colorAccent
+            onFamilyEdited: f => page.cfg_fontFamily = f
+            onSizeEdited: s => page.cfg_fontSize = s
         }
 
-        Label {
-            text: i18n("The widget is this many characters wide and five lines tall;\na longer title is cut with an ellipsis.")
-            opacity: 0.7
-            font: Kirigami.Theme.smallFont
-        }
+        SharedCfg.ConfigSection {
+            title: i18nc("settings section", "Layout")
 
-        Item { Kirigami.FormData.isSection: true; Kirigami.FormData.label: i18nc("settings section", "Palette") }
+            GridLayout {
+                Layout.fillWidth: true
+                columns: 2
+                columnSpacing: Kirigami.Units.largeSpacing
+                rowSpacing: Kirigami.Units.smallSpacing
 
-        KQuickControls.ColorButton {
-            Kirigami.FormData.label: i18nc("palette: colour of", "Main text:")
-            color: page.cfg_colorFg
-            onColorChanged: page.cfg_colorFg = color.toString()
-        }
+                Label { text: i18n("Width, characters:"); Layout.alignment: Qt.AlignRight | Qt.AlignVCenter }
+                SpinBox { id: columnsField; from: 22; to: 200 }
+            }
 
-        KQuickControls.ColorButton {
-            Kirigami.FormData.label: i18nc("palette: colour of", "Title:")
-            color: page.cfg_colorAccent
-            onColorChanged: page.cfg_colorAccent = color.toString()
-        }
-
-        KQuickControls.ColorButton {
-            Kirigami.FormData.label: i18nc("palette: colour of", "Secondary:")
-            color: page.cfg_colorDim
-            onColorChanged: page.cfg_colorDim = color.toString()
-        }
-
-        Item { Kirigami.FormData.isSection: true; Kirigami.FormData.label: i18nc("settings section", "Player") }
-
-        TextField {
-            id: playerField
-            Kirigami.FormData.label: i18n("Player:")
-            Layout.fillWidth: true
-            placeholderText: i18nc("player field placeholder", "whoever is playing")
-        }
-
-        Label {
-            text: i18n("Empty: whoever is playing. Otherwise a part of the player's name\nor desktop entry — vlc, spotify, strawberry; when no player matches,\nback to whoever is playing.")
-            opacity: 0.7
-            font: Kirigami.Theme.smallFont
-        }
-
-        CheckBox {
-            id: albumBox
-            Kirigami.FormData.label: i18n("Album:")
-            text: i18n("show the album line")
-        }
-
-        CheckBox {
-            id: controlsBox
-            Kirigami.FormData.label: i18n("Controls:")
-            text: i18n("show the previous, play/pause and next row")
+            Label {
+                text: i18n("The widget is this many characters wide and five lines tall; longer titles are cut with an ellipsis.")
+                opacity: 0.7
+                font: Kirigami.Theme.smallFont
+                wrapMode: Text.Wrap
+                Layout.fillWidth: true
+            }
         }
     }
 }

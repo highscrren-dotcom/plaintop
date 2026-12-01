@@ -58,6 +58,17 @@ def run(*argv):
         return code, text
 
 
+@contextlib.contextmanager
+def fixed_window(lo_iso="2026-10-01", hi_iso="2026-11-30"):
+    """Pin default notes.window() for October 2026 fixtures while keeping explicit ranges untouched."""
+    orig = notes.window
+    notes.window = lambda frm=None, to=None: orig(frm or lo_iso, to or hi_iso)
+    try:
+        yield
+    finally:
+        notes.window = orig
+
+
 # ── iCalendar samples ─────────────────────────────────────────────────────────
 GOOGLE = """BEGIN:VCALENDAR
 VERSION:2.0
@@ -197,32 +208,33 @@ def test_own_ics():
 
 
 def test_local_and_build():
-    code, doc = run("set", "local", "2026-10-09", base64.b64encode("Заметка\nподробности".encode()).decode())
-    ok(code == 0 and "2026-10-09" in doc["days"], "a local note lands in the document: " + repr(doc.get("days")))
-    item = doc["days"]["2026-10-09"][0]
-    ok(item["own"] and item["account"] == "local" and item["summary"] == "Заметка" and item["description"] == "подробности", repr(item))
-    files = list((Path(TMP) / "plaincalendar" / "notes").glob("*.ics"))
-    ok(len(files) == 1 and files[0].name.startswith("plaincalendar-2026-10-09@"), "one .ics in the vdir: " + repr(files))
-    code, doc = run("set", "local", "2026-10-09", base64.b64encode("Переписано".encode()).decode())
-    ok(doc["days"]["2026-10-09"][0]["summary"] == "Переписано" and len(list((Path(TMP) / "plaincalendar" / "notes").glob("*.ics"))) == 1, "rewritten in place")
-    code, doc = run("delete", "local", "2026-10-09")
-    ok("2026-10-09" not in doc["days"] and not list((Path(TMP) / "plaincalendar" / "notes").glob("*.ics")), "deleted")
-    code, doc = run("set", "local", "2026-13-40", base64.b64encode(b"x").decode())
-    ok(code == 1 and doc["ok"] is False, "a bad date is refused: " + repr(doc))
-    # Several notes a day: "new" gets a fresh uid; --uid edits or deletes that one only.
-    b64 = lambda t: base64.b64encode(t.encode()).decode()
-    mine = lambda d: [e for e in d["days"].get("2026-10-11", []) if e["own"]]
-    run("set", "local", "2026-10-11", b64("10:00 Первая"))
-    code, doc = run("set", "local", "2026-10-11", b64("15:00 Вторая"), "--uid", "new")
-    ok(code == 0 and len(mine(doc)) == 2 and len({e["uid"] for e in mine(doc)}) == 2, "two notes on one day: " + repr([e["uid"] for e in mine(doc)]))
-    second = next(e["uid"] for e in mine(doc) if e["summary"] == "Вторая")
-    code, doc = run("set", "local", "2026-10-11", b64("16:00 Вторая, позже"), "--uid", second)
-    ok(sorted(e["text"] for e in mine(doc)) == ["10:00 Первая", "16:00 Вторая, позже"], "--uid edits that note: " + repr([e["text"] for e in mine(doc)]))
-    code, doc = run("delete", "local", "2026-10-11", "--uid", second)
-    ok([e["text"] for e in mine(doc)] == ["10:00 Первая"], "--uid deletes that note only: " + repr([e["text"] for e in mine(doc)]))
-    code, doc = run("set", "local", "2026-10-11", b64("x"), "--uid", "someone@elsewhere")
-    ok(code == 1 and doc["ok"] is False, "a uid that is no note of yours on that day is refused: " + repr(doc))
-    run("delete", "local", "2026-10-11")
+    with fixed_window():
+        code, doc = run("set", "local", "2026-10-09", base64.b64encode("Заметка\nподробности".encode()).decode())
+        ok(code == 0 and "2026-10-09" in doc["days"], "a local note lands in the document: " + repr(doc.get("days")))
+        item = doc["days"]["2026-10-09"][0]
+        ok(item["own"] and item["account"] == "local" and item["summary"] == "Заметка" and item["description"] == "подробности", repr(item))
+        files = list((Path(TMP) / "plaincalendar" / "notes").glob("*.ics"))
+        ok(len(files) == 1 and files[0].name.startswith("plaincalendar-2026-10-09@"), "one .ics in the vdir: " + repr(files))
+        code, doc = run("set", "local", "2026-10-09", base64.b64encode("Переписано".encode()).decode())
+        ok(doc["days"]["2026-10-09"][0]["summary"] == "Переписано" and len(list((Path(TMP) / "plaincalendar" / "notes").glob("*.ics"))) == 1, "rewritten in place")
+        code, doc = run("delete", "local", "2026-10-09")
+        ok("2026-10-09" not in doc["days"] and not list((Path(TMP) / "plaincalendar" / "notes").glob("*.ics")), "deleted")
+        code, doc = run("set", "local", "2026-13-40", base64.b64encode(b"x").decode())
+        ok(code == 1 and doc["ok"] is False, "a bad date is refused: " + repr(doc))
+        # Several notes a day: "new" gets a fresh uid; --uid edits or deletes that one only.
+        b64 = lambda t: base64.b64encode(t.encode()).decode()
+        mine = lambda d: [e for e in d["days"].get("2026-10-11", []) if e["own"]]
+        run("set", "local", "2026-10-11", b64("10:00 Первая"))
+        code, doc = run("set", "local", "2026-10-11", b64("15:00 Вторая"), "--uid", "new")
+        ok(code == 0 and len(mine(doc)) == 2 and len({e["uid"] for e in mine(doc)}) == 2, "two notes on one day: " + repr([e["uid"] for e in mine(doc)]))
+        second = next(e["uid"] for e in mine(doc) if e["summary"] == "Вторая")
+        code, doc = run("set", "local", "2026-10-11", b64("16:00 Вторая, позже"), "--uid", second)
+        ok(sorted(e["text"] for e in mine(doc)) == ["10:00 Первая", "16:00 Вторая, позже"], "--uid edits that note: " + repr([e["text"] for e in mine(doc)]))
+        code, doc = run("delete", "local", "2026-10-11", "--uid", second)
+        ok([e["text"] for e in mine(doc)] == ["10:00 Первая"], "--uid deletes that note only: " + repr([e["text"] for e in mine(doc)]))
+        code, doc = run("set", "local", "2026-10-11", b64("x"), "--uid", "someone@elsewhere")
+        ok(code == 1 and doc["ok"] is False, "a uid that is no note of yours on that day is refused: " + repr(doc))
+        run("delete", "local", "2026-10-11")
     # Upcoming: from today on, done todos left out, limited.
     today = dt.date.today()
     for i, text in enumerate(["позавчера", "сегодня", "завтра", "через неделю"]):
@@ -403,28 +415,29 @@ def test_caldav():
     ok(("PROPFIND", "/principals/old/", "0") in STORE.log and ("PROPFIND", "/principals/users/login/", "0") in STORE.log, "the redirect was followed with PROPFIND, not GET")
 
     # The widget's note goes to the server as a PUT, then the server's copy is read back.
-    code, doc = run("set", "yandex", "2026-10-20", base64.b64encode("Встреча\nв офисе".encode()).decode())
-    puts = [l for l in STORE.log if l[0] == "PUT"]
-    ok(code == 0 and len(puts) == 1 and puts[0][3] == "*" and puts[0][1].endswith("/plaincalendar-2026-10-20@" + (notes.socket.gethostname() or "host") + ".ics"), "created with If-None-Match: " + repr(puts))
-    code, doc = run("dump", "--from", "2026-10-01", "--to", "2026-11-30")
-    mine = [x for x in doc["days"].get("2026-10-20", []) if x["own"]]
-    ok(len(mine) == 1 and mine[0]["account"] == "yandex" and mine[0]["summary"] == "Встреча", "read back from the server: " + repr(mine))
-    code, doc = run("set", "yandex", "2026-10-20", base64.b64encode("Встреча перенесена".encode()).decode())
-    puts = [l for l in STORE.log if l[0] == "PUT"]
-    ok(len(puts) == 2 and puts[1][2] == '"e1"', "updated with If-Match on the etag: " + repr(puts[1]))
-    code, doc = run("delete", "yandex", "2026-10-20")
-    dels = [l for l in STORE.log if l[0] == "DELETE"]
-    ok(len(dels) == 1 and dels[0][2] == '"e2"' and not [x for x in doc["days"].get("2026-10-20", []) if x["own"]], "deleted on the server: " + repr(dels))
-    # A second note that day is a resource of its own, created and removed by its uid.
-    code, doc = run("set", "yandex", "2026-10-21", base64.b64encode("09:00 Утро".encode()).decode())
-    code, doc = run("set", "yandex", "2026-10-21", base64.b64encode("18:00 Вечер".encode()).decode(), "--uid", "new")
-    puts = [l for l in STORE.log if l[0] == "PUT"]
-    two = [x for x in doc["days"].get("2026-10-21", []) if x["own"]]
-    ok(len(two) == 2 and puts[-1][3] == "*" and puts[-1][1] != puts[-2][1], "a second note, a second resource: " + repr([p[1] for p in puts[-2:]]))
-    evening = next(x["uid"] for x in two if x["summary"] == "Вечер")
-    code, doc = run("delete", "yandex", "2026-10-21", "--uid", evening)
-    ok([x["summary"] for x in doc["days"].get("2026-10-21", []) if x["own"]] == ["Утро"], "the second deleted by its uid, the first kept")
-    run("delete", "yandex", "2026-10-21")
+    with fixed_window():
+        code, doc = run("set", "yandex", "2026-10-20", base64.b64encode("Встреча\nв офисе".encode()).decode())
+        puts = [l for l in STORE.log if l[0] == "PUT"]
+        ok(code == 0 and len(puts) == 1 and puts[0][3] == "*" and puts[0][1].endswith("/plaincalendar-2026-10-20@" + (notes.socket.gethostname() or "host") + ".ics"), "created with If-None-Match: " + repr(puts))
+        code, doc = run("dump", "--from", "2026-10-01", "--to", "2026-11-30")
+        mine = [x for x in doc["days"].get("2026-10-20", []) if x["own"]]
+        ok(len(mine) == 1 and mine[0]["account"] == "yandex" and mine[0]["summary"] == "Встреча", "read back from the server: " + repr(mine))
+        code, doc = run("set", "yandex", "2026-10-20", base64.b64encode("Встреча перенесена".encode()).decode())
+        puts = [l for l in STORE.log if l[0] == "PUT"]
+        ok(len(puts) == 2 and puts[1][2] == '"e1"', "updated with If-Match on the etag: " + repr(puts[1]))
+        code, doc = run("delete", "yandex", "2026-10-20")
+        dels = [l for l in STORE.log if l[0] == "DELETE"]
+        ok(len(dels) == 1 and dels[0][2] == '"e2"' and not [x for x in doc["days"].get("2026-10-20", []) if x["own"]], "deleted on the server: " + repr(dels))
+        # A second note that day is a resource of its own, created and removed by its uid.
+        code, doc = run("set", "yandex", "2026-10-21", base64.b64encode("09:00 Утро".encode()).decode())
+        code, doc = run("set", "yandex", "2026-10-21", base64.b64encode("18:00 Вечер".encode()).decode(), "--uid", "new")
+        puts = [l for l in STORE.log if l[0] == "PUT"]
+        two = [x for x in doc["days"].get("2026-10-21", []) if x["own"]]
+        ok(len(two) == 2 and puts[-1][3] == "*" and puts[-1][1] != puts[-2][1], "a second note, a second resource: " + repr([p[1] for p in puts[-2:]]))
+        evening = next(x["uid"] for x in two if x["summary"] == "Вечер")
+        code, doc = run("delete", "yandex", "2026-10-21", "--uid", evening)
+        ok([x["summary"] for x in doc["days"].get("2026-10-21", []) if x["own"]] == ["Утро"], "the second deleted by its uid, the first kept")
+        run("delete", "yandex", "2026-10-21")
 
     # A wrong password: the account reports the error, the rest of the document stands.
     acc["password"] = "wrong"
@@ -631,17 +644,18 @@ def test_reminders():
     STORE.items["/calendars/login/events-default/todos.ics"] = ('"t9"', YANDEX_TODO)
     acc = {"id": "yandex", "name": "Яндекс", "kind": "caldav", "url": base, "user": USER, "password": PASSWORD, "calendar": ""}
     run("account-save", base64.b64encode(json.dumps(acc).encode()).decode())
-    code, doc = run("sync", "--from", "2026-10-01", "--to", "2026-11-30", "--force")
-    ok(any(x["uid"] == "todo-1" and not x["done"] for x in doc["days"].get("2026-10-10", [])), "the task is open: " + repr(doc["days"].get("2026-10-10")))
-    STORE.log.clear()
-    code, doc = run("done", "yandex", "todo-1", "yandex|todo-1|2026-10-10|0")
-    puts = [l for l in STORE.log if l[0] == "PUT"]
-    ok(code == 0 and ("GET", "/calendars/login/events-default/todos.ics") in STORE.log and len(puts) == 1 and puts[0][2] == '"t9"', "fetched, then put back with If-Match: " + repr(STORE.log))
-    stored = STORE.items["/calendars/login/events-default/todos.ics"][1]
-    ok(stored.count("STATUS:COMPLETED") == 2 and "PERCENT-COMPLETE:100" in stored and "STATUS:NEEDS-ACTION" not in stored, "todo-1 completed, todo-2 left as it was: " + stored)
-    ok(any(x["uid"] == "todo-1" and x["done"] for x in doc["days"].get("2026-10-10", [])), "the document shows it done: " + repr(doc["days"].get("2026-10-10")))
-    state = json.loads((Path(TMP) / "plaincalendar" / "reminders.json").read_text())
-    ok("yandex|todo-1|2026-10-10|0" in state["acked"], "its alarm acknowledged")
+    with fixed_window():
+        code, doc = run("sync", "--from", "2026-10-01", "--to", "2026-11-30", "--force")
+        ok(any(x["uid"] == "todo-1" and not x["done"] for x in doc["days"].get("2026-10-10", [])), "the task is open: " + repr(doc["days"].get("2026-10-10")))
+        STORE.log.clear()
+        code, doc = run("done", "yandex", "todo-1", "yandex|todo-1|2026-10-10|0")
+        puts = [l for l in STORE.log if l[0] == "PUT"]
+        ok(code == 0 and ("GET", "/calendars/login/events-default/todos.ics") in STORE.log and len(puts) == 1 and puts[0][2] == '"t9"', "fetched, then put back with If-Match: " + repr(STORE.log))
+        stored = STORE.items["/calendars/login/events-default/todos.ics"][1]
+        ok(stored.count("STATUS:COMPLETED") == 2 and "PERCENT-COMPLETE:100" in stored and "STATUS:NEEDS-ACTION" not in stored, "todo-1 completed, todo-2 left as it was: " + stored)
+        ok(any(x["uid"] == "todo-1" and x["done"] for x in doc["days"].get("2026-10-10", [])), "the document shows it done: " + repr(doc["days"].get("2026-10-10")))
+        state = json.loads((Path(TMP) / "plaincalendar" / "reminders.json").read_text())
+        ok("yandex|todo-1|2026-10-10|0" in state["acked"], "its alarm acknowledged")
     srv.shutdown()
     print("  ✓ reminders: alarms, timed notes, the schedule, ack/snooze/claim, a task completed")
 

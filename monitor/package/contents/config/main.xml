@@ -34,6 +34,10 @@
     <entry name="frame" type="String">
       <default>┌─┐│└┘├┤</default>
     </entry>
+    <!-- Visual style: "plainext" (default) or one of the 10 built-in widget styles. -->
+    <entry name="designStyle" type="String">
+      <default>plainext</default>
+    </entry>
     <!-- The menu's sheet behind the text, and how opaque it is. -->
     <entry name="colorPaper" type="String">
       <default>#141820</default>

@@ -1,16 +1,7 @@
 import QtQuick
 
 // View side of the text monitor: draws the line descriptors that MonitorData builds.
-//
-// Every part of a line carries a role — "fg", "dim", "accent", "value" — and the palette
-// lives here, so the same descriptors serve both hosts and the colours stay one setting
-// rather than four literals scattered through the builder. Two columns: the first at the
-// left padding, the second — the blocks whose "column" field says so — at `secondColumn`.
-//
-// Active lines: a line that carries an `action` gets a mouse area of its own size and a
-// one-pixel frame while the pointer is over it (dimmer while its menu is open). The view
-// only reports the click — `activate` — and answers hit tests for the host's containment
-// masks (`activeAt`, `activeBounds`); running the actions is the host's business.
+// Supports PlainExt text-only rendering and 10 unified styled visual modes via styleSpec.
 Item {
     id: view
 
@@ -23,6 +14,11 @@ Item {
     property int fontSize: 10
     property int padLeft: 48
     property int padTop: 44
+    property int innerPadLeft: 0
+    property int innerPadTop: 0
+
+    property string designStyle: "plainext"
+    property var styleSpec: ({})
 
     // Palette carried over from conky/plainext.conf — the same PlainExt.
     property color colorFg: "#C8CCD4"
@@ -34,9 +30,33 @@ Item {
     property int framedColumn: -1
     property int framedIndex: -1
 
-    // A click on an active line: its action, the button, where it is (column, index)
-    // and its rectangle in the view's coordinates — the anchor for the menu.
     signal activate(var action, int button, int column, int index, rect area)
+
+    readonly property string barMode: String((styleSpec && styleSpec.barMode) || "text")
+    readonly property string ruleMode: String((styleSpec && styleSpec.ruleMode) || "text")
+    readonly property string ruleChar: String((styleSpec && styleSpec.ruleChar) || "-")
+    readonly property string barFillChar: String((styleSpec && styleSpec.barFillChar) || "/")
+    readonly property string barEmptyChar: String((styleSpec && styleSpec.barEmptyChar) || " ")
+    readonly property bool barGlow: Boolean(styleSpec && styleSpec.glow)
+    readonly property int hoverRadius: Math.min(6, Number(styleSpec && styleSpec.radius) || 0)
+
+    TextMetrics {
+        id: cell
+        font.family: view.fontFamily
+        font.pointSize: view.fontSize
+        text: "0"
+    }
+    Text {
+        id: lineProbe
+        visible: false
+        text: "0"
+        font.family: view.fontFamily
+        font.pointSize: view.fontSize
+        renderType: Text.NativeRendering
+        textFormat: Text.PlainText
+    }
+    readonly property real charWidth: Math.max(1, cell.advanceWidth)
+    readonly property real lineHeight: Math.max(1, lineProbe.implicitHeight)
 
     function paint(role) {
         switch (role) {
@@ -47,9 +67,14 @@ Item {
         }
     }
 
-    // Is there an active line at this point of the view? Asked by the host's containment
-    // masks on every press and hover while clicks pass through, so it is a hit test on the
-    // live delegates — childAt() — rather than a cached list of rectangles.
+    function textBar(pct, width, fillCh, emptyCh) {
+        const w = Math.max(1, width)
+        const k = Math.max(0, Math.min(w, Math.round((Number(pct) || 0) * w / 100)))
+        const fc = Array.from(String(fillCh || "/"))[0] || "/"
+        const ec = Array.from(String(emptyCh || " "))[0] || " "
+        return fc.repeat(k) + ec.repeat(w - k)
+    }
+
     function activeAt(x, y) {
         const columns = [leftColumn, rightColumn]
         for (let i = 0; i < columns.length; i++) {
@@ -61,8 +86,6 @@ Item {
         return false
     }
 
-    // The rectangle around every active line, in the view's coordinates; 0×0 without
-    // one. The host's fallback mask when a function mask is refused.
     function activeBounds() {
         let r = null
         const columns = [leftColumn, rightColumn]
@@ -80,25 +103,15 @@ Item {
         return r === null ? Qt.rect(0, 0, 0, 0) : Qt.rect(r[0], r[1], r[2] - r[0], r[3] - r[1])
     }
 
-    // A widget line: monospace text, colour and size set in place.
-    // ⚠️ PlainText, and not only for the markup: a Text with the default textFormat accepts
-    // the left button, and under a partial containment mask such a child arms the
-    // wrapper's press-and-hold timer on a plain click (docs/GOTCHAS.md, decision 11).
+    // PlainText prevents accidental edit-mode long press under partial containment masks (GOTCHAS.md).
     component Line: Text {
         color: view.colorFg
         font.family: view.fontFamily
         font.pointSize: view.fontSize
         renderType: Text.NativeRendering
-        // Journal messages are free text: "<b>" or "<a …>" in one must not become markup.
         textFormat: Text.PlainText
     }
 
-    // One column of lines. ⚠️ The model is a count, not the array. `items` is a new array
-    // on every tick, and a Repeater handed an array destroys and recreates every delegate
-    // when it changes: 41 lines rebuilt 1.4 times a second, 3.5% of a core. With a count
-    // the delegates stay, their bindings re-read their line, and a Text whose string did
-    // not change does no work. Measured on s1dPC 2026-09-22, same picture compared by
-    // screenshot.
     component LineColumn: Column {
         id: column
         property var items: []
@@ -112,30 +125,43 @@ Item {
                 id: lineItem
                 required property int index
                 readonly property var modelData: column.items[index] || ({ kind: "parts", parts: [] })
-                // The line's action, when it has one: what the mouse area reports and what
-                // the host's hit test (activeAt) looks for in the column's children.
                 readonly property var action: modelData.action || null
                 readonly property bool active: action !== null && action !== undefined
+                readonly property bool isSep: modelData.separator === true
+                readonly property bool isGraphicalSep: isSep
+                    && (view.ruleMode === "line" || view.ruleMode === "subtle" || view.ruleMode === "accent")
+                readonly property bool isGraphicalBar: modelData.kind !== "clock"
+                    && modelData.bar !== undefined
+                    && (view.barMode === "graphical" || view.barMode === "pill"
+                        || view.barMode === "segmented" || view.barMode === "hairline")
+                readonly property bool isTextStyledBar: modelData.kind !== "clock"
+                    && modelData.bar !== undefined
+                    && (view.barMode === "block" || view.barMode === "hash")
 
-                implicitWidth: modelData.kind === "clock" ? clockRow.implicitWidth : partsRow.implicitWidth
-                implicitHeight: modelData.kind === "clock" ? clockRow.implicitHeight : partsRow.implicitHeight
+                implicitWidth: modelData.kind === "clock" ? clockRow.implicitWidth
+                    : (isGraphicalSep ? sepRow.implicitWidth
+                    : (isGraphicalBar ? graphBarRow.implicitWidth
+                    : (isTextStyledBar ? styledTextBarRow.implicitWidth : partsRow.implicitWidth)))
+                implicitHeight: modelData.kind === "clock" ? clockRow.implicitHeight
+                    : (isGraphicalSep ? sepRow.implicitHeight
+                    : (isGraphicalBar ? graphBarRow.implicitHeight
+                    : (isTextStyledBar ? styledTextBarRow.implicitHeight : partsRow.implicitHeight)))
 
-                // The frame: a pixel around the line under the pointer, dimmer around the
-                // line whose menu is open. A Rectangle takes no mouse.
                 Rectangle {
                     anchors.fill: parent
-                    anchors.margins: -1
-                    color: "transparent"
+                    anchors.margins: -2
+                    radius: view.hoverRadius
+                    color: view.colorValue
+                    opacity: !lineItem.active ? 0
+                        : (area.containsMouse ? 0.10
+                           : ((view.framedColumn === column.which && view.framedIndex === lineItem.index) ? 0.06 : 0))
                     border.width: 1
                     border.color: view.colorValue
                     visible: lineItem.active
                              && (area.containsMouse
                                  || (view.framedColumn === column.which && view.framedIndex === lineItem.index))
-                    opacity: area.containsMouse ? 0.9 : 0.5
                 }
 
-                // The one thing in the widget that takes the mouse, and only on an active
-                // line: disabled, it is not a pointer target and gets no hover.
                 MouseArea {
                     id: area
                     anchors.fill: parent
@@ -147,8 +173,6 @@ Item {
                                                       lineItem.mapToItem(view, 0, 0, lineItem.width, lineItem.height))
                 }
 
-                // Row sets only x, so the small seconds can sit on the baseline of the big
-                // clock — otherwise they drift in height.
                 Row {
                     id: clockRow
                     visible: modelData.kind === "clock"
@@ -170,19 +194,164 @@ Item {
                     }
                 }
 
+                // Styled graphical separator
+                Item {
+                    id: sepRow
+                    visible: lineItem.isGraphicalSep
+                    readonly property int sepCols: (lineItem.modelData.parts && lineItem.modelData.parts.length > 0)
+                        ? Array.from(String(lineItem.modelData.parts[0].text || "")).length : 35
+                    implicitWidth: Math.max(40, Math.round(sepCols * view.charWidth))
+                    implicitHeight: view.lineHeight
+
+                    Rectangle {
+                        visible: view.ruleMode === "accent"
+                        x: 0
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: 10
+                        height: 2
+                        color: view.colorAccent
+                        opacity: 0.9
+                    }
+                    Rectangle {
+                        x: view.ruleMode === "accent" ? 14 : 0
+                        anchors.verticalCenter: parent.verticalCenter
+                        width: Math.max(0, parent.width - x)
+                        height: 1
+                        color: view.ruleMode === "accent" ? view.colorAccent
+                            : (view.ruleMode === "subtle" ? view.colorFg : view.colorDim)
+                        opacity: view.ruleMode === "subtle" ? 0.16 : 0.45
+                    }
+                }
+
+                // Styled graphical bar line (glass, card, pill, neon, paper, cyberhud, minimal, sidebar)
+                Row {
+                    id: graphBarRow
+                    visible: lineItem.isGraphicalBar
+                    spacing: 0
+                    readonly property var b: lineItem.modelData.bar || ({ label: "", width: 10, pct: 0, valueText: "", tail: "", warn: false })
+                    readonly property color barFillCol: b.warn ? view.colorAccent : view.colorValue
+
+                    Line {
+                        text: graphBarRow.visible ? (graphBarRow.b.label + " ") : ""
+                        color: graphBarRow.b.warn ? view.colorAccent : view.colorFg
+                    }
+                    Item {
+                        width: Math.max(24, Math.round(graphBarRow.b.width * view.charWidth))
+                        height: view.lineHeight
+
+                        readonly property real frac: Math.max(0, Math.min(1, graphBarRow.b.pct / 100))
+                        readonly property int trackH: view.barMode === "hairline" ? 2
+                            : (view.barMode === "pill" ? 7 : (view.barMode === "segmented" ? 6 : 5))
+                        readonly property real rad: (view.barMode === "pill" || view.barMode === "graphical")
+                            ? Math.floor(trackH / 2) : 0
+
+                        Item {
+                            visible: view.barMode !== "segmented"
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: parent.width
+                            height: parent.trackH
+
+                            Rectangle {
+                                anchors.fill: parent
+                                radius: parent.parent.rad
+                                color: view.colorDim
+                                opacity: view.barMode === "hairline" ? 0.28 : 0.22
+                            }
+                            Rectangle {
+                                visible: view.barGlow && parent.parent.frac > 0
+                                x: 0; y: -1
+                                width: Math.max(2, Math.round(parent.width * parent.parent.frac))
+                                height: parent.height + 2
+                                radius: parent.parent.rad + 1
+                                color: graphBarRow.barFillCol
+                                opacity: 0.28
+                            }
+                            Rectangle {
+                                x: 0; y: 0
+                                width: parent.parent.frac > 0 ? Math.max(2, Math.round(parent.width * parent.parent.frac)) : 0
+                                height: parent.height
+                                radius: parent.parent.rad
+                                color: graphBarRow.barFillCol
+                                opacity: 0.95
+                            }
+                            Rectangle {
+                                visible: view.barMode === "hairline"
+                                width: 5; height: 5; radius: 2.5
+                                x: Math.max(0, Math.min(parent.width - width, Math.round(parent.width * parent.parent.frac) - 2))
+                                anchors.verticalCenter: parent.verticalCenter
+                                color: graphBarRow.barFillCol
+                            }
+                        }
+
+                        Row {
+                            visible: view.barMode === "segmented"
+                            anchors.verticalCenter: parent.verticalCenter
+                            readonly property int segCount: Math.max(4, Math.min(20, Math.floor(parent.width / 8)))
+                            readonly property real segGap: 2
+                            readonly property real segW: Math.max(2, (parent.width - (segCount - 1) * segGap) / segCount)
+                            readonly property int lit: Math.round(parent.frac * segCount)
+                            spacing: segGap
+
+                            Repeater {
+                                model: parent.segCount
+                                Rectangle {
+                                    required property int index
+                                    width: parent.segW
+                                    height: parent.parent.trackH
+                                    color: index < parent.lit ? graphBarRow.barFillCol : view.colorDim
+                                    opacity: index < parent.lit ? 0.95 : 0.22
+                                }
+                            }
+                        }
+                    }
+                    Line {
+                        text: graphBarRow.visible ? (" " + graphBarRow.b.valueText) : ""
+                        color: graphBarRow.b.warn ? view.colorAccent : view.colorValue
+                    }
+                    Line {
+                        text: graphBarRow.visible ? graphBarRow.b.tail : ""
+                        color: graphBarRow.b.warn ? view.colorAccent : view.colorFg
+                    }
+                }
+
+                // Styled text bar line (Terminal Box block chars / Retro CRT hash chars)
+                Row {
+                    id: styledTextBarRow
+                    visible: lineItem.isTextStyledBar
+                    spacing: 0
+                    readonly property var b: lineItem.modelData.bar || ({ label: "", width: 10, pct: 0, valueText: "", tail: "", warn: false })
+
+                    Line {
+                        text: styledTextBarRow.visible
+                            ? (styledTextBarRow.b.label + " " + view.textBar(styledTextBarRow.b.pct, styledTextBarRow.b.width, view.barFillChar, view.barEmptyChar) + " ")
+                            : ""
+                        color: styledTextBarRow.b.warn ? view.colorAccent : view.colorFg
+                    }
+                    Line {
+                        text: styledTextBarRow.visible ? styledTextBarRow.b.valueText : ""
+                        color: styledTextBarRow.b.warn ? view.colorAccent : view.colorValue
+                    }
+                    Line {
+                        text: styledTextBarRow.visible ? styledTextBarRow.b.tail : ""
+                        color: styledTextBarRow.b.warn ? view.colorAccent : view.colorFg
+                    }
+                }
+
+                // Standard PlainExt text parts (and double/text styled rules)
                 Row {
                     id: partsRow
-                    visible: modelData.kind !== "clock"
+                    visible: modelData.kind !== "clock" && !lineItem.isGraphicalSep && !lineItem.isGraphicalBar && !lineItem.isTextStyledBar
                     spacing: 0
 
                     Repeater {
-                        // A count here too, for the same reason.
                         model: partsRow.visible ? lineItem.modelData.parts.length : 0
 
                         Line {
                             required property int index
                             readonly property var part: lineItem.modelData.parts[index] || ({ text: "", role: "fg" })
-                            text: part.text
+                            text: (lineItem.isSep && (view.ruleMode === "double" || view.ruleChar !== "-"))
+                                ? Array.from(view.ruleChar)[0].repeat(Array.from(String(part.text || "")).length)
+                                : part.text
                             color: view.paint(part.role)
                         }
                     }
@@ -191,22 +360,18 @@ Item {
         }
     }
 
-    // ⚠️ The padding is drawn INSIDE the widget rather than set through its coordinates:
-    // a place set by a script is reset to the 0,0 corner by plasmashell on the next start
-    // anyway — verified. This way the conky-like gap from the edge holds wherever the host
-    // put the widget.
     LineColumn {
         id: leftColumn
-        x: view.padLeft
-        y: view.padTop
+        x: view.padLeft + view.innerPadLeft
+        y: view.padTop + view.innerPadTop
         items: view.lines
         which: 1
     }
 
     LineColumn {
         id: rightColumn
-        x: view.secondColumn > 0 ? view.secondColumn : Math.round(view.width / 2)
-        y: view.padTop
+        x: (view.secondColumn > 0 ? view.secondColumn : Math.round(view.width / 2)) + Math.round(view.innerPadLeft / 2)
+        y: view.padTop + view.innerPadTop
         items: view.lines2
         which: 2
         visible: items.length > 0

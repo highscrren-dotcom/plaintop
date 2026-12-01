@@ -18,6 +18,9 @@
          wallpaper as one text. Weekdays take the main colour, the weekends the accent
          (red on a wall calendar), the names, the week numbers and the neighbouring
          months' days the dim one; today's brackets take the monitor's value colour. -->
+    <entry name="designStyle" type="String">
+      <default>plainext</default>
+    </entry>
     <entry name="colorFg" type="String">
       <default>#C8CCD4</default>
     </entry>

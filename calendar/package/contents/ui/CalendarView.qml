@@ -35,12 +35,20 @@ Item {
     // A missed reminder's line under the months was clicked: the alarm, as notes.py lists it.
     signal missedClicked(var alarm)
 
+    property string designStyle: "plainext"
+    property var styleSpec: ({})
+    property int padLeft: 0
+    property int padTop: 0
+
     property string fontFamily: "JetBrainsMono Nerd Font Mono"
     property int fontSize: 10
     property color colorFg: "#C8CCD4"
     property color colorAccent: "#E05561"
     property color colorDim: "#6B7280"
     property color colorToday: "#8FB6E0"
+    property color colorPaper: "#141820"
+
+    readonly property string todayMode: String((styleSpec && styleSpec.todayMode) || "brackets")
 
     // ── Geometry, in characters and lines ─────────────────────────────────────
     // The host sizes the applet from the same numbers, so the hint stays constant for
@@ -233,12 +241,17 @@ Item {
                        : hol.some(h => h["public"]) ? "accent"
                        : hol.length > 0 ? "holiday"
                        : ((weekendAccent && isWeekend(d.getDay())) ? "accent" : "fg"))
-                // Today is in brackets — the ring on the wall calendar — in their own
-                // colour; the number keeps the colour of its day.
+                // Today marker: [31] in brackets for PlainExt, or styled badge overlay for the 10 other designs.
                 if (own && key === today) {
-                    push(parts, "[", "today")
-                    push(parts, body, role)
-                    push(parts, "]", "today")
+                    if (todayMode === "brackets") {
+                        push(parts, "[", "today")
+                        push(parts, body, role)
+                        push(parts, "]", "today")
+                    } else if (todayMode === "invert") {
+                        push(parts, " " + body + " ", "paper")
+                    } else {
+                        push(parts, " " + body + " ", "today")
+                    }
                 } else {
                     push(parts, " " + body + " ", role)
                 }
@@ -305,6 +318,7 @@ Item {
         case "today": return view.colorToday
         case "note": return view.colorNote
         case "holiday": return view.colorHoliday
+        case "paper": return view.colorPaper
         default: return view.colorFg
         }
     }
@@ -320,8 +334,6 @@ Item {
     }
 
     // ── The mouse ─────────────────────────────────────────────────────────────
-    // The day under a point: the row says which month block and which of its six rows,
-    // the column which cell; the key comes from the map built with the lines.
     TextMetrics {
         id: cell
         font.family: view.fontFamily
@@ -331,14 +343,18 @@ Item {
     readonly property real charWidth: cell.advanceWidth
     readonly property real leftColumn: (weekNumbers ? 4 : 0) * charWidth
 
-    // The cell under a point: its month block, row, column and day key, or null.
+    // The cell under a point (padLeft/padTop accounted for identically to rendering).
     function cellAt(x, y) {
-        const row = Math.floor(y / lineHeight)
+        const gx = x - view.padLeft
+        const gy = y - view.padTop
+        if (gx < 0 || gy < 0)
+            return null
+        const row = Math.floor(gy / lineHeight)
         const block = Math.floor(row / (linesPerMonth + 1))
         const inBlock = row - block * (linesPerMonth + 1)
         if (block < 0 || block >= shown || inBlock < 2 || inBlock > 7)
             return null
-        const col = Math.floor((x - leftColumn) / (cw * charWidth))
+        const col = Math.floor((gx - leftColumn) / (cw * charWidth))
         if (col < 0 || col > 6)
             return null
         const rows = cellMap[block]
@@ -351,18 +367,12 @@ Item {
         return c ? c.key : ""
     }
 
-    // The cell of a key: for the frame, and for the sticker to open from. With the
-    // neighbouring months shown a day stands in two blocks — the 1st of October also in
-    // September's last row — so the block the pointer is in comes first; without one,
-    // the first block that has the day.
     function cellRect(key, block) {
         if (key.length === 0)
             return Qt.rect(0, 0, 0, 0)
-        const at = (b, r, c) => Qt.rect(leftColumn + c * cw * charWidth,
-                                         (b * (linesPerMonth + 1) + 2 + r) * lineHeight,
+        const at = (b, r, c) => Qt.rect(view.padLeft + leftColumn + c * cw * charWidth,
+                                         view.padTop + (b * (linesPerMonth + 1) + 2 + r) * lineHeight,
                                          cw * charWidth, lineHeight)
-        // No block given (a reminder, say): the block of the day's own month first — the
-        // middle of a block's third row always belongs to it.
         if (block === undefined || block < 0 || block >= cellMap.length) {
             block = -1
             for (let b = 0; b < cellMap.length; b++) {
@@ -384,32 +394,97 @@ Item {
         return Qt.rect(0, 0, 0, 0)
     }
 
-    // The rows of day numbers of every month, as one rectangle: what takes the mouse
-    // while the rest of the widget lets clicks through (the host's mask).
-    readonly property rect gridRect: Qt.rect(0, 2 * lineHeight, width, (shown * (linesPerMonth + 1) - 3) * lineHeight)
+    readonly property rect gridRect: Qt.rect(
+        view.padLeft,
+        view.padTop + 2 * lineHeight,
+        Math.max(1, columns * charWidth),
+        (shown * (linesPerMonth + 1) - 3) * lineHeight
+    )
 
-    // The upcoming line under a point, or null; the first sits after the blank line that
-    // follows the months.
     readonly property var upcomingList: (notes && notes.upcoming) ? notes.upcoming : []
     function upcomingAt(y) {
         if (upcomingLines === 0) return null
-        const i = Math.floor(y / lineHeight) - (shown * linesPerMonth + shown)
+        const gy = y - view.padTop
+        if (gy < 0) return null
+        const i = Math.floor(gy / lineHeight) - (shown * linesPerMonth + shown)
         return (i >= 0 && i < upcoming && i < upcomingList.length) ? upcomingList[i] : null
     }
     readonly property bool anyMissed: upcomingList.some(u => u.missed === true)
-    // What takes the mouse while clicks pass through: the day rows, and the upcoming lines
-    // too while a missed reminder waits there.
-    readonly property rect clickRect: anyMissed ? Qt.rect(0, 2 * lineHeight, width, (lineCount - 2) * lineHeight) : gridRect
+    readonly property rect clickRect: anyMissed
+        ? Qt.rect(view.padLeft, view.padTop + 2 * lineHeight, Math.max(1, columns * charWidth), (lineCount - 2) * lineHeight)
+        : gridRect
     property bool hoverMissed: false
 
-    // The day under the pointer, and the day whose sticker is open (set by the host):
-    // either is framed, so the eye knows which cell a click lands on.
     property string hoverKey: ""
     property string activeKey: ""
-    // The blocks they were taken in: a day of a neighbouring month stands in two.
     property int hoverBlock: -1
     property int activeBlock: -1
     readonly property string framedKey: hoverKey.length > 0 ? hoverKey : activeKey
+
+    // Styled Today cell decoration (rendered behind text when todayMode !== "brackets").
+    readonly property rect todayRect: view.cellRect(view.todayKey, view.shown === 3 ? 1 : 0)
+
+    Item {
+        enabled: false
+        z: -1
+        visible: view.todayMode !== "brackets" && view.todayRect.width > 0
+
+        Rectangle {
+            visible: view.todayMode === "glow"
+            x: view.todayRect.x - 1
+            y: view.todayRect.y - 1
+            width: Math.max(0, view.todayRect.width + 2)
+            height: Math.max(0, view.todayRect.height + 2)
+            radius: 5
+            color: "transparent"
+            border.width: 2
+            border.color: view.colorToday
+            opacity: 0.25
+        }
+        Rectangle {
+            visible: view.todayMode === "pill" || view.todayMode === "invert"
+                || view.todayMode === "frame" || view.todayMode === "card" || view.todayMode === "glow"
+            x: view.todayRect.x + 1
+            y: view.todayRect.y + 1
+            width: Math.max(0, view.todayRect.width - 2)
+            height: Math.max(0, view.todayRect.height - 2)
+            radius: view.todayMode === "pill" ? Math.floor(height / 2)
+                : (view.todayMode === "frame" ? 0 : 4)
+            color: view.todayMode === "frame" ? "transparent"
+                : Qt.rgba(view.colorToday.r, view.colorToday.g, view.colorToday.b,
+                          view.todayMode === "invert" ? 0.92 : 0.22)
+            border.width: (view.todayMode === "pill" || view.todayMode === "frame" || view.todayMode === "glow") ? 1 : 0
+            border.color: view.colorToday
+        }
+        Rectangle {
+            visible: view.todayMode === "underline"
+            x: view.todayRect.x + 3
+            y: view.todayRect.y + Math.max(0, view.todayRect.height - 2)
+            width: Math.max(0, view.todayRect.width - 6)
+            height: 2
+            color: view.colorToday
+            opacity: 0.9
+        }
+        Rectangle {
+            visible: view.todayMode === "dot"
+            x: view.todayRect.x + Math.max(0, view.todayRect.width - 5)
+            y: view.todayRect.y + Math.round((view.todayRect.height - 4) / 2)
+            width: 4
+            height: 4
+            radius: 2
+            color: view.colorToday
+            opacity: 0.95
+        }
+        Rectangle {
+            visible: view.todayMode === "rail"
+            x: view.todayRect.x + 1
+            y: view.todayRect.y + 2
+            width: 3
+            height: Math.max(0, view.todayRect.height - 4)
+            color: view.colorToday
+            opacity: 0.95
+        }
+    }
 
     MouseArea {
         anchors.fill: parent
@@ -439,15 +514,16 @@ Item {
         }
     }
 
-    // The frame: one pixel, no fill, the note colour — the cell's rectangle a pixel in
-    // from its edges, so two framed neighbours would not touch.
+    // Hover/active selection outline around a day cell.
     Rectangle {
+        enabled: false
         readonly property rect r: view.cellRect(view.framedKey, view.hoverKey.length > 0 ? view.hoverBlock : view.activeBlock)
         visible: view.notesOn && view.framedKey.length > 0 && r.width > 0
         x: r.x + 1
         y: r.y + 1
         width: Math.max(0, r.width - 2)
         height: Math.max(0, r.height - 2)
+        radius: Math.min(4, Number((view.styleSpec && view.styleSpec.radius) || 0))
         color: "transparent"
         border.width: 1
         border.color: view.colorNote
@@ -455,8 +531,6 @@ Item {
         Behavior on opacity { NumberAnimation { duration: 80 } }
     }
 
-    // A widget line: monospace text, colour and size set in place. PlainText: a Text
-    // with the default format accepts the left button (docs/GOTCHAS.md); none here may.
     component Line: Text {
         color: view.colorFg
         font.family: view.fontFamily
@@ -465,25 +539,17 @@ Item {
         textFormat: Text.PlainText
     }
 
-    // ── Layout ────────────────────────────────────────────────────────────────
-    // One line of the widget's font. A hidden Text, not FontMetrics: NativeRendering
-    // rounds the line to whole pixels (docs/GOTCHAS.md). The rows are placed by index,
-    // so a blank line takes its place whether or not it has anything to draw.
-    // ⚠️ Every Text here is PlainText: with the default format a Text takes the left
-    // button, and under the host's partial mask that would arm the desktop's edit mode.
     Text {
         id: lineProbe
         visible: false
         text: "0"
+        textFormat: Text.PlainText
         font.family: view.fontFamily
         font.pointSize: view.fontSize
         renderType: Text.NativeRendering
     }
     readonly property real lineHeight: lineProbe.implicitHeight
 
-    // The model is a count, not the array: with a count the delegates stay when the
-    // lines are rebuilt, and a Text whose string did not change does nothing
-    // (docs/GOTCHAS.md, the Repeater note).
     Repeater {
         model: view.lines.length
 
@@ -492,8 +558,8 @@ Item {
             required property int index
             readonly property var parts: view.lines[index] || []
             spacing: 0
-            x: 0
-            y: index * view.lineHeight
+            x: view.padLeft
+            y: view.padTop + index * view.lineHeight
 
             Repeater {
                 model: lineRow.parts.length

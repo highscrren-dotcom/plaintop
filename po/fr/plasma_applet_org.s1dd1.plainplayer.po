@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plaintop\n"
 "Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
-"POT-Creation-Date: 2026-10-05 06:36+0000\n"
+"POT-Creation-Date: 2026-11-24 21:03+0500\n"
 "PO-Revision-Date: 2026-09-23 17:52+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,191 +17,422 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-#: player/package/contents/config/config.qml:7 win/host/settings.qml:45
-#: win/host/settings.qml:53 win/host/settings.qml:57 win/host/settings.qml:62
+#: player/package/contents/config/config.qml:7
 msgctxt "settings page"
-msgid "General"
-msgstr "Général"
-
-#: player/package/contents/config/config.qml:13 win/host/settings.qml:54
-#: win/host/settings.qml:59 win/host/settings.qml:66
-msgctxt "settings page"
-msgid "Mouse"
-msgstr "Souris"
-
-#: player/package/contents/ui/configGeneral.qml:28
-#: win/host/settings/PlayerGeneral.qml:8
-msgctxt "settings section"
-msgid "Text"
-msgstr "Texte"
-
-#: player/package/contents/ui/configGeneral.qml:32
-#: win/host/settings/PlayerGeneral.qml:11
-msgid "Font:"
-msgstr "Police :"
-
-#: player/package/contents/ui/configGeneral.qml:38
-#: win/host/settings/PlayerGeneral.qml:15
-msgctxt "font size"
-msgid "Size:"
-msgstr "Taille :"
-
-#: player/package/contents/ui/configGeneral.qml:45
-#: win/host/settings/PlayerGeneral.qml:19
-msgid "Width, characters:"
-msgstr "Largeur, caractères :"
-
-#: player/package/contents/ui/configGeneral.qml:51
-#: win/host/settings/PlayerGeneral.qml:23
-msgid ""
-"The widget is this many characters wide and five lines tall;\n"
-"a longer title is cut with an ellipsis."
+msgid "Appearance"
 msgstr ""
-"Le widget fait ce nombre de caractères de large et cinq lignes de haut ;\n"
-"un titre plus long est coupé avec des points de suspension."
 
-#: player/package/contents/ui/configGeneral.qml:56
-#: win/host/settings/PlayerGeneral.qml:26
-msgctxt "settings section"
-msgid "Palette"
-msgstr "Palette"
+#: player/package/contents/config/config.qml:13 win/host/settings.qml:50
+#, fuzzy
+msgctxt "settings page"
+msgid "Player"
+msgstr "Lecteur"
 
-#: player/package/contents/ui/configGeneral.qml:59
+#: player/package/contents/config/config.qml:19
+msgctxt "settings page"
+msgid "Interaction"
+msgstr ""
+
+#: player/package/contents/ui/configGeneral.qml:64
 #: win/host/settings/PlayerGeneral.qml:29
 msgctxt "palette: colour of"
 msgid "Main text:"
 msgstr "Texte principal :"
 
-#: player/package/contents/ui/configGeneral.qml:65
+#: player/package/contents/ui/configGeneral.qml:67
 #: win/host/settings/PlayerGeneral.qml:33
 msgctxt "palette: colour of"
 msgid "Title:"
 msgstr "Titre :"
 
-#: player/package/contents/ui/configGeneral.qml:71
+#: player/package/contents/ui/configGeneral.qml:70
 #: win/host/settings/PlayerGeneral.qml:37
 msgctxt "palette: colour of"
 msgid "Secondary:"
 msgstr "Secondaire :"
 
+#: player/package/contents/ui/configGeneral.qml:73
+msgctxt "palette: colour of"
+msgid "Card backdrop:"
+msgstr ""
+
 #: player/package/contents/ui/configGeneral.qml:76
-#: win/host/settings/PlayerGeneral.qml:41
+msgid "Backdrop opacity, %:"
+msgstr ""
+
+#: player/package/contents/ui/configGeneral.qml:92
 msgctxt "settings section"
-msgid "Player"
-msgstr "Lecteur"
+msgid "Layout"
+msgstr ""
 
-#: player/package/contents/ui/configGeneral.qml:80
-#: win/host/settings/PlayerGeneral.qml:44
-msgid "Player:"
-msgstr "Lecteur :"
+#: player/package/contents/ui/configGeneral.qml:100
+#: win/host/settings/PlayerGeneral.qml:19
+msgid "Width, characters:"
+msgstr "Largeur, caractères :"
 
-#: player/package/contents/ui/configGeneral.qml:82
+#: player/package/contents/ui/configGeneral.qml:105
+#, fuzzy
+msgid ""
+"The widget is this many characters wide and five lines tall; longer titles "
+"are cut with an ellipsis."
+msgstr ""
+"Le widget fait ce nombre de caractères de large et cinq lignes de haut ;\n"
+"un titre plus long est coupé avec des points de suspension."
+
+#: player/package/contents/ui/configPlayer.qml:38
+#, fuzzy
+msgctxt "player picker: follow active"
+msgid "Automatic — whoever is playing"
+msgstr "celui qui joue"
+
+#: player/package/contents/ui/configPlayer.qml:66
+msgctxt "settings section"
+msgid "Media Source"
+msgstr ""
+
+#: player/package/contents/ui/configPlayer.qml:67
+msgid ""
+"Follow any playing app or pin a specific player by desktop name or custom "
+"filter."
+msgstr ""
+
+#: player/package/contents/ui/configPlayer.qml:75
+#, fuzzy
+msgid "Running players:"
+msgstr "aucun lecteur"
+
+#: player/package/contents/ui/configPlayer.qml:95
+msgid "Custom filter:"
+msgstr ""
+
+#: player/package/contents/ui/configPlayer.qml:99
 #: win/host/settings/PlayerGeneral.qml:48
 msgctxt "player field placeholder"
 msgid "whoever is playing"
 msgstr "celui qui joue"
 
-#: player/package/contents/ui/configGeneral.qml:86
-#: win/host/settings/PlayerGeneral.qml:52
-msgid ""
-"Empty: whoever is playing. Otherwise a part of the player's name\n"
-"or desktop entry — vlc, spotify, strawberry; when no player matches,\n"
-"back to whoever is playing."
+#: player/package/contents/ui/configPlayer.qml:102
+msgid "Header name display:"
 msgstr ""
-"Vide : celui qui joue. Sinon une partie du nom du lecteur\n"
-"ou de son entrée desktop — vlc, spotify, strawberry ; si aucun lecteur\n"
-"ne correspond, retour à celui qui joue."
 
-#: player/package/contents/ui/configGeneral.qml:93
-#: win/host/settings/PlayerGeneral.qml:55
-msgid "Album:"
-msgstr "Album :"
+#: player/package/contents/ui/configPlayer.qml:107
+msgctxt "player name display mode"
+msgid "Full player name (e.g. Mozilla LibreWolf)"
+msgstr ""
 
-#: player/package/contents/ui/configGeneral.qml:94
-#: win/host/settings/PlayerGeneral.qml:56
-msgid "show the album line"
+#: player/package/contents/ui/configPlayer.qml:108
+msgctxt "player name display mode"
+msgid "Clean browser prefix (e.g. LibreWolf)"
+msgstr ""
+
+#: player/package/contents/ui/configPlayer.qml:109
+msgctxt "player name display mode"
+msgid "Hide player name (keep NOW PLAYING)"
+msgstr ""
+
+#: player/package/contents/ui/configPlayer.qml:110
+msgctxt "player name display mode"
+msgid "Hide header line completely"
+msgstr ""
+
+#: player/package/contents/ui/configPlayer.qml:117
+msgctxt "settings section"
+msgid "Playback Elements"
+msgstr ""
+
+#: player/package/contents/ui/configPlayer.qml:121
+#, fuzzy
+msgid "Show the album title"
 msgstr "afficher la ligne de l'album"
 
-#: player/package/contents/ui/configGeneral.qml:99
-#: win/host/settings/PlayerGeneral.qml:59
-msgid "Controls:"
-msgstr "Commandes :"
-
-#: player/package/contents/ui/configGeneral.qml:100
-#: win/host/settings/PlayerGeneral.qml:60
-msgid "show the previous, play/pause and next row"
+#: player/package/contents/ui/configPlayer.qml:126
+#, fuzzy
+msgid "Show previous, play/pause, and next controls"
 msgstr "afficher la ligne précédent, lecture/pause et suivant"
 
-#: player/package/contents/ui/configMouse.qml:19
-#: win/host/settings/MousePage.qml:15
-msgid "Mouse:"
-msgstr "Souris :"
-
-#: player/package/contents/ui/configMouse.qml:20
-#: win/host/settings/MousePage.qml:16
-msgid "let clicks through to the desktop"
-msgstr "laisser passer les clics vers le bureau"
-
-#: player/package/contents/ui/configMouse.qml:24
-msgid ""
-"While clicks go through, both mouse buttons land on the desktop.\n"
-"The widget takes the mouse only in the desktop's edit mode:\n"
-"that is where its settings are, or ./install.sh with the clicks off switch.\n"
-"The controls take the mouse even then; the rest of the widget lets it "
-"through."
-msgstr ""
-"Tant que les clics passent au travers, les deux boutons de la souris "
-"arrivent sur le bureau.\n"
-"Le widget ne prend la souris qu'en mode d'édition du bureau :\n"
-"c'est là que sont ses paramètres, ou ./install.sh avec l'option clicks off.\n"
-"Les commandes prennent la souris même alors ; le reste du widget la laisse "
-"passer."
-
-#: player/shared/PlayerView.qml:182
+#: player/shared/PlayerView.qml:229
 msgctxt "the widget's header line"
 msgid "NOW PLAYING"
 msgstr "EN LECTURE"
 
-#: player/shared/PlayerView.qml:187
+#: player/shared/PlayerView.qml:234
 msgctxt "no MPRIS player on the bus"
 msgid "no player"
 msgstr "aucun lecteur"
 
-#: player/shared/PlayerView.qml:203
+#: player/shared/PlayerView.qml:255
 msgctxt "playback status"
 msgid "stopped"
 msgstr "arrêté"
 
-#: player/shared/PlayerView.qml:207 player/shared/PlayerView.qml:340
+#: player/shared/PlayerView.qml:259 player/shared/PlayerView.qml:506
 msgctxt "playback status"
 msgid "paused"
 msgstr "en pause"
 
-#: player/shared/PlayerView.qml:339
+#: player/shared/PlayerView.qml:505
 msgctxt "playback status"
 msgid "playing"
 msgstr ""
 
-#: win/host/imports/plaintop/WidgetWindow.qml:161
+#: shared/Styles.js:11
+msgctxt "design style name"
+msgid "PlainExt (Default)"
+msgstr ""
+
+#: shared/Styles.js:12
+msgctxt "design style hint"
+msgid "Original bare monospace text directly on the wallpaper"
+msgstr ""
+
+#: shared/Styles.js:45
+msgctxt "design style name"
+msgid "Frosted Glass"
+msgstr ""
+
+#: shared/Styles.js:46
+msgctxt "design style hint"
+msgid "Translucent smoked card with specular border and soft pill bars"
+msgstr ""
+
+#: shared/Styles.js:79
+msgctxt "design style name"
+msgid "Terminal Box"
+msgstr ""
+
+#: shared/Styles.js:80
+msgctxt "design style hint"
+msgid "Crisp TUI frame with block progress bars and double rules"
+msgstr ""
+
+#: shared/Styles.js:113
+msgctxt "design style name"
+msgid "Cyber HUD"
+msgstr ""
+
+#: shared/Styles.js:114
+msgctxt "design style hint"
+msgid "Tactical HUD brackets, segmented meters and dual radar rings"
+msgstr ""
+
+#: shared/Styles.js:147
+msgctxt "design style name"
+msgid "Breeze Card"
+msgstr ""
+
+#: shared/Styles.js:148
+msgctxt "design style hint"
+msgid "Elevated matte Plasma card with clean thin meters and rounded badges"
+msgstr ""
+
+#: shared/Styles.js:181
+msgctxt "design style name"
+msgid "Editorial Paper"
+msgstr ""
+
+#: shared/Styles.js:182
+msgctxt "design style hint"
+msgid "Typographic sheet with top accent rule and ultra-fine progress lines"
+msgstr ""
+
+#: shared/Styles.js:215
+msgctxt "design style name"
+msgid "Floating Pills"
+msgstr ""
+
+#: shared/Styles.js:216
+msgctxt "design style hint"
+msgid "Soft capsule frame with plump capsule bars and rounded highlights"
+msgstr ""
+
+#: shared/Styles.js:249
+msgctxt "design style name"
+msgid "Neon Glow"
+msgstr ""
+
+#: shared/Styles.js:250
+msgctxt "design style hint"
+msgid "Smoked dark glass with luminous accent rim and outer halo"
+msgstr ""
+
+#: shared/Styles.js:283
+msgctxt "design style name"
+msgid "Ultra Minimal"
+msgstr ""
+
+#: shared/Styles.js:284
+msgctxt "design style hint"
+msgid "No card background, whisper-thin hairline meters and quiet dividers"
+msgstr ""
+
+#: shared/Styles.js:317
+msgctxt "design style name"
+msgid "Retro CRT"
+msgstr ""
+
+#: shared/Styles.js:318
+msgctxt "design style hint"
+msgid "CRT monitor bezel with subtle scanlines and phosphor block bars"
+msgstr ""
+
+#: shared/Styles.js:351
+msgctxt "design style name"
+msgid "Accent Rail"
+msgstr ""
+
+#: shared/Styles.js:352
+msgctxt "design style hint"
+msgid "Translucent panel anchored by a bold vertical accent stripe"
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:17
+msgctxt "settings section"
+msgid "Desktop Mouse Behavior"
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:22
+msgid ""
+"Clicks outside the playback controls pass straight through to the desktop or "
+"windows behind the widget. Playback buttons and right-click on the controls "
+"stay clickable; in Plasma Edit Mode the entire widget becomes draggable."
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:24
+msgid ""
+"Empty areas and passive lines let mouse clicks pass through to the desktop. "
+"Interactive lines configured with click actions stay clickable, and Plasma "
+"Edit Mode always restores full move/configure handles."
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:26
+msgid ""
+"Empty spacing lets clicks pass through to the desktop. When notes are "
+"enabled, calendar day cells remain clickable to open day stickers; in Plasma "
+"Edit Mode the whole widget can always be dragged or configured."
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:28
+msgid ""
+"All mouse clicks and scrolling pass through the widget directly to the "
+"desktop wallpaper or icons underneath. To move, resize, or open settings "
+"again, enter Plasma Edit Mode on your desktop."
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:34
+#, fuzzy
+msgid "Let clicks pass through to the desktop"
+msgstr "laisser passer les clics vers le bureau"
+
+#: shared/config/FontPicker.qml:23
+msgctxt "settings section"
+msgid "Typography"
+msgstr ""
+
+#: shared/config/FontPicker.qml:24
+msgid "Monospace fonts keep columns and progress bars aligned."
+msgstr ""
+
+#: shared/config/FontPicker.qml:36
+msgid "Font family:"
+msgstr ""
+
+#: shared/config/FontPicker.qml:53
+msgid "Include proportional fonts (all system fonts)"
+msgstr ""
+
+#: shared/config/FontPicker.qml:59 win/host/settings/PlayerGeneral.qml:15
+msgctxt "font size"
+msgid "Size:"
+msgstr "Taille :"
+
+#: shared/config/PaletteGallery.qml:21
+#, fuzzy
+msgctxt "settings section"
+msgid "Color Palette"
+msgstr "Palette"
+
+#: shared/config/PaletteGallery.qml:22
+msgid "Choose a cohesive color scheme or customize individual colors below."
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:68
+msgid "Applied palette to all active Plain widgets."
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:72 shared/config/StyleGallery.qml:46
+msgid "Could not reach Plasma shell via DBus."
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:112
+msgid "Filter 25 palettes…"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:226
+msgid "Apply palette to all Plain widgets"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:231
+msgid "Custom palette"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:247
+msgid "Custom Colors & Backdrop"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:248
+msgid "Fine-tune individual text, accent, and card colors"
+msgstr ""
+
+#: shared/config/StyleGallery.qml:26
+msgctxt "settings section"
+msgid "Visual Design Style"
+msgstr ""
+
+#: shared/config/StyleGallery.qml:27
+msgid ""
+"11 unified looks shared across Monitor, Spectrum, Player, Weather, and "
+"Calendar."
+msgstr ""
+
+#: shared/config/StyleGallery.qml:41
+#, kde-format
+msgid "Applied \"%1\" to all active Plain widgets."
+msgstr ""
+
+#: shared/config/StyleGallery.qml:223
+msgid "Active"
+msgstr ""
+
+#: shared/config/StyleGallery.qml:253
+msgid "Apply style to all Plain widgets"
+msgstr ""
+
+#: win/host/imports/plaintop/WidgetWindow.qml:178
 msgctxt "the widget's window menu"
 msgid "Settings…"
 msgstr ""
 
-#: win/host/imports/plaintop/WidgetWindow.qml:165
+#: win/host/imports/plaintop/WidgetWindow.qml:182
 #, fuzzy
 msgctxt "the widget's window menu"
 msgid "Let clicks through"
 msgstr "laisser passer les clics vers le bureau"
 
-#: win/host/imports/plaintop/WidgetWindow.qml:171
+#: win/host/imports/plaintop/WidgetWindow.qml:188
 msgctxt "the widget's window menu"
 msgid "Behind the desktop icons"
 msgstr ""
 
-#: win/host/imports/plaintop/WidgetWindow.qml:178
+#: win/host/imports/plaintop/WidgetWindow.qml:195
 msgctxt "the widget's window menu"
 msgid "Close"
 msgstr ""
+
+#: win/host/settings.qml:45 win/host/settings.qml:53 win/host/settings.qml:57
+#: win/host/settings.qml:62
+msgctxt "settings page"
+msgid "General"
+msgstr "Général"
 
 #: win/host/settings.qml:46
 msgctxt "settings page"
@@ -213,11 +444,10 @@ msgctxt "settings page"
 msgid "Ring"
 msgstr ""
 
-#: win/host/settings.qml:50
-#, fuzzy
+#: win/host/settings.qml:54 win/host/settings.qml:59 win/host/settings.qml:66
 msgctxt "settings page"
-msgid "Player"
-msgstr "Lecteur"
+msgid "Mouse"
+msgstr "Souris"
 
 #: win/host/settings.qml:58
 msgctxt "settings page"
@@ -243,6 +473,14 @@ msgstr ""
 msgctxt "the settings window: the service does not answer"
 msgid "The plaintop service does not answer — nothing changed here is saved."
 msgstr ""
+
+#: win/host/settings/MousePage.qml:15
+msgid "Mouse:"
+msgstr "Souris :"
+
+#: win/host/settings/MousePage.qml:16
+msgid "let clicks through to the desktop"
+msgstr "laisser passer les clics vers le bureau"
 
 #: win/host/settings/MousePage.qml:21
 #, fuzzy
@@ -275,3 +513,76 @@ msgstr ""
 "c'est là que sont ses paramètres, ou ./install.sh avec l'option clicks off.\n"
 "Les commandes prennent la souris même alors ; le reste du widget la laisse "
 "passer."
+
+#: win/host/settings/PlayerGeneral.qml:8
+msgctxt "settings section"
+msgid "Text"
+msgstr "Texte"
+
+#: win/host/settings/PlayerGeneral.qml:11
+msgid "Font:"
+msgstr "Police :"
+
+#: win/host/settings/PlayerGeneral.qml:23
+msgid ""
+"The widget is this many characters wide and five lines tall;\n"
+"a longer title is cut with an ellipsis."
+msgstr ""
+"Le widget fait ce nombre de caractères de large et cinq lignes de haut ;\n"
+"un titre plus long est coupé avec des points de suspension."
+
+#: win/host/settings/PlayerGeneral.qml:26
+msgctxt "settings section"
+msgid "Palette"
+msgstr "Palette"
+
+#: win/host/settings/PlayerGeneral.qml:41
+msgctxt "settings section"
+msgid "Player"
+msgstr "Lecteur"
+
+#: win/host/settings/PlayerGeneral.qml:44
+msgid "Player:"
+msgstr "Lecteur :"
+
+#: win/host/settings/PlayerGeneral.qml:52
+msgid ""
+"Empty: whoever is playing. Otherwise a part of the player's name\n"
+"or desktop entry — vlc, spotify, strawberry; when no player matches,\n"
+"back to whoever is playing."
+msgstr ""
+"Vide : celui qui joue. Sinon une partie du nom du lecteur\n"
+"ou de son entrée desktop — vlc, spotify, strawberry ; si aucun lecteur\n"
+"ne correspond, retour à celui qui joue."
+
+#: win/host/settings/PlayerGeneral.qml:55
+msgid "Album:"
+msgstr "Album :"
+
+#: win/host/settings/PlayerGeneral.qml:56
+msgid "show the album line"
+msgstr "afficher la ligne de l'album"
+
+#: win/host/settings/PlayerGeneral.qml:59
+msgid "Controls:"
+msgstr "Commandes :"
+
+#: win/host/settings/PlayerGeneral.qml:60
+msgid "show the previous, play/pause and next row"
+msgstr "afficher la ligne précédent, lecture/pause et suivant"
+
+#~ msgid ""
+#~ "While clicks go through, both mouse buttons land on the desktop.\n"
+#~ "The widget takes the mouse only in the desktop's edit mode:\n"
+#~ "that is where its settings are, or ./install.sh with the clicks off "
+#~ "switch.\n"
+#~ "The controls take the mouse even then; the rest of the widget lets it "
+#~ "through."
+#~ msgstr ""
+#~ "Tant que les clics passent au travers, les deux boutons de la souris "
+#~ "arrivent sur le bureau.\n"
+#~ "Le widget ne prend la souris qu'en mode d'édition du bureau :\n"
+#~ "c'est là que sont ses paramètres, ou ./install.sh avec l'option clicks "
+#~ "off.\n"
+#~ "Les commandes prennent la souris même alors ; le reste du widget la "
+#~ "laisse passer."

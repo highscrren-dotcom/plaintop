@@ -4,10 +4,11 @@ import QtQuick.Layouts
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 
-// Plasmoid host. The data and the drawing live in shared/Spectrum.qml and shared/Ring.qml,
-// which install.sh copies in next to this file — the standalone window host uses the same
-// two files, so the logic has one home. The player in the centre of the ring is the
-// player widget's own view, player/shared/PlayerView.qml, copied in the same way.
+import "Styles.js" as Styles
+import "FontHelper.js" as FontHelper
+
+// Plasmoid host for the spectrum visualizer. Reads band data from shared Spectrum.qml,
+// renders via shared Ring.qml, and optionally embeds shared PlayerView inside the ring.
 PlasmoidItem {
     id: root
 
@@ -18,27 +19,25 @@ PlasmoidItem {
     preferredRepresentation: fullRepresentation
 
     readonly property var cfg: Plasmoid.configuration
+    readonly property string playerFace: FontHelper.resolveFace(cfg.playerFontFamily)
+    readonly property var styleSpec: Styles.get(cfg.designStyle)
+    readonly property int innerPadLeft: cfg.layout === 1 ? (styleSpec.padX + styleSpec.padLeftExtra) : 0
+    readonly property int innerPadRight: cfg.layout === 1 ? styleSpec.padX : 0
+    readonly property int innerPadY: cfg.layout === 1 ? styleSpec.padY : 0
 
-    // ⚠️ The size hint on the root must be constant for the given settings: a hint that
-    // follows live data makes the containment relayout every frame and drop the widget
-    // into the 0,0 corner. See docs/GOTCHAS.md.
-    readonly property real boardWidth: cfg.layout === 0
+    // Constant size hint for the active geometry and style padding.
+    readonly property real boardWidth: (cfg.layout === 0
         ? 2 * (cfg.radius + cfg.minLength + cfg.maxLength + cfg.thickness)
-        : Math.max(2, cfg.bars) * (cfg.thickness + cfg.spacing)
-    readonly property real boardHeight: cfg.layout === 0
+        : Math.max(2, cfg.bars) * (cfg.thickness + cfg.spacing)) + innerPadLeft + innerPadRight
+    readonly property real boardHeight: (cfg.layout === 0
         ? 2 * (cfg.radius + cfg.minLength + cfg.maxLength + cfg.thickness)
-        : cfg.minLength + cfg.maxLength + cfg.thickness
+        : cfg.minLength + cfg.maxLength + cfg.thickness) + innerPadY * 2
 
     Layout.minimumWidth: boardWidth
     Layout.minimumHeight: boardHeight
     Layout.preferredWidth: boardWidth
     Layout.preferredHeight: boardHeight
 
-    // The player's board, measured as the player widget measures its own: `playerColumns`
-    // characters wide and five lines tall — header, title, album, position, controls.
-    // Not part of the size hint above: the board lives inside the ring, whatever its size.
-    readonly property string playerFace: Qt.fontFamilies().includes(cfg.playerFontFamily)
-        ? cfg.playerFontFamily : "monospace"
     TextMetrics {
         id: playerCell
         font.family: root.playerFace
@@ -46,7 +45,7 @@ PlasmoidItem {
         text: "0"
     }
     // ⚠️ A real Text, not FontMetrics: with NativeRendering a line comes out at the
-    // hinted height, and FontMetrics.height is short by a few pixels (docs/GOTCHAS.md).
+    // hinted height (docs/GOTCHAS.md).
     Text {
         id: playerLineProbe
         visible: false
@@ -54,6 +53,7 @@ PlasmoidItem {
         font.family: root.playerFace
         font.pointSize: root.cfg.playerFontSize
         renderType: Text.NativeRendering
+        textFormat: Text.PlainText
     }
     readonly property real playerWidth: Math.ceil(playerCell.advanceWidth * Math.max(22, cfg.playerColumns))
     readonly property real playerHeight: Math.ceil(playerLineProbe.implicitHeight * 5)
@@ -76,46 +76,15 @@ PlasmoidItem {
     readonly property bool shellEditMode: (Plasmoid.containment && Plasmoid.containment.corona)
         ? Plasmoid.containment.corona.editMode : false
 
-    // Click-through, everywhere but the player's controls row. The wrapper plasmashell
-    // puts around every desktop applet (AppletContainer, our parent item) accepts the left
-    // button unconditionally, waiting for press-and-hold, so the applet cannot let clicks
-    // through from the inside. It is left enabled and given a containmentMask instead: an
-    // Item whose x/y/width/height is the controls row's rectangle in the wrapper's own
-    // coordinates — or 0×0, and nothing takes the mouse, while the player is off, has no
-    // player on the bus or hides its controls. Qt's target search then skips the wrapper
-    // wherever its contains() says no but still visits its children — a click inside the
-    // rectangle reaches the glyph's MouseArea, one outside lands on the desktop or the
-    // widget beneath, and so does the hover; press-and-hold inside the rectangle enters
-    // edit mode as for any applet. Only the mask's x/y and size matter, not its parent or
-    // visibility. Off in edit mode, so the shell's own move, resize and configure handles
-    // apply to the whole widget. Proven on the stand, tests/passthrough.qml, tests 10–17
-    // — docs/GOTCHAS.md.
-    // ⚠️ The one trap (test_10): any child that accepts the left button outside the
-    // rectangle arms the wrapper's press-and-hold timer, and a plain click on it would
-    // enter edit mode 800 ms later. A Text with the default textFormat is such a child, so
-    // every Text here and in PlayerView.qml is textFormat: PlainText; the ring's bars are
-    // Rectangles and take no input, and nothing else in the widget takes the mouse but the
-    // player's three control MouseAreas.
-    readonly property bool passing: cfg.clickThrough && !shellEditMode
-    Binding {
-        target: root.parent
-        property: "containmentMask"
-        value: root.passing ? root.fullRepresentationItem?.wrapperMask ?? null : null
-        when: root.parent !== null && ("editModeCondition" in root.parent)
-    }
-
-    // The right button needs the same rectangle once more, on the PlasmoidItem: the
-    // desktop looks for the applet under a right-click geometrically
-    // (ContainmentItem::mousePressEvent asks every PlasmoidItem contains(pos)), so the
-    // widget's own menu opens over the controls only, and the desktop's elsewhere.
-    // ⚠️ Declared with revision 2.11 in QtQuick, and org.kde.plasma.plasmoid does not
-    // pull that revision in, so "containmentMask:" on a PlasmoidItem is a compile error
-    // ("not available in org.kde.plasma.plasmoid 255.255"). Binding by name goes through
-    // QQmlProperty, which does not check revisions.
-    Binding {
-        target: root
-        property: "containmentMask"
-        value: root.passing ? root.fullRepresentationItem?.rootMask ?? null : null
+    Passthrough {
+        host: root
+        clickThrough: root.cfg.clickThrough
+        shellEditMode: root.shellEditMode
+        mode: "rect"
+        active: root.cfg.playerShow && root.cfg.playerControls
+            && (root.fullRepresentationItem?.playerActive ?? false)
+        wrapperMask: root.fullRepresentationItem ? root.fullRepresentationItem.wrapperMask : null
+        rootMask: root.fullRepresentationItem ? root.fullRepresentationItem.rootMask : null
     }
 
     fullRepresentation: Item {
@@ -124,9 +93,9 @@ PlasmoidItem {
         implicitWidth: root.boardWidth
         implicitHeight: root.boardHeight
 
-        // The two masks for the bindings above, reached through fullRepresentationItem.
         readonly property Item wrapperMask: wrapperMaskItem
         readonly property Item rootMask: rootMaskItem
+        readonly property bool playerActive: Boolean(playerLoader.item && playerLoader.item.controlsRect.width > 0)
 
         // The embedded player's controls row mapped through the loader's item into the
         // wrapper's and into the PlasmoidItem's coordinates; an empty rectangle without
@@ -156,10 +125,52 @@ PlasmoidItem {
             x: r.x; y: r.y; width: r.width; height: r.height
         }
 
+        StyleChrome {
+            visible: root.cfg.layout === 1
+            anchors.fill: parent
+            styleId: root.cfg.designStyle
+            colorFg: root.cfg.playerColorFg
+            colorAccent: root.cfg.playerColorAccent
+            colorDim: root.cfg.playerColorDim
+            colorValue: root.cfg.color
+            colorPaper: root.cfg.colorPaper
+            paperOpacity: root.cfg.paperOpacity
+        }
+
+        Rectangle {
+            id: ringDisc
+            enabled: false
+            z: -10
+            visible: root.cfg.layout === 0 && root.cfg.designStyle !== "plainext"
+                && Boolean(root.styleSpec.spectrumPlate) && (!root.cfg.hideWhenQuiet || spectrum.sounding)
+            anchors.centerIn: ring
+            width: root.cfg.radius * 2
+            height: width
+            radius: width / 2
+            readonly property color paperCol: Qt.color(root.cfg.colorPaper)
+            readonly property real plateAlpha: root.styleSpec.surface
+                ? Math.max(0, Math.min(1, root.styleSpec.surfaceOpacity * (Math.max(0, Math.min(100, root.cfg.paperOpacity)) / 94)))
+                : 0
+            readonly property color rimCol: root.styleSpec.borderRole === "accent"
+                ? Qt.color(root.cfg.playerColorAccent)
+                : (root.styleSpec.borderRole === "fg" ? Qt.color(root.cfg.playerColorFg) : Qt.color(root.cfg.playerColorDim))
+            color: Qt.rgba(paperCol.r, paperCol.g, paperCol.b, plateAlpha)
+            border.width: root.styleSpec.borderWidth
+            border.color: Qt.rgba(rimCol.r, rimCol.g, rimCol.b, root.styleSpec.borderAlpha)
+            antialiasing: true
+            opacity: ring.opacity
+        }
+
         Ring {
             id: ring
-            anchors.centerIn: parent
+            x: root.cfg.layout === 1 ? root.innerPadLeft : Math.round((parent.width - width) / 2)
+            y: root.cfg.layout === 1 ? root.innerPadY : Math.round((parent.height - height) / 2)
             source: spectrum
+
+            designStyle: root.cfg.designStyle
+            styleSpec: root.styleSpec
+            mirror: root.cfg.mirror
+            reverse: root.cfg.reverse
 
             layoutMode: root.cfg.layout
             bars: root.cfg.bars
@@ -184,13 +195,6 @@ PlasmoidItem {
             hideWhenQuiet: root.cfg.hideWhenQuiet
         }
 
-        // The player, in the centre of the ring. A Loader, so nothing — not even the MPRIS
-        // model — exists while it is off. The bars grow outward from the ring's radius, so
-        // the disc inside is free; on a line every pixel belongs to the bars at full
-        // level, and the board goes along the edge they reach last — above bars that grow
-        // up, below bars that hang down — or, if the applet was made taller than the
-        // board, entirely outside their reach. Its controls row is the one place the
-        // widget takes the mouse while clicks pass through — the masks above.
         Loader {
             id: playerLoader
             active: root.cfg.playerShow
@@ -207,9 +211,13 @@ PlasmoidItem {
                 quietWhenNoPlayer: true
 
                 playerFilter: root.cfg.playerFilter
+                playerNameMode: root.cfg.playerNameMode
                 showAlbum: root.cfg.playerAlbum
                 showControls: root.cfg.playerControls
                 columns: Math.max(22, root.cfg.playerColumns)
+
+                designStyle: root.cfg.designStyle
+                styleSpec: root.styleSpec
 
                 fontFamily: root.playerFace
                 fontSize: root.cfg.playerFontSize
@@ -219,10 +227,6 @@ PlasmoidItem {
             }
         }
 
-        // Without the relay there is nothing to draw, and silence would look the same as
-        // a missing service — so say which it is. With the player on, the notice steps
-        // aside — below the board, or above it when the board sits in the lower half —
-        // rather than print itself over the track.
         Text {
             id: relayNotice
             visible: !spectrum.relayUp
@@ -233,10 +237,9 @@ PlasmoidItem {
                     ? playerLoader.y - height - 4
                     : playerLoader.y + playerLoader.height + 4)
             color: root.cfg.color
-            opacity: 0.7
+            opacity: 0.72
             font.family: "monospace"
-            text: i18n("no data: the plainspectrum-relay service does not answer\nport %1",
-                       root.cfg.relayPort)
+            text: i18n("Audio relay offline (port %1)\nOpen Configure → Interaction & Audio to enable", root.cfg.relayPort)
             horizontalAlignment: Text.AlignHCenter
             // Not a mouse target under the partial mask (the trap above, test_10).
             textFormat: Text.PlainText

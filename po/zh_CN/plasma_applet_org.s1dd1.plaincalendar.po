@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plaintop\n"
 "Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
-"POT-Creation-Date: 2026-10-05 06:36+0000\n"
+"POT-Creation-Date: 2026-11-24 21:06+0500\n"
 "PO-Revision-Date: 2026-10-04 12:00+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,16 +17,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: calendar/package/contents/config/config.qml:7 win/host/settings.qml:45
-#: win/host/settings.qml:53 win/host/settings.qml:57 win/host/settings.qml:62
+#: calendar/package/contents/config/config.qml:7
 msgctxt "settings page"
-msgid "General"
-msgstr "常规"
+msgid "Appearance"
+msgstr ""
 
-#: calendar/package/contents/config/config.qml:13 win/host/settings.qml:63
+#: calendar/package/contents/config/config.qml:13
+#, fuzzy
 msgctxt "settings page"
-msgid "Notes"
-msgstr "备注"
+msgid "Notes & Reminders"
+msgstr "提醒"
 
 #: calendar/package/contents/config/config.qml:19 win/host/settings.qml:64
 msgctxt "settings page"
@@ -38,11 +38,10 @@ msgctxt "settings page"
 msgid "Accounts"
 msgstr "账户"
 
-#: calendar/package/contents/config/config.qml:31 win/host/settings.qml:54
-#: win/host/settings.qml:59 win/host/settings.qml:66
+#: calendar/package/contents/config/config.qml:31
 msgctxt "settings page"
-msgid "Mouse"
-msgstr "鼠标"
+msgid "Interaction"
+msgstr ""
 
 #: calendar/package/contents/ui/Holidays.qml:40
 #: win/host/calendar/Holidays.qml:27
@@ -110,91 +109,96 @@ msgctxt "a world day"
 msgid "Human Rights Day"
 msgstr "人权日"
 
-#: calendar/package/contents/ui/Reminder.qml:80
+#: calendar/package/contents/ui/Reminder.qml:43
 #, kde-format
 msgctxt "reminder: snooze for N minutes"
 msgid "in %1 min"
 msgstr "%1 分钟后"
 
-#: calendar/package/contents/ui/Reminder.qml:81
+#: calendar/package/contents/ui/Reminder.qml:44
 msgctxt "reminder: snooze for an hour"
 msgid "in an hour"
 msgstr "一小时后"
 
-#: calendar/package/contents/ui/Reminder.qml:82
+#: calendar/package/contents/ui/Reminder.qml:45
 #, kde-format
 msgctxt "reminder: tomorrow at an hour"
 msgid "tomorrow at %1"
 msgstr "明天 %1"
 
-#: calendar/package/contents/ui/Reminder.qml:83
+#: calendar/package/contents/ui/Reminder.qml:46
 msgctxt "reminder: acknowledged, never again"
 msgid "done"
 msgstr "知道了"
 
-#: calendar/package/contents/ui/Reminder.qml:86
+#: calendar/package/contents/ui/Reminder.qml:49
 msgctxt "reminder: complete the task on its server"
 msgid "task done"
 msgstr "任务已完成"
 
-#: calendar/package/contents/ui/Reminder.qml:102
+#: calendar/package/contents/ui/Reminder.qml:63
 msgctxt "reminder: it was due earlier"
 msgid "MISSED"
 msgstr "已错过"
 
-#: calendar/package/contents/ui/Sticker.qml:152
+#: calendar/package/contents/ui/Sticker.qml:132
 msgctxt "the sticker: a note with no text yet"
 msgid "(empty)"
 msgstr "（空）"
 
-#: calendar/package/contents/ui/Sticker.qml:164
-#: calendar/package/contents/ui/Sticker.qml:169
+#: calendar/package/contents/ui/Sticker.qml:143
+#: calendar/package/contents/ui/Sticker.qml:148
 msgctxt "the sticker's reminder choice"
 msgid "none"
 msgstr "不提醒"
 
-#: calendar/package/contents/ui/Sticker.qml:165
+#: calendar/package/contents/ui/Sticker.qml:144
 msgctxt "the sticker's reminder choice"
 msgid "an hour before"
 msgstr "提前一小时"
 
-#: calendar/package/contents/ui/Sticker.qml:166
+#: calendar/package/contents/ui/Sticker.qml:145
 #, kde-format
 msgctxt "the sticker's reminder choice"
 msgid "%1 min before"
 msgid_plural "%1 min before"
 msgstr[0] "提前 %1 分钟"
 
-#: calendar/package/contents/ui/Sticker.qml:170
+#: calendar/package/contents/ui/Sticker.qml:149
 #, kde-format
 msgctxt "the sticker's reminder choice: at an hour of the note's day"
 msgid "at %1"
 msgstr "于 %1"
 
-#: calendar/package/contents/ui/Sticker.qml:192
+#: calendar/package/contents/ui/Sticker.qml:167
 msgctxt "the sticker's time field"
 msgid "time:"
 msgstr "时间："
 
-#: calendar/package/contents/ui/Sticker.qml:193
+#: calendar/package/contents/ui/Sticker.qml:168
 msgctxt "the sticker's reminder row"
 msgid "remind:"
 msgstr "提醒："
 
-#: calendar/package/contents/ui/Sticker.qml:324
+#: calendar/package/contents/ui/Sticker.qml:277
 msgctxt "the account's last fetch failed"
 msgid "offline"
 msgstr "离线"
 
-#: calendar/package/contents/ui/Sticker.qml:355
+#: calendar/package/contents/ui/Sticker.qml:307
 msgctxt "the sticker's hint line"
 msgid "Esc closes · an empty note deletes it"
 msgstr "Esc 关闭 · 清空即删除"
 
-#: calendar/package/contents/ui/Sticker.qml:519
+#: calendar/package/contents/ui/Sticker.qml:446
 msgctxt "the sticker's line that starts another note"
 msgid "new note"
 msgstr "新便签"
+
+#: calendar/package/contents/ui/Sticker.qml:522
+msgctxt "delete button inside sticker popup"
+msgid "[× delete note]"
+msgstr ""
 
 #: calendar/package/contents/ui/configAccounts.qml:29
 #: win/host/settings/CalendarAccounts.qml:29
@@ -231,7 +235,7 @@ msgid "is python3 installed?"
 msgstr "是否安装了 python3？"
 
 #: calendar/package/contents/ui/configAccounts.qml:103
-#: calendar/package/contents/ui/configAccounts.qml:201
+#: calendar/package/contents/ui/configAccounts.qml:231
 #: win/host/settings/CalendarAccounts.qml:69
 #: win/host/settings/CalendarAccounts.qml:182
 #, kde-format
@@ -253,24 +257,40 @@ msgstr "已保存。"
 msgid "Removed."
 msgstr "已删除。"
 
-#: calendar/package/contents/ui/configAccounts.qml:171
+#: calendar/package/contents/ui/configAccounts.qml:168
+msgid "Enter an account id first (for example \"google\")."
+msgstr ""
+
+#: calendar/package/contents/ui/configAccounts.qml:175
+msgid "Opening browser for Google sign-in…"
+msgstr ""
+
+#: calendar/package/contents/ui/configAccounts.qml:184
+msgid "Signed in cleanly! Refreshing account status…"
+msgstr ""
+
+#: calendar/package/contents/ui/configAccounts.qml:188
+msgid "Google sign-in did not complete."
+msgstr ""
+
+#: calendar/package/contents/ui/configAccounts.qml:201
 #: win/host/settings/CalendarAccounts.qml:148
 msgid "Asking the server…"
 msgstr "正在询问服务器…"
 
-#: calendar/package/contents/ui/configAccounts.qml:180
+#: calendar/package/contents/ui/configAccounts.qml:210
 #: win/host/settings/CalendarAccounts.qml:157
 #, kde-format
 msgid "The link answers: %1 entry."
 msgid_plural "The link answers: %1 entries."
 msgstr[0] "链接有响应：%1 条记录。"
 
-#: calendar/package/contents/ui/configAccounts.qml:182
+#: calendar/package/contents/ui/configAccounts.qml:212
 #: win/host/settings/CalendarAccounts.qml:159
 msgid "The server answers, but lists no calendar."
 msgstr "服务器有响应，但未列出任何日历。"
 
-#: calendar/package/contents/ui/configAccounts.qml:184
+#: calendar/package/contents/ui/configAccounts.qml:214
 #: win/host/settings/CalendarAccounts.qml:161
 #, kde-format
 msgid ""
@@ -281,7 +301,7 @@ msgid_plural ""
 "for the first."
 msgstr[0] "服务器有响应：%1 个日历 — 在下方选择一个，或留空以使用第一个。"
 
-#: calendar/package/contents/ui/configAccounts.qml:221
+#: calendar/package/contents/ui/configAccounts.qml:254
 #: win/host/settings/CalendarAccounts.qml:197
 msgid ""
 "Calendars the widget reads, and the one it writes your notes to (chosen on "
@@ -291,99 +311,99 @@ msgstr ""
 "部件读取的日历，以及写入备注的那个日历（在“备注”页面选择）。Yandex 和 iCloud "
 "使用账户设置中的应用专用密码；Google 通过浏览器登录一次。"
 
-#: calendar/package/contents/ui/configAccounts.qml:250
+#: calendar/package/contents/ui/configAccounts.qml:283
 #: win/host/settings/CalendarAccounts.qml:228
 msgctxt "Google account state"
 msgid "signed in"
 msgstr "已登录"
 
-#: calendar/package/contents/ui/configAccounts.qml:250
+#: calendar/package/contents/ui/configAccounts.qml:283
 #: win/host/settings/CalendarAccounts.qml:228
 msgctxt "Google account state"
 msgid "not signed in yet"
 msgstr "尚未登录"
 
-#: calendar/package/contents/ui/configAccounts.qml:251
+#: calendar/package/contents/ui/configAccounts.qml:284
 #: win/host/settings/CalendarAccounts.qml:229
 msgctxt "CalDAV account state"
 msgid "no password"
 msgstr "无密码"
 
-#: calendar/package/contents/ui/configAccounts.qml:265
+#: calendar/package/contents/ui/configAccounts.qml:298
 #: win/host/settings/CalendarAccounts.qml:244
 msgid "New"
 msgstr "新建"
 
-#: calendar/package/contents/ui/configAccounts.qml:271
+#: calendar/package/contents/ui/configAccounts.qml:304
 #: win/host/settings/CalendarAccounts.qml:249
 msgid "Remove"
 msgstr "删除"
 
-#: calendar/package/contents/ui/configAccounts.qml:302
+#: calendar/package/contents/ui/configAccounts.qml:335
 #: win/host/settings/CalendarAccounts.qml:258
 msgid "Provider:"
 msgstr "服务商："
 
-#: calendar/package/contents/ui/configAccounts.qml:314
+#: calendar/package/contents/ui/configAccounts.qml:347
 #: win/host/settings/CalendarAccounts.qml:272
 msgid "Id:"
 msgstr "Id："
 
-#: calendar/package/contents/ui/configAccounts.qml:315
+#: calendar/package/contents/ui/configAccounts.qml:348
 #: win/host/settings/CalendarAccounts.qml:275
 msgctxt "placeholder for an account id"
 msgid "yandex"
 msgstr "yandex"
 
-#: calendar/package/contents/ui/configAccounts.qml:321
+#: calendar/package/contents/ui/configAccounts.qml:354
 #: win/host/settings/CalendarAccounts.qml:280
 msgid "Name:"
 msgstr "名称："
 
-#: calendar/package/contents/ui/configAccounts.qml:322
+#: calendar/package/contents/ui/configAccounts.qml:355
 #: win/host/settings/CalendarAccounts.qml:284
 msgctxt "placeholder for an account's name"
 msgid "as it is shown on the sticker"
 msgstr "在便签上显示的名称"
 
-#: calendar/package/contents/ui/configAccounts.qml:327
+#: calendar/package/contents/ui/configAccounts.qml:360
 #: win/host/settings/CalendarAccounts.qml:288
 msgid "Link:"
 msgstr "链接："
 
-#: calendar/package/contents/ui/configAccounts.qml:327
+#: calendar/package/contents/ui/configAccounts.qml:360
 #: win/host/settings/CalendarAccounts.qml:288
 msgid "Server:"
 msgstr "服务器："
 
-#: calendar/package/contents/ui/configAccounts.qml:334
+#: calendar/package/contents/ui/configAccounts.qml:367
 #: win/host/settings/CalendarAccounts.qml:296
 msgid "Google account:"
 msgstr "Google 账户："
 
-#: calendar/package/contents/ui/configAccounts.qml:334
+#: calendar/package/contents/ui/configAccounts.qml:367
 #: win/host/settings/CalendarAccounts.qml:296
 msgid "Login:"
 msgstr "登录名："
 
-#: calendar/package/contents/ui/configAccounts.qml:336
+#: calendar/package/contents/ui/configAccounts.qml:369
 #: win/host/settings/CalendarAccounts.qml:301
 msgctxt "placeholder for a login"
 msgid "your login on the server"
 msgstr "您在服务器上的登录名"
 
-#: calendar/package/contents/ui/configAccounts.qml:341
+#: calendar/package/contents/ui/configAccounts.qml:374
 #: win/host/settings/CalendarAccounts.qml:305
 msgid "App password:"
 msgstr "应用专用密码："
 
-#: calendar/package/contents/ui/configAccounts.qml:344
+#: calendar/package/contents/ui/configAccounts.qml:377
 #: win/host/settings/CalendarAccounts.qml:311
 msgctxt "placeholder: a password is stored"
 msgid "stored — type to replace"
 msgstr "已保存 — 输入以替换"
 
-#: calendar/package/contents/ui/configAccounts.qml:349
+#: calendar/package/contents/ui/configAccounts.qml:382
 #: win/host/settings/CalendarAccounts.qml:316
 msgid ""
 "Yandex: id.yandex.ru → Security → App passwords → Calendar.\n"
@@ -392,304 +412,264 @@ msgstr ""
 "Yandex：id.yandex.ru → 安全 → 应用专用密码 → 日历。\n"
 "iCloud：appleid.apple.com → 登录与安全 → App 专用密码。"
 
-#: calendar/package/contents/ui/configAccounts.qml:356
+#: calendar/package/contents/ui/configAccounts.qml:389
 #: win/host/settings/CalendarAccounts.qml:319
 msgid "OAuth client id:"
 msgstr "OAuth 客户端 ID："
 
-#: calendar/package/contents/ui/configAccounts.qml:363
+#: calendar/package/contents/ui/configAccounts.qml:396
 #: win/host/settings/CalendarAccounts.qml:327
 msgid "OAuth client secret:"
 msgstr "OAuth 客户端密钥："
 
-#: calendar/package/contents/ui/configAccounts.qml:366
+#: calendar/package/contents/ui/configAccounts.qml:399
 #: win/host/settings/CalendarAccounts.qml:333
 msgctxt "placeholder: a secret is stored"
 msgid "stored — type to replace"
 msgstr "已保存 — 输入以替换"
 
-#: calendar/package/contents/ui/configAccounts.qml:371
-#, kde-format
+#: calendar/package/contents/ui/configAccounts.qml:404
+#, fuzzy
 msgid ""
-"A “Desktop app” OAuth client from console.cloud.google.com, with the "
-"Calendar API\n"
-"enabled. Save, then sign in once from a terminal:\n"
-"python3 %1 google-auth %2"
+"Requires a Desktop app OAuth client from console.cloud.google.com with the "
+"Google Calendar API enabled. Click Sign in in Browser below after entering "
+"your credentials."
 msgstr ""
 "来自 console.cloud.google.com 的“桌面应用”OAuth 客户端，并启用 Calendar "
 "API。\n"
 "保存后，在终端登录一次：\n"
 "python3 %1 google-auth %2"
 
-#: calendar/package/contents/ui/configAccounts.qml:380
+#: calendar/package/contents/ui/configAccounts.qml:413
 #: win/host/settings/CalendarAccounts.qml:343
 msgid "Calendar:"
 msgstr "日历："
 
-#: calendar/package/contents/ui/configAccounts.qml:383
+#: calendar/package/contents/ui/configAccounts.qml:416
 #: win/host/settings/CalendarAccounts.qml:348
 msgctxt "placeholder for the calendar href"
 msgid "empty — the first one on the server"
 msgstr "留空 — 服务器上的第一个"
 
-#: calendar/package/contents/ui/configAccounts.qml:388
+#: calendar/package/contents/ui/configAccounts.qml:421
 #: win/host/settings/CalendarAccounts.qml:352
 msgid "Found:"
 msgstr "已找到："
 
-#: calendar/package/contents/ui/configAccounts.qml:391
+#: calendar/package/contents/ui/configAccounts.qml:424
 #: win/host/settings/CalendarAccounts.qml:358
 msgctxt "pick list placeholder"
 msgid "pick…"
 msgstr "选择…"
 
-#: calendar/package/contents/ui/configAccounts.qml:398
+#: calendar/package/contents/ui/configAccounts.qml:431
 #: win/host/settings/CalendarAccounts.qml:364
 msgid "Save"
 msgstr "保存"
 
-#: calendar/package/contents/ui/configAccounts.qml:403
+#: calendar/package/contents/ui/configAccounts.qml:437
+msgid "Sign in in Browser"
+msgstr ""
+
+#: calendar/package/contents/ui/configAccounts.qml:442
 #: win/host/settings/CalendarAccounts.qml:368
 msgid "Check"
 msgstr "检查"
 
-#: calendar/package/contents/ui/configGeneral.qml:34
-#: win/host/settings/CalendarGeneral.qml:11
-msgctxt "settings section"
-msgid "Calendar"
-msgstr "日历"
-
-#: calendar/package/contents/ui/configGeneral.qml:38
-#: win/host/settings/CalendarGeneral.qml:14
-msgid "Months:"
-msgstr "月份："
-
-#: calendar/package/contents/ui/configGeneral.qml:39
-#: win/host/settings/CalendarGeneral.qml:18
-msgctxt "how many months are shown"
-msgid "one — the current"
-msgstr "一个 — 当月"
-
-#: calendar/package/contents/ui/configGeneral.qml:40
-#: win/host/settings/CalendarGeneral.qml:19
-msgctxt "how many months are shown"
-msgid "three — the previous, the current and the next"
-msgstr "三个 — 上月、当月和下月"
-
-#: calendar/package/contents/ui/configGeneral.qml:47
-#: win/host/settings/CalendarGeneral.qml:23
-msgid "Week numbers:"
-msgstr "周数："
-
-#: calendar/package/contents/ui/configGeneral.qml:48
-#: win/host/settings/CalendarGeneral.qml:24
-msgid "ISO week numbers in front of the rows"
-msgstr "在每行前显示 ISO 周数"
-
-#: calendar/package/contents/ui/configGeneral.qml:53
-#: win/host/settings/CalendarGeneral.qml:27
-msgid "Week starts on:"
-msgstr "每周起始日："
-
-#: calendar/package/contents/ui/configGeneral.qml:54
-#: win/host/settings/CalendarGeneral.qml:31
-msgctxt "first day of the week"
-msgid "as the locale says"
-msgstr "按区域设置"
-
-#: calendar/package/contents/ui/configGeneral.qml:55
-#: win/host/settings/CalendarGeneral.qml:32
-msgctxt "first day of the week"
-msgid "Monday"
-msgstr "周一"
-
-#: calendar/package/contents/ui/configGeneral.qml:56
-#: win/host/settings/CalendarGeneral.qml:33
-msgctxt "first day of the week"
-msgid "Sunday"
-msgstr "周日"
-
-#: calendar/package/contents/ui/configGeneral.qml:63
-#: win/host/settings/CalendarGeneral.qml:37
-msgid "Weekends:"
-msgstr "周末："
-
-#: calendar/package/contents/ui/configGeneral.qml:64
-#: win/host/settings/CalendarGeneral.qml:38
-msgid "in their own colour, as on a wall calendar"
-msgstr "以单独的颜色显示，如同挂历"
-
-#: calendar/package/contents/ui/configGeneral.qml:69
-#: win/host/settings/CalendarGeneral.qml:41
-msgid "Other months:"
-msgstr "其他月份："
-
-#: calendar/package/contents/ui/configGeneral.qml:70
-#: win/host/settings/CalendarGeneral.qml:42
-msgid "fill the empty cells with the neighbouring months' days"
-msgstr "用相邻月份的日期填充空白格"
-
-#: calendar/package/contents/ui/configGeneral.qml:74
-msgid ""
-"Today is in brackets. The names of the days and months, the first day\n"
-"of the week and the weekend come from the locale\n"
-"(System Settings → Language and Region → Formats)."
-msgstr ""
-"今天以方括号标出。日期和月份的名称、每周起始日\n"
-"和周末来自区域设置\n"
-"（系统设置 → 语言和区域 → 格式）。"
-
-#: calendar/package/contents/ui/configGeneral.qml:79
-#: win/host/settings/CalendarGeneral.qml:48
-msgctxt "settings section"
-msgid "Text"
-msgstr "文字"
-
-#: calendar/package/contents/ui/configGeneral.qml:83
-#: win/host/settings/CalendarGeneral.qml:51
-msgid "Font:"
-msgstr "字体："
-
-#: calendar/package/contents/ui/configGeneral.qml:89
-#: win/host/settings/CalendarGeneral.qml:55
-msgctxt "font size"
-msgid "Size:"
-msgstr "字号："
-
-#: calendar/package/contents/ui/configGeneral.qml:96
-#: win/host/settings/CalendarGeneral.qml:59
-msgid "Day cell, characters:"
-msgstr "日期格宽度（字符）："
-
-#: calendar/package/contents/ui/configGeneral.qml:102
-#: win/host/settings/CalendarGeneral.qml:63
-msgid ""
-"The widget is as wide as seven cells and the week numbers, and as tall as\n"
-"the months shown: eight lines each, with a blank line between them."
-msgstr ""
-"部件宽度为七个日期格加周数列，高度随显示的月份数：\n"
-"每月八行，月份之间空一行。"
-
-#: calendar/package/contents/ui/configGeneral.qml:107
-#: calendar/package/contents/ui/configNotes.qml:302
-#: win/host/settings/CalendarGeneral.qml:66
-#: win/host/settings/CalendarNotes.qml:215
-msgctxt "settings section"
-msgid "Palette"
-msgstr "调色板"
-
-#: calendar/package/contents/ui/configGeneral.qml:110
+#: calendar/package/contents/ui/configGeneral.qml:78
 #: win/host/settings/CalendarGeneral.qml:69
 msgctxt "palette: colour of"
 msgid "Main text:"
 msgstr "主文字："
 
-#: calendar/package/contents/ui/configGeneral.qml:116
-#: win/host/settings/CalendarGeneral.qml:73
+#: calendar/package/contents/ui/configGeneral.qml:81
+#, fuzzy
 msgctxt "palette: colour of"
-msgid "Weekends:"
-msgstr "周末："
+msgid "Weekends & public holidays:"
+msgstr "伊斯兰节日"
 
-#: calendar/package/contents/ui/configGeneral.qml:122
+#: calendar/package/contents/ui/configGeneral.qml:84
 #: win/host/settings/CalendarGeneral.qml:77
 msgctxt "palette: colour of"
 msgid "Secondary:"
 msgstr "次要文字："
 
-#: calendar/package/contents/ui/configGeneral.qml:128
+#: calendar/package/contents/ui/configGeneral.qml:87
 #: win/host/settings/CalendarGeneral.qml:81
 msgctxt "palette: colour of"
 msgid "Today:"
 msgstr "今天："
 
-#: calendar/package/contents/ui/configHolidays.qml:89
-msgctxt "a region's plan of"
-msgid "name days"
-msgstr "命名日"
+#: calendar/package/contents/ui/configGeneral.qml:90
+#: win/host/settings/CalendarNotes.qml:218
+msgctxt "palette: colour of"
+msgid "Days with entries:"
+msgstr "有记录的日期："
 
-#: calendar/package/contents/ui/configHolidays.qml:90
-msgctxt "a region's plan of"
-msgid "Islamic holidays"
-msgstr "伊斯兰节日"
-
-#: calendar/package/contents/ui/configHolidays.qml:91
-msgctxt "a region's plan of"
-msgid "Catholic holidays"
-msgstr "天主教节日"
-
-#: calendar/package/contents/ui/configHolidays.qml:120
-#: win/host/settings/CalendarHolidays.qml:76
-msgid "Holidays:"
-msgstr "节假日："
-
-#: calendar/package/contents/ui/configHolidays.qml:121
-#: win/host/settings/CalendarHolidays.qml:77
-msgid "mark them in the grid and name them in the sticker"
-msgstr "在网格中标出并在便签中显示名称"
-
-#: calendar/package/contents/ui/configHolidays.qml:126
-#: win/host/settings/CalendarHolidays.qml:80
-msgid "Which:"
-msgstr "范围："
-
-#: calendar/package/contents/ui/configHolidays.qml:128
-#: win/host/settings/CalendarHolidays.qml:84
-msgctxt "which holidays to mark"
-msgid "days off only"
-msgstr "仅法定假日"
-
-#: calendar/package/contents/ui/configHolidays.qml:129
-#: win/host/settings/CalendarHolidays.qml:85
-msgctxt "which holidays to mark"
-msgid "every holiday but name days"
-msgstr "除命名日外的所有节日"
-
-#: calendar/package/contents/ui/configHolidays.qml:130
-#: win/host/settings/CalendarHolidays.qml:86
-msgctxt "which holidays to mark"
-msgid "every holiday, name days too"
-msgstr "所有纪念日，包括命名日"
-
-#: calendar/package/contents/ui/configHolidays.qml:135
-#: win/host/settings/CalendarHolidays.qml:90
-msgid "World days:"
-msgstr "国际日："
-
-#: calendar/package/contents/ui/configHolidays.qml:137
-#: win/host/settings/CalendarHolidays.qml:92
-msgid "the UN's and UNESCO's best known international days"
-msgstr "联合国和教科文组织最知名的国际日"
-
-#: calendar/package/contents/ui/configHolidays.qml:141
+#: calendar/package/contents/ui/configGeneral.qml:93
 #: win/host/settings/CalendarHolidays.qml:95
 msgctxt "palette: colour of"
 msgid "Other holidays:"
 msgstr "其他节日："
 
-#: calendar/package/contents/ui/configHolidays.qml:148
-#: win/host/settings/CalendarHolidays.qml:99
+#: calendar/package/contents/ui/configGeneral.qml:96
+msgctxt "palette: colour of"
+msgid "Card & popup sheet:"
+msgstr ""
+
+#: calendar/package/contents/ui/configGeneral.qml:99
+#, fuzzy
+msgid "Sheet / card opacity, %:"
+msgstr "纸面不透明度，%："
+
+#: calendar/package/contents/ui/configGeneral.qml:115
+#, fuzzy
+msgctxt "settings section"
+msgid "Calendar Grid"
+msgstr "日历"
+
+#: calendar/package/contents/ui/configGeneral.qml:123
+#: win/host/settings/CalendarGeneral.qml:14
+msgid "Months:"
+msgstr "月份："
+
+#: calendar/package/contents/ui/configGeneral.qml:125
+#: win/host/settings/CalendarGeneral.qml:18
+msgctxt "how many months are shown"
+msgid "one — the current"
+msgstr "一个 — 当月"
+
+#: calendar/package/contents/ui/configGeneral.qml:126
+#: win/host/settings/CalendarGeneral.qml:19
+msgctxt "how many months are shown"
+msgid "three — the previous, the current and the next"
+msgstr "三个 — 上月、当月和下月"
+
+#: calendar/package/contents/ui/configGeneral.qml:131
+#: win/host/settings/CalendarGeneral.qml:27
+msgid "Week starts on:"
+msgstr "每周起始日："
+
+#: calendar/package/contents/ui/configGeneral.qml:133
+#: win/host/settings/CalendarGeneral.qml:31
+msgctxt "first day of the week"
+msgid "as the locale says"
+msgstr "按区域设置"
+
+#: calendar/package/contents/ui/configGeneral.qml:134
+#: win/host/settings/CalendarGeneral.qml:32
+msgctxt "first day of the week"
+msgid "Monday"
+msgstr "周一"
+
+#: calendar/package/contents/ui/configGeneral.qml:135
+#: win/host/settings/CalendarGeneral.qml:33
+msgctxt "first day of the week"
+msgid "Sunday"
+msgstr "周日"
+
+#: calendar/package/contents/ui/configGeneral.qml:140
+#: win/host/settings/CalendarGeneral.qml:59
+msgid "Day cell, characters:"
+msgstr "日期格宽度（字符）："
+
+#: calendar/package/contents/ui/configGeneral.qml:144
+#, fuzzy
+msgid "Show ISO week numbers in front of rows"
+msgstr "在每行前显示 ISO 周数"
+
+#: calendar/package/contents/ui/configGeneral.qml:145
+msgid "Highlight weekends in accent color"
+msgstr ""
+
+#: calendar/package/contents/ui/configGeneral.qml:146
+#, fuzzy
+msgid "Fill empty leading/trailing cells with neighboring months"
+msgstr "用相邻月份的日期填充空白格"
+
+#: calendar/package/contents/ui/configHolidays.qml:85
+msgctxt "a region's plan of"
+msgid "name days"
+msgstr "命名日"
+
+#: calendar/package/contents/ui/configHolidays.qml:86
+msgctxt "a region's plan of"
+msgid "Islamic holidays"
+msgstr "伊斯兰节日"
+
+#: calendar/package/contents/ui/configHolidays.qml:87
+msgctxt "a region's plan of"
+msgid "Catholic holidays"
+msgstr "天主教节日"
+
+#: calendar/package/contents/ui/configHolidays.qml:116
+#: win/host/settings/CalendarHolidays.qml:76
+msgid "Holidays:"
+msgstr "节假日："
+
+#: calendar/package/contents/ui/configHolidays.qml:117
+#: win/host/settings/CalendarHolidays.qml:77
+msgid "mark them in the grid and name them in the sticker"
+msgstr "在网格中标出并在便签中显示名称"
+
+#: calendar/package/contents/ui/configHolidays.qml:122
+#: win/host/settings/CalendarHolidays.qml:80
+msgid "Which:"
+msgstr "范围："
+
+#: calendar/package/contents/ui/configHolidays.qml:124
+#: win/host/settings/CalendarHolidays.qml:84
+msgctxt "which holidays to mark"
+msgid "days off only"
+msgstr "仅法定假日"
+
+#: calendar/package/contents/ui/configHolidays.qml:125
+#: win/host/settings/CalendarHolidays.qml:85
+msgctxt "which holidays to mark"
+msgid "every holiday but name days"
+msgstr "除命名日外的所有节日"
+
+#: calendar/package/contents/ui/configHolidays.qml:126
+#: win/host/settings/CalendarHolidays.qml:86
+msgctxt "which holidays to mark"
+msgid "every holiday, name days too"
+msgstr "所有纪念日，包括命名日"
+
+#: calendar/package/contents/ui/configHolidays.qml:131
+#: win/host/settings/CalendarHolidays.qml:90
+msgid "World days:"
+msgstr "国际日："
+
+#: calendar/package/contents/ui/configHolidays.qml:133
+#: win/host/settings/CalendarHolidays.qml:92
+msgid "the UN's and UNESCO's best known international days"
+msgstr "联合国和教科文组织最知名的国际日"
+
+#: calendar/package/contents/ui/configHolidays.qml:137
+#, fuzzy
 msgid ""
-"A day off takes the weekends' colour; other holidays and world days this one."
+"Public holidays take the weekend accent color; other holidays use the "
+"holiday color from the Appearance tab."
 msgstr "法定假日使用周末的颜色；其他节日和国际日使用此颜色。"
 
-#: calendar/package/contents/ui/configHolidays.qml:153
+#: calendar/package/contents/ui/configHolidays.qml:144
 #: win/host/settings/CalendarHolidays.qml:101
 msgctxt "settings section"
 msgid "Regions"
 msgstr "地区"
 
-#: calendar/package/contents/ui/configHolidays.qml:157
+#: calendar/package/contents/ui/configHolidays.qml:148
 #: win/host/settings/CalendarHolidays.qml:105
 msgid "Chosen:"
 msgstr "已选："
 
-#: calendar/package/contents/ui/configHolidays.qml:180
+#: calendar/package/contents/ui/configHolidays.qml:171
 #: win/host/settings/CalendarHolidays.qml:125
 msgctxt "@action:button drop a holiday region"
 msgid "Remove"
 msgstr "移除"
 
-#: calendar/package/contents/ui/configHolidays.qml:193
+#: calendar/package/contents/ui/configHolidays.qml:184
 #: win/host/settings/CalendarHolidays.qml:134
 msgid ""
 "none — your locale's own region. Once you tick one, only the ticked ones "
@@ -698,326 +678,446 @@ msgstr ""
 "无 — 使用区域设置所在的地区。一旦勾选一个，就只算勾选的：请把您自己的地区也勾"
 "上。"
 
-#: calendar/package/contents/ui/configHolidays.qml:201
+#: calendar/package/contents/ui/configHolidays.qml:192
 msgid ""
 "Tick as many as you like. The choice is shared with the calendar of Plasma's "
 "clock and saved at once."
 msgstr "可以任意勾选多个。此选择与 Plasma 时钟的日历共享，并立即保存。"
 
-#: calendar/package/contents/ui/configHolidays.qml:257
+#: calendar/package/contents/ui/configHolidays.qml:248
 #: win/host/settings/CalendarHolidays.qml:194
 msgid "Nothing found"
 msgstr "未找到"
 
-#: calendar/package/contents/ui/configMouse.qml:19
-#: win/host/settings/MousePage.qml:15
-msgid "Mouse:"
-msgstr "鼠标："
-
-#: calendar/package/contents/ui/configMouse.qml:20
-#: win/host/settings/MousePage.qml:16
-msgid "let clicks through to the desktop"
-msgstr "让点击穿透到桌面"
-
-#: calendar/package/contents/ui/configMouse.qml:24
-msgid ""
-"While clicks go through, both mouse buttons land on the desktop.\n"
-"The widget takes the mouse only in the desktop's edit mode:\n"
-"that is where its settings are, or ./install.sh with the clicks off switch."
-msgstr ""
-"点击穿透时，鼠标左右键都会落到桌面上。\n"
-"小部件只在桌面的编辑模式下接管鼠标：\n"
-"设置也在那里，或带 clicks off 开关运行 ./install.sh。"
-
-#: calendar/package/contents/ui/configNotes.qml:57
+#: calendar/package/contents/ui/configNotes.qml:48
 #: win/host/settings/CalendarNotes.qml:25
 msgctxt "the account of the widget's own notes: a folder of files"
 msgid "local — this machine"
 msgstr "本地 — 这台机器"
 
-#: calendar/package/contents/ui/configNotes.qml:93
-#: win/host/settings/CalendarNotes.qml:58
+#: calendar/package/contents/ui/configNotes.qml:86
 msgctxt "settings section"
-msgid "Notes"
-msgstr "备注"
-
-#: calendar/package/contents/ui/configNotes.qml:97
-#: win/host/settings/CalendarNotes.qml:61
-msgid "Notes:"
-msgstr "备注："
-
-#: calendar/package/contents/ui/configNotes.qml:98
-#: win/host/settings/CalendarNotes.qml:62
-msgid "mark the days that have entries, open a sticker on click"
-msgstr "标记有记录的日期，点击打开便签"
-
-#: calendar/package/contents/ui/configNotes.qml:102
-#: win/host/settings/CalendarNotes.qml:65
-msgid ""
-"A click on a day opens its sticker: the day's events and tasks from the "
-"accounts,\n"
-"and a note of yours — the first line is its title. Off, the calendar is the "
-"plain grid\n"
-"and takes no clicks at all."
+msgid "Notes & Upcoming Events"
 msgstr ""
-"点击某天会打开它的便签：来自账户的当天事件和任务，\n"
-"以及您的备注 — 第一行是标题。关闭后，日历只是普通网格，\n"
-"不接受任何点击。"
 
-#: calendar/package/contents/ui/configNotes.qml:109
-#: win/host/settings/CalendarNotes.qml:68
-msgid "Write notes to:"
+#: calendar/package/contents/ui/configNotes.qml:90
+msgid ""
+"Enable clickable day notes, calendar entries, and upcoming summary lines"
+msgstr ""
+
+#: calendar/package/contents/ui/configNotes.qml:100
+#, fuzzy
+msgid "Save notes to:"
 msgstr "备注写入："
 
-#: calendar/package/contents/ui/configNotes.qml:117
-msgid ""
-"“local” keeps them as .ics files in ~/.local/share/plaincalendar/notes;\n"
-"an account from the Accounts page sends them to that calendar as all-day "
-"events."
-msgstr ""
-"“本地”将其保存为 ~/.local/share/plaincalendar/notes 中的 .ics 文件；\n"
-"“账户”页面的账户会把它们作为全天事件发送到该日历。"
-
-#: calendar/package/contents/ui/configNotes.qml:124
+#: calendar/package/contents/ui/configNotes.qml:109
 #: win/host/settings/CalendarNotes.qml:81
 msgid "Upcoming lines:"
 msgstr "“即将”行数："
 
-#: calendar/package/contents/ui/configNotes.qml:131
-#: win/host/settings/CalendarNotes.qml:85
-msgid "The next entries, one per line under the months; 0 hides them."
-msgstr "接下来的记录，在月份下方每行一条；0 表示隐藏。"
+#: calendar/package/contents/ui/configNotes.qml:112
+msgid "Account sync interval, min:"
+msgstr ""
 
-#: calendar/package/contents/ui/configNotes.qml:138
-#: win/host/settings/CalendarNotes.qml:87
-msgid "Fetch the accounts every, min:"
-msgstr "账户同步间隔（分钟）："
-
-#: calendar/package/contents/ui/configNotes.qml:144
-#: win/host/settings/CalendarNotes.qml:92
+#: calendar/package/contents/ui/configNotes.qml:119
+#, fuzzy
 msgctxt "settings section"
-msgid "Reminders"
+msgid "Reminders & Alerts"
 msgstr "提醒"
 
-#: calendar/package/contents/ui/configNotes.qml:148
-#: win/host/settings/CalendarNotes.qml:95
-msgid "Reminders:"
-msgstr "提醒："
-
-#: calendar/package/contents/ui/configNotes.qml:150
-#: win/host/settings/CalendarNotes.qml:97
-msgid "a sheet by the day's cell when an entry is due"
-msgstr "条目到时在当天格子旁弹出一张便签"
-
-#: calendar/package/contents/ui/configNotes.qml:154
-#: win/host/settings/CalendarNotes.qml:100
-msgid ""
-"A note whose first line starts with a time — “14:30 Dentist” — becomes a "
-"timed\n"
-"entry and rings before it; “!Buy milk” stays a note and rings at the hour "
-"below.\n"
-"The accounts' events ring by their own alarms. Both reach the phone through "
-"the\n"
-"account. The sheet offers to snooze, to put it off till tomorrow, or done."
+#: calendar/package/contents/ui/configNotes.qml:123
+msgid "Show popup reminder sheets when notes or calendar events are due"
 msgstr ""
-"首行以时间开头的便签 —“14:30 牙医”— 成为带时间的条目并提前提醒；\n"
-"“!买牛奶”仍是便签，在下方设定的时刻提醒。账户中的事件按其自身的闹钟提醒。\n"
-"两者都通过账户同步到手机。便签提供稍后提醒、推迟到明天或“知道了”。"
 
-#: calendar/package/contents/ui/configNotes.qml:161
-#: win/host/settings/CalendarNotes.qml:103
-msgid "Before a timed entry, min:"
+#: calendar/package/contents/ui/configNotes.qml:133
+#, fuzzy
+msgid "Lead time before timed entry, min:"
 msgstr "带时间条目之前，分钟："
 
-#: calendar/package/contents/ui/configNotes.qml:165
+#: calendar/package/contents/ui/configNotes.qml:138
 #: win/host/settings/CalendarNotes.qml:109
 msgctxt "no reminder before timed notes"
 msgid "none"
 msgstr "无"
 
-#: calendar/package/contents/ui/configNotes.qml:171
-#: win/host/settings/CalendarNotes.qml:114
-msgid "“!” notes ring at:"
+#: calendar/package/contents/ui/configNotes.qml:142
+#, fuzzy
+msgid "“!” all-day notes ring at:"
 msgstr "“!”便签提醒时刻："
 
-#: calendar/package/contents/ui/configNotes.qml:180
-#: win/host/settings/CalendarNotes.qml:119
-msgid "Events without an alarm:"
-msgstr "无闹钟的事件："
-
-#: calendar/package/contents/ui/configNotes.qml:182
-#: win/host/settings/CalendarNotes.qml:121
-msgid "ring before them too, as for a timed note"
-msgstr "也在其之前提醒，如同带时间的便签"
-
-#: calendar/package/contents/ui/configNotes.qml:187
-#: win/host/settings/CalendarNotes.qml:124
-msgid "Snooze for, min:"
+#: calendar/package/contents/ui/configNotes.qml:150
+#, fuzzy
+msgid "Snooze duration, min:"
 msgstr "稍后提醒，分钟："
 
-#: calendar/package/contents/ui/configNotes.qml:195
-#: win/host/settings/CalendarNotes.qml:129
-msgid "Show missed ones from the last, h:"
-msgstr "显示最近几小时内错过的提醒："
+#: calendar/package/contents/ui/configNotes.qml:153
+msgid "Keep missed alerts for, h:"
+msgstr ""
 
-#: calendar/package/contents/ui/configNotes.qml:202
-#: win/host/settings/CalendarNotes.qml:133
-msgid "While the machine was off: alarms older than this are dropped quietly."
-msgstr "关机期间：早于此时限的提醒会被静默丢弃。"
+#: calendar/package/contents/ui/configNotes.qml:156
+msgid "Alert sound:"
+msgstr ""
 
-#: calendar/package/contents/ui/configNotes.qml:209
-#: win/host/settings/CalendarNotes.qml:135
-msgid "System notification:"
-msgstr "系统通知："
-
-#: calendar/package/contents/ui/configNotes.qml:211
-msgid ""
-"also through notify-send — in Plasma's history, silenced by Do Not Disturb"
-msgstr "同时通过 notify-send — 进入 Plasma 历史，“请勿打扰”时静音"
-
-#: calendar/package/contents/ui/configNotes.qml:215
-#: win/host/settings/CalendarNotes.qml:143
-msgid "Sound:"
-msgstr "声音："
-
-#: calendar/package/contents/ui/configNotes.qml:219
+#: calendar/package/contents/ui/configNotes.qml:160
 #: win/host/settings/CalendarNotes.qml:147
 msgctxt "reminder sound"
 msgid "none"
 msgstr "无"
 
-#: calendar/package/contents/ui/configNotes.qml:219
+#: calendar/package/contents/ui/configNotes.qml:160
 #: win/host/settings/CalendarNotes.qml:147
 msgctxt "reminder sound: a terminal's bell"
 msgid "bell"
 msgstr "铃声"
 
-#: calendar/package/contents/ui/configNotes.qml:220
+#: calendar/package/contents/ui/configNotes.qml:161
 #: win/host/settings/CalendarNotes.qml:148
 msgctxt "reminder sound: two short beeps"
 msgid "blip"
 msgstr "嘀嘀"
 
-#: calendar/package/contents/ui/configNotes.qml:220
+#: calendar/package/contents/ui/configNotes.qml:161
 #: win/host/settings/CalendarNotes.qml:148
 msgctxt "reminder sound: two tones ringing out"
 msgid "chime"
 msgstr "钟声"
 
-#: calendar/package/contents/ui/configNotes.qml:221
+#: calendar/package/contents/ui/configNotes.qml:162
 #: win/host/settings/CalendarNotes.qml:149
 msgctxt "reminder sound: three quick beeps"
 msgid "pager"
 msgstr "寻呼机"
 
-#: calendar/package/contents/ui/configNotes.qml:221
+#: calendar/package/contents/ui/configNotes.qml:162
 #: win/host/settings/CalendarNotes.qml:149
 msgctxt "reminder sound: two dry ticks"
 msgid "tick"
 msgstr "滴答"
 
-#: calendar/package/contents/ui/configNotes.qml:222
+#: calendar/package/contents/ui/configNotes.qml:163
 #: win/host/settings/CalendarNotes.qml:150
 msgctxt "reminder sound"
 msgid "your own file…"
 msgstr "自定义文件…"
 
-#: calendar/package/contents/ui/configNotes.qml:241
+#: calendar/package/contents/ui/configNotes.qml:180
 #: win/host/settings/CalendarNotes.qml:169
 msgctxt "play the chosen reminder sound"
 msgid "Listen"
 msgstr "试听"
 
-#: calendar/package/contents/ui/configNotes.qml:253
-#: win/host/settings/CalendarNotes.qml:175
-msgid "Sound file:"
-msgstr "声音文件："
-
-#: calendar/package/contents/ui/configNotes.qml:262
-#: win/host/settings/CalendarNotes.qml:186
-msgctxt "settings section"
-msgid "Sticker"
-msgstr "便签"
-
-#: calendar/package/contents/ui/configNotes.qml:266
-#: win/host/settings/CalendarNotes.qml:189
-msgid "Frame characters:"
-msgstr "边框字符："
-
-#: calendar/package/contents/ui/configNotes.qml:273
-#: win/host/settings/CalendarNotes.qml:194
-msgid ""
-"Eight characters: the corners, the horizontal, the vertical and the two\n"
-"junctions of a separator — “┌─┐│└┘├┤”, or “+-+|+++” in plain ASCII."
+#: calendar/package/contents/ui/configNotes.qml:192
+msgid "Custom sound path:"
 msgstr ""
-"八个字符：四角、横线、竖线和分隔线的两个接头 —\n"
-"“┌─┐│└┘├┤”，或纯 ASCII 的“+-+|+++”。"
 
-#: calendar/package/contents/ui/configNotes.qml:280
+#: calendar/package/contents/ui/configNotes.qml:208
+msgid "Also ring before timed events that carry no VALARM"
+msgstr ""
+
+#: calendar/package/contents/ui/configNotes.qml:214
+msgid "Send desktop notification via notify-send"
+msgstr ""
+
+#: calendar/package/contents/ui/configNotes.qml:220
+msgctxt "settings section"
+msgid "Sticker Window & ASCII Frame"
+msgstr ""
+
+#: calendar/package/contents/ui/configNotes.qml:221
+msgid "Width, animation, and box-drawing characters"
+msgstr ""
+
+#: calendar/package/contents/ui/configNotes.qml:229
 #: win/host/settings/CalendarNotes.qml:197
 msgid "Sticker width, characters:"
 msgstr "便签宽度（字符）："
 
-#: calendar/package/contents/ui/configNotes.qml:288
-#: win/host/settings/CalendarNotes.qml:202
-msgid "Opening:"
+#: calendar/package/contents/ui/configNotes.qml:232
+#, fuzzy
+msgid "Opening animation:"
 msgstr "打开方式："
 
-#: calendar/package/contents/ui/configNotes.qml:290
+#: calendar/package/contents/ui/configNotes.qml:235
 #: win/host/settings/CalendarNotes.qml:206
 msgctxt "sticker animation"
 msgid "at once"
 msgstr "立即"
 
-#: calendar/package/contents/ui/configNotes.qml:290
+#: calendar/package/contents/ui/configNotes.qml:235
 #: win/host/settings/CalendarNotes.qml:206
 msgctxt "sticker animation"
 msgid "fade in"
 msgstr "淡入"
 
-#: calendar/package/contents/ui/configNotes.qml:290
+#: calendar/package/contents/ui/configNotes.qml:235
 #: win/host/settings/CalendarNotes.qml:206
 msgctxt "sticker animation"
 msgid "unfold line by line"
 msgstr "逐行展开"
 
-#: calendar/package/contents/ui/configNotes.qml:295
-#: win/host/settings/CalendarNotes.qml:210
-msgid "Sheet opacity, %:"
-msgstr "纸面不透明度，%："
+#: calendar/package/contents/ui/configNotes.qml:238
+#, fuzzy
+msgid "ASCII frame characters:"
+msgstr "边框字符："
 
-#: calendar/package/contents/ui/configNotes.qml:305
-#: win/host/settings/CalendarNotes.qml:218
-msgctxt "palette: colour of"
-msgid "Days with entries:"
-msgstr "有记录的日期："
+#: shared/Styles.js:11
+msgctxt "design style name"
+msgid "PlainExt (Default)"
+msgstr ""
 
-#: calendar/package/contents/ui/configNotes.qml:311
-#: win/host/settings/CalendarNotes.qml:222
-msgctxt "palette: colour of"
-msgid "Sticker sheet:"
-msgstr "便签纸面："
+#: shared/Styles.js:12
+msgctxt "design style hint"
+msgid "Original bare monospace text directly on the wallpaper"
+msgstr ""
 
-#: win/host/imports/plaintop/WidgetWindow.qml:161
+#: shared/Styles.js:45
+msgctxt "design style name"
+msgid "Frosted Glass"
+msgstr ""
+
+#: shared/Styles.js:46
+msgctxt "design style hint"
+msgid "Translucent smoked card with specular border and soft pill bars"
+msgstr ""
+
+#: shared/Styles.js:79
+msgctxt "design style name"
+msgid "Terminal Box"
+msgstr ""
+
+#: shared/Styles.js:80
+msgctxt "design style hint"
+msgid "Crisp TUI frame with block progress bars and double rules"
+msgstr ""
+
+#: shared/Styles.js:113
+msgctxt "design style name"
+msgid "Cyber HUD"
+msgstr ""
+
+#: shared/Styles.js:114
+msgctxt "design style hint"
+msgid "Tactical HUD brackets, segmented meters and dual radar rings"
+msgstr ""
+
+#: shared/Styles.js:147
+msgctxt "design style name"
+msgid "Breeze Card"
+msgstr ""
+
+#: shared/Styles.js:148
+msgctxt "design style hint"
+msgid "Elevated matte Plasma card with clean thin meters and rounded badges"
+msgstr ""
+
+#: shared/Styles.js:181
+msgctxt "design style name"
+msgid "Editorial Paper"
+msgstr ""
+
+#: shared/Styles.js:182
+msgctxt "design style hint"
+msgid "Typographic sheet with top accent rule and ultra-fine progress lines"
+msgstr ""
+
+#: shared/Styles.js:215
+msgctxt "design style name"
+msgid "Floating Pills"
+msgstr ""
+
+#: shared/Styles.js:216
+msgctxt "design style hint"
+msgid "Soft capsule frame with plump capsule bars and rounded highlights"
+msgstr ""
+
+#: shared/Styles.js:249
+msgctxt "design style name"
+msgid "Neon Glow"
+msgstr ""
+
+#: shared/Styles.js:250
+msgctxt "design style hint"
+msgid "Smoked dark glass with luminous accent rim and outer halo"
+msgstr ""
+
+#: shared/Styles.js:283
+msgctxt "design style name"
+msgid "Ultra Minimal"
+msgstr ""
+
+#: shared/Styles.js:284
+msgctxt "design style hint"
+msgid "No card background, whisper-thin hairline meters and quiet dividers"
+msgstr ""
+
+#: shared/Styles.js:317
+msgctxt "design style name"
+msgid "Retro CRT"
+msgstr ""
+
+#: shared/Styles.js:318
+msgctxt "design style hint"
+msgid "CRT monitor bezel with subtle scanlines and phosphor block bars"
+msgstr ""
+
+#: shared/Styles.js:351
+msgctxt "design style name"
+msgid "Accent Rail"
+msgstr ""
+
+#: shared/Styles.js:352
+msgctxt "design style hint"
+msgid "Translucent panel anchored by a bold vertical accent stripe"
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:17
+msgctxt "settings section"
+msgid "Desktop Mouse Behavior"
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:22
+msgid ""
+"Clicks outside the playback controls pass straight through to the desktop or "
+"windows behind the widget. Playback buttons and right-click on the controls "
+"stay clickable; in Plasma Edit Mode the entire widget becomes draggable."
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:24
+msgid ""
+"Empty areas and passive lines let mouse clicks pass through to the desktop. "
+"Interactive lines configured with click actions stay clickable, and Plasma "
+"Edit Mode always restores full move/configure handles."
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:26
+msgid ""
+"Empty spacing lets clicks pass through to the desktop. When notes are "
+"enabled, calendar day cells remain clickable to open day stickers; in Plasma "
+"Edit Mode the whole widget can always be dragged or configured."
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:28
+msgid ""
+"All mouse clicks and scrolling pass through the widget directly to the "
+"desktop wallpaper or icons underneath. To move, resize, or open settings "
+"again, enter Plasma Edit Mode on your desktop."
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:34
+#, fuzzy
+msgid "Let clicks pass through to the desktop"
+msgstr "让点击穿透到桌面"
+
+#: shared/config/FontPicker.qml:23
+msgctxt "settings section"
+msgid "Typography"
+msgstr ""
+
+#: shared/config/FontPicker.qml:24
+msgid "Monospace fonts keep columns and progress bars aligned."
+msgstr ""
+
+#: shared/config/FontPicker.qml:36
+msgid "Font family:"
+msgstr ""
+
+#: shared/config/FontPicker.qml:53
+msgid "Include proportional fonts (all system fonts)"
+msgstr ""
+
+#: shared/config/FontPicker.qml:59 win/host/settings/CalendarGeneral.qml:55
+msgctxt "font size"
+msgid "Size:"
+msgstr "字号："
+
+#: shared/config/PaletteGallery.qml:21
+#, fuzzy
+msgctxt "settings section"
+msgid "Color Palette"
+msgstr "调色板"
+
+#: shared/config/PaletteGallery.qml:22
+msgid "Choose a cohesive color scheme or customize individual colors below."
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:68
+msgid "Applied palette to all active Plain widgets."
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:72 shared/config/StyleGallery.qml:46
+msgid "Could not reach Plasma shell via DBus."
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:112
+msgid "Filter 25 palettes…"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:226
+msgid "Apply palette to all Plain widgets"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:231
+msgid "Custom palette"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:247
+msgid "Custom Colors & Backdrop"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:248
+msgid "Fine-tune individual text, accent, and card colors"
+msgstr ""
+
+#: shared/config/StyleGallery.qml:26
+msgctxt "settings section"
+msgid "Visual Design Style"
+msgstr ""
+
+#: shared/config/StyleGallery.qml:27
+msgid ""
+"11 unified looks shared across Monitor, Spectrum, Player, Weather, and "
+"Calendar."
+msgstr ""
+
+#: shared/config/StyleGallery.qml:41
+#, kde-format
+msgid "Applied \"%1\" to all active Plain widgets."
+msgstr ""
+
+#: shared/config/StyleGallery.qml:223
+msgid "Active"
+msgstr ""
+
+#: shared/config/StyleGallery.qml:253
+msgid "Apply style to all Plain widgets"
+msgstr ""
+
+#: win/host/imports/plaintop/WidgetWindow.qml:178
 msgctxt "the widget's window menu"
 msgid "Settings…"
 msgstr ""
 
-#: win/host/imports/plaintop/WidgetWindow.qml:165
+#: win/host/imports/plaintop/WidgetWindow.qml:182
 #, fuzzy
 msgctxt "the widget's window menu"
 msgid "Let clicks through"
 msgstr "让点击穿透到桌面"
 
-#: win/host/imports/plaintop/WidgetWindow.qml:171
+#: win/host/imports/plaintop/WidgetWindow.qml:188
 msgctxt "the widget's window menu"
 msgid "Behind the desktop icons"
 msgstr ""
 
-#: win/host/imports/plaintop/WidgetWindow.qml:178
+#: win/host/imports/plaintop/WidgetWindow.qml:195
 msgctxt "the widget's window menu"
 msgid "Close"
 msgstr ""
+
+#: win/host/settings.qml:45 win/host/settings.qml:53 win/host/settings.qml:57
+#: win/host/settings.qml:62
+msgctxt "settings page"
+msgid "General"
+msgstr "常规"
 
 #: win/host/settings.qml:46
 msgctxt "settings page"
@@ -1034,10 +1134,20 @@ msgctxt "settings page"
 msgid "Player"
 msgstr ""
 
+#: win/host/settings.qml:54 win/host/settings.qml:59 win/host/settings.qml:66
+msgctxt "settings page"
+msgid "Mouse"
+msgstr "鼠标"
+
 #: win/host/settings.qml:58
 msgctxt "settings page"
 msgid "Location"
 msgstr ""
+
+#: win/host/settings.qml:63
+msgctxt "settings page"
+msgid "Notes"
+msgstr "备注"
 
 #: win/host/settings.qml:190
 msgctxt "the settings window: the service does not answer"
@@ -1066,6 +1176,35 @@ msgstr ""
 "保存后，在终端登录一次：\n"
 "python3 %1 google-auth %2"
 
+#: win/host/settings/CalendarGeneral.qml:11
+msgctxt "settings section"
+msgid "Calendar"
+msgstr "日历"
+
+#: win/host/settings/CalendarGeneral.qml:23
+msgid "Week numbers:"
+msgstr "周数："
+
+#: win/host/settings/CalendarGeneral.qml:24
+msgid "ISO week numbers in front of the rows"
+msgstr "在每行前显示 ISO 周数"
+
+#: win/host/settings/CalendarGeneral.qml:37
+msgid "Weekends:"
+msgstr "周末："
+
+#: win/host/settings/CalendarGeneral.qml:38
+msgid "in their own colour, as on a wall calendar"
+msgstr "以单独的颜色显示，如同挂历"
+
+#: win/host/settings/CalendarGeneral.qml:41
+msgid "Other months:"
+msgstr "其他月份："
+
+#: win/host/settings/CalendarGeneral.qml:42
+msgid "fill the empty cells with the neighbouring months' days"
+msgstr "用相邻月份的日期填充空白格"
+
 #: win/host/settings/CalendarGeneral.qml:45
 #, fuzzy
 msgctxt "Windows: where the calendar's locale is set"
@@ -1077,6 +1216,39 @@ msgstr ""
 "今天以方括号标出。日期和月份的名称、每周起始日\n"
 "和周末来自区域设置\n"
 "（系统设置 → 语言和区域 → 格式）。"
+
+#: win/host/settings/CalendarGeneral.qml:48
+msgctxt "settings section"
+msgid "Text"
+msgstr "文字"
+
+#: win/host/settings/CalendarGeneral.qml:51
+msgid "Font:"
+msgstr "字体："
+
+#: win/host/settings/CalendarGeneral.qml:63
+msgid ""
+"The widget is as wide as seven cells and the week numbers, and as tall as\n"
+"the months shown: eight lines each, with a blank line between them."
+msgstr ""
+"部件宽度为七个日期格加周数列，高度随显示的月份数：\n"
+"每月八行，月份之间空一行。"
+
+#: win/host/settings/CalendarGeneral.qml:66
+#: win/host/settings/CalendarNotes.qml:215
+msgctxt "settings section"
+msgid "Palette"
+msgstr "调色板"
+
+#: win/host/settings/CalendarGeneral.qml:73
+msgctxt "palette: colour of"
+msgid "Weekends:"
+msgstr "周末："
+
+#: win/host/settings/CalendarHolidays.qml:99
+msgid ""
+"A day off takes the weekends' colour; other holidays and world days this one."
+msgstr "法定假日使用周末的颜色；其他节日和国际日使用此颜色。"
 
 #: win/host/settings/CalendarHolidays.qml:140
 #, fuzzy
@@ -1104,6 +1276,35 @@ msgctxt "placeholder of the holiday regions' search field"
 msgid "a country or a code"
 msgstr ""
 
+#: win/host/settings/CalendarNotes.qml:58
+msgctxt "settings section"
+msgid "Notes"
+msgstr "备注"
+
+#: win/host/settings/CalendarNotes.qml:61
+msgid "Notes:"
+msgstr "备注："
+
+#: win/host/settings/CalendarNotes.qml:62
+msgid "mark the days that have entries, open a sticker on click"
+msgstr "标记有记录的日期，点击打开便签"
+
+#: win/host/settings/CalendarNotes.qml:65
+msgid ""
+"A click on a day opens its sticker: the day's events and tasks from the "
+"accounts,\n"
+"and a note of yours — the first line is its title. Off, the calendar is the "
+"plain grid\n"
+"and takes no clicks at all."
+msgstr ""
+"点击某天会打开它的便签：来自账户的当天事件和任务，\n"
+"以及您的备注 — 第一行是标题。关闭后，日历只是普通网格，\n"
+"不接受任何点击。"
+
+#: win/host/settings/CalendarNotes.qml:68
+msgid "Write notes to:"
+msgstr "备注写入："
+
 #: win/host/settings/CalendarNotes.qml:78
 #, fuzzy
 msgctxt "Windows: where the local notes are kept"
@@ -1115,12 +1316,125 @@ msgstr ""
 "“本地”将其保存为 ~/.local/share/plaincalendar/notes 中的 .ics 文件；\n"
 "“账户”页面的账户会把它们作为全天事件发送到该日历。"
 
+#: win/host/settings/CalendarNotes.qml:85
+msgid "The next entries, one per line under the months; 0 hides them."
+msgstr "接下来的记录，在月份下方每行一条；0 表示隐藏。"
+
+#: win/host/settings/CalendarNotes.qml:87
+msgid "Fetch the accounts every, min:"
+msgstr "账户同步间隔（分钟）："
+
+#: win/host/settings/CalendarNotes.qml:92
+msgctxt "settings section"
+msgid "Reminders"
+msgstr "提醒"
+
+#: win/host/settings/CalendarNotes.qml:95
+msgid "Reminders:"
+msgstr "提醒："
+
+#: win/host/settings/CalendarNotes.qml:97
+msgid "a sheet by the day's cell when an entry is due"
+msgstr "条目到时在当天格子旁弹出一张便签"
+
+#: win/host/settings/CalendarNotes.qml:100
+msgid ""
+"A note whose first line starts with a time — “14:30 Dentist” — becomes a "
+"timed\n"
+"entry and rings before it; “!Buy milk” stays a note and rings at the hour "
+"below.\n"
+"The accounts' events ring by their own alarms. Both reach the phone through "
+"the\n"
+"account. The sheet offers to snooze, to put it off till tomorrow, or done."
+msgstr ""
+"首行以时间开头的便签 —“14:30 牙医”— 成为带时间的条目并提前提醒；\n"
+"“!买牛奶”仍是便签，在下方设定的时刻提醒。账户中的事件按其自身的闹钟提醒。\n"
+"两者都通过账户同步到手机。便签提供稍后提醒、推迟到明天或“知道了”。"
+
+#: win/host/settings/CalendarNotes.qml:103
+msgid "Before a timed entry, min:"
+msgstr "带时间条目之前，分钟："
+
+#: win/host/settings/CalendarNotes.qml:114
+msgid "“!” notes ring at:"
+msgstr "“!”便签提醒时刻："
+
+#: win/host/settings/CalendarNotes.qml:119
+msgid "Events without an alarm:"
+msgstr "无闹钟的事件："
+
+#: win/host/settings/CalendarNotes.qml:121
+msgid "ring before them too, as for a timed note"
+msgstr "也在其之前提醒，如同带时间的便签"
+
+#: win/host/settings/CalendarNotes.qml:124
+msgid "Snooze for, min:"
+msgstr "稍后提醒，分钟："
+
+#: win/host/settings/CalendarNotes.qml:129
+msgid "Show missed ones from the last, h:"
+msgstr "显示最近几小时内错过的提醒："
+
+#: win/host/settings/CalendarNotes.qml:133
+msgid "While the machine was off: alarms older than this are dropped quietly."
+msgstr "关机期间：早于此时限的提醒会被静默丢弃。"
+
+#: win/host/settings/CalendarNotes.qml:135
+msgid "System notification:"
+msgstr "系统通知："
+
 #: win/host/settings/CalendarNotes.qml:139
 msgctxt "Windows: the reminder's system notification"
 msgid ""
 "also as a Windows notification — in the notification centre, silenced by "
 "focus assist"
 msgstr ""
+
+#: win/host/settings/CalendarNotes.qml:143
+msgid "Sound:"
+msgstr "声音："
+
+#: win/host/settings/CalendarNotes.qml:175
+msgid "Sound file:"
+msgstr "声音文件："
+
+#: win/host/settings/CalendarNotes.qml:186
+msgctxt "settings section"
+msgid "Sticker"
+msgstr "便签"
+
+#: win/host/settings/CalendarNotes.qml:189
+msgid "Frame characters:"
+msgstr "边框字符："
+
+#: win/host/settings/CalendarNotes.qml:194
+msgid ""
+"Eight characters: the corners, the horizontal, the vertical and the two\n"
+"junctions of a separator — “┌─┐│└┘├┤”, or “+-+|+++” in plain ASCII."
+msgstr ""
+"八个字符：四角、横线、竖线和分隔线的两个接头 —\n"
+"“┌─┐│└┘├┤”，或纯 ASCII 的“+-+|+++”。"
+
+#: win/host/settings/CalendarNotes.qml:202
+msgid "Opening:"
+msgstr "打开方式："
+
+#: win/host/settings/CalendarNotes.qml:210
+msgid "Sheet opacity, %:"
+msgstr "纸面不透明度，%："
+
+#: win/host/settings/CalendarNotes.qml:222
+msgctxt "palette: colour of"
+msgid "Sticker sheet:"
+msgstr "便签纸面："
+
+#: win/host/settings/MousePage.qml:15
+msgid "Mouse:"
+msgstr "鼠标："
+
+#: win/host/settings/MousePage.qml:16
+msgid "let clicks through to the desktop"
+msgstr "让点击穿透到桌面"
 
 #: win/host/settings/MousePage.qml:21
 #, fuzzy
@@ -1147,3 +1461,34 @@ msgstr ""
 "点击穿透时，鼠标左右键都会落到桌面上。\n"
 "小部件只在桌面的编辑模式下接管鼠标：\n"
 "设置也在那里，或带 clicks off 开关运行 ./install.sh。"
+
+#~ msgid ""
+#~ "Today is in brackets. The names of the days and months, the first day\n"
+#~ "of the week and the weekend come from the locale\n"
+#~ "(System Settings → Language and Region → Formats)."
+#~ msgstr ""
+#~ "今天以方括号标出。日期和月份的名称、每周起始日\n"
+#~ "和周末来自区域设置\n"
+#~ "（系统设置 → 语言和区域 → 格式）。"
+
+#~ msgid ""
+#~ "While clicks go through, both mouse buttons land on the desktop.\n"
+#~ "The widget takes the mouse only in the desktop's edit mode:\n"
+#~ "that is where its settings are, or ./install.sh with the clicks off "
+#~ "switch."
+#~ msgstr ""
+#~ "点击穿透时，鼠标左右键都会落到桌面上。\n"
+#~ "小部件只在桌面的编辑模式下接管鼠标：\n"
+#~ "设置也在那里，或带 clicks off 开关运行 ./install.sh。"
+
+#~ msgid ""
+#~ "“local” keeps them as .ics files in ~/.local/share/plaincalendar/notes;\n"
+#~ "an account from the Accounts page sends them to that calendar as all-day "
+#~ "events."
+#~ msgstr ""
+#~ "“本地”将其保存为 ~/.local/share/plaincalendar/notes 中的 .ics 文件；\n"
+#~ "“账户”页面的账户会把它们作为全天事件发送到该日历。"
+
+#~ msgid ""
+#~ "also through notify-send — in Plasma's history, silenced by Do Not Disturb"
+#~ msgstr "同时通过 notify-send — 进入 Plasma 历史，“请勿打扰”时静音"

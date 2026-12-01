@@ -26,6 +26,8 @@ QtObject {
     // Read by the host.
     property bool relayUp: false
     property bool sounding: false
+    property var activeXhr: null
+    property int failCount: 0
 
     signal levelsReady(var values)
 
@@ -44,14 +46,21 @@ QtObject {
     }
 
     function poll() {
+        if (source.activeXhr !== null)
+            return
         const xhr = new XMLHttpRequest()
+        source.activeXhr = xhr
         xhr.onreadystatechange = function() {
             if (xhr.readyState !== XMLHttpRequest.DONE)
                 return
+            if (source.activeXhr === xhr)
+                source.activeXhr = null
             if (xhr.status !== 200) {
+                source.failCount = Math.min(source.failCount + 1, 10)
                 source.relayUp = false
                 return
             }
+            source.failCount = 0
             source.relayUp = true
 
             // Plain text rather than JSON: at thirty polls a second the parsing shows up.
@@ -81,12 +90,20 @@ QtObject {
         xhr.send()
     }
 
-    // While hidden the visualizer only listens for sound returning, so it polls slowly:
-    // silence costs a few requests a second instead of thirty.
+    Component.onDestruction: {
+        if (activeXhr) {
+            activeXhr.abort()
+            activeXhr = null
+        }
+    }
+
+    // Back off up to 5 s when the relay is unreachable; while hidden listen at idleRate.
     property Timer pollTimer: Timer {
-        interval: (source.sounding || !source.hideWhenQuiet)
-            ? Math.max(8, Math.round(1000 / Math.max(1, source.dataRate)))
-            : Math.max(100, Math.round(1000 / Math.max(1, source.idleRate)))
+        interval: (!source.relayUp && source.failCount > 0)
+            ? Math.min(5000, Math.round(500 * Math.pow(2, Math.min(4, source.failCount - 1))))
+            : ((source.sounding || !source.hideWhenQuiet)
+                ? Math.max(8, Math.round(1000 / Math.max(1, source.dataRate)))
+                : Math.max(100, Math.round(1000 / Math.max(1, source.idleRate))))
         running: true
         repeat: true
         triggeredOnStart: true

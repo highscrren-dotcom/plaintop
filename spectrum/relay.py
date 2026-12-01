@@ -29,6 +29,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 SOURCE = os.environ.get("PLAINSPECTRUM_SOURCE", "auto")
+METHOD = os.environ.get("PLAINSPECTRUM_METHOD", "auto")
 PORT = int(os.environ.get("PLAINSPECTRUM_PORT", "8788"))
 BARS = int(os.environ.get("PLAINSPECTRUM_BARS", "256"))
 FPS = int(os.environ.get("PLAINSPECTRUM_FPS", "30"))
@@ -43,7 +44,17 @@ HIGH_HZ = int(os.environ.get("PLAINSPECTRUM_HIGH_HZ", "16000"))
 SLEEP = int(os.environ.get("PLAINSPECTRUM_SLEEP", "3"))
 RANGE = 1000            # ascii_max_range: 1000 steps, or the bars visibly step
 
-state = {"raw": [0] * BARS, "frames": 0, "stamp": 0.0, "restarts": 0, "source": ""}
+state = {
+    "raw": [0] * BARS,
+    "frames": 0,
+    "stamp": 0.0,
+    "restarts": 0,
+    "source": "",
+    "method": "",
+    "cava": True,
+    "error": "",
+}
+
 
 def default_monitor():
     """The monitor of the current default sink, or "" if pactl cannot say.
@@ -60,10 +71,36 @@ def default_monitor():
         return ""
 
 
+def candidates(method=None, source=None, mon=None):
+    """Ordered (method, source_name) backends to try when launching cava.
+
+    Starts with cava's native auto-capture before pinning an explicit pactl monitor,
+    and falls back from pipewire to pulse so distros where PipeWire monitor capture
+    stalls after sleep_timer (Issue #3) recover automatically.
+    """
+    m = (METHOD if method is None else method).strip().lower()
+    s = (SOURCE if source is None else source).strip()
+    methods = ["pipewire", "pulse"] if m in ("", "auto") else [m]
+    if s not in ("", "auto"):
+        return [(meth, s) for meth in methods]
+    monitor = (default_monitor() if mon is None else mon).strip()
+    sources = [""] + ([monitor] if monitor else [])
+    return [(meth, src) for meth in methods for src in sources]
+
+
+def parse_bars(raw_val, default=BARS):
+    """Clamp requested band count cleanly instead of throwing or allocating absurd sizes."""
+    try:
+        n = int(str(raw_val).strip())
+    except (TypeError, ValueError):
+        n = default
+    return max(1, min(1024, n))
+
+
 # cava is left in its default stereo mode on purpose: a stereo frame holds both channels,
 # and the relay folds them into one spectrum when a widget asks (`?mono=1`), so the
 # choice is each widget's own and costs no cava restart — a mono cava could serve only mono.
-def cava_config(source_name):
+def cava_config(source_name, method="pipewire"):
     source = f"source={source_name}\n" if source_name else ""
     return (
         "[general]\n"
@@ -74,7 +111,7 @@ def cava_config(source_name):
         f"higher_cutoff_freq={HIGH_HZ}\n"
         f"sleep_timer={SLEEP}\n"
         "[input]\n"
-        "method=pipewire\n"
+        f"method={method}\n"
         f"{source}"
         "[output]\n"
         "method=raw\n"
@@ -89,34 +126,55 @@ def cava_config(source_name):
     )
 
 
+def _drain_stderr(pipe, bucket):
+    try:
+        text = pipe.read()
+        if text:
+            bucket.append(text.strip())
+    except Exception:
+        pass
+
+
 def pump():
     """Keep a cava running and its latest frame in `state`.
 
-    ⚠️ cava does exit — a device change or a PipeWire restart is enough. The first version
-    of this relay let the reading thread end there and went on serving zeros forever, with
-    the widget looking merely silent. So it is supervised: respawned, and restarted when
-    the default output changes under it.
-
-    ⚠️ Nothing inside the loop may end the thread. At boot the relay can start before
-    PipeWire is up; cava then fails and writes a terminal-title escape (`\x1b]0;…`) to
-    stdout, which once reached int() and killed this thread for good — the relay kept
-    answering, with no cava and no restarts, until the next reboot.
+    Supervises cava across device switches, audio server restarts, missing binaries,
+    and backend failures by cycling through candidates() with exponential backoff.
     """
     delay = 1
+    cand_idx = 0
     while True:
-        source_name = default_monitor() if SOURCE == "auto" else SOURCE
-        state["source"] = source_name or "(default)"
+        cands = candidates()
+        method, source_name = cands[cand_idx % len(cands)]
+        mon_at_start = default_monitor() if SOURCE == "auto" else ""
+        state["method"] = method
+        state["source"] = source_name or "(auto)"
         try:
-            proc = subprocess.Popen(["cava", "-p", "/dev/stdin"],
-                                    stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True)
+            proc = subprocess.Popen(
+                ["cava", "-p", "/dev/stdin"],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            )
+            state["cava"] = True
         except FileNotFoundError:
-            print("cava not found", file=sys.stderr, flush=True)
-            return
+            state["cava"] = False
+            state["error"] = "cava executable not found"
+            print("cava not found, retrying in 10 s", file=sys.stderr, flush=True)
+            time.sleep(10)
+            continue
+
         got_frames = False
+        err_lines = []
+        stderr_thread = threading.Thread(
+            target=_drain_stderr, args=(proc.stderr, err_lines), daemon=True
+        )
+        stderr_thread.start()
         try:
-            proc.stdin.write(cava_config(source_name))
+            proc.stdin.write(cava_config(source_name, method=method))
             proc.stdin.close()
-            threading.Thread(target=watch_device, args=(proc, source_name), daemon=True).start()
+            threading.Thread(target=watch_device, args=(proc, mon_at_start), daemon=True).start()
 
             for line in proc.stdout:
                 try:
@@ -128,29 +186,38 @@ def pump():
                 state["raw"] = values[:BARS]
                 state["stamp"] = time.monotonic()
                 state["frames"] += 1
+                state["error"] = ""
                 got_frames = True
         except Exception as e:          # never let the supervisor die with its child
+            state["error"] = repr(e)
             print(f"reading cava failed: {e!r}", file=sys.stderr, flush=True)
             proc.kill()
 
         proc.wait()
+        stderr_thread.join(timeout=1.0)
+        if not got_frames:
+            if err_lines:
+                first_err = err_lines[-1].splitlines()[-1].strip()
+                if first_err:
+                    state["error"] = first_err
+            elif proc.returncode not in (0, None):
+                state["error"] = f"cava exited with code {proc.returncode} ({method})"
+            cand_idx += 1
         state["restarts"] += 1
-        # Back off while cava cannot even start (no sound server yet), so a missing
-        # PipeWire costs a respawn every 10 s rather than every second.
         delay = 1 if got_frames else min(delay * 2, 10)
-        print(f"cava exited (code {proc.returncode}), restarting in {delay} s",
+        print(f"cava exited (code {proc.returncode}, {method}), restarting in {delay} s",
               file=sys.stderr, flush=True)
         time.sleep(delay)
 
 
-def watch_device(proc, source_name):
+def watch_device(proc, initial_monitor):
     """Kill cava when the default output changes, so pump() rebinds it to the new one."""
     if SOURCE != "auto":
         return
     while proc.poll() is None:
         time.sleep(3)
         current = default_monitor()
-        if current and current != source_name:
+        if current and current != initial_monitor:
             print(f"default output changed to {current}, restarting cava",
                   file=sys.stderr, flush=True)
             proc.terminate()
@@ -199,9 +266,17 @@ class Handler(BaseHTTPRequestHandler):
         if urlparse(self.path).path == "/state":
             # Readable state, so "all zeros" never has to be guessed at again.
             age = time.monotonic() - state["stamp"] if state["stamp"] else -1
-            body = json.dumps({"frames": state["frames"], "restarts": state["restarts"],
-                               "source": state["source"], "age": round(age, 2),
-                               "bars": BARS, "fps": FPS}).encode()
+            body = json.dumps({
+                "frames": state["frames"],
+                "restarts": state["restarts"],
+                "source": state["source"],
+                "method": state["method"],
+                "cava": state["cava"],
+                "error": state["error"],
+                "age": round(age, 2),
+                "bars": BARS,
+                "fps": FPS,
+            }).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(body)))
@@ -210,7 +285,7 @@ class Handler(BaseHTTPRequestHandler):
             return
 
         query = parse_qs(urlparse(self.path).query)
-        want = int(query.get("bars", [BARS])[0])
+        want = parse_bars(query.get("bars", [BARS])[0], BARS)
         mono = query.get("mono", ["0"])[0] in ("1", "true")
         # cava falls asleep on silence (sleep_timer, set in cava_config) and simply stops
         # writing. Serving its last frame would leave the widget frozen mid-note, so

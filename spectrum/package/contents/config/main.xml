@@ -81,11 +81,20 @@
     </entry>
 
     <!-- Appearance -->
+    <entry name="designStyle" type="String">
+      <default>plainext</default>
+    </entry>
     <entry name="color" type="String">
       <default>#C8CCD4</default>
     </entry>
     <entry name="colorHigh" type="String">
       <default></default>
+    </entry>
+    <entry name="colorPaper" type="String">
+      <default>#141820</default>
+    </entry>
+    <entry name="paperOpacity" type="Int">
+      <default>94</default>
     </entry>
     <entry name="opacityPercent" type="Int">
       <default>100</default>
@@ -97,6 +106,9 @@
     <!-- Dynamics. dataRate drives the poll timer; smoothMs is the Qt animation that
          fills the gaps between data frames. Interpolating in JavaScript instead cost
          three times as much CPU — measured. -->
+    <entry name="renderProfile" type="String">
+      <default>smooth</default>
+    </entry>
     <entry name="dataRate" type="Int">
       <default>30</default>
     </entry>
@@ -139,6 +151,10 @@
          player's name or desktop entry, matched case-insensitively. -->
     <entry name="playerFilter" type="String">
       <default></default>
+    </entry>
+    <!-- 0 show player name, 1 clean browser prefix, 2 hide player name, 3 hide header -->
+    <entry name="playerNameMode" type="Int">
+      <default>0</default>
     </entry>
     <entry name="playerAlbum" type="Bool">
       <default>true</default>

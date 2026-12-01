@@ -4,7 +4,6 @@ import org.kde.plasma.plasma5support as P5Support
 import org.kde.ksysguard.sensors as Sensors
 import org.kde.ksysguard.process as Proc
 import org.kde.kitemmodels as KItem
-import org.kde.ki18n
 
 // Data side of the text monitor, with no visuals of its own: subscriptions, one-shot
 // readings, the slow commands, and the lines built from the description.
@@ -59,13 +58,33 @@ Item {
     // user's own, put first, with {name} {pid} {path} {unit} {value} filled in per row.
     property bool actions: true
 
-    // ⚠️ Translations go through a context object, not a bare i18n(): this file runs in
-    // the plasmoid, where i18n() exists, and in the bare qml6 window host, where it does
-    // not. The domain is the plasmoid's own, so both hosts read one catalog — see
-    // decision 7 in docs/DECISIONS.md.
-    readonly property KI18nContext tr: KI18nContext {
-        translationDomain: "plasma_applet_org.s1dd1.plaintop"
+    // Resolve translations through the host's Plasma/Window context (bare i18n/i18nc),
+    // avoiding org.kde.ki18n (which requires KF >= 6.23 and fails on Plasma 6.3 / Debian 13).
+    // Falls back to plain English placeholder formatting when run in bare qmltestrunner.
+    function _trFmt(s, args, off) {
+        let out = String(s)
+        for (let i = off; i < args.length; i++)
+            out = out.replace("%" + (i - off + 1), String(args[i]))
+        return out
     }
+    function _tr(s) {
+        return typeof i18n === "function" ? i18n.apply(null, arguments) : _trFmt(s, arguments, 1)
+    }
+    function _trc(c, s) {
+        return typeof i18nc === "function" ? i18nc.apply(null, arguments) : _trFmt(s, arguments, 2)
+    }
+    function _trp(s, p, n) {
+        return typeof i18np === "function" ? i18np.apply(null, arguments) : _trFmt(Number(n) === 1 ? s : p, arguments, 2)
+    }
+    function _trcp(c, s, p, n) {
+        return typeof i18ncp === "function" ? i18ncp.apply(null, arguments) : _trFmt(Number(n) === 1 ? s : p, arguments, 3)
+    }
+    readonly property var tr: ({
+        i18n: function() { return monitor._tr.apply(null, arguments) },
+        i18nc: function() { return monitor._trc.apply(null, arguments) },
+        i18np: function() { return monitor._trp.apply(null, arguments) },
+        i18ncp: function() { return monitor._trcp.apply(null, arguments) }
+    })
 
     // A parameter of an enabled block of this type — needed where sensor subscriptions
     // depend on it, not only the text.
@@ -146,7 +165,7 @@ Item {
     property var cmdOut: ({})
 
     Instantiator {
-        model: monitor.commandBlocks.concat(monitor.scriptBlocks)
+        model: monitor.liveSensors ? monitor.commandBlocks.concat(monitor.scriptBlocks) : []
 
         delegate: P5Support.DataSource {
             required property var modelData
@@ -626,9 +645,9 @@ Item {
         engine: "executable"
         // Services change rarely and each run is a fork: once every 15 s is enough.
         interval: 15000
-        // The script lives in the package itself; the engine runs the command through a
-        // shell, so passing it the path without the file:// scheme is enough.
-        connectedSources: ["bash " + monitor.servicesScript]
+        // The script lives in the package itself; only polled when a services block is enabled.
+        connectedSources: (monitor.liveSensors && monitor.hasBlock("services"))
+            ? ["bash " + monitor.servicesScript] : []
 
         onNewData: function(source, data) {
             // "key|field|field…": the script reports numbers and states, the text is made
@@ -664,7 +683,7 @@ Item {
         id: healthSource
         engine: "executable"
         interval: 15000
-        connectedSources: monitor.healthSpec < 0 ? []
+        connectedSources: (!monitor.liveSensors || monitor.healthSpec < 0) ? []
             : ["bash " + monitor.healthScript + " " + monitor.healthSpec]
 
         onNewData: function(source, data) {
@@ -745,12 +764,17 @@ Item {
     // of the column; `tail` follows it in the main colour.
     function barRow(label, value, labelWidth, tail) {
         const lw = labelWidth || 3
+        const w = Math.max(4, barWidth - (lw - 3))
+        const lbl = String(label).padEnd(lw).slice(0, lw)
+        const val = pct(value)
         const parts = [
-            { text: String(label).padEnd(lw).slice(0, lw) + " " + bar(value, Math.max(4, barWidth - (lw - 3))) + " ", role: "fg" },
-            { text: pct(value), role: "value" }
+            { text: lbl + " " + bar(value, w) + " ", role: "fg" },
+            { text: val, role: "value" }
         ]
         if (tail) parts.push({ text: tail, role: "fg" })
-        return { kind: "parts", parts: parts }
+        return { kind: "parts", parts: parts,
+                 bar: { label: lbl, width: w, pct: Math.max(0, Math.min(100, Number(value) || 0)),
+                        valueText: val, tail: tail || "", warn: false, role: "fg" } }
     }
 
     // A line that turns accent past its threshold (0: never) — the one place the monitor
@@ -765,7 +789,12 @@ Item {
 
     // The same line with every part in one role.
     function tint(row, role) {
-        return { kind: "parts", parts: row.parts.map(part => ({ text: part.text, role: role })) }
+        const out = { kind: "parts", parts: row.parts.map(part => ({ text: part.text, role: role })) }
+        if (row.bar)
+            out.bar = { label: row.bar.label, width: row.bar.width, pct: row.bar.pct,
+                        valueText: row.bar.valueText, tail: row.bar.tail,
+                        warn: role === "accent", role: role }
+        return out
     }
 
     // Bytes as a size: GiB with a decimal from a gibibyte up, MiB below, KiB below that.

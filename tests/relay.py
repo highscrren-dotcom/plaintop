@@ -78,11 +78,28 @@ def test_cava_config():
     ok(sections["output"].get("data_format") == "ascii" and sections["output"].get("raw_target") == "/dev/stdout", "raw ascii to stdout")
     ok(sections["general"].get("bars") == str(relay.BARS), "the fixed, generous band count")
     ok("source=" not in relay.cava_config(""), "no source line when none is named")
+    ok("method=pulse" in relay.cava_config("", method="pulse"), "custom input method honored")
     print("  ✓ cava_config: the sections cava actually reads")
+
+
+def test_parse_bars_and_candidates():
+    ok(relay.parse_bars("64") == 64, "valid bar count")
+    ok(relay.parse_bars("0") == 1 and relay.parse_bars("-5") == 1, "clamps low bar count to 1")
+    ok(relay.parse_bars("99999") == 1024, "clamps huge bar count to 1024")
+    ok(relay.parse_bars("bad", default=120) == 120, "invalid bar count falls back to default")
+    cands = relay.candidates(method="auto", source="auto", mon="sink.monitor")
+    ok(cands == [("pipewire", ""), ("pipewire", "sink.monitor"), ("pulse", ""), ("pulse", "sink.monitor")],
+       "auto candidates cycle native auto then monitor across pipewire and pulse: " + repr(cands))
+    cands_no_mon = relay.candidates(method="auto", source="auto", mon="")
+    ok(cands_no_mon == [("pipewire", ""), ("pulse", "")], "auto candidates without monitor: " + repr(cands_no_mon))
+    cands_fixed = relay.candidates(method="pulse", source="custom_dev", mon="ignored")
+    ok(cands_fixed == [("pulse", "custom_dev")], "explicit method/source stays pinned: " + repr(cands_fixed))
+    print("  ✓ candidates & parse_bars: fallback chain and safe query parsing")
 
 
 if __name__ == "__main__":
     test_fold()
     test_resample()
     test_cava_config()
+    test_parse_bars_and_candidates()
     print(f"  ✓ relay.py: {passed} checks passed")

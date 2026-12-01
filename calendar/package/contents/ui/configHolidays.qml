@@ -4,21 +4,17 @@ import QtQuick.Layouts
 
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
-import org.kde.kquickcontrols as KQuickControls
 import org.kde.kholidays as KHolidays
 import org.kde.i18n.localeData as LocaleData
 import org.kde.plasma.private.holidayevents as HolidayEvents
 
-// Holidays: what to mark, and the regions. The regions are Plasma's own list (KHolidays,
-// 170 of them) and live in the file the digital clock's calendar uses too — one choice for
-// both, saved the moment a box is ticked. None chosen: the locale's own region.
+// Holidays: what to mark, and the regions (KHolidays, shared with Plasma's clock).
 KCM.SimpleKCM {
     id: page
 
     property alias cfg_holidays: holidaysBox.checked
     property alias cfg_holidayKind: kindBox.currentIndex
     property alias cfg_worldDays: worldBox.checked
-    property string cfg_colorHoliday: "#C8A35A"
 
     HolidayEvents.HolidayRegionsConfig {
         id: regions
@@ -137,17 +133,12 @@ KCM.SimpleKCM {
             text: i18n("the UN's and UNESCO's best known international days")
         }
 
-        KQuickControls.ColorButton {
-            Kirigami.FormData.label: i18nc("palette: colour of", "Other holidays:")
-            enabled: holidaysBox.checked
-            color: page.cfg_colorHoliday
-            onColorChanged: page.cfg_colorHoliday = color.toString()
-        }
-
         Label {
-            text: i18n("A day off takes the weekends' colour; other holidays and world days this one.")
+            text: i18n("Public holidays take the weekend accent color; other holidays use the holiday color from the Appearance tab.")
             opacity: 0.7
             font: Kirigami.Theme.smallFont
+            wrapMode: Text.Wrap
+            Layout.fillWidth: true
         }
 
         Item { Kirigami.FormData.isSection: true; Kirigami.FormData.label: i18nc("settings section", "Regions") }

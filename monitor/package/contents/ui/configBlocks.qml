@@ -7,6 +7,7 @@ import org.kde.kcmutils as KCM
 import org.kde.plasma.plasma5support as P5Support
 
 import "../code/description.js" as Description
+import "config" as SharedCfg
 
 // The page is built from the vocabulary of block types (schema/blocks.json → description.js),
 // not from a hardcoded list: a new block type must not require UI changes. Where the
@@ -238,7 +239,6 @@ KCM.SimpleKCM {
         return []
     }
 
-    // A stringlist value as a JS array of strings, whatever list type it arrived as.
     function listOf(value) {
         const out = []
         for (let i = 0; value && i < value.length; i++)
@@ -246,16 +246,52 @@ KCM.SimpleKCM {
         return out
     }
 
+    function applyPreset(which) {
+        const base = JSON.parse(JSON.stringify(Description.BLOCKS))
+        const keepMinimal = { header: true, clock: true, date: true, cpu: true, memory: true, network: true }
+        const rightCol = { disks: true, diskio: true, uptime: true, network: true, battery: true, services: true, health: true, passport: true }
+        for (let i = 0; i < base.length; i++) {
+            const b = base[i]
+            if (which === "minimal") {
+                b.enabled = Boolean(keepMinimal[b.type])
+                b.column = 1
+            } else if (which === "twocol") {
+                b.enabled = true
+                b.column = rightCol[b.type] ? 2 : 1
+            } else if (which === "full") {
+                b.enabled = true
+                b.column = 1
+            } else {
+                b.column = 1
+            }
+        }
+        blocks = base
+        selected = base.length > 0 ? 0 : -1
+        save()
+    }
+
     ListModel { id: listModel }
 
     ColumnLayout {
-        anchors.fill: parent
+        anchors {
+            left: parent.left
+            right: parent.right
+        }
         spacing: Kirigami.Units.largeSpacing
 
-        Kirigami.InlineMessage {
-            Layout.fillWidth: true
-            visible: true
-            text: i18n("The blocks and their order. The default layout comes from schema/widget.json.")
+        SharedCfg.ConfigSection {
+            title: i18nc("settings section", "Quick Layout Presets")
+            subtitle: i18n("Switch between clean desktop layouts or customize individual sensor blocks below.")
+
+            Flow {
+                Layout.fillWidth: true
+                spacing: Kirigami.Units.smallSpacing
+
+                Button { icon.name: "view-list-text"; text: i18n("Classic"); onClicked: page.applyPreset("classic") }
+                Button { icon.name: "view-list-icons"; text: i18n("Minimal Essential"); onClicked: page.applyPreset("minimal") }
+                Button { icon.name: "view-split-left-right"; text: i18n("Two-Column Balanced"); onClicked: page.applyPreset("twocol") }
+                Button { icon.name: "view-list-details"; text: i18n("Full Diagnostics"); onClicked: page.applyPreset("full") }
+            }
         }
 
         RowLayout {
@@ -487,42 +523,39 @@ KCM.SimpleKCM {
             }
         }
 
-        // The whole layout as text: to read, to copy to another machine, to edit at once.
-        Label {
-            text: i18n("The layout as JSON — edit here, or paste one from another machine:")
-            opacity: 0.7
-            font: Kirigami.Theme.smallFont
-        }
+        // The layout as JSON wrapped inside an expandable card for advanced import/export.
+        SharedCfg.CollapsibleSection {
+            title: i18n("Layout JSON (Import / Export)")
+            summary: i18n("Inspect or paste a complete layout configuration")
 
-        TextArea {
-            id: jsonArea
-            Layout.fillWidth: true
-            Layout.preferredHeight: Kirigami.Units.gridUnit * 10
-            font.family: "monospace"
-            wrapMode: TextEdit.NoWrap
-        }
-
-        Kirigami.InlineMessage {
-            Layout.fillWidth: true
-            type: Kirigami.MessageType.Error
-            visible: page.jsonError.length > 0
-            text: page.jsonError
-        }
-
-        RowLayout {
-            Button {
-                icon.name: "dialog-ok-apply"
-                text: i18n("Apply JSON")
-                onClicked: page.applyJson(jsonArea.text)
+            TextArea {
+                id: jsonArea
+                Layout.fillWidth: true
+                Layout.preferredHeight: Kirigami.Units.gridUnit * 10
+                font.family: "monospace"
+                wrapMode: TextEdit.NoWrap
             }
 
-            Button {
-                icon.name: "view-refresh"
-                text: i18n("Reload from the list")
-                onClicked: { page.jsonError = ""; jsonArea.text = JSON.stringify(page.blocks, null, 2) }
+            Kirigami.InlineMessage {
+                Layout.fillWidth: true
+                type: Kirigami.MessageType.Error
+                visible: page.jsonError.length > 0
+                text: page.jsonError
+            }
+
+            RowLayout {
+                Button {
+                    icon.name: "dialog-ok-apply"
+                    text: i18n("Apply JSON")
+                    onClicked: page.applyJson(jsonArea.text)
+                }
+
+                Button {
+                    icon.name: "view-refresh"
+                    text: i18n("Reload from the list")
+                    onClicked: { page.jsonError = ""; jsonArea.text = JSON.stringify(page.blocks, null, 2) }
+                }
             }
         }
-
-        Item { Layout.fillHeight: true }
     }
 }

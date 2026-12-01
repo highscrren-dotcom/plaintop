@@ -4,13 +4,13 @@ import org.kde.plasma.configuration
 
 ConfigModel {
     ConfigCategory {
-        name: i18nc("settings page", "General")
-        icon: "office-calendar"
+        name: i18nc("settings page", "Appearance")
+        icon: "preferences-desktop-theme"
         source: "configGeneral.qml"
     }
 
     ConfigCategory {
-        name: i18nc("settings page", "Notes")
+        name: i18nc("settings page", "Notes & Reminders")
         icon: "view-pim-notes"
         source: "configNotes.qml"
     }
@@ -28,7 +28,7 @@ ConfigModel {
     }
 
     ConfigCategory {
-        name: i18nc("settings page", "Mouse")
+        name: i18nc("settings page", "Interaction")
         icon: "input-mouse"
         source: "configMouse.qml"
     }

@@ -47,11 +47,18 @@ Item {
     property string cachedJson: ""
     property string cachedTime: ""
 
+    property string designStyle: "plainext"
+    property var styleSpec: ({})
+    property int padLeft: 0
+    property int padTop: 0
+
     property string fontFamily: "JetBrainsMono Nerd Font Mono"
     property int fontSize: 10
     property color colorFg: "#C8CCD4"
     property color colorAccent: "#E05561"
     property color colorDim: "#6B7280"
+
+    readonly property string ruleMode: String((styleSpec && styleSpec.ruleMode) || "text")
 
     // The geocoder for the guess. The forecast hosts are the sources' own (Sources.js).
     property string geocodingUrl: "https://geocoding-api.open-meteo.com/v1/search"
@@ -554,6 +561,7 @@ Item {
 
         // Now: the temperature and the word, then what the source gave of the rest.
         const c = weather.current
+        const headText = deg(c.temp) + " " + condition(c.code)
         const parts = [{ text: deg(c.temp), role: "accent" },
                        { text: " " + condition(c.code), role: "fg" }]
         const details = []
@@ -564,8 +572,19 @@ Item {
                                Math.round(wind(c.wind)), windUnit(), compass(c.windDir)))
         if (c.humidity !== null && c.humidity !== undefined)
             details.push(Math.round(c.humidity) + "%")
-        if (details.length > 0)
-            parts.push({ text: "  " + details.join("  "), role: "dim" })
+        let detailText = details.join("  ")
+        if (detailText.length > 0 && Array.from(headText).length + 2 + Array.from(detailText).length > columns) {
+            // Compact form: drop verbose "feels" before clipping wind and humidity.
+            const compact = []
+            if (c.wind !== null && c.wind !== undefined)
+                compact.push(Math.round(wind(c.wind)) + " " + windUnit() + " " + compass(c.windDir))
+            if (c.humidity !== null && c.humidity !== undefined)
+                compact.push(Math.round(c.humidity) + "%")
+            if (compact.length > 0)
+                detailText = compact.join(" ")
+        }
+        if (detailText.length > 0)
+            parts.push({ text: "  " + detailText, role: "dim" })
         out.push(fit(parts))
 
         // One row per day, today first; the columns line up across the rows.
@@ -603,12 +622,13 @@ Item {
         }
     }
 
-    // A widget line: monospace text, colour and size set in place.
+    // A widget line: monospace text with PlainText so left clicks never arm edit mode.
     component Line: Text {
         color: view.colorFg
         font.family: view.fontFamily
         font.pointSize: view.fontSize
         renderType: Text.NativeRendering
+        textFormat: Text.PlainText
     }
 
     // ── Layout ────────────────────────────────────────────────────────────────
@@ -618,6 +638,7 @@ Item {
         id: lineProbe
         visible: false
         text: "0"
+        textFormat: Text.PlainText
         font.family: view.fontFamily
         font.pointSize: view.fontSize
         renderType: Text.NativeRendering
@@ -631,44 +652,44 @@ Item {
     readonly property real lineHeight: lineProbe.implicitHeight
 
     // The icon takes its place only beside data: the "now" line and the day rows are
-    // shifted right of it, the header and the attribution stay at the left edge. Without
-    // an icon for the code (a source that gave none) the place is kept and left empty, so
-    // the text does not jump. When the icon is taller than the rows beside it (fewer than
-    // four at 3 px and 10 pt), the attribution moves down below it.
+    // shifted right of it, the header and the attribution stay at the left edge.
     readonly property bool iconOn: icon === 1 && located && !(needsKey && !hasKey) && weather !== null
     readonly property var iconId: (weather !== null && weather.current) ? Icons.forCode(weather.current.code) : null
     readonly property bool iconShown: iconOn && iconId !== null
-    // The box is the rows' height, not the Text's: the last row's glyphs hang a pixel
-    // below their packed line (implicitHeight 73 at 3 px), and that pixel is the next
-    // line's top, where no text is drawn — so 24 × 3 = 72 px, four lines at 10 pt exactly.
     readonly property real iconWidth: iconItem.implicitWidth
     readonly property real iconHeight: Icons.HEIGHT * Math.max(1, iconSize)
     readonly property real indent: iconOn ? iconWidth + cell.advanceWidth : 0
     readonly property int lastBeside: lines.length - 1 - (attribution ? 1 : 0)
 
     function lineX(i) {
-        return (iconOn && i >= 1 && i <= lastBeside) ? indent : 0
+        return view.padLeft + ((iconOn && i >= 1 && i <= lastBeside) ? indent : 0)
     }
     function lineY(i) {
         if (!iconOn || i <= lastBeside)
-            return i * lineHeight
-        return lineHeight + Math.max(iconHeight, lastBeside * lineHeight)
+            return view.padTop + i * lineHeight
+        return view.padTop + lineHeight + Math.max(iconHeight, lastBeside * lineHeight)
     }
 
     Item {
         anchors.fill: parent
 
-        // The icon: one Text of 48 columns by 24 rows in the widget's font at `iconSize`
-        // pixels, the rows packed at that size (FixedHeight — the font's own line would be
-        // a third taller), so each character is one dot of a picture 24 × iconSize pixels
-        // tall: four lines at the defaults. Its box is measured on the blank grid too, so
-        // the layout stands whether or not there is an icon to draw. PlainText: a Text with
-        // the default format accepts the left button (docs/GOTCHAS.md); this one must not.
+        Rectangle {
+            enabled: false
+            visible: view.designStyle !== "plainext" && view.ruleMode !== "text" && view.lines.length > 1
+            x: view.padLeft
+            y: Math.max(0, view.padTop + view.lineHeight - 1)
+            width: Math.max(40, parent.width - view.padLeft - Number((view.styleSpec && view.styleSpec.padX) || 0))
+            height: 1
+            color: view.ruleMode === "accent" ? view.colorAccent
+                : (view.ruleMode === "subtle" ? view.colorFg : view.colorDim)
+            opacity: view.ruleMode === "subtle" ? 0.16 : 0.42
+        }
+
         Text {
             id: iconItem
             visible: view.iconShown
-            x: 0
-            y: view.lineHeight
+            x: view.padLeft
+            y: view.padTop + view.lineHeight
             text: view.iconShown ? Icons.ICONS[view.iconId].join("\n") : Icons.BLANK.join("\n")
             textFormat: Text.PlainText
             color: view.colorFg

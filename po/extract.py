@@ -23,7 +23,7 @@ PO = Path(__file__).resolve().parent
 REPO = PO.parent
 BUGS = "https://github.com/highscrren-dotcom/plaintop/issues"
 
-KEYWORDS = ["-ki18n:1", "-ki18nc:1c,2", "-ki18np:1,2", "-ki18ncp:1c,2,3"]
+KEYWORDS = ["-ki18n:1", "-ki18nc:1c,2", "-ki18np:1,2", "-ki18ncp:1c,2,3", "-ktrTag:1c,2"]
 
 # The Windows hosts (win/host/) load one catalog each — the widget's own — so what every
 # host shows (the base window's menu, the settings window's chrome and its generic
@@ -37,7 +37,8 @@ WIN_COMMON = ["win/host/imports/plaintop", "win/host/settings.qml",
 
 DOMAINS = {
     "plasma_applet_org.s1dd1.plaintop": {
-        "sources": ["monitor/shared", "monitor/package/contents", "win/host/monitor.qml", "win/host/tray.qml",
+        "sources": ["shared", "shared/config", "monitor/shared", "monitor/package/contents",
+                    "win/host/monitor.qml", "win/host/tray.qml",
                     "win/host/settings/MonitorGeneral.qml", "win/host/settings/MonitorBlocks.qml"] + WIN_COMMON,
         "schema": True,
     },
@@ -45,24 +46,26 @@ DOMAINS = {
     # player's view inside its own package, where i18n() resolves to the visualizer's
     # domain — so its strings must exist in both catalogs.
     "plasma_applet_org.s1dd1.plainspectrum": {
-        "sources": ["spectrum/shared", "spectrum/package/contents", "player/shared", "win/host/spectrum.qml",
+        "sources": ["shared", "shared/config", "spectrum/shared", "spectrum/package/contents",
+                    "player/shared", "win/host/spectrum.qml",
                     "win/host/settings/SpectrumGeneral.qml", "win/host/settings/SpectrumPlayer.qml"] + WIN_COMMON,
         "schema": False,
     },
     "plasma_applet_org.s1dd1.plainplayer": {
-        "sources": ["player/shared", "player/package/contents", "win/host/player.qml",
-                    "win/host/settings/PlayerGeneral.qml"] + WIN_COMMON,
+        "sources": ["shared", "shared/config", "player/shared", "player/package/contents",
+                    "win/host/player.qml", "win/host/settings/PlayerGeneral.qml"] + WIN_COMMON,
         "schema": False,
     },
     "plasma_applet_org.s1dd1.plainweather": {
-        "sources": ["weather/package/contents", "win/host/weather.qml",
+        "sources": ["shared", "shared/config", "weather/package/contents", "win/host/weather.qml",
                     "win/host/settings/WeatherGeneral.qml", "win/host/settings/WeatherLocation.qml"] + WIN_COMMON,
         "schema": False,
     },
     "plasma_applet_org.s1dd1.plaincalendar": {
-        "sources": ["calendar/package/contents", "win/host/calendar.qml", "win/host/calendar",
-                    "win/host/settings/CalendarGeneral.qml", "win/host/settings/CalendarNotes.qml",
-                    "win/host/settings/CalendarHolidays.qml", "win/host/settings/CalendarAccounts.qml"] + WIN_COMMON,
+        "sources": ["shared", "shared/config", "calendar/package/contents", "win/host/calendar.qml",
+                    "win/host/calendar", "win/host/settings/CalendarGeneral.qml",
+                    "win/host/settings/CalendarNotes.qml", "win/host/settings/CalendarHolidays.qml",
+                    "win/host/settings/CalendarAccounts.qml"] + WIN_COMMON,
         "schema": False,
     },
 }

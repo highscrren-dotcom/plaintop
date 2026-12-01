@@ -37,11 +37,32 @@ Item {
     property int smoothMs: 70
     property int fadeMs: 500
     property bool hideWhenQuiet: true
+    // Channel ordering (used for symmetric high-band gradient) and unified style.
+    property bool mirror: false
+    property bool reverse: false
+    property string designStyle: "plainext"
+    property var styleSpec: ({})
 
     readonly property int count: Math.max(2, bars)
     readonly property bool isRing: layoutMode === 0
     readonly property real base: isRing ? radius : 0
     readonly property real reach: minLength + maxLength
+    readonly property bool styled: designStyle !== "plainext" && Boolean(styleSpec)
+    readonly property bool showGuide: guide || (styled && Boolean(styleSpec.spectrumGuide))
+    readonly property bool showDoubleGuide: styled && Boolean(styleSpec.spectrumDoubleGuide)
+    readonly property bool showHalo: styled && Boolean(styleSpec.spectrumHalo)
+    readonly property bool effectiveRounded: rounded || (styled && Boolean(styleSpec.spectrumRounded))
+    readonly property int effectiveElement: (styled && Boolean(styleSpec.spectrumBlocks)) ? 1 : element
+
+    function bandRatio(i) {
+        let k = reverse ? count - 1 - i : i
+        if (mirror) {
+            const half = Math.floor(count / 2)
+            k = k < half ? k : count - 1 - k
+            return half > 1 ? k / (half - 1) : 0
+        }
+        return count > 1 ? k / (count - 1) : 0
+    }
 
     // Size follows the geometry, never the live data: a hint that follows the data makes
     // a containment relayout every frame and drops the widget into the corner.
@@ -64,9 +85,9 @@ Item {
         }
     }
 
-    // A thin circle under the ticks: optional, and cheap because it never changes.
+    // Thin inner guide ring plus optional style double radar ring, halo, and line baseline.
     Rectangle {
-        visible: face.isRing && face.guide
+        visible: face.isRing && face.showGuide
         width: face.radius * 2
         height: width
         radius: width / 2
@@ -76,6 +97,42 @@ Item {
         border.color: face.tint
         opacity: 0.35
         antialiasing: true
+    }
+
+    Rectangle {
+        visible: face.isRing && face.showDoubleGuide
+        width: (face.radius + Math.max(16, Math.round(face.maxLength * 0.45))) * 2
+        height: width
+        radius: width / 2
+        anchors.centerIn: parent
+        color: "transparent"
+        border.width: 1
+        border.color: face.tintHigh.length > 0 ? Qt.color(face.tintHigh) : face.tint
+        opacity: 0.22
+        antialiasing: true
+    }
+
+    Rectangle {
+        visible: face.isRing && face.showHalo
+        width: face.radius * 2 + 8
+        height: width
+        radius: width / 2
+        anchors.centerIn: parent
+        color: "transparent"
+        border.width: 4
+        border.color: face.tintHigh.length > 0 ? Qt.color(face.tintHigh) : face.tint
+        opacity: 0.16
+        antialiasing: true
+    }
+
+    Rectangle {
+        visible: !face.isRing && (face.showGuide || face.showDoubleGuide)
+        x: 0
+        y: face.growth === 1 ? 0 : Math.max(0, face.height - 1)
+        width: face.width
+        height: 1
+        color: face.tint
+        opacity: 0.28
     }
 
     Repeater {
@@ -100,18 +157,17 @@ Item {
                 : (face.growth === 1 ? face.thickness / 2 : parent.height - face.thickness / 2)
             rotation: face.isRing ? face.startAngle + index * step : 0
 
-            // A second colour, if set, is mixed in along the spectrum: low bands keep
-            // `tint`, high bands drift toward `tintHigh`.
+            // Second colour mixed symmetrically across logical frequency bands (mirror/reverse aware).
             readonly property color shade: face.tintHigh.length > 0
                 ? Qt.tint(face.tint,
                           Qt.rgba(Qt.color(face.tintHigh).r,
                                   Qt.color(face.tintHigh).g,
                                   Qt.color(face.tintHigh).b,
-                                  index / face.count))
+                                  face.bandRatio(index)))
                 : face.tint
 
             Loader {
-                sourceComponent: face.element === 1 ? blocksElement : barElement
+                sourceComponent: face.effectiveElement === 1 ? blocksElement : barElement
             }
 
             Component {
@@ -120,13 +176,13 @@ Item {
                 Rectangle {
                     width: face.thickness
                     height: pivot.len
-                    radius: face.rounded ? width / 2 : 0
+                    radius: face.effectiveRounded ? width / 2 : 0
                     x: -width / 2
                     y: face.growth === 1
                         ? -face.base
                         : (face.growth === 2 ? -(face.base + height / 2) : -(face.base + height))
                     color: pivot.shade
-                    antialiasing: face.rounded
+                    antialiasing: face.effectiveRounded
 
                     Behavior on height {
                         NumberAnimation {
@@ -169,12 +225,12 @@ Item {
                             required property int index
                             width: face.thickness
                             height: face.blockSize
-                            radius: face.rounded ? width / 2 : 0
+                            radius: face.effectiveRounded ? width / 2 : 0
                             // Block 0 sits on the ring, the rest climb outward.
                             y: stack.height - (index + 1) * face.blockSize - index * face.blockGap
                             color: pivot.shade
                             opacity: index < stack.lit ? 1 : 0
-                            antialiasing: face.rounded
+                            antialiasing: face.effectiveRounded
 
                             Behavior on opacity { NumberAnimation { duration: face.smoothMs } }
                         }

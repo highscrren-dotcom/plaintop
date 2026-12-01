@@ -5,31 +5,26 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import org.kde.plasma.plasma5support as P5Support
 
-// Plasmoid host for the calendar. The grid and the drawing live in CalendarView.qml next
-// to this file, the sticker in Sticker.qml, the reminder sheet in Reminder.qml; this one
-// is the shell-facing part — size, settings, click-through, the notes script, the alarm
-// clock — and has the same shape as the weather's and the player's hosts.
+import "Styles.js" as Styles
+import "FontHelper.js" as FontHelper
+
+// Plasmoid host for the calendar. The grid and the drawing live in CalendarView.qml,
+// the sticker in Sticker.qml, the reminder sheet in Reminder.qml; this file handles
+// shell sizing, settings, chrome, click-through, the notes script, and alarms.
 PlasmoidItem {
     id: root
 
-    // The widget lives on the wallpaper: no plate, no frame. The user can put one back
-    // through the standard dialog.
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground | PlasmaCore.Types.ConfigurableBackground
 
     preferredRepresentation: fullRepresentation
 
     readonly property var cfg: Plasmoid.configuration
+    readonly property string face: FontHelper.resolveFace(cfg.fontFamily)
+    readonly property var styleSpec: Styles.get(cfg.designStyle)
+    readonly property int innerPadLeft: styleSpec.padX + styleSpec.padLeftExtra
+    readonly property int innerPadRight: styleSpec.padX
+    readonly property int innerPadY: styleSpec.padY
 
-    // The configured family when it is installed, else the system's monospace face: a
-    // missing font would otherwise go to fontconfig's heuristics, which need not pick a
-    // monospace one. (The QML font type has no `families` list to say this directly.)
-    readonly property string face: Qt.fontFamilies().includes(cfg.fontFamily) ? cfg.fontFamily : "monospace"
-
-    // One character and one line of the widget's font. The applet is as wide as the
-    // grid — seven cells and the week-number column — and as tall as the months shown,
-    // eight lines each and a blank line between, plus the upcoming lines: the same
-    // arithmetic as in the view, repeated here because the root cannot reach an id
-    // inside fullRepresentation.
     TextMetrics {
         id: cell
         font.family: root.face
@@ -37,27 +32,22 @@ PlasmoidItem {
         text: "0"
     }
     // ⚠️ A real Text, not FontMetrics: with NativeRendering a line comes out at the
-    // hinted height (18 px here at 10 pt), while FontMetrics.height says 17.14 — five
-    // lines short by four pixels. Measured in the offscreen host, 2026-09-23.
+    // hinted height (docs/GOTCHAS.md).
     Text {
         id: lineProbe
         visible: false
         text: "0"
+        textFormat: Text.PlainText
         font.family: root.face
         font.pointSize: root.cfg.fontSize
         renderType: Text.NativeRendering
     }
 
-    // ⚠️ The containment takes the applet size from Layout.* ON THE ROOT, and the hint
-    // must be constant for the given settings: a hint that followed the rows a month
-    // needs would make the containment relayout at every month and drop the widget into
-    // the 0,0 corner. See docs/GOTCHAS.md. Hence six rows a month, whatever the month,
-    // and as many upcoming lines as the setting says, whether or not there are entries.
     readonly property int shown: cfg.months >= 3 ? 3 : 1
     readonly property int columns: (cfg.weekNumbers ? 4 : 0) + 7 * Math.max(4, cfg.cellWidth)
     readonly property int lineCount: shown * 8 + (shown - 1) + ((cfg.notes && cfg.upcoming > 0) ? cfg.upcoming + 1 : 0)
-    readonly property real boardWidth: Math.ceil(cell.advanceWidth * columns)
-    readonly property real boardHeight: Math.ceil(lineProbe.implicitHeight * lineCount)
+    readonly property real boardWidth: Math.ceil(cell.advanceWidth * columns) + innerPadLeft + innerPadRight
+    readonly property real boardHeight: Math.ceil(lineProbe.implicitHeight * lineCount) + innerPadY * 2
 
     Layout.minimumWidth: boardWidth
     Layout.minimumHeight: boardHeight
@@ -65,18 +55,16 @@ PlasmoidItem {
     Layout.preferredHeight: boardHeight
 
     // ── Notes ─────────────────────────────────────────────────────────────────
-    // The document from contents/code/notes.py: fetched on a timer through the
-    // executable engine (the script decides which accounts are due), and once more
-    // after every note saved, alarm acknowledged or snoozed. Only the last answer is kept,
-    // in memory: the script's own caches carry the state across a shell restart.
     readonly property string notesScript: Qt.resolvedUrl("../code/notes.py").toString().replace("file://", "")
     property var notesDoc: ({ days: {}, upcoming: [], accounts: [], alarms: [] })
 
-    // The alarm options every document-printing command takes, from the settings: the
-    // schedule follows them whichever command refreshed the document. The hour is checked
-    // here so a half-typed setting cannot break the command line.
-    readonly property string remindHour: /^\d{1,2}[:.]\d{2}$/.test(String(cfg.remindHour).trim())
-        ? String(cfg.remindHour).trim().replace(".", ":") : "09:00"
+    // Strict HH:MM validation so half-typed or out-of-range hours never reach notes.py.
+    readonly property string remindHour: {
+        const m = String(cfg.remindHour).trim().match(/^(\d{1,2})[:.](\d{2})$/)
+        if (m && Number(m[1]) >= 0 && Number(m[1]) < 24 && Number(m[2]) >= 0 && Number(m[2]) < 60)
+            return String(Number(m[1])).padStart(2, "0") + ":" + m[2]
+        return "09:00"
+    }
     readonly property string alarmOptions: " --upcoming " + Math.max(1, cfg.upcoming)
         + " --lead " + (cfg.reminders ? Math.max(-1, cfg.remindLead) : -1)
         + " --hour " + remindHour
@@ -89,6 +77,15 @@ PlasmoidItem {
             const doc = JSON.parse(String(stdout))
             if (doc && doc.days) {
                 if (!doc.alarms) doc.alarms = []
+                const activeRings = ({})
+                for (let i = 0; i < doc.alarms.length; i++)
+                    activeRings[doc.alarms[i].key + "|" + doc.alarms[i].at] = true
+                const pruned = ({})
+                for (const ring in root.taken) {
+                    if (activeRings[ring] === true)
+                        pruned[ring] = true
+                }
+                root.taken = pruned
                 root.notesDoc = doc
             }
         } catch (e) {
@@ -254,7 +251,7 @@ PlasmoidItem {
             break
         default: cmd = "ack " + key
         }
-        delete root.taken[a.key]
+        delete root.taken[a.key + "|" + a.at]
         root.write(cmd + root.alarmOptions)
     }
 
@@ -287,56 +284,28 @@ PlasmoidItem {
     }
 
     // ── The mouse ─────────────────────────────────────────────────────────────
-    // The shell's edit mode: the one moment a click-through widget must take the mouse.
     readonly property bool shellEditMode: (Plasmoid.containment && Plasmoid.containment.corona)
         ? Plasmoid.containment.corona.editMode : false
     readonly property bool passing: cfg.clickThrough && !shellEditMode
 
-    // Click-through, in two shapes. With the notes off the widget takes no mouse at all:
-    // the wrapper plasmashell puts around every desktop applet is disabled, both buttons
-    // land on the desktop, and an empty containment mask keeps the desktop's right-click
-    // menu (decision 8, the weather's way). With the notes on, the day rows must still
-    // take clicks, so the wrapper stays enabled and gets a containmentMask of the rows'
-    // rectangle instead — the player's way (decision 11): inside it the left button
-    // reaches the view's MouseArea, outside it everything goes through, and the widget's
-    // own menu opens over the rows only. Off in edit mode, so the shell's handles apply.
-    readonly property bool maskedRows: passing && cfg.notes
-    Binding {
-        target: root.parent
-        property: "enabled"
-        value: !root.passing || root.cfg.notes
-        when: root.parent !== null && ("editModeCondition" in root.parent)
+    Passthrough {
+        host: root
+        clickThrough: root.cfg.clickThrough
+        shellEditMode: root.shellEditMode
+        mode: "rect"
+        active: root.cfg.notes
+        wrapperMask: root.fullRepresentationItem ? root.fullRepresentationItem.wrapperMask : null
+        rootMask: root.fullRepresentationItem ? root.fullRepresentationItem.rootMask : null
     }
-    Binding {
-        target: root.parent
-        property: "containmentMask"
-        value: root.maskedRows ? root.fullRepresentationItem?.wrapperMask ?? null : null
-        when: root.parent !== null && ("editModeCondition" in root.parent)
-    }
-    // ⚠️ "containmentMask:" on a PlasmoidItem is a compile error (revision 2.11 is not
-    // pulled in by org.kde.plasma.plasmoid); a Binding by name goes through QQmlProperty,
-    // which does not check revisions. See docs/GOTCHAS.md.
-    Binding {
-        target: root
-        property: "containmentMask"
-        value: !root.passing ? null
-            : (root.cfg.notes ? root.fullRepresentationItem?.rootMask ?? null : noHitMask)
-    }
-    Item { id: noHitMask; width: 0; height: 0; visible: false }
 
     fullRepresentation: Item {
         id: rep
 
-        // Input off on the widget itself while everything passes through; with the notes
-        // on the view's MouseArea is the one thing that takes the mouse.
         enabled: !root.passing || root.cfg.notes
 
         implicitWidth: root.boardWidth
         implicitHeight: root.boardHeight
 
-        // The two masks for the bindings above: the day rows' rectangle mapped into the
-        // wrapper's and into the PlasmoidItem's coordinates. mapToItem() is a function, so
-        // the positions along the chain are read first and the binding follows a move.
         readonly property Item wrapperMask: wrapperMaskItem
         readonly property Item rootMask: rootMaskItem
 
@@ -358,6 +327,17 @@ PlasmoidItem {
             x: r.x; y: r.y; width: r.width; height: r.height
         }
 
+        StyleChrome {
+            anchors.fill: parent
+            styleId: root.cfg.designStyle
+            colorFg: root.cfg.colorFg
+            colorAccent: root.cfg.colorAccent
+            colorDim: root.cfg.colorDim
+            colorValue: root.cfg.colorToday
+            colorPaper: root.cfg.colorPaper
+            paperOpacity: root.cfg.paperOpacity
+        }
+
         // The reminder sheet hangs from the alarm's day when the grid shows it, else from
         // the widget's first line.
         function reminderOpen() { return reminder.visible }
@@ -375,6 +355,11 @@ PlasmoidItem {
         CalendarView {
             id: view
             anchors.fill: parent
+
+            designStyle: root.cfg.designStyle
+            styleSpec: root.styleSpec
+            padLeft: root.innerPadLeft
+            padTop: root.innerPadY
 
             months: root.cfg.months
             cellWidth: root.cfg.cellWidth
@@ -396,6 +381,7 @@ PlasmoidItem {
             colorToday: root.cfg.colorToday
             colorNote: root.cfg.colorNote
             colorHoliday: root.cfg.colorHoliday
+            colorPaper: root.cfg.colorPaper
             holidays: holidayDays.days
 
             onMissedClicked: a => {
@@ -427,6 +413,7 @@ PlasmoidItem {
 
         Sticker {
             id: sticker
+            designStyle: root.cfg.designStyle
             accounts: root.notesDoc && root.notesDoc.accounts ? root.notesDoc.accounts : []
             noteAccount: root.cfg.noteAccount.length > 0 ? root.cfg.noteAccount : "local"
             reminders: root.cfg.reminders
@@ -438,6 +425,7 @@ PlasmoidItem {
             colorFg: root.cfg.colorFg
             colorAccent: root.cfg.colorAccent
             colorDim: root.cfg.colorDim
+            colorValue: root.cfg.colorToday
             colorNote: root.cfg.colorNote
             colorHoliday: root.cfg.colorHoliday
             colorPaper: root.cfg.colorPaper
@@ -451,6 +439,7 @@ PlasmoidItem {
 
         Reminder {
             id: reminder
+            designStyle: root.cfg.designStyle
             accounts: root.notesDoc && root.notesDoc.accounts ? root.notesDoc.accounts : []
             snoozeMinutes: root.cfg.snoozeMinutes
             hour: root.remindHour
@@ -460,6 +449,7 @@ PlasmoidItem {
             colorFg: root.cfg.colorFg
             colorAccent: root.cfg.colorAccent
             colorDim: root.cfg.colorDim
+            colorValue: root.cfg.colorToday
             colorNote: root.cfg.colorNote
             colorPaper: root.cfg.colorPaper
             paperOpacity: root.cfg.paperOpacity

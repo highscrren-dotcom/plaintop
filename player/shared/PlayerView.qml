@@ -23,6 +23,9 @@ Item {
     // row whose identity or desktop entry contains the text, case-insensitively — "vlc",
     // "spotify", "strawberry" — with the multiplexer as the fallback when none does.
     property string playerFilter: ""
+    // 0 = raw MPRIS identity, 1 = strip browser vendor prefix ("Mozilla LibreWolf" -> "LibreWolf"),
+    // 2 = hide player name (keep "NOW PLAYING"), 3 = hide entire header line.
+    property int playerNameMode: 0
     property bool showAlbum: true
     property bool showControls: true
     property int columns: 44
@@ -30,11 +33,41 @@ Item {
     // moment should draw nothing at all, so the host sets this and the lines come out empty.
     property bool quietWhenNoPlayer: false
 
+    property string designStyle: "plainext"
+    property var styleSpec: ({})
+    property int padLeft: 0
+    property int padTop: 0
+
     property string fontFamily: "JetBrainsMono Nerd Font Mono"
     property int fontSize: 10
     property color colorFg: "#C8CCD4"
     property color colorAccent: "#E05561"
     property color colorDim: "#6B7280"
+
+    readonly property string barMode: String((styleSpec && styleSpec.barMode) || "text")
+    readonly property string barFillChar: String((styleSpec && styleSpec.barFillChar) || "/")
+    readonly property string barEmptyChar: String((styleSpec && styleSpec.barEmptyChar) || " ")
+    readonly property bool barGlow: Boolean(styleSpec && styleSpec.glow)
+    readonly property bool isGraphicalBar: barMode === "graphical" || barMode === "pill"
+        || barMode === "segmented" || barMode === "hairline"
+
+    TextMetrics {
+        id: cell
+        font.family: view.fontFamily
+        font.pointSize: view.fontSize
+        text: "0"
+    }
+    Text {
+        id: lineProbe
+        visible: false
+        text: "0"
+        font.family: view.fontFamily
+        font.pointSize: view.fontSize
+        renderType: Text.NativeRendering
+        textFormat: Text.PlainText
+    }
+    readonly property real charWidth: Math.max(1, cell.advanceWidth)
+    readonly property real lineHeight: Math.max(1, lineProbe.implicitHeight)
 
     Mpris.Mpris2Model { id: mpris2Model }
 
@@ -84,7 +117,19 @@ Item {
 
     // What the widget shows, read through `?.`: the player is null whenever nothing is on
     // the bus, and the multiplexer's container goes away with the last player.
-    readonly property string identity: player?.identity ?? ""
+    function formatIdentity(rawName, mode) {
+        const raw = String(rawName || "").trim()
+        if (mode === 2 || mode === 3)
+            return ""
+        if (mode === 1 && raw.length > 0) {
+            const cleaned = raw.replace(/^Mozilla\s+/i, "").replace(/^Google\s+/i, "").trim()
+            return cleaned.length > 0 ? cleaned : raw
+        }
+        return raw
+    }
+
+    readonly property string rawIdentity: player?.identity ?? ""
+    readonly property string identity: formatIdentity(rawIdentity, playerNameMode)
     readonly property string track: player?.track ?? ""
     readonly property string artist: player?.artist ?? ""
     readonly property string album: player?.album ?? ""
@@ -145,10 +190,12 @@ Item {
         return head + ":" + String(sec).padStart(2, "0")
     }
 
-    // Slashes then spaces, a fixed width — the monitor's bar.
+    // Progress bar for text styles ("/" in PlainExt, block/hash chars in Terminal/Retro).
     function bar(pct, width) {
         const k = Math.max(0, Math.min(width, Math.round(pct * width / 100)))
-        return "/".repeat(k) + " ".repeat(width - k)
+        const fc = (barMode === "block" || barMode === "hash") ? (Array.from(barFillChar)[0] || "/") : "/"
+        const ec = (barMode === "block" || barMode === "hash") ? (Array.from(barEmptyChar)[0] || " ") : " "
+        return fc.repeat(k) + ec.repeat(width - k)
     }
 
     // Cuts a line of parts to the column width, ending it with an ellipsis. Code points,
@@ -175,19 +222,25 @@ Item {
     }
 
     // ── Lines ─────────────────────────────────────────────────────────────────
-    // Each line is a list of parts with a role — "fg", "dim", "accent" — as in the
-    // monitor. A line with nothing to say is left out, not left blank.
-    readonly property var lines: {
+    // Lines plus optional graphical progress descriptor for styled progress meters.
+    readonly property var viewModel: {
         const out = []
-        const header = i18nc("the widget's header line", "NOW PLAYING")
+        let progress = null
+        const header = typeof i18nc === "function" ? i18nc("the widget's header line", "NOW PLAYING") : "NOW PLAYING"
         if (!player) {
             if (quietWhenNoPlayer)
-                return out
+                return { lines: out, progress: null }
+            const noPlayerText = typeof i18nc === "function" ? i18nc("no MPRIS player on the bus", "no player") : "no player"
             out.push([{ text: header, role: "fg" },
-                      { text: "  " + i18nc("no MPRIS player on the bus", "no player"), role: "dim" }])
-            return out
+                      { text: "  " + noPlayerText, role: "dim" }])
+            return { lines: out, progress: null }
         }
-        out.push(fit([{ text: header, role: "fg" }, { text: "  " + identity, role: "dim" }]))
+        if (playerNameMode !== 3) {
+            if (identity.length > 0)
+                out.push(fit([{ text: header, role: "fg" }, { text: "  " + identity, role: "dim" }]))
+            else
+                out.push(fit([{ text: header, role: "fg" }]))
+        }
 
         if (artist.length > 0 && track.length > 0)
             out.push(fit([{ text: artist + " — ", role: "fg" }, { text: track, role: "accent" }]))
@@ -200,22 +253,24 @@ Item {
             out.push(fit([{ text: album, role: "dim" }]))
 
         if (!playing && !paused) {
-            out.push([{ text: i18nc("playback status", "stopped"), role: "dim" }])
-            return out
+            const stoppedText = typeof i18nc === "function" ? i18nc("playback status", "stopped") : "stopped"
+            out.push([{ text: stoppedText, role: "dim" }])
+            return { lines: out, progress: null }
         }
         // With the controls hidden a pause has nowhere else to show: it goes after the time.
-        const note = (paused && !showControls) ? "  " + i18nc("playback status", "paused") : ""
+        const pausedWord = typeof i18nc === "function" ? i18nc("playback status", "paused") : "paused"
+        const note = (paused && !showControls) ? "  " + pausedWord : ""
         let line
         if (length > 0) {
-            // Elapsed is padded to the total's width, so the bar keeps its width for the
-            // whole track and the time column does not wander. The hour digit is decided
-            // on the rounded seconds, as the text is: 59:59.7 reads 1:00:00, not 0:00.
             const hours = Math.round(length / 1000000) >= 3600
             const total = timeText(length, hours)
             const elapsed = timeText(Math.min(position, length), hours).padStart(total.length)
             const time = elapsed + " / " + total
             const width = columns - 2 - time.length - note.length
-            line = (width > 0 ? bar(position * 100 / length, width) + "  " : "") + time
+            const pct = Math.max(0, Math.min(100, position * 100 / length))
+            if (width > 0)
+                progress = { index: out.length, pct: pct, width: width, time: time, note: note }
+            line = (width > 0 ? bar(pct, width) + "  " : "") + time
         } else {
             line = timeText(position, Math.round(position / 1000000) >= 3600)
         }
@@ -223,8 +278,10 @@ Item {
         if (note.length > 0)
             parts.push({ text: note, role: "dim" })
         out.push(fit(parts))
-        return out
+        return { lines: out, progress: progress }
     }
+    readonly property var lines: viewModel.lines
+    readonly property var progressInfo: viewModel.progress
 
     function paint(role) {
         switch (role) {
@@ -260,14 +317,26 @@ Item {
         textFormat: Text.PlainText
     }
 
-    // A control: a glyph and a mouse area, nothing drawn around it. Dim when the player
-    // says it cannot do it — the call would silently do nothing anyway.
+    // A control: a glyph and a mouse area, subtle hover pill in styled modes. Dim when
+    // the player says it cannot do it — the call would silently do nothing anyway.
     component Control: Line {
         property bool can: true
         signal pressed()
         color: can ? view.colorFg : view.colorDim
-        MouseArea {
+        Rectangle {
+            enabled: false
+            z: -1
+            visible: view.designStyle !== "plainext" && parent.can && controlArea.containsMouse
             anchors.fill: parent
+            anchors.margins: -2
+            radius: Math.min(6, Number(view.styleSpec && view.styleSpec.radius) || 3)
+            color: view.colorAccent
+            opacity: 0.22
+        }
+        MouseArea {
+            id: controlArea
+            anchors.fill: parent
+            hoverEnabled: true
             cursorShape: parent.can ? Qt.PointingHandCursor : Qt.ArrowCursor
             onClicked: parent.pressed()
         }
@@ -275,28 +344,128 @@ Item {
 
     Column {
         id: board
+        x: view.padLeft
+        y: view.padTop
         spacing: 0
 
-        // The model is a count, not the array: with a count the delegates stay when the
-        // lines are rebuilt every second, and a Text whose string did not change does
-        // nothing (docs/GOTCHAS.md, the Repeater note).
         Repeater {
             model: view.lines.length
 
-            Row {
-                id: lineRow
+            Item {
+                id: lineWrap
                 required property int index
                 readonly property var parts: view.lines[index] || []
-                spacing: 0
+                readonly property bool isGraphProg: view.isGraphicalBar
+                    && view.progressInfo !== null && index === view.progressInfo.index
+                implicitWidth: isGraphProg ? progressRow.implicitWidth : lineRow.implicitWidth
+                implicitHeight: view.lineHeight
 
-                Repeater {
-                    model: lineRow.parts.length
+                Row {
+                    id: lineRow
+                    visible: !lineWrap.isGraphProg
+                    spacing: 0
+
+                    Repeater {
+                        model: lineWrap.parts.length
+
+                        Line {
+                            required property int index
+                            readonly property var part: lineWrap.parts[index] || ({ text: "", role: "fg" })
+                            text: part.text
+                            color: view.paint(part.role)
+                        }
+                    }
+                }
+
+                Row {
+                    id: progressRow
+                    visible: lineWrap.isGraphProg
+                    height: view.lineHeight
+                    spacing: 0
+                    readonly property var pInfo: view.progressInfo || ({ pct: 0, width: 10, time: "", note: "" })
+                    readonly property color barFillCol: (view.barGlow || view.barMode === "segmented")
+                        ? view.colorAccent : view.colorFg
+
+                    Item {
+                        id: meterBox
+                        enabled: false
+                        width: Math.max(24, Math.round(progressRow.pInfo.width * view.charWidth))
+                        height: view.lineHeight
+                        readonly property real frac: Math.max(0, Math.min(1, progressRow.pInfo.pct / 100))
+                        readonly property int trackH: view.barMode === "hairline" ? 2
+                            : (view.barMode === "pill" ? 7 : (view.barMode === "segmented" ? 6 : 5))
+                        readonly property real rad: (view.barMode === "pill" || view.barMode === "graphical")
+                            ? Math.floor(trackH / 2) : 0
+
+                        Item {
+                            visible: view.barMode !== "segmented"
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: meterBox.width
+                            height: meterBox.trackH
+
+                            Rectangle {
+                                anchors.fill: parent
+                                radius: meterBox.rad
+                                color: view.colorDim
+                                opacity: view.barMode === "hairline" ? 0.28 : 0.22
+                            }
+                            Rectangle {
+                                visible: view.barGlow && meterBox.frac > 0
+                                x: 0; y: -1
+                                width: Math.max(2, Math.round(parent.width * meterBox.frac))
+                                height: parent.height + 2
+                                radius: meterBox.rad + 1
+                                color: progressRow.barFillCol
+                                opacity: 0.28
+                            }
+                            Rectangle {
+                                x: 0; y: 0
+                                width: meterBox.frac > 0 ? Math.max(2, Math.round(parent.width * meterBox.frac)) : 0
+                                height: parent.height
+                                radius: meterBox.rad
+                                color: progressRow.barFillCol
+                                opacity: 0.90
+                            }
+                            Rectangle {
+                                visible: view.barMode === "hairline"
+                                width: 5; height: 5; radius: 2.5
+                                x: Math.max(0, Math.min(parent.width - width, Math.round(parent.width * meterBox.frac) - 2))
+                                anchors.verticalCenter: parent.verticalCenter
+                                color: view.colorAccent
+                            }
+                        }
+
+                        Row {
+                            id: segRow
+                            visible: view.barMode === "segmented"
+                            anchors.verticalCenter: parent.verticalCenter
+                            readonly property int count: Math.max(4, Math.min(20, Math.floor(meterBox.width / 8)))
+                            readonly property real cellGap: 2
+                            readonly property real cellW: Math.max(2, (meterBox.width - (count - 1) * cellGap) / count)
+                            readonly property int lit: Math.round(meterBox.frac * count)
+                            spacing: cellGap
+
+                            Repeater {
+                                model: segRow.count
+                                Rectangle {
+                                    required property int index
+                                    width: segRow.cellW
+                                    height: meterBox.trackH
+                                    color: index < segRow.lit ? progressRow.barFillCol : view.colorDim
+                                    opacity: index < segRow.lit ? 0.95 : 0.22
+                                }
+                            }
+                        }
+                    }
 
                     Line {
-                        required property int index
-                        readonly property var part: lineRow.parts[index] || ({ text: "", role: "fg" })
-                        text: part.text
-                        color: view.paint(part.role)
+                        text: lineWrap.isGraphProg ? ("  " + progressRow.pInfo.time) : ""
+                        color: view.colorFg
+                    }
+                    Line {
+                        visible: lineWrap.isGraphProg && progressRow.pInfo.note.length > 0
+                        text: lineWrap.isGraphProg ? progressRow.pInfo.note : ""
+                        color: view.colorDim
                     }
                 }
             }
@@ -336,8 +505,9 @@ Item {
             // Electron app) still shows what was asked.
             Line {
                 visible: view.playing || view.paused
-                text: "  " + (view.playing ? i18nc("playback status", "playing")
-                                            : i18nc("playback status", "paused"))
+                text: "  " + (view.playing
+                    ? (typeof i18nc === "function" ? i18nc("playback status", "playing") : "playing")
+                    : (typeof i18nc === "function" ? i18nc("playback status", "paused") : "paused"))
                 color: statusFlash.running ? view.colorAccent : view.colorDim
                 Behavior on color { ColorAnimation { duration: 350 } }
             }

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plaintop\n"
 "Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
-"POT-Creation-Date: 2026-10-05 06:36+0000\n"
+"POT-Creation-Date: 2026-11-24 21:03+0500\n"
 "PO-Revision-Date: 2026-09-23 17:52+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -18,188 +18,411 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: player/package/contents/config/config.qml:7 win/host/settings.qml:45
-#: win/host/settings.qml:53 win/host/settings.qml:57 win/host/settings.qml:62
+#: player/package/contents/config/config.qml:7
 msgctxt "settings page"
-msgid "General"
-msgstr "Общее"
+msgid "Appearance"
+msgstr "Внешний вид"
 
-#: player/package/contents/config/config.qml:13 win/host/settings.qml:54
-#: win/host/settings.qml:59 win/host/settings.qml:66
+#: player/package/contents/config/config.qml:13 win/host/settings.qml:50
 msgctxt "settings page"
-msgid "Mouse"
-msgstr "Мышь"
+msgid "Player"
+msgstr "Плеер"
 
-#: player/package/contents/ui/configGeneral.qml:28
-#: win/host/settings/PlayerGeneral.qml:8
-msgctxt "settings section"
-msgid "Text"
-msgstr "Текст"
+#: player/package/contents/config/config.qml:19
+msgctxt "settings page"
+msgid "Interaction"
+msgstr "Взаимодействие"
 
-#: player/package/contents/ui/configGeneral.qml:32
-#: win/host/settings/PlayerGeneral.qml:11
-msgid "Font:"
-msgstr "Шрифт:"
-
-#: player/package/contents/ui/configGeneral.qml:38
-#: win/host/settings/PlayerGeneral.qml:15
-msgctxt "font size"
-msgid "Size:"
-msgstr "Кегль:"
-
-#: player/package/contents/ui/configGeneral.qml:45
-#: win/host/settings/PlayerGeneral.qml:19
-msgid "Width, characters:"
-msgstr "Ширина, символов:"
-
-#: player/package/contents/ui/configGeneral.qml:51
-#: win/host/settings/PlayerGeneral.qml:23
-msgid ""
-"The widget is this many characters wide and five lines tall;\n"
-"a longer title is cut with an ellipsis."
-msgstr ""
-"Виджет столько символов в ширину и пять строк в высоту;\n"
-"более длинное название обрезается многоточием."
-
-#: player/package/contents/ui/configGeneral.qml:56
-#: win/host/settings/PlayerGeneral.qml:26
-msgctxt "settings section"
-msgid "Palette"
-msgstr "Палитра"
-
-#: player/package/contents/ui/configGeneral.qml:59
+#: player/package/contents/ui/configGeneral.qml:64
 #: win/host/settings/PlayerGeneral.qml:29
 msgctxt "palette: colour of"
 msgid "Main text:"
 msgstr "Основной текст:"
 
-#: player/package/contents/ui/configGeneral.qml:65
+#: player/package/contents/ui/configGeneral.qml:67
 #: win/host/settings/PlayerGeneral.qml:33
 msgctxt "palette: colour of"
 msgid "Title:"
 msgstr "Название:"
 
-#: player/package/contents/ui/configGeneral.qml:71
+#: player/package/contents/ui/configGeneral.qml:70
 #: win/host/settings/PlayerGeneral.qml:37
 msgctxt "palette: colour of"
 msgid "Secondary:"
 msgstr "Второстепенное:"
 
+#: player/package/contents/ui/configGeneral.qml:73
+msgctxt "palette: colour of"
+msgid "Card backdrop:"
+msgstr "Подложка карточки:"
+
 #: player/package/contents/ui/configGeneral.qml:76
-#: win/host/settings/PlayerGeneral.qml:41
+msgid "Backdrop opacity, %:"
+msgstr "Непрозрачность фона, %:"
+
+#: player/package/contents/ui/configGeneral.qml:92
 msgctxt "settings section"
-msgid "Player"
-msgstr "Плеер"
+msgid "Layout"
+msgstr "Разметка"
 
-#: player/package/contents/ui/configGeneral.qml:80
-#: win/host/settings/PlayerGeneral.qml:44
-msgid "Player:"
-msgstr "Плеер:"
+#: player/package/contents/ui/configGeneral.qml:100
+#: win/host/settings/PlayerGeneral.qml:19
+msgid "Width, characters:"
+msgstr "Ширина, символов:"
 
-#: player/package/contents/ui/configGeneral.qml:82
+#: player/package/contents/ui/configGeneral.qml:105
+msgid ""
+"The widget is this many characters wide and five lines tall; longer titles "
+"are cut with an ellipsis."
+msgstr "Виджет занимает указанную ширину в символах и пять строк в высоту; длинные названия обрезаются многоточием."
+
+#: player/package/contents/ui/configPlayer.qml:38
+msgctxt "player picker: follow active"
+msgid "Automatic — whoever is playing"
+msgstr "Автоматически — кто сейчас играет"
+
+#: player/package/contents/ui/configPlayer.qml:66
+msgctxt "settings section"
+msgid "Media Source"
+msgstr "Источник медиа"
+
+#: player/package/contents/ui/configPlayer.qml:67
+msgid ""
+"Follow any playing app or pin a specific player by desktop name or custom "
+"filter."
+msgstr "Следовать за активным плеером или закрепить конкретный по имени."
+
+#: player/package/contents/ui/configPlayer.qml:75
+msgid "Running players:"
+msgstr "Активные плееры:"
+
+#: player/package/contents/ui/configPlayer.qml:95
+msgid "Custom filter:"
+msgstr "Свой фильтр:"
+
+#: player/package/contents/ui/configPlayer.qml:99
 #: win/host/settings/PlayerGeneral.qml:48
 msgctxt "player field placeholder"
 msgid "whoever is playing"
 msgstr "кто сейчас играет"
 
-#: player/package/contents/ui/configGeneral.qml:86
-#: win/host/settings/PlayerGeneral.qml:52
-msgid ""
-"Empty: whoever is playing. Otherwise a part of the player's name\n"
-"or desktop entry — vlc, spotify, strawberry; when no player matches,\n"
-"back to whoever is playing."
-msgstr ""
-"Пусто: кто сейчас играет. Иначе часть имени плеера\n"
-"или его desktop-файла — vlc, spotify, strawberry; если никто не подошёл,\n"
-"снова кто сейчас играет."
+#: player/package/contents/ui/configPlayer.qml:102
+msgid "Header name display:"
+msgstr "Имя плеера в заголовке:"
 
-#: player/package/contents/ui/configGeneral.qml:93
-#: win/host/settings/PlayerGeneral.qml:55
-msgid "Album:"
-msgstr "Альбом:"
+#: player/package/contents/ui/configPlayer.qml:107
+msgctxt "player name display mode"
+msgid "Full player name (e.g. Mozilla LibreWolf)"
+msgstr "Полное имя плеера (напр. Mozilla LibreWolf)"
 
-#: player/package/contents/ui/configGeneral.qml:94
-#: win/host/settings/PlayerGeneral.qml:56
-msgid "show the album line"
-msgstr "показывать строку альбома"
+#: player/package/contents/ui/configPlayer.qml:108
+msgctxt "player name display mode"
+msgid "Clean browser prefix (e.g. LibreWolf)"
+msgstr "Убрать префикс браузера (напр. LibreWolf)"
 
-#: player/package/contents/ui/configGeneral.qml:99
-#: win/host/settings/PlayerGeneral.qml:59
-msgid "Controls:"
-msgstr "Управление:"
+#: player/package/contents/ui/configPlayer.qml:109
+msgctxt "player name display mode"
+msgid "Hide player name (keep NOW PLAYING)"
+msgstr "Скрыть имя плеера (оставить NOW PLAYING)"
 
-#: player/package/contents/ui/configGeneral.qml:100
-#: win/host/settings/PlayerGeneral.qml:60
-msgid "show the previous, play/pause and next row"
-msgstr "показывать ряд кнопок: назад, пуск/пауза, вперёд"
+#: player/package/contents/ui/configPlayer.qml:110
+msgctxt "player name display mode"
+msgid "Hide header line completely"
+msgstr "Скрыть строку заголовка полностью"
 
-#: player/package/contents/ui/configMouse.qml:19
-#: win/host/settings/MousePage.qml:15
-msgid "Mouse:"
-msgstr "Мышь:"
+#: player/package/contents/ui/configPlayer.qml:117
+msgctxt "settings section"
+msgid "Playback Elements"
+msgstr "Элементы управления"
 
-#: player/package/contents/ui/configMouse.qml:20
-#: win/host/settings/MousePage.qml:16
-msgid "let clicks through to the desktop"
-msgstr "пропускать клики на рабочий стол"
+#: player/package/contents/ui/configPlayer.qml:121
+msgid "Show the album title"
+msgstr "Показывать название альбома"
 
-#: player/package/contents/ui/configMouse.qml:24
-msgid ""
-"While clicks go through, both mouse buttons land on the desktop.\n"
-"The widget takes the mouse only in the desktop's edit mode:\n"
-"that is where its settings are, or ./install.sh with the clicks off switch.\n"
-"The controls take the mouse even then; the rest of the widget lets it "
-"through."
-msgstr ""
-"Пока клики проходят насквозь, обе кнопки мыши попадают на рабочий стол.\n"
-"Виджет берёт мышь только в режиме правки рабочего стола:\n"
-"там же его настройки, либо ./install.sh с ключом clicks off.\n"
-"Кнопки управления ловят мышь и тогда; остальной виджет её пропускает."
+#: player/package/contents/ui/configPlayer.qml:126
+msgid "Show previous, play/pause, and next controls"
+msgstr "Показывать кнопки управления воспроизведением"
 
-#: player/shared/PlayerView.qml:182
+#: player/shared/PlayerView.qml:229
 msgctxt "the widget's header line"
 msgid "NOW PLAYING"
 msgstr "СЕЙЧАС ИГРАЕТ"
 
-#: player/shared/PlayerView.qml:187
+#: player/shared/PlayerView.qml:234
 msgctxt "no MPRIS player on the bus"
 msgid "no player"
 msgstr "нет плеера"
 
-#: player/shared/PlayerView.qml:203
+#: player/shared/PlayerView.qml:255
 msgctxt "playback status"
 msgid "stopped"
 msgstr "остановлено"
 
-#: player/shared/PlayerView.qml:207 player/shared/PlayerView.qml:340
+#: player/shared/PlayerView.qml:259 player/shared/PlayerView.qml:506
 msgctxt "playback status"
 msgid "paused"
 msgstr "пауза"
 
-#: player/shared/PlayerView.qml:339
+#: player/shared/PlayerView.qml:505
 msgctxt "playback status"
 msgid "playing"
 msgstr "играет"
 
-#: win/host/imports/plaintop/WidgetWindow.qml:161
+#: shared/Styles.js:11
+msgctxt "design style name"
+msgid "PlainExt (Default)"
+msgstr "PlainExt (по умолчанию)"
+
+#: shared/Styles.js:12
+msgctxt "design style hint"
+msgid "Original bare monospace text directly on the wallpaper"
+msgstr "Оригинальный чистый моноширинный текст прямо на обоях рабочего стола"
+
+#: shared/Styles.js:45
+msgctxt "design style name"
+msgid "Frosted Glass"
+msgstr "Матовое стекло"
+
+#: shared/Styles.js:46
+msgctxt "design style hint"
+msgid "Translucent smoked card with specular border and soft pill bars"
+msgstr "Полупрозрачное дымчатое стекло с бликом грани и мягкими капсулами"
+
+#: shared/Styles.js:79
+msgctxt "design style name"
+msgid "Terminal Box"
+msgstr "Терминал"
+
+#: shared/Styles.js:80
+msgctxt "design style hint"
+msgid "Crisp TUI frame with block progress bars and double rules"
+msgstr "Чёткая псевдографическая рамка TUI с блочными шкалами и двойными линиями"
+
+#: shared/Styles.js:113
+msgctxt "design style name"
+msgid "Cyber HUD"
+msgstr "Кибер-HUD"
+
+#: shared/Styles.js:114
+msgctxt "design style hint"
+msgid "Tactical HUD brackets, segmented meters and dual radar rings"
+msgstr "Тактические уголки HUD, сегментные индикаторы и двойное кольцо радара"
+
+#: shared/Styles.js:147
+msgctxt "design style name"
+msgid "Breeze Card"
+msgstr "Карточка Breeze"
+
+#: shared/Styles.js:148
+msgctxt "design style hint"
+msgid "Elevated matte Plasma card with clean thin meters and rounded badges"
+msgstr "Матовая карточка Plasma с аккуратными тонкими шкалами и значками"
+
+#: shared/Styles.js:181
+msgctxt "design style name"
+msgid "Editorial Paper"
+msgstr "Типографика"
+
+#: shared/Styles.js:182
+msgctxt "design style hint"
+msgid "Typographic sheet with top accent rule and ultra-fine progress lines"
+msgstr "Типографический лист с верхней акцентной линейкой и тонкими нитями шкал"
+
+#: shared/Styles.js:215
+msgctxt "design style name"
+msgid "Floating Pills"
+msgstr "Капсулы"
+
+#: shared/Styles.js:216
+msgctxt "design style hint"
+msgid "Soft capsule frame with plump capsule bars and rounded highlights"
+msgstr "Мягкий контур-капсула с крупными скруглёнными полосами и подсветкой"
+
+#: shared/Styles.js:249
+msgctxt "design style name"
+msgid "Neon Glow"
+msgstr "Неоновое свечение"
+
+#: shared/Styles.js:250
+msgctxt "design style hint"
+msgid "Smoked dark glass with luminous accent rim and outer halo"
+msgstr "Дымчатое тёмное стекло со светящейся акцентной кромкой и ореолом"
+
+#: shared/Styles.js:283
+msgctxt "design style name"
+msgid "Ultra Minimal"
+msgstr "Ультраминимал"
+
+#: shared/Styles.js:284
+msgctxt "design style hint"
+msgid "No card background, whisper-thin hairline meters and quiet dividers"
+msgstr "Без подложки карточки, ультратонкие шкалы и деликатные разделители"
+
+#: shared/Styles.js:317
+msgctxt "design style name"
+msgid "Retro CRT"
+msgstr "Ретро ЭЛТ"
+
+#: shared/Styles.js:318
+msgctxt "design style hint"
+msgid "CRT monitor bezel with subtle scanlines and phosphor block bars"
+msgstr "Рамка ЭЛТ-монитора со сканлайнами и фосфорными блоками"
+
+#: shared/Styles.js:351
+msgctxt "design style name"
+msgid "Accent Rail"
+msgstr "Акцентная полоса"
+
+#: shared/Styles.js:352
+msgctxt "design style hint"
+msgid "Translucent panel anchored by a bold vertical accent stripe"
+msgstr "Полупрозрачная панель с выразительной вертикальной акцентной полосой"
+
+#: shared/config/ConfigMousePage.qml:17
+msgctxt "settings section"
+msgid "Desktop Mouse Behavior"
+msgstr "Поведение мыши на рабочем столе"
+
+#: shared/config/ConfigMousePage.qml:22
+msgid ""
+"Clicks outside the playback controls pass straight through to the desktop or "
+"windows behind the widget. Playback buttons and right-click on the controls "
+"stay clickable; in Plasma Edit Mode the entire widget becomes draggable."
+msgstr "Клики вне кнопок управления проходят сквозь виджет на рабочий стол и окна под ним. Кнопки плеера и ПКМ по ним остаются кликабельными; в режиме редактирования Plasma можно перетаскивать весь виджет."
+
+#: shared/config/ConfigMousePage.qml:24
+msgid ""
+"Empty areas and passive lines let mouse clicks pass through to the desktop. "
+"Interactive lines configured with click actions stay clickable, and Plasma "
+"Edit Mode always restores full move/configure handles."
+msgstr "Пустые области и пассивные строки пропускают клики на рабочий стол. Интерактивные строки с действиями остаются кликабельными, а режим редактирования Plasma всегда возвращает управление размером и положением."
+
+#: shared/config/ConfigMousePage.qml:26
+msgid ""
+"Empty spacing lets clicks pass through to the desktop. When notes are "
+"enabled, calendar day cells remain clickable to open day stickers; in Plasma "
+"Edit Mode the whole widget can always be dragged or configured."
+msgstr "Пустое пространство пропускает клики на рабочий стол. Когда заметки включены, ячейки дней остаются кликабельными для открытия стикера; в режиме редактирования Plasma можно перемещать весь виджет."
+
+#: shared/config/ConfigMousePage.qml:28
+msgid ""
+"All mouse clicks and scrolling pass through the widget directly to the "
+"desktop wallpaper or icons underneath. To move, resize, or open settings "
+"again, enter Plasma Edit Mode on your desktop."
+msgstr "Все нажатия мыши и прокрутка проходят сквозь виджет на обои и значки рабочего стола. Чтобы переместить виджет или открыть настройки, включите режим редактирования Plasma."
+
+#: shared/config/ConfigMousePage.qml:34
+msgid "Let clicks pass through to the desktop"
+msgstr "Пропускать клики на рабочий стол"
+
+#: shared/config/FontPicker.qml:23
+msgctxt "settings section"
+msgid "Typography"
+msgstr "Шрифт и типографика"
+
+#: shared/config/FontPicker.qml:24
+msgid "Monospace fonts keep columns and progress bars aligned."
+msgstr "Моноширинные шрифты сохраняют ровные колонки и шкалы."
+
+#: shared/config/FontPicker.qml:36
+msgid "Font family:"
+msgstr "Гарнитура:"
+
+#: shared/config/FontPicker.qml:53
+msgid "Include proportional fonts (all system fonts)"
+msgstr "Показать пропорциональные шрифты (все системные)"
+
+#: shared/config/FontPicker.qml:59 win/host/settings/PlayerGeneral.qml:15
+msgctxt "font size"
+msgid "Size:"
+msgstr "Кегль:"
+
+#: shared/config/PaletteGallery.qml:21
+msgctxt "settings section"
+msgid "Color Palette"
+msgstr "Цветовая палитра"
+
+#: shared/config/PaletteGallery.qml:22
+msgid "Choose a cohesive color scheme or customize individual colors below."
+msgstr "Выберите готовую цветовую схему или настройте отдельные цвета ниже."
+
+#: shared/config/PaletteGallery.qml:68
+msgid "Applied palette to all active Plain widgets."
+msgstr "Палитра применена ко всем активным виджетам Plain."
+
+#: shared/config/PaletteGallery.qml:72 shared/config/StyleGallery.qml:46
+msgid "Could not reach Plasma shell via DBus."
+msgstr "Не удалось связаться с оболочкой Plasma через DBus."
+
+#: shared/config/PaletteGallery.qml:112
+msgid "Filter 25 palettes…"
+msgstr "Поиск по 25 палитрам…"
+
+#: shared/config/PaletteGallery.qml:226
+msgid "Apply palette to all Plain widgets"
+msgstr "Применить палитру ко всем виджетам Plain"
+
+#: shared/config/PaletteGallery.qml:231
+msgid "Custom palette"
+msgstr "Своя палитра"
+
+#: shared/config/PaletteGallery.qml:247
+msgid "Custom Colors & Backdrop"
+msgstr "Свои цвета и подложка"
+
+#: shared/config/PaletteGallery.qml:248
+msgid "Fine-tune individual text, accent, and card colors"
+msgstr "Подстроить цвета текста, акцентов и карточки вручную"
+
+#: shared/config/StyleGallery.qml:26
+msgctxt "settings section"
+msgid "Visual Design Style"
+msgstr "Стиль оформления"
+
+#: shared/config/StyleGallery.qml:27
+msgid ""
+"11 unified looks shared across Monitor, Spectrum, Player, Weather, and "
+"Calendar."
+msgstr "11 единых стилей оформления для Монитора, Спектра, Плеера, Погоды и Календаря."
+
+#: shared/config/StyleGallery.qml:41
+#, kde-format
+msgid "Applied \"%1\" to all active Plain widgets."
+msgstr "Стиль «%1» применён ко всем активным виджетам Plain."
+
+#: shared/config/StyleGallery.qml:223
+msgid "Active"
+msgstr "Активен"
+
+#: shared/config/StyleGallery.qml:253
+msgid "Apply style to all Plain widgets"
+msgstr "Применить стиль ко всем виджетам Plain"
+
+#: win/host/imports/plaintop/WidgetWindow.qml:178
 msgctxt "the widget's window menu"
 msgid "Settings…"
 msgstr "Настройки…"
 
-#: win/host/imports/plaintop/WidgetWindow.qml:165
+#: win/host/imports/plaintop/WidgetWindow.qml:182
 msgctxt "the widget's window menu"
 msgid "Let clicks through"
 msgstr "Пропускать клики"
 
-#: win/host/imports/plaintop/WidgetWindow.qml:171
+#: win/host/imports/plaintop/WidgetWindow.qml:188
 msgctxt "the widget's window menu"
 msgid "Behind the desktop icons"
 msgstr "За значками стола"
 
-#: win/host/imports/plaintop/WidgetWindow.qml:178
+#: win/host/imports/plaintop/WidgetWindow.qml:195
 msgctxt "the widget's window menu"
 msgid "Close"
 msgstr "Закрыть"
+
+#: win/host/settings.qml:45 win/host/settings.qml:53 win/host/settings.qml:57
+#: win/host/settings.qml:62
+msgctxt "settings page"
+msgid "General"
+msgstr "Общее"
 
 #: win/host/settings.qml:46
 msgctxt "settings page"
@@ -211,10 +434,10 @@ msgctxt "settings page"
 msgid "Ring"
 msgstr "Кольцо"
 
-#: win/host/settings.qml:50
+#: win/host/settings.qml:54 win/host/settings.qml:59 win/host/settings.qml:66
 msgctxt "settings page"
-msgid "Player"
-msgstr "Плеер"
+msgid "Mouse"
+msgstr "Мышь"
 
 #: win/host/settings.qml:58
 msgctxt "settings page"
@@ -241,6 +464,14 @@ msgctxt "the settings window: the service does not answer"
 msgid "The plaintop service does not answer — nothing changed here is saved."
 msgstr "Служба plaintop не отвечает — изменённое здесь не сохраняется."
 
+#: win/host/settings/MousePage.qml:15
+msgid "Mouse:"
+msgstr "Мышь:"
+
+#: win/host/settings/MousePage.qml:16
+msgid "let clicks through to the desktop"
+msgstr "пропускать клики на рабочий стол"
+
 #: win/host/settings/MousePage.qml:21
 msgctxt "Windows: the player's mouse hint"
 msgid ""
@@ -266,3 +497,74 @@ msgstr ""
 "Пока клики проходят насквозь, обе кнопки мыши попадают на рабочий стол.\n"
 "Путь назад — меню значка в трее или собственное меню виджета:\n"
 "правая кнопка на нём, пока клики не проходят."
+
+#: win/host/settings/PlayerGeneral.qml:8
+msgctxt "settings section"
+msgid "Text"
+msgstr "Текст"
+
+#: win/host/settings/PlayerGeneral.qml:11
+msgid "Font:"
+msgstr "Шрифт:"
+
+#: win/host/settings/PlayerGeneral.qml:23
+msgid ""
+"The widget is this many characters wide and five lines tall;\n"
+"a longer title is cut with an ellipsis."
+msgstr ""
+"Виджет столько символов в ширину и пять строк в высоту;\n"
+"более длинное название обрезается многоточием."
+
+#: win/host/settings/PlayerGeneral.qml:26
+msgctxt "settings section"
+msgid "Palette"
+msgstr "Палитра"
+
+#: win/host/settings/PlayerGeneral.qml:41
+msgctxt "settings section"
+msgid "Player"
+msgstr "Плеер"
+
+#: win/host/settings/PlayerGeneral.qml:44
+msgid "Player:"
+msgstr "Плеер:"
+
+#: win/host/settings/PlayerGeneral.qml:52
+msgid ""
+"Empty: whoever is playing. Otherwise a part of the player's name\n"
+"or desktop entry — vlc, spotify, strawberry; when no player matches,\n"
+"back to whoever is playing."
+msgstr ""
+"Пусто: кто сейчас играет. Иначе часть имени плеера\n"
+"или его desktop-файла — vlc, spotify, strawberry; если никто не подошёл,\n"
+"снова кто сейчас играет."
+
+#: win/host/settings/PlayerGeneral.qml:55
+msgid "Album:"
+msgstr "Альбом:"
+
+#: win/host/settings/PlayerGeneral.qml:56
+msgid "show the album line"
+msgstr "показывать строку альбома"
+
+#: win/host/settings/PlayerGeneral.qml:59
+msgid "Controls:"
+msgstr "Управление:"
+
+#: win/host/settings/PlayerGeneral.qml:60
+msgid "show the previous, play/pause and next row"
+msgstr "показывать ряд кнопок: назад, пуск/пауза, вперёд"
+
+#~ msgid ""
+#~ "While clicks go through, both mouse buttons land on the desktop.\n"
+#~ "The widget takes the mouse only in the desktop's edit mode:\n"
+#~ "that is where its settings are, or ./install.sh with the clicks off "
+#~ "switch.\n"
+#~ "The controls take the mouse even then; the rest of the widget lets it "
+#~ "through."
+#~ msgstr ""
+#~ "Пока клики проходят насквозь, обе кнопки мыши попадают на рабочий стол.\n"
+#~ "Виджет берёт мышь только в режиме правки рабочего стола:\n"
+#~ "там же его настройки, либо ./install.sh с ключом clicks off.\n"
+#~ "Кнопки управления ловят мышь и тогда; остальной виджет её пропускает."
+

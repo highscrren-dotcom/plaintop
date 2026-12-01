@@ -17,6 +17,9 @@
     <!-- Palette and font, the monitor's defaults: the widgets are meant to sit on one
          wallpaper as one text. The temperature takes the accent, the place, the details
          and the attribution the dim colour, everything else the main one. -->
+    <entry name="designStyle" type="String">
+      <default>plainext</default>
+    </entry>
     <entry name="colorFg" type="String">
       <default>#C8CCD4</default>
     </entry>
@@ -25,6 +28,12 @@
     </entry>
     <entry name="colorDim" type="String">
       <default>#6B7280</default>
+    </entry>
+    <entry name="colorPaper" type="String">
+      <default>#141820</default>
+    </entry>
+    <entry name="paperOpacity" type="Int">
+      <default>94</default>
     </entry>
     <entry name="fontFamily" type="String">
       <default>JetBrainsMono Nerd Font Mono</default>
