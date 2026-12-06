@@ -69,6 +69,8 @@ Item {
             monitor.cpuCores = 2
             monitor.cpuThreads = 4
             monitor.hist = ({})
+            monitor.mountNvme = ({})
+            monitor.diskModels = []
             monitor.barWidth = 18
             monitor.barFill = "/"
             monitor.barEmpty = ""
@@ -402,6 +404,53 @@ Item {
             compare(lines[1].action.items[0].run, "journalctl -p err -b -e")
             compare(lines[2].action.items[0].run, "systemctl reboot"); compare(lines[2].action.items[0].confirm, true)
             compare(lines[3].action.items[0].run, "journalctl -b -e -t 'kwin_wayland'", "the error line opens its program's journal")
+        }
+
+        function test_22_disks_tib_per_mount_nvme_and_passport_disks() {
+            reset()
+            const GiB = 1073741824
+            const TiB = 1099511627776
+            monitor.registry.ids = ["lmsensors/nvme-pci-0100/temp1", "lmsensors/nvme-pci-0200/temp1"]
+            monitor.publish("lmsensors/nvme-pci-0100/temp1", 35, true)
+            monitor.publish("lmsensors/nvme-pci-0200/temp1", 41, true)
+            monitor.mountNvme = { "/": "0000:01:00.0", "/fast": "0000:02:00.0", "/data": "" }
+            monitor.diskRows = [
+                { target: "/", size: 928 * GiB, used: 131 * GiB, pct: 15 },
+                { target: "/fast", size: 932 * GiB, used: 387 * GiB, pct: 42 },
+                { target: "/data", size: Math.round(1.75 * TiB), used: Math.round(0.75 * TiB), pct: 43 },
+                { target: "/tiny", size: 512 * 1048576, used: 128 * 1048576, pct: 25 }
+            ]
+            let lines = show([{ id: "d", type: "disks", enabled: true,
+                                params: { mounts: ["/", "/fast", "/data", "/tiny"], nvme_temp: true, nvmeSensor: "" } }])
+            compare(lines.length, 8, texts(lines))
+            verify(/nvme 35°C/.test(text(lines[1])), "root shows first nvme temp: " + text(lines[1]))
+            verify(/nvme 41°C/.test(text(lines[3])), "fast shows second nvme temp: " + text(lines[3]))
+            verify(!/nvme/.test(text(lines[5])), "SATA array has no nvme temp: " + text(lines[5]))
+            verify(/1[.,]00 TiB/.test(text(lines[5])) && /1[.,]75 TiB/.test(text(lines[5])), "TiB formatting for >= 1 TiB: " + text(lines[5]))
+            verify(/384 MiB/.test(text(lines[7])) && /512 MiB/.test(text(lines[7])), "MiB formatting below 1 GiB: " + text(lines[7]))
+
+            // Explicit nvmeSensor overrides "/" while keeping "/fast" mapped.
+            lines = show([{ id: "d", type: "disks", enabled: true,
+                            params: { mounts: ["/", "/fast", "/data"], nvme_temp: true, nvmeSensor: "lmsensors/nvme-pci-0200/temp1" } }])
+            verify(/nvme 41°C/.test(text(lines[1])), "explicit nvmeSensor overrides root: " + text(lines[1]))
+
+            // Unprobed / Windows fallback: nvmeSensor applies to "/" only.
+            monitor.mountNvme = ({})
+            lines = show([{ id: "d", type: "disks", enabled: true,
+                            params: { mounts: ["/", "/fast"], nvme_temp: true, nvmeSensor: "" } }])
+            verify(/nvme 35°C/.test(text(lines[1])), "fallback nvmeSensor on root: " + text(lines[1]))
+            verify(!/nvme/.test(text(lines[3])), "fallback does not guess non-root nvme: " + text(lines[3]))
+
+            // Passport active physical disks (DSK | ...)
+            monitor.diskModels = ["Samsung SSD 970 EVO Plus 1TB", "4x KINGSTON SA400S37480G"]
+            lines = show([{ id: "p", type: "passport", enabled: true }])
+            const dsk0 = find(lines, /^DSK \| Samsung SSD 970 EVO Plus 1TB$/)
+            const dsk1 = find(lines, /^DSK \| 4x KINGSTON SA400S37480G$/)
+            verify(dsk0 !== null && dsk1 !== null, "passport lists physical drives: " + texts(lines))
+            compare(role(dsk0), "dim")
+            verify(/kinfocenter/.test(dsk0.action.items[0].run), "drive row opens info center")
+
+            monitor.registry.ids = ["cpu/all/usage", "memory/physical/usedPercent"]
         }
     }
 }

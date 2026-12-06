@@ -209,6 +209,8 @@ Item {
 
     readonly property string nvmeSensor:
         registry.resolve(blockParam("disks", "nvmeSensor", ""), "^lmsensors/nvme-[^/]+/temp1$")
+    readonly property var nvmeSensors: (hasBlock("disks") && blockParam("disks", "nvme_temp", true) !== false)
+        ? registry.match("^lmsensors/nvme-[^/]+/temp1$") : []
 
     // Pressure stall information: a kernel feature, so the ids are the same on every
     // machine, but the plugin may be missing — then the block hides. ⚠️ Not
@@ -406,7 +408,7 @@ Item {
         "network/" + netIface + "/download", "network/" + netIface + "/upload",
         "os/system/uptime"
     ].concat(customSensorIds).concat(fanSensors).concat(
-        nvmeSensor.length > 0 ? [nvmeSensor] : []).concat(pressureIds).concat(batteryIds)
+        nvmeSensor.length > 0 ? [nvmeSensor] : []).concat(nvmeSensors).concat(pressureIds).concat(batteryIds)
         .concat(gpuIds).concat(swapIds).concat(netExtraIds).concat(loadIds).concat(diskIoIds).concat(tempIds)
 
     // ⚠️ Columns are found by asking the model for each column's SensorId, never by the
@@ -607,6 +609,79 @@ Item {
             // where only the performance cores have two threads ("Thread(s) per core: 2"
             // × 20 cores → 40 for a part with 28 threads).
             monitor.cpuThreads = cpus > 0 ? cpus : sockets * perSocket * perCore
+        }
+    }
+
+    // Storage topology (mount -> NVMe PCI address, active physical drive models)
+    // is read once on block load. Keeping the PCI -> sensor lookup lazy inside
+    // nvmeSensorFor() avoids a startup race if storage.sh finishes before SensorRegistry.
+    property var mountNvme: ({})
+    property var diskModels: []
+
+    function nvmeIdForPci(addr) {
+        const m = /^([0-9a-fA-F]+):([0-9a-fA-F]{2}):([0-9a-fA-F]{2})\.([0-7])$/.exec(String(addr || "").trim())
+        if (!m) return ""
+        const dom = parseInt(m[1], 16)
+        const bus = parseInt(m[2], 16)
+        const slot = parseInt(m[3], 16)
+        const func = parseInt(m[4], 10)
+        const dev = (((bus << 8) | (slot << 3) | func) >>> 0).toString(16).padStart(4, "0")
+        const candidates = dom > 0
+            ? ["lmsensors/nvme-pci-" + m[1].toLowerCase() + dev + "/temp1",
+               "lmsensors/nvme-pci-" + dev + "/temp1"]
+            : ["lmsensors/nvme-pci-" + dev + "/temp1"]
+        for (let i = 0; i < candidates.length; i++) {
+            const id = candidates[i]
+            if (registry.has(id) || sensorReady(id))
+                return id
+        }
+        return ""
+    }
+
+    function nvmeSensorFor(target, p) {
+        if (target === "/" && p && String(p.nvmeSensor || "").length > 0) {
+            const pref = String(p.nvmeSensor)
+            if (registry.has(pref) || sensorReady(pref))
+                return pref
+        }
+        if (mountNvme && mountNvme[target] !== undefined) {
+            const mapped = String(mountNvme[target] || "")
+            if (mapped.length === 0) return ""
+            if (mapped.indexOf("/") >= 0) return mapped
+            return nvmeIdForPci(mapped)
+        }
+        return target === "/" ? nvmeSensor : ""
+    }
+
+    readonly property bool needStorage: liveSensors && (hasBlock("disks") || hasBlock("passport"))
+    readonly property string storageCmd: needStorage
+        ? ("bash " + codeDir + "/storage.sh" + (mounts.length > 0 ? " " + quoted(mounts) : ""))
+        : ""
+
+    P5Support.DataSource {
+        id: storageInfo
+        engine: "executable"
+        interval: 0
+        connectedSources: monitor.storageCmd.length > 0 ? [monitor.storageCmd] : []
+
+        onNewData: function(source, data) {
+            if (data["exit code"] === 0) {
+                const map = ({})
+                const models = []
+                for (const line of String(data.stdout).trim().split("\n")) {
+                    if (!line) continue
+                    const f = line.split("|")
+                    if (f[0] === "mount" && f.length >= 3)
+                        map[f[1]] = f.slice(2).join("|").trim()
+                    else if (f[0] === "dsk" && f.length >= 2) {
+                        const label = f.slice(1).join("|").trim()
+                        if (label.length > 0) models.push(label)
+                    }
+                }
+                monitor.mountNvme = map
+                monitor.diskModels = models
+            }
+            disconnectSource(source)
         }
     }
 
@@ -892,6 +967,13 @@ Item {
 
     function gib(bytes) {
         return comma(bytes / 1024 / 1024 / 1024, 1) + " GiB"
+    }
+
+    function storageSize(bytes) {
+        if (bytes >= 1099511627776) return comma(bytes / 1099511627776, 2) + " TiB"
+        if (bytes >= 1073741824) return gib(bytes)
+        if (bytes >= 1048576) return Math.round(bytes / 1048576) + " MiB"
+        return Math.round(bytes / 1024) + " KiB"
     }
 
     function speed(bytes) {
@@ -1389,9 +1471,10 @@ Item {
                     const vars = { name: name, path: d.target, value: d.pct }
                     out.push(attach(warnLine(barRow(name, d.pct, 4), d.pct, Number(p.warn) || 0),
                                     b, d.target, diskItems(d.target), vars))
-                    let note = "F: " + gib(d.size - d.used) + "  T: " + gib(d.size)
-                    if (d.target === "/" && p.nvme_temp !== false) {
-                        const t = nvmeSensor.length > 0 ? Math.round(num(nvmeSensor, 0)) : 0
+                    let note = "F: " + storageSize(d.size - d.used) + "  T: " + storageSize(d.size)
+                    if (p.nvme_temp !== false) {
+                        const sid = nvmeSensorFor(d.target, p)
+                        const t = sid.length > 0 ? Math.round(num(sid, 0)) : 0
                         if (t > 0) note += "  nvme " + t + "°C"
                     }
                     out.push(attach(line(note, "dim"), b, d.target, diskItems(d.target), vars))
@@ -1660,6 +1743,8 @@ Item {
                     if (gpu) out.push(attach(line("GPU | " + gpu, "dim"), b, String(gpu), [infoItem()], { name: gpu }))
                 }
                 if (boardLine) out.push(attach(line("MBD | " + boardLine, "dim"), b, boardLine, [infoItem()], { name: boardLine }))
+                for (const d of diskModels)
+                    out.push(attach(line(clip("DSK | " + d), "dim"), b, d, [infoItem()], { name: d }))
                 break
             }
             }

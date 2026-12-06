@@ -42,7 +42,7 @@ except ImportError:
 
 WINDOWS = mw.WINDOWS
 HIDDEN = mw.HIDDEN
-SCRIPTS = ("services.sh", "health.sh", "units.sh", "sound.sh", "repos.sh", "peripherals.sh")
+SCRIPTS = ("services.sh", "health.sh", "units.sh", "sound.sh", "repos.sh", "peripherals.sh", "storage.sh")
 # The host appends " # <ms>" to an action's command so the same text runs twice; the QML's
 # own lines end in "2>/dev/null". cmd.exe knows neither, so both go before anything runs.
 NONCE = re.compile(r"\s*#\s*\d+\s*$")
@@ -583,7 +583,7 @@ def peripherals(args):
 
 EMULATORS = {"cpulist": cpulist, "lscpu": lscpu, "board": board, "loadavg": loadavg, "df": df,
              "services": services, "health": health, "units": units, "sound": sound,
-             "repos": repos, "peripherals": peripherals}
+             "repos": repos, "peripherals": peripherals, "storage": lambda args: ""}
 
 
 if __name__ == "__main__":

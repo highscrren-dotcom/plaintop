@@ -595,6 +595,7 @@ def test_dispatch():
         ("bash " + CODE + "/sound.sh input", ("sound", ["input"])),
         ("bash " + CODE + "/sound.sh", ("sound", [])),
         ("bash " + CODE + "/repos.sh '~/plaintop' '/srv/x y'", ("repos", ["~/plaintop", "/srv/x y"])),
+        ("bash " + CODE + "/storage.sh '/' '/fast'", ("storage", ["/", "/fast"])),
         ("bash " + CODE + "/services.sh # 1759600000000", ("services", [])),
         ("echo hello # 1759600000000", ("shell", ["echo hello"])),
         ("echo hello 2>/dev/null", ("shell", ["echo hello"])),

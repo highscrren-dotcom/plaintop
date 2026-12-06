@@ -49,11 +49,14 @@ showed — and, since 0.3, three blocks it never had:
 Default order: pressure after the processor, the battery after the network, health after
 the services.
 
-Also since 0.3, the disks block labels the root mount `root` rather than `/`: the bar
+Also since 0.3, the disks block labels the root mount `root` rather than `/` — the bar
 beside it is made of slashes too, and `/   //` read as one thing. Other mounts keep the
 last element of their path. The labels are four characters — `root`, `home`, `data`,
 `boot` — and the bar gives up one so the percentage column stays aligned with the
-three-character labels of the other bars; a longer name is cut.
+three-character labels of the other bars; a longer name is cut. Volumes from `1 TiB` up
+are formatted in `TiB`, and `package/contents/code/storage.sh` resolves mount points to
+their backing NVMe temperature sensors (showing each NVMe mount's own temperature) and
+lists active physical drives (`DSK | …`, grouped as `Nx Model`) for the `passport` block.
 
 Since 0.5 the lines are **active**: a left click runs what a line is about — a bar opens
 System Monitor, a disk its folder, a unit its status, a process asks before it is ended,
