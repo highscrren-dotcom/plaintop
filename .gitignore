@@ -62,6 +62,9 @@ win/host/calendar/CalendarView.qml
 win/host/calendar/Sticker.qml
 win/host/calendar/Reminder.qml
 win/host/calendar/HolidayKinds.js
+win/host/calendar/Sheet.qml
+win/host/calendar/StyleChrome.qml
+win/host/calendar/Styles.js
 win/host/i18n/
 win/service/config/
 win/service/sounds/

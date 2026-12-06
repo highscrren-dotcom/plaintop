@@ -25,13 +25,15 @@ HOST = ROOT / "win" / "host"
 COPIES = {
     "monitor": ["monitor/shared/MonitorData.qml", "monitor/shared/MonitorView.qml",
                 "monitor/shared/SensorRegistry.qml", "monitor/package/contents/ui/ActionMenu.qml",
-                "monitor/package/contents/code/description.js"],
+                "monitor/package/contents/code/description.js",
+                "shared/Sheet.qml", "shared/StyleChrome.qml", "shared/Styles.js"],
     "spectrum": ["spectrum/shared/Ring.qml", "spectrum/shared/Spectrum.qml", "player/shared/PlayerView.qml"],
     "player": ["player/shared/PlayerView.qml"],
     "weather": ["weather/package/contents/ui/WeatherView.qml", "weather/package/contents/ui/Sources.js",
                 "weather/package/contents/ui/Icons.js"],
     "calendar": ["calendar/package/contents/ui/CalendarView.qml", "calendar/package/contents/ui/Sticker.qml",
-                 "calendar/package/contents/ui/Reminder.qml", "calendar/package/contents/ui/HolidayKinds.js"],
+                 "calendar/package/contents/ui/Reminder.qml", "calendar/package/contents/ui/HolidayKinds.js",
+                 "shared/Sheet.qml", "shared/StyleChrome.qml", "shared/Styles.js"],
 }
 # The main.xml of each widget, copied for a packaged service (settings_store.py reads
 # them from the repository when it runs from one).
