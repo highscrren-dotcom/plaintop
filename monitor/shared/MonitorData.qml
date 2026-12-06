@@ -999,6 +999,20 @@ Item {
                         Math.floor(s / 3600), String(Math.floor(s % 3600 / 60)).padStart(2, "0"))
     }
 
+    // Format a clock reading into {big, small}. Qt.formatTime(d, "h:mm") prints 24-hour
+    // hours unless "AP"/"ap" is in the same format string (issue #4), so 12-hour hours
+    // are computed explicitly.
+    function clockParts(d, seconds, twelve) {
+        const h24 = d.getHours()
+        const mm = String(d.getMinutes()).padStart(2, "0")
+        const big = twelve ? (String((h24 % 12) || 12) + ":" + mm)
+                           : (String(h24).padStart(2, "0") + ":" + mm)
+        let small = seconds ? (":" + String(d.getSeconds()).padStart(2, "0")) : ""
+        if (twelve)
+            small += (h24 >= 12 ? " PM" : " AM")
+        return { big: big, small: small }
+    }
+
     // Free text is cut at the column's width with an ellipsis.
     function clipText(text, width) {
         const w = width || columns
@@ -1303,11 +1317,8 @@ Item {
                 const d = new Date()
                 const twelve = p.format === "12h"
                     || (p.format === "locale" && /ap/i.test(Qt.locale().timeFormat(Locale.ShortFormat)))
-                const big = Qt.formatTime(d, twelve ? "h:mm" : "HH:mm")
-                let small = p.seconds === false ? "" : Qt.formatTime(d, ":ss")
-                if (twelve)
-                    small += " " + Qt.formatTime(d, "AP")
-                out.push(attach({ kind: "clock", big: big, small: small }, b, big, [clockItem()], {}))
+                const cp = clockParts(d, p.seconds !== false, twelve)
+                out.push(attach({ kind: "clock", big: cp.big, small: cp.small }, b, cp.big, [clockItem()], {}))
                 break
             }
             case "date": {

@@ -175,8 +175,22 @@ Item {
             verify(/^\d\d:\d\d$/.test(lines[0].big), "24-hour: " + lines[0].big)
             verify(/^:\d\d$/.test(lines[0].small), "seconds: " + lines[0].small)
             lines = show([{ id: "clock", type: "clock", enabled: true, params: { seconds: false, format: "12h" } }])
-            verify(/^\d{1,2}:\d\d$/.test(lines[0].big), "12-hour: " + lines[0].big)
+            verify(/^(1[0-2]|[1-9]):\d\d$/.test(lines[0].big), "12-hour in 1..12: " + lines[0].big)
             verify(/^ (AM|PM)$/.test(lines[0].small), "the marker in the small part: " + lines[0].small)
+
+            // Deterministic checks across midnight, morning, noon, and afternoon (issue #4).
+            let cp = monitor.clockParts(new Date(2026, 11, 5, 15, 10, 42), false, true)
+            compare(cp.big, "3:10"); compare(cp.small, " PM")
+            cp = monitor.clockParts(new Date(2026, 11, 5, 15, 10, 42), true, true)
+            compare(cp.big, "3:10"); compare(cp.small, ":42 PM")
+            cp = monitor.clockParts(new Date(2026, 11, 5, 0, 5, 9), true, true)
+            compare(cp.big, "12:05"); compare(cp.small, ":09 AM")
+            cp = monitor.clockParts(new Date(2026, 11, 5, 12, 30, 0), false, true)
+            compare(cp.big, "12:30"); compare(cp.small, " PM")
+            cp = monitor.clockParts(new Date(2026, 11, 5, 9, 5, 0), false, true)
+            compare(cp.big, "9:05"); compare(cp.small, " AM")
+            cp = monitor.clockParts(new Date(2026, 11, 5, 15, 10, 42), true, false)
+            compare(cp.big, "15:10"); compare(cp.small, ":42")
         }
 
         function test_07_swap_hides_without_swap() {
