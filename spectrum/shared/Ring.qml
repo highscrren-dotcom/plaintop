@@ -128,7 +128,8 @@ Item {
     Rectangle {
         visible: !face.isRing && (face.showGuide || face.showDoubleGuide)
         x: 0
-        y: face.growth === 1 ? 0 : Math.max(0, face.height - 1)
+        y: face.growth === 1 ? 0
+           : (face.growth === 2 ? Math.round(face.height / 2) : Math.max(0, face.height - 1))
         width: face.width
         height: 1
         color: face.tint
@@ -154,7 +155,8 @@ Item {
             x: face.isRing ? parent.width / 2 : index * step + face.thickness / 2
             y: face.isRing
                 ? parent.height / 2
-                : (face.growth === 1 ? face.thickness / 2 : parent.height - face.thickness / 2)
+                : (face.growth === 1 ? face.thickness / 2
+                   : (face.growth === 2 ? parent.height / 2 : parent.height - face.thickness / 2))
             rotation: face.isRing ? face.startAngle + index * step : 0
 
             // Second colour mixed symmetrically across logical frequency bands (mirror/reverse aware).
@@ -210,6 +212,9 @@ Item {
                     readonly property int slots: Math.max(1, Math.floor(
                         face.reach / (face.blockSize + face.blockGap)))
                     readonly property int lit: Math.round(pivot.level * slots)
+                    readonly property real stepH: face.blockSize + face.blockGap
+                    readonly property real spanH: slots * face.blockSize + (slots - 1) * face.blockGap
+                    readonly property int centerStart: Math.floor((slots - lit) / 2)
 
                     width: face.thickness
                     height: face.reach
@@ -226,10 +231,18 @@ Item {
                             width: face.thickness
                             height: face.blockSize
                             radius: face.effectiveRounded ? width / 2 : 0
-                            // Block 0 sits on the ring, the rest climb outward.
-                            y: stack.height - (index + 1) * face.blockSize - index * face.blockGap
+                            // growth 0 (up/outward): block 0 on the base, climbing up (-y).
+                            // growth 1 (down/inward): block 0 on the base, climbing down (+y).
+                            // growth 2 (both ways): blocks centered in the stack, lighting symmetrically outward.
+                            y: face.growth === 1
+                                ? index * stack.stepH
+                                : (face.growth === 2
+                                    ? (stack.height - stack.spanH) / 2 + index * stack.stepH
+                                    : stack.height - (index + 1) * face.blockSize - index * face.blockGap)
                             color: pivot.shade
-                            opacity: index < stack.lit ? 1 : 0
+                            opacity: face.growth === 2
+                                ? (stack.lit > 0 && index >= stack.centerStart && index < stack.centerStart + stack.lit ? 1 : 0)
+                                : (index < stack.lit ? 1 : 0)
                             antialiasing: face.effectiveRounded
 
                             Behavior on opacity { NumberAnimation { duration: face.smoothMs } }

@@ -127,4 +127,117 @@ TestCase {
             }
         }
     }
+
+    function test_06_spectrum_growth_directions() {
+        const comp = Qt.createComponent(Qt.resolvedUrl("../spectrum/package/contents/ui/Ring.qml"))
+        compare(comp.status, Component.Ready, "Ring load error: " + comp.errorString())
+        const ring = comp.createObject(this, {
+            layoutMode: 1,
+            bars: 2,
+            element: 1,
+            minLength: 0,
+            maxLength: 100,
+            thickness: 4,
+            blockSize: 8,
+            blockGap: 2,
+            smoothMs: 0,
+            hideWhenQuiet: false
+        })
+        verify(ring !== null, "Ring instantiates")
+        ring.width = Qt.binding(() => ring.implicitWidth)
+        ring.height = Qt.binding(() => ring.implicitHeight)
+        wait(50)
+
+        let pivot = null
+        for (let i = 0; i < ring.children.length; i++) {
+            const c = ring.children[i]
+            if (c && c.level !== undefined) {
+                pivot = c
+                break
+            }
+        }
+        verify(pivot !== null, "found tick pivot")
+
+        function findLoader() {
+            for (let i = 0; i < pivot.children.length; i++) {
+                const c = pivot.children[i]
+                if (c && c.item !== undefined)
+                    return c
+            }
+            return null
+        }
+
+        const loader = findLoader()
+        verify(loader !== null && loader.item !== null, "found stack loader")
+        pivot.level = 0.3
+
+        function litYPositions(stack) {
+            const out = []
+            for (let i = 0; i < stack.children.length; i++) {
+                const b = stack.children[i]
+                if (b && b.color !== undefined && b.opacity > 0.5)
+                    out.push(pivot.y + stack.y + b.y)
+            }
+            return out.sort((a, b) => a - b)
+        }
+
+        // growth = 0 (up): 3 lit blocks in lower half, touching bottom edge.
+        ring.growth = 0
+        wait(20)
+        let stack = loader.item
+        let ys = litYPositions(stack)
+        compare(ys.length, 3, "up: 3 lit blocks")
+        verify(ys[0] >= ring.height / 2, "up: blocks in lower half, ys=" + JSON.stringify(ys))
+        verify(ys[2] + ring.blockSize >= ring.height - ring.thickness - 2, "up: lowest block near bottom, ys=" + JSON.stringify(ys))
+
+        // growth = 1 (down): 3 lit blocks in upper half, touching top edge.
+        ring.growth = 1
+        wait(20)
+        ys = litYPositions(stack)
+        compare(ys.length, 3, "down: 3 lit blocks")
+        verify(ys[2] + ring.blockSize <= ring.height / 2, "down: blocks in upper half, ys=" + JSON.stringify(ys))
+        verify(ys[0] <= ring.thickness + 2, "down: topmost block near top, ys=" + JSON.stringify(ys))
+
+        // growth = 2 (both ways): pivot centered, 3 lit blocks centered vertically, outer extremes unlit.
+        ring.growth = 2
+        wait(20)
+        compare(pivot.y, ring.height / 2, "both ways: pivot vertically centered")
+        ys = litYPositions(stack)
+        compare(ys.length, 3, "both ways: 3 lit blocks")
+        verify(ys[0] >= 0 && ys[2] + ring.blockSize <= ring.height, "both ways: inside bounds, ys=" + JSON.stringify(ys))
+        const mid = (ys[0] + ys[2] + ring.blockSize) / 2
+        verify(Math.abs(mid - ring.height / 2) <= 10, "both ways: lit blocks centered around height/2, mid=" + mid)
+
+        // Solid bar (element = 0) with both ways in Line layout.
+        ring.element = 0
+        pivot.level = 0.5
+        wait(20)
+        const bar = loader.item
+        verify(bar !== null, "bar loaded")
+        const barTop = pivot.y + bar.y
+        const barBottom = barTop + bar.height
+        verify(barTop >= 0 && barBottom <= ring.height, "bar inside bounds: " + barTop + ".." + barBottom)
+        verify(Math.abs((barTop + barBottom) / 2 - ring.height / 2) <= 1, "bar centered vertically")
+
+        // Ring layout (layoutMode = 0) with inward (growth = 1) segmented blocks.
+        ring.layoutMode = 0
+        ring.radius = 100
+        ring.element = 1
+        ring.growth = 1
+        pivot.level = 0.3
+        wait(20)
+        stack = loader.item
+        const ringYs = []
+        for (let i = 0; i < stack.children.length; i++) {
+            const b = stack.children[i]
+            if (b && b.color !== undefined && b.opacity > 0.5)
+                ringYs.push(stack.y + b.y)
+        }
+        ringYs.sort((a, b) => a - b)
+        compare(ringYs.length, 3, "ring inward: 3 lit blocks")
+        compare(ringYs[0], -100, "ring inward: first block sits on the ring (-radius)")
+        verify(ringYs[2] > ringYs[0] && ringYs[2] < 0, "ring inward: blocks climb inward toward 0: " + JSON.stringify(ringYs))
+
+        ring.destroy()
+    }
 }
