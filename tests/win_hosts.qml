@@ -112,7 +112,9 @@ TestCase {
         const c = make("calendar")
         tryVerify(() => c.ready, 8000, "settings arrived")
         tryVerify(() => c.doc && c.doc.accounts && c.doc.accounts.length >= 1, 15000, "the document from /notes")
-        const r = c.clickDay("2026-10-07")
+        const now = new Date()
+        const today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0")
+        const r = c.clickDay(today)
         verify(r.width > 0, "a cell for a day in the shown months")
         tryVerify(() => c.stickerOpen, 3000, "the sticker (a Dialog shim window) opened")
     }

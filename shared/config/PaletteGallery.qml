@@ -88,6 +88,7 @@ ConfigSection {
             "    for (var k in cfg) {",
             "      if (cfg.hasOwnProperty(k)) w.writeConfig(k, cfg[k]);",
             "    }",
+            "    w.reloadConfig();",
             "  }",
             "}",
             "var ds = desktops(); for (var i = 0; i < ds.length; i++) patchList(ds[i].widgets());",

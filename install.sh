@@ -384,6 +384,7 @@ release() {
         done
         echo
         echo 'Install one with `kpackagetool6 --type Plasma/Applet --install NAME.plasmoid`, or through *Get New Widgets*.'
+        echo 'When upgrading an existing widget, restart Plasma (`systemctl --user restart plasma-plasmashell.service` or log out and back in) so `plasmashell` drops the cached QML from the previous version.'
         echo 'What changed — docs/STORE.md (per widget) and docs/JOURNAL.md.'
     } > "$notes"
     git tag -a "v$version" -m "plaintop v$version" || return 1

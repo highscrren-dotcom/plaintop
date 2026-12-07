@@ -57,6 +57,7 @@ ConfigSection {
             "    if (w.type && w.type.indexOf('org.s1dd1.plain') === 0) {",
             "      w.currentConfigGroup = ['General'];",
             "      w.writeConfig('designStyle', style);",
+            "      w.reloadConfig();",
             "    }",
             "  }",
             "}",
