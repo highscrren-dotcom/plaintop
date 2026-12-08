@@ -154,6 +154,9 @@ jobs:
           $exe = Join-Path $dir "plaintop-win/plaintop.exe"
           if (-not (Test-Path $exe)) { throw "no plaintop.exe in the zip" }
           $env:PLAINTOP_NO_HOSTS = "1"; $env:PLAINTOP_PORT = "28788"; $env:PLAINTOP_TOKEN = "smoke"
+          $crash = Join-Path $env:RUNNER_TEMP "plaintop-crash.log"
+          Remove-Item $crash -ErrorAction SilentlyContinue
+          $env:PLAINTOP_CRASH_LOG = $crash
           $p = Start-Process -FilePath $exe -WorkingDirectory $env:RUNNER_TEMP -PassThru
           $base = "http://127.0.0.1:28788"
           $up = $false
@@ -164,6 +167,7 @@ jobs:
           }
           if (-not $up) {
             if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force }
+            if (Test-Path $crash) { Write-Host "=== plaintop crash log ==="; Get-Content $crash }
             throw "plaintop.exe did not answer on $base (exited: $($p.HasExited), code: $($p.ExitCode))"
           }
           try {
@@ -175,6 +179,9 @@ jobs:
             Write-Host "/bands: $b"
             $st = Invoke-RestMethod "$base/state" -TimeoutSec 10
             Write-Host "/state: source=$($st.source) backend=$($st.backend) frames=$($st.frames) libraries=$($st.libraries | ConvertTo-Json -Compress)"
+            $pf = Invoke-RestMethod "$base/perf" -TimeoutSec 10
+            if ($null -eq $pf.uptime_s) { throw "/perf missing uptime_s" }
+            Write-Host "/perf: uptime=$($pf.uptime_s)s rss=$($pf.rss)"
             $gpu = @($m.sensors.PSObject.Properties | Where-Object { $_.Name -like 'gpu/*' })
             Write-Host "/monitor gpu/*: $($gpu.Count) ids $(($gpu | ForEach-Object { $_.Name + '=' + $_.Value.value }) -join ' ')"
             $s = Invoke-RestMethod "$base/settings/monitor" -TimeoutSec 10

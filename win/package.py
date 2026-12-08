@@ -71,14 +71,40 @@ def main(argv):
     if r.returncode != 0:
         sys.exit("  ✗ windeployqt failed")
 
-    # The service, frozen. The launcher is win/plaintop.py; the service's modules are
-    # imported by name from win/service, so they are hidden imports here.
+    # The service, frozen. An isolated entry script outside win/ prevents PyInstaller from
+    # prepending win/ ahead of --paths win/service (otherwise win/perf.py shadows win/service/perf.py).
+    entry_dir = DIST.parent / "_entry"
+    shutil.rmtree(entry_dir, ignore_errors=True)
+    entry_dir.mkdir(parents=True)
+    entry = entry_dir / "plaintop_entry.py"
+    entry.write_text(
+        "import os\n"
+        "import sys\n"
+        "import traceback\n"
+        "from pathlib import Path\n\n"
+        "sys.dont_write_bytecode = True\n\n"
+        "if __name__ == '__main__':\n"
+        "    try:\n"
+        "        if getattr(sys, 'frozen', False):\n"
+        "            os.chdir(Path(sys.executable).resolve().parent)\n"
+        "        import server\n"
+        "        server.main()\n"
+        "    except BaseException:\n"
+        "        log = os.environ.get('PLAINTOP_CRASH_LOG')\n"
+        "        if log:\n"
+        "            try:\n"
+        "                Path(log).write_text(traceback.format_exc(), encoding='utf-8')\n"
+        "            except OSError:\n"
+        "                pass\n"
+        "        raise\n",
+        encoding="utf-8",
+    )
     hidden = ["server", "paths", "perf", "monitor_win", "gpu_win", "exec_win", "bands", "player_win", "notes_bridge", "holidays_win",
               "timezones", "settings_store", "ui", "notify_win", "themes"]
     cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--onedir", "--name", "plaintop",
            "--distpath", str(DIST.parent / "_py"), "--workpath", str(DIST.parent / "_work"),
            "--specpath", str(DIST.parent / "_work"), "--paths", str(ROOT / "win" / "service"),
-           "--noconsole", str(ROOT / "win" / "plaintop.py")]
+           "--noconsole", str(entry)]
     # notes.py and relay.py are loaded by path at run time, so the analysis never sees
     # what they import: the standard library modules they need are named here.
     hidden += ["argparse", "binascii", "configparser", "http.client", "http.server", "secrets", "socket",
@@ -112,8 +138,11 @@ def main(argv):
         print(f"  {'+' if present else '-'} {pkg}")
         if present:
             cmd += extra
-    if subprocess.run(cmd).returncode != 0:
-        sys.exit("  ✗ PyInstaller failed")
+    try:
+        if subprocess.run(cmd).returncode != 0:
+            sys.exit("  ✗ PyInstaller failed")
+    finally:
+        shutil.rmtree(entry_dir, ignore_errors=True)
     frozen = DIST.parent / "_py" / "plaintop"
     for item in frozen.iterdir():
         dest = DIST / item.name
