@@ -351,6 +351,17 @@ ring) — and twenty more: the editor and terminal classics `nord`, `gruvbox-dar
 dialog writes, plus an `about` block with a title and a note — and the keys are checked
 before anything is written. On Windows the same files are the tray's *Theme* menu.
 
+**Color modes.** In every widget's *General* settings under *Color Mode*, you can switch between
+*Manual Palette* (exact configured colours, zero overhead), *Adaptive Contrast* (keeps your chosen
+palette hues while automatically lifting or darkening text and accents to maintain WCAG contrast
+against the wallpaper or translucent card behind the widget), *Wallpaper Palette* (derives cohesive
+surface and accent colours from the wallpaper while flipping light/dark ink polarity per widget),
+and *System Accent* (builds an analogous multi-hue scheme around the KDE Plasma accent colour). By
+default, widgets sample only the local wallpaper patch directly beneath themselves so widgets parked
+over opposite bright and dark halves of a desktop wallpaper stay legible independently. Clicking
+*Apply color mode & palette to all Plain widgets* synchronizes the active mode, local sampling
+preference, and palette across all five widgets via D-Bus.
+
 Two block types are deliberately open-ended:
 
 - **`command`** — one line (or several) from the output of any command, with its own interval;

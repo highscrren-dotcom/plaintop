@@ -17,6 +17,8 @@ KCM.SimpleKCM {
     property string cfg_colorDim: "#6B7280"
     property string cfg_colorPaper: "#141820"
     property alias cfg_paperOpacity: paperField.value
+    property string cfg_colorMode: "static"
+    property bool cfg_adaptiveLocal: true
 
     property string cfg_fontFamily: "JetBrainsMono Nerd Font Mono"
     property int cfg_fontSize: 10
@@ -42,6 +44,10 @@ KCM.SimpleKCM {
 
         SharedCfg.PaletteGallery {
             pluginId: "org.s1dd1.plainplayer"
+            colorMode: page.cfg_colorMode
+            adaptiveLocal: page.cfg_adaptiveLocal
+            onColorModePicked: modeId => page.cfg_colorMode = modeId
+            onAdaptiveLocalToggled: local => page.cfg_adaptiveLocal = local
             currentColors: ({
                 colorFg: page.cfg_colorFg,
                 colorAccent: page.cfg_colorAccent,

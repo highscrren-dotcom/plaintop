@@ -57,6 +57,7 @@ Item {
     }
     readonly property real charWidth: Math.max(1, cell.advanceWidth)
     readonly property real lineHeight: Math.max(1, lineProbe.implicitHeight)
+    readonly property real contentHeight: Math.max(leftColumn.implicitHeight, rightColumn.visible ? rightColumn.implicitHeight : 0) + innerPadTop * 2
 
     function paint(role) {
         switch (role) {

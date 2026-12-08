@@ -6,17 +6,22 @@ import org.kde.kirigami as Kirigami
 import org.kde.plasma.plasma5support as P5Support
 
 import "../Palettes.js" as Palettes
+import "../AdaptiveColors.js" as AdaptiveColors
 
-// Searchable 25-palette picker with per-widget key mapping, whole-desktop sync,
+// Searchable 25-palette picker, color adaptation mode switcher, whole-desktop sync,
 // and an optional expandable section for custom colors and backdrop opacity.
 ConfigSection {
     id: gallery
 
     property string pluginId: "org.s1dd1.plaintop"
     property var currentColors: ({})
+    property string colorMode: "static"
+    property bool adaptiveLocal: true
     default property alias customContent: customCol.data
 
     signal palettePicked(string paletteId, var colors)
+    signal colorModePicked(string modeId)
+    signal adaptiveLocalToggled(bool local)
 
     title: i18nc("settings section", "Color Palette")
     subtitle: i18n("Choose a cohesive color scheme or customize individual colors below.")
@@ -65,7 +70,7 @@ ConfigSection {
             const code = Number(data["exit code"])
             if (code === 0) {
                 gallery.broadcastError = false
-                gallery.broadcastMessage = i18n("Applied palette to all active Plain widgets.")
+                gallery.broadcastMessage = i18n("Applied color settings to all active Plain widgets.")
             } else {
                 const err = String(data.stderr || data.stdout || "").trim()
                 gallery.broadcastError = true
@@ -75,18 +80,24 @@ ConfigSection {
     }
 
     function applyPaletteToAll(id) {
-        const pal = Palettes.byId(id || detectedId || "stock")
-        if (!pal || !pal.widgets) return
+        const pal = id ? Palettes.byId(id) : null
+        const widgetsMap = (pal && pal.widgets) ? pal.widgets : ({})
         const js = [
-            "var widgetsMap = " + JSON.stringify(pal.widgets) + ";",
+            "var widgetsMap = " + JSON.stringify(widgetsMap) + ";",
+            "var modeVal = " + JSON.stringify(gallery.colorMode) + ";",
+            "var localVal = " + (gallery.adaptiveLocal ? "true" : "false") + ";",
             "function patchList(widgets) {",
             "  for (var i = 0; i < widgets.length; i++) {",
             "    var w = widgets[i];",
-            "    var cfg = widgetsMap[w.type];",
-            "    if (!cfg) continue;",
+            "    if (!w.type || w.type.indexOf('org.s1dd1.plain') !== 0) continue;",
             "    w.currentConfigGroup = ['General'];",
-            "    for (var k in cfg) {",
-            "      if (cfg.hasOwnProperty(k)) w.writeConfig(k, cfg[k]);",
+            "    w.writeConfig('colorMode', modeVal);",
+            "    w.writeConfig('adaptiveLocal', localVal);",
+            "    var cfg = widgetsMap[w.type];",
+            "    if (cfg) {",
+            "      for (var k in cfg) {",
+            "        if (cfg.hasOwnProperty(k)) w.writeConfig(k, cfg[k]);",
+            "      }",
             "    }",
             "    w.reloadConfig();",
             "  }",
@@ -101,6 +112,84 @@ ConfigSection {
             + "sys.exit('qdbus not found') if not cmd else None;"
             + "subprocess.run([cmd,'org.kde.plasmashell','/PlasmaShell','org.kde.PlasmaShell.evaluateScript',s],check=True)"
         plasmaExec.connectSource("python3 -c \"" + py + "\" # " + Date.now())
+    }
+
+    Label {
+        text: i18n("Color Mode")
+        font.weight: Font.DemiBold
+    }
+
+    GridLayout {
+        Layout.fillWidth: true
+        columns: gallery.width >= 540 ? 2 : 1
+        columnSpacing: Kirigami.Units.smallSpacing
+        rowSpacing: Kirigami.Units.smallSpacing
+
+        Repeater {
+            model: AdaptiveColors.MODES
+
+            Rectangle {
+                id: modeCard
+                required property var modelData
+                readonly property bool chosen: gallery.colorMode === modelData.id
+
+                Layout.fillWidth: true
+                implicitHeight: modeCol.implicitHeight + 16
+                radius: Math.max(6, Kirigami.Units.cornerRadius)
+                color: chosen
+                    ? Qt.rgba(Kirigami.Theme.highlightColor.r, Kirigami.Theme.highlightColor.g, Kirigami.Theme.highlightColor.b, 0.14)
+                    : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.04)
+                border.width: chosen ? 2 : 1
+                border.color: chosen
+                    ? Kirigami.Theme.highlightColor
+                    : Qt.rgba(Kirigami.Theme.textColor.r, Kirigami.Theme.textColor.g, Kirigami.Theme.textColor.b, 0.14)
+
+                ColumnLayout {
+                    id: modeCol
+                    anchors {
+                        left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter
+                        leftMargin: 10; rightMargin: 10
+                    }
+                    spacing: 2
+
+                    Label {
+                        Layout.fillWidth: true
+                        text: i18nc("color mode name", modeCard.modelData.name)
+                        font.weight: modeCard.chosen ? Font.DemiBold : Font.Medium
+                        elide: Text.ElideRight
+                    }
+                    Label {
+                        Layout.fillWidth: true
+                        text: i18nc("color mode hint", modeCard.modelData.hint)
+                        font: Kirigami.Theme.smallFont
+                        opacity: 0.72
+                        wrapMode: Text.WordWrap
+                    }
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: gallery.colorModePicked(modeCard.modelData.id)
+                }
+            }
+        }
+    }
+
+    CheckBox {
+        visible: gallery.colorMode !== "static"
+        checked: gallery.adaptiveLocal
+        text: i18n("Sample wallpaper patch directly behind each widget")
+        onToggled: gallery.adaptiveLocalToggled(checked)
+    }
+
+    Label {
+        Layout.fillWidth: true
+        visible: gallery.colorMode === "wallpaper" || gallery.colorMode === "accent"
+        text: i18n("Preset palettes below are stored for Manual Palette and Adaptive Contrast modes.")
+        font: Kirigami.Theme.smallFont
+        opacity: 0.72
+        wrapMode: Text.WordWrap
     }
 
     RowLayout {
@@ -223,8 +312,8 @@ ConfigSection {
 
         Button {
             icon.name: "color-management"
-            enabled: (gallery.lastPickedId.length > 0 || gallery.detectedId.length > 0)
-            text: i18n("Apply palette to all Plain widgets")
+            enabled: (gallery.colorMode !== "static" || gallery.lastPickedId.length > 0 || gallery.detectedId.length > 0)
+            text: gallery.colorMode === "static" ? i18n("Apply palette to all Plain widgets") : i18n("Apply color mode & palette to all Plain widgets")
             onClicked: gallery.applyPaletteToAll(gallery.lastPickedId || gallery.detectedId)
         }
         Label {

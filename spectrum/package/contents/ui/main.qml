@@ -129,12 +129,29 @@ PlasmoidItem {
             visible: root.cfg.layout === 1
             anchors.fill: parent
             styleId: root.cfg.designStyle
-            colorFg: root.cfg.playerColorFg
-            colorAccent: root.cfg.playerColorAccent
-            colorDim: root.cfg.playerColorDim
-            colorValue: root.cfg.color
-            colorPaper: root.cfg.colorPaper
+            colorFg: colors.fg
+            colorAccent: colors.accent
+            colorDim: colors.dim
+            colorValue: colors.spectrumLow
+            colorPaper: colors.paper
             paperOpacity: root.cfg.paperOpacity
+        }
+
+        ColorAdapter {
+            id: colors
+            host: rep
+            containment: Plasmoid.containment
+            mode: root.cfg.colorMode
+            localSample: root.cfg.adaptiveLocal
+            styleSpec: (root.cfg.layout === 1 || ringDisc.visible) ? root.styleSpec : null
+            paperOpacity: root.cfg.paperOpacity
+            baseFg: root.cfg.playerColorFg
+            baseAccent: root.cfg.playerColorAccent
+            baseDim: root.cfg.playerColorDim
+            baseValue: root.cfg.color
+            basePaper: root.cfg.colorPaper
+            baseSpectrumLow: root.cfg.color
+            baseSpectrumHigh: root.cfg.colorHigh
         }
 
         Rectangle {
@@ -147,13 +164,13 @@ PlasmoidItem {
             width: root.cfg.radius * 2
             height: width
             radius: width / 2
-            readonly property color paperCol: Qt.color(root.cfg.colorPaper)
+            readonly property color paperCol: Qt.color(colors.paper)
             readonly property real plateAlpha: root.styleSpec.surface
                 ? Math.max(0, Math.min(1, root.styleSpec.surfaceOpacity * (Math.max(0, Math.min(100, root.cfg.paperOpacity)) / 94)))
                 : 0
             readonly property color rimCol: root.styleSpec.borderRole === "accent"
-                ? Qt.color(root.cfg.playerColorAccent)
-                : (root.styleSpec.borderRole === "fg" ? Qt.color(root.cfg.playerColorFg) : Qt.color(root.cfg.playerColorDim))
+                ? Qt.color(colors.accent)
+                : (root.styleSpec.borderRole === "fg" ? Qt.color(colors.fg) : Qt.color(colors.dim))
             color: Qt.rgba(paperCol.r, paperCol.g, paperCol.b, plateAlpha)
             border.width: root.styleSpec.borderWidth
             border.color: Qt.rgba(rimCol.r, rimCol.g, rimCol.b, root.styleSpec.borderAlpha)
@@ -186,8 +203,8 @@ PlasmoidItem {
             blockSize: root.cfg.blockSize
             blockGap: root.cfg.blockGap
             rounded: root.cfg.rounded
-            tint: root.cfg.color
-            tintHigh: root.cfg.colorHigh
+            tint: colors.spectrumLow
+            tintHigh: colors.spectrumHigh
             opacityPercent: root.cfg.opacityPercent
             guide: root.cfg.guide
             smoothMs: root.cfg.smoothMs
@@ -221,9 +238,9 @@ PlasmoidItem {
 
                 fontFamily: root.playerFace
                 fontSize: root.cfg.playerFontSize
-                colorFg: root.cfg.playerColorFg
-                colorAccent: root.cfg.playerColorAccent
-                colorDim: root.cfg.playerColorDim
+                colorFg: colors.fg
+                colorAccent: colors.accent
+                colorDim: colors.dim
             }
         }
 
@@ -236,7 +253,7 @@ PlasmoidItem {
                 : (playerLoader.y + playerLoader.height / 2 > parent.height / 2
                     ? playerLoader.y - height - 4
                     : playerLoader.y + playerLoader.height + 4)
-            color: root.cfg.color
+            color: colors.spectrumLow
             opacity: 0.72
             font.family: "monospace"
             text: i18n("Audio relay offline (port %1)\nOpen Configure → Interaction & Audio to enable", root.cfg.relayPort)

@@ -45,6 +45,12 @@
     <entry name="paperOpacity" type="Int">
       <default>94</default>
     </entry>
+    <entry name="colorMode" type="String">
+      <default>static</default>
+    </entry>
+    <entry name="adaptiveLocal" type="Bool">
+      <default>true</default>
+    </entry>
     <!-- Palette, carried over from conky/plainext.conf. The line builder works in roles
          ("fg", "dim", "accent", "value") and the view maps them to these four. -->
     <entry name="colorFg" type="String">

@@ -17,6 +17,8 @@ KCM.SimpleKCM {
     property string cfg_colorPaper: "#141820"
     property alias cfg_paperOpacity: paperField.value
     property alias cfg_opacityPercent: opacityField.value
+    property string cfg_colorMode: "static"
+    property bool cfg_adaptiveLocal: true
 
     property alias cfg_layout: layoutBox.currentIndex
     property alias cfg_bars: barsField.value
@@ -99,6 +101,10 @@ KCM.SimpleKCM {
 
         SharedCfg.PaletteGallery {
             pluginId: "org.s1dd1.plainspectrum"
+            colorMode: page.cfg_colorMode
+            adaptiveLocal: page.cfg_adaptiveLocal
+            onColorModePicked: modeId => page.cfg_colorMode = modeId
+            onAdaptiveLocalToggled: local => page.cfg_adaptiveLocal = local
             currentColors: ({
                 color: page.cfg_color,
                 colorHigh: page.cfg_colorHigh,

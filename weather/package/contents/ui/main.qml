@@ -84,6 +84,8 @@ PlasmoidItem {
     }
 
     fullRepresentation: Item {
+        id: rep
+
         // Input off on the widget itself: in edit mode the wrapper takes the mouse, not us.
         enabled: !root.cfg.clickThrough
 
@@ -93,12 +95,27 @@ PlasmoidItem {
         StyleChrome {
             anchors.fill: parent
             styleId: root.cfg.designStyle
-            colorFg: root.cfg.colorFg
-            colorAccent: root.cfg.colorAccent
-            colorDim: root.cfg.colorDim
-            colorValue: root.cfg.colorAccent
-            colorPaper: root.cfg.colorPaper
+            colorFg: colors.fg
+            colorAccent: colors.accent
+            colorDim: colors.dim
+            colorValue: colors.value
+            colorPaper: colors.paper
             paperOpacity: root.cfg.paperOpacity
+        }
+
+        ColorAdapter {
+            id: colors
+            host: rep
+            containment: Plasmoid.containment
+            mode: root.cfg.colorMode
+            localSample: root.cfg.adaptiveLocal
+            styleSpec: root.styleSpec
+            paperOpacity: root.cfg.paperOpacity
+            baseFg: root.cfg.colorFg
+            baseAccent: root.cfg.colorAccent
+            baseDim: root.cfg.colorDim
+            baseValue: root.cfg.colorAccent
+            basePaper: root.cfg.colorPaper
         }
 
         WeatherView {
@@ -129,9 +146,9 @@ PlasmoidItem {
 
             fontFamily: root.face
             fontSize: root.cfg.fontSize
-            colorFg: root.cfg.colorFg
-            colorAccent: root.cfg.colorAccent
-            colorDim: root.cfg.colorDim
+            colorFg: colors.fg
+            colorAccent: colors.accent
+            colorDim: colors.dim
 
             // The cache (the answer in the common shape, with its source) and the guess live
             // in the config, so they survive a shell restart (verified in the offscreen host,

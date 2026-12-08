@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plaintop\n"
 "Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
-"POT-Creation-Date: 2026-11-24 21:06+0500\n"
+"POT-Creation-Date: 2026-12-08 17:54+0500\n"
 "PO-Revision-Date: 2026-10-04 12:00+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -479,113 +479,113 @@ msgstr ""
 msgid "Check"
 msgstr "確認"
 
-#: calendar/package/contents/ui/configGeneral.qml:78
+#: calendar/package/contents/ui/configGeneral.qml:84
 #: win/host/settings/CalendarGeneral.qml:69
 msgctxt "palette: colour of"
 msgid "Main text:"
 msgstr "本文:"
 
-#: calendar/package/contents/ui/configGeneral.qml:81
+#: calendar/package/contents/ui/configGeneral.qml:87
 #, fuzzy
 msgctxt "palette: colour of"
 msgid "Weekends & public holidays:"
 msgstr "イスラム教の祝日"
 
-#: calendar/package/contents/ui/configGeneral.qml:84
+#: calendar/package/contents/ui/configGeneral.qml:90
 #: win/host/settings/CalendarGeneral.qml:77
 msgctxt "palette: colour of"
 msgid "Secondary:"
 msgstr "補助テキスト:"
 
-#: calendar/package/contents/ui/configGeneral.qml:87
+#: calendar/package/contents/ui/configGeneral.qml:93
 #: win/host/settings/CalendarGeneral.qml:81
 msgctxt "palette: colour of"
 msgid "Today:"
 msgstr "今日:"
 
-#: calendar/package/contents/ui/configGeneral.qml:90
+#: calendar/package/contents/ui/configGeneral.qml:96
 #: win/host/settings/CalendarNotes.qml:218
 msgctxt "palette: colour of"
 msgid "Days with entries:"
 msgstr "記録のある日:"
 
-#: calendar/package/contents/ui/configGeneral.qml:93
+#: calendar/package/contents/ui/configGeneral.qml:99
 #: win/host/settings/CalendarHolidays.qml:95
 msgctxt "palette: colour of"
 msgid "Other holidays:"
 msgstr "その他の記念日:"
 
-#: calendar/package/contents/ui/configGeneral.qml:96
+#: calendar/package/contents/ui/configGeneral.qml:102
 msgctxt "palette: colour of"
 msgid "Card & popup sheet:"
 msgstr ""
 
-#: calendar/package/contents/ui/configGeneral.qml:99
+#: calendar/package/contents/ui/configGeneral.qml:105
 #, fuzzy
 msgid "Sheet / card opacity, %:"
 msgstr "用紙の不透明度 %:"
 
-#: calendar/package/contents/ui/configGeneral.qml:115
+#: calendar/package/contents/ui/configGeneral.qml:121
 #, fuzzy
 msgctxt "settings section"
 msgid "Calendar Grid"
 msgstr "カレンダー"
 
-#: calendar/package/contents/ui/configGeneral.qml:123
+#: calendar/package/contents/ui/configGeneral.qml:129
 #: win/host/settings/CalendarGeneral.qml:14
 msgid "Months:"
 msgstr "月:"
 
-#: calendar/package/contents/ui/configGeneral.qml:125
+#: calendar/package/contents/ui/configGeneral.qml:131
 #: win/host/settings/CalendarGeneral.qml:18
 msgctxt "how many months are shown"
 msgid "one — the current"
 msgstr "1つ — 今月"
 
-#: calendar/package/contents/ui/configGeneral.qml:126
+#: calendar/package/contents/ui/configGeneral.qml:132
 #: win/host/settings/CalendarGeneral.qml:19
 msgctxt "how many months are shown"
 msgid "three — the previous, the current and the next"
 msgstr "3つ — 先月、今月、来月"
 
-#: calendar/package/contents/ui/configGeneral.qml:131
+#: calendar/package/contents/ui/configGeneral.qml:137
 #: win/host/settings/CalendarGeneral.qml:27
 msgid "Week starts on:"
 msgstr "週の始まり:"
 
-#: calendar/package/contents/ui/configGeneral.qml:133
+#: calendar/package/contents/ui/configGeneral.qml:139
 #: win/host/settings/CalendarGeneral.qml:31
 msgctxt "first day of the week"
 msgid "as the locale says"
 msgstr "ロケールに従う"
 
-#: calendar/package/contents/ui/configGeneral.qml:134
+#: calendar/package/contents/ui/configGeneral.qml:140
 #: win/host/settings/CalendarGeneral.qml:32
 msgctxt "first day of the week"
 msgid "Monday"
 msgstr "月曜日"
 
-#: calendar/package/contents/ui/configGeneral.qml:135
+#: calendar/package/contents/ui/configGeneral.qml:141
 #: win/host/settings/CalendarGeneral.qml:33
 msgctxt "first day of the week"
 msgid "Sunday"
 msgstr "日曜日"
 
-#: calendar/package/contents/ui/configGeneral.qml:140
+#: calendar/package/contents/ui/configGeneral.qml:146
 #: win/host/settings/CalendarGeneral.qml:59
 msgid "Day cell, characters:"
 msgstr "日付マスの幅 (文字数):"
 
-#: calendar/package/contents/ui/configGeneral.qml:144
+#: calendar/package/contents/ui/configGeneral.qml:150
 #, fuzzy
 msgid "Show ISO week numbers in front of rows"
 msgstr "各行の前に ISO 週番号を表示"
 
-#: calendar/package/contents/ui/configGeneral.qml:145
+#: calendar/package/contents/ui/configGeneral.qml:151
 msgid "Highlight weekends in accent color"
 msgstr ""
 
-#: calendar/package/contents/ui/configGeneral.qml:146
+#: calendar/package/contents/ui/configGeneral.qml:152
 #, fuzzy
 msgid "Fill empty leading/trailing cells with neighboring months"
 msgstr "空のマスを前後の月の日付で埋める"
@@ -865,6 +865,55 @@ msgstr "1 行ずつ展開"
 msgid "ASCII frame characters:"
 msgstr "枠の文字:"
 
+#: shared/AdaptiveColors.js:18
+#, fuzzy
+msgctxt "color mode name"
+msgid "Manual Palette"
+msgstr "パレット"
+
+#: shared/AdaptiveColors.js:19
+msgctxt "color mode hint"
+msgid ""
+"Use the chosen palette or custom colors directly without wallpaper sampling."
+msgstr ""
+
+#: shared/AdaptiveColors.js:23
+msgctxt "color mode name"
+msgid "Adaptive Contrast"
+msgstr ""
+
+#: shared/AdaptiveColors.js:24
+msgctxt "color mode hint"
+msgid ""
+"Keep palette hues while adjusting brightness and contrast to stay readable "
+"over the wallpaper."
+msgstr ""
+
+#: shared/AdaptiveColors.js:28
+#, fuzzy
+msgctxt "color mode name"
+msgid "Wallpaper Palette"
+msgstr "パレット"
+
+#: shared/AdaptiveColors.js:29
+msgctxt "color mode hint"
+msgid ""
+"Extract harmonious colors from the wallpaper with local light/dark polarity "
+"and contrast protection."
+msgstr ""
+
+#: shared/AdaptiveColors.js:33
+msgctxt "color mode name"
+msgid "System Accent"
+msgstr ""
+
+#: shared/AdaptiveColors.js:34
+msgctxt "color mode hint"
+msgid ""
+"Derive a balanced palette from the KDE Plasma accent color aligned with the "
+"background."
+msgstr ""
+
 #: shared/Styles.js:11
 msgctxt "design style name"
 msgid "PlainExt (Default)"
@@ -1035,41 +1084,60 @@ msgctxt "font size"
 msgid "Size:"
 msgstr "サイズ:"
 
-#: shared/config/PaletteGallery.qml:21
+#: shared/config/PaletteGallery.qml:26
 #, fuzzy
 msgctxt "settings section"
 msgid "Color Palette"
 msgstr "パレット"
 
-#: shared/config/PaletteGallery.qml:22
+#: shared/config/PaletteGallery.qml:27
 msgid "Choose a cohesive color scheme or customize individual colors below."
 msgstr ""
 
-#: shared/config/PaletteGallery.qml:68
-msgid "Applied palette to all active Plain widgets."
+#: shared/config/PaletteGallery.qml:73
+msgid "Applied color settings to all active Plain widgets."
 msgstr ""
 
-#: shared/config/PaletteGallery.qml:72 shared/config/StyleGallery.qml:46
+#: shared/config/PaletteGallery.qml:77 shared/config/StyleGallery.qml:46
 msgid "Could not reach Plasma shell via DBus."
 msgstr ""
 
-#: shared/config/PaletteGallery.qml:112
+#: shared/config/PaletteGallery.qml:118
+#, fuzzy
+msgid "Color Mode"
+msgstr "パレット"
+
+#: shared/config/PaletteGallery.qml:182
+msgid "Sample wallpaper patch directly behind each widget"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:189
+msgid ""
+"Preset palettes below are stored for Manual Palette and Adaptive Contrast "
+"modes."
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:202
 msgid "Filter 25 palettes…"
 msgstr ""
 
-#: shared/config/PaletteGallery.qml:226
+#: shared/config/PaletteGallery.qml:316
 msgid "Apply palette to all Plain widgets"
 msgstr ""
 
-#: shared/config/PaletteGallery.qml:231
+#: shared/config/PaletteGallery.qml:316
+msgid "Apply color mode & palette to all Plain widgets"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:321
 msgid "Custom palette"
 msgstr ""
 
-#: shared/config/PaletteGallery.qml:247
+#: shared/config/PaletteGallery.qml:337
 msgid "Custom Colors & Backdrop"
 msgstr ""
 
-#: shared/config/PaletteGallery.qml:248
+#: shared/config/PaletteGallery.qml:338
 msgid "Fine-tune individual text, accent, and card colors"
 msgstr ""
 
@@ -1089,11 +1157,11 @@ msgstr ""
 msgid "Applied \"%1\" to all active Plain widgets."
 msgstr ""
 
-#: shared/config/StyleGallery.qml:223
+#: shared/config/StyleGallery.qml:224
 msgid "Active"
 msgstr ""
 
-#: shared/config/StyleGallery.qml:253
+#: shared/config/StyleGallery.qml:254
 msgid "Apply style to all Plain widgets"
 msgstr ""
 

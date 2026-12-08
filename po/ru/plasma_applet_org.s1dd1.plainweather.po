@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plaintop\n"
 "Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
-"POT-Creation-Date: 2026-11-24 21:04+0500\n"
+"POT-Creation-Date: 2026-12-08 17:54+0500\n"
 "PO-Revision-Date: 2026-09-23 18:13+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -17,6 +17,53 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: shared/AdaptiveColors.js:18
+msgctxt "color mode name"
+msgid "Manual Palette"
+msgstr "Вручную"
+
+#: shared/AdaptiveColors.js:19
+msgctxt "color mode hint"
+msgid ""
+"Use the chosen palette or custom colors directly without wallpaper sampling."
+msgstr "Использовать выбранную палитру или свои цвета напрямую без анализа обоев."
+
+#: shared/AdaptiveColors.js:23
+msgctxt "color mode name"
+msgid "Adaptive Contrast"
+msgstr "Адаптивный контраст"
+
+#: shared/AdaptiveColors.js:24
+msgctxt "color mode hint"
+msgid ""
+"Keep palette hues while adjusting brightness and contrast to stay readable "
+"over the wallpaper."
+msgstr "Сохранять оттенки палитры, подстраивая яркость и контраст для читаемости поверх обоев."
+
+#: shared/AdaptiveColors.js:28
+msgctxt "color mode name"
+msgid "Wallpaper Palette"
+msgstr "Палитра обоев"
+
+#: shared/AdaptiveColors.js:29
+msgctxt "color mode hint"
+msgid ""
+"Extract harmonious colors from the wallpaper with local light/dark polarity "
+"and contrast protection."
+msgstr "Подбирать гармоничные цвета по обоям с локальной сменой светлой/тёмной полярности и защитой контраста."
+
+#: shared/AdaptiveColors.js:33
+msgctxt "color mode name"
+msgid "System Accent"
+msgstr "Системный акцент"
+
+#: shared/AdaptiveColors.js:34
+msgctxt "color mode hint"
+msgid ""
+"Derive a balanced palette from the KDE Plasma accent color aligned with the "
+"background."
+msgstr "Строить сбалансированную палитру из акцентного цвета KDE Plasma с учётом яркости фона."
 
 #: shared/Styles.js:11
 msgctxt "design style name"
@@ -46,7 +93,8 @@ msgstr "Терминал"
 #: shared/Styles.js:80
 msgctxt "design style hint"
 msgid "Crisp TUI frame with block progress bars and double rules"
-msgstr "Чёткая псевдографическая рамка TUI с блочными шкалами и двойными линиями"
+msgstr ""
+"Чёткая псевдографическая рамка TUI с блочными шкалами и двойными линиями"
 
 #: shared/Styles.js:113
 msgctxt "design style name"
@@ -76,7 +124,8 @@ msgstr "Типографика"
 #: shared/Styles.js:182
 msgctxt "design style hint"
 msgid "Typographic sheet with top accent rule and ultra-fine progress lines"
-msgstr "Типографический лист с верхней акцентной линейкой и тонкими нитями шкал"
+msgstr ""
+"Типографический лист с верхней акцентной линейкой и тонкими нитями шкал"
 
 #: shared/Styles.js:215
 msgctxt "design style name"
@@ -138,28 +187,40 @@ msgid ""
 "Clicks outside the playback controls pass straight through to the desktop or "
 "windows behind the widget. Playback buttons and right-click on the controls "
 "stay clickable; in Plasma Edit Mode the entire widget becomes draggable."
-msgstr "Клики вне кнопок управления проходят сквозь виджет на рабочий стол и окна под ним. Кнопки плеера и ПКМ по ним остаются кликабельными; в режиме редактирования Plasma можно перетаскивать весь виджет."
+msgstr ""
+"Клики вне кнопок управления проходят сквозь виджет на рабочий стол и окна "
+"под ним. Кнопки плеера и ПКМ по ним остаются кликабельными; в режиме "
+"редактирования Plasma можно перетаскивать весь виджет."
 
 #: shared/config/ConfigMousePage.qml:24
 msgid ""
 "Empty areas and passive lines let mouse clicks pass through to the desktop. "
 "Interactive lines configured with click actions stay clickable, and Plasma "
 "Edit Mode always restores full move/configure handles."
-msgstr "Пустые области и пассивные строки пропускают клики на рабочий стол. Интерактивные строки с действиями остаются кликабельными, а режим редактирования Plasma всегда возвращает управление размером и положением."
+msgstr ""
+"Пустые области и пассивные строки пропускают клики на рабочий стол. "
+"Интерактивные строки с действиями остаются кликабельными, а режим "
+"редактирования Plasma всегда возвращает управление размером и положением."
 
 #: shared/config/ConfigMousePage.qml:26
 msgid ""
 "Empty spacing lets clicks pass through to the desktop. When notes are "
 "enabled, calendar day cells remain clickable to open day stickers; in Plasma "
 "Edit Mode the whole widget can always be dragged or configured."
-msgstr "Пустое пространство пропускает клики на рабочий стол. Когда заметки включены, ячейки дней остаются кликабельными для открытия стикера; в режиме редактирования Plasma можно перемещать весь виджет."
+msgstr ""
+"Пустое пространство пропускает клики на рабочий стол. Когда заметки "
+"включены, ячейки дней остаются кликабельными для открытия стикера; в режиме "
+"редактирования Plasma можно перемещать весь виджет."
 
 #: shared/config/ConfigMousePage.qml:28
 msgid ""
 "All mouse clicks and scrolling pass through the widget directly to the "
 "desktop wallpaper or icons underneath. To move, resize, or open settings "
 "again, enter Plasma Edit Mode on your desktop."
-msgstr "Все нажатия мыши и прокрутка проходят сквозь виджет на обои и значки рабочего стола. Чтобы переместить виджет или открыть настройки, включите режим редактирования Plasma."
+msgstr ""
+"Все нажатия мыши и прокрутка проходят сквозь виджет на обои и значки "
+"рабочего стола. Чтобы переместить виджет или открыть настройки, включите "
+"режим редактирования Plasma."
 
 #: shared/config/ConfigMousePage.qml:34
 msgid "Let clicks pass through to the desktop"
@@ -187,40 +248,58 @@ msgctxt "font size"
 msgid "Size:"
 msgstr "Кегль:"
 
-#: shared/config/PaletteGallery.qml:21
+#: shared/config/PaletteGallery.qml:26
 msgctxt "settings section"
 msgid "Color Palette"
 msgstr "Цветовая палитра"
 
-#: shared/config/PaletteGallery.qml:22
+#: shared/config/PaletteGallery.qml:27
 msgid "Choose a cohesive color scheme or customize individual colors below."
 msgstr "Выберите готовую цветовую схему или настройте отдельные цвета ниже."
 
-#: shared/config/PaletteGallery.qml:68
-msgid "Applied palette to all active Plain widgets."
-msgstr "Палитра применена ко всем активным виджетам Plain."
+#: shared/config/PaletteGallery.qml:73
+msgid "Applied color settings to all active Plain widgets."
+msgstr "Настройки цвета применены ко всем активным виджетам Plain."
 
-#: shared/config/PaletteGallery.qml:72 shared/config/StyleGallery.qml:46
+#: shared/config/PaletteGallery.qml:77 shared/config/StyleGallery.qml:46
 msgid "Could not reach Plasma shell via DBus."
 msgstr "Не удалось связаться с оболочкой Plasma через DBus."
 
-#: shared/config/PaletteGallery.qml:112
+#: shared/config/PaletteGallery.qml:118
+msgid "Color Mode"
+msgstr "Режим цвета"
+
+#: shared/config/PaletteGallery.qml:182
+msgid "Sample wallpaper patch directly behind each widget"
+msgstr "Брать участок обоев непосредственно под каждым виджетом"
+
+#: shared/config/PaletteGallery.qml:189
+msgid ""
+"Preset palettes below are stored for Manual Palette and Adaptive Contrast "
+"modes."
+msgstr "Палитры ниже сохраняются для режимов «Вручную» и «Адаптивный контраст»."
+
+#: shared/config/PaletteGallery.qml:202
 msgid "Filter 25 palettes…"
 msgstr "Поиск по 25 палитрам…"
 
-#: shared/config/PaletteGallery.qml:226
+#: shared/config/PaletteGallery.qml:316
 msgid "Apply palette to all Plain widgets"
 msgstr "Применить палитру ко всем виджетам Plain"
 
-#: shared/config/PaletteGallery.qml:231
+#: shared/config/PaletteGallery.qml:316
+msgid "Apply color mode & palette to all Plain widgets"
+msgstr "Применить режим цвета и палитру ко всем виджетам Plain"
+
+#: shared/config/PaletteGallery.qml:321
 msgid "Custom palette"
 msgstr "Своя палитра"
 
-#: shared/config/PaletteGallery.qml:247
+#: shared/config/PaletteGallery.qml:337
 msgid "Custom Colors & Backdrop"
 msgstr "Свои цвета и подложка"
 
-#: shared/config/PaletteGallery.qml:248
+#: shared/config/PaletteGallery.qml:338
 msgid "Fine-tune individual text, accent, and card colors"
 msgstr "Подстроить цвета текста, акцентов и карточки вручную"
 
@@ -233,18 +312,20 @@ msgstr "Стиль оформления"
 msgid ""
 "11 unified looks shared across Monitor, Spectrum, Player, Weather, and "
 "Calendar."
-msgstr "11 единых стилей оформления для Монитора, Спектра, Плеера, Погоды и Календаря."
+msgstr ""
+"11 единых стилей оформления для Монитора, Спектра, Плеера, Погоды и "
+"Календаря."
 
 #: shared/config/StyleGallery.qml:41
 #, kde-format
 msgid "Applied \"%1\" to all active Plain widgets."
 msgstr "Стиль «%1» применён ко всем активным виджетам Plain."
 
-#: shared/config/StyleGallery.qml:223
+#: shared/config/StyleGallery.qml:224
 msgid "Active"
 msgstr "Активен"
 
-#: shared/config/StyleGallery.qml:253
+#: shared/config/StyleGallery.qml:254
 msgid "Apply style to all Plain widgets"
 msgstr "Применить стиль ко всем виджетам Plain"
 
@@ -543,88 +624,88 @@ msgctxt "wind: speed, its unit, compass direction"
 msgid "wind %1 %2 %3"
 msgstr "ветер %1 %2 %3"
 
-#: weather/package/contents/ui/configGeneral.qml:66
+#: weather/package/contents/ui/configGeneral.qml:72
 #: win/host/settings/WeatherGeneral.qml:41
 msgctxt "palette: colour of"
 msgid "Main text:"
 msgstr "Основной текст:"
 
-#: weather/package/contents/ui/configGeneral.qml:69
+#: weather/package/contents/ui/configGeneral.qml:75
 #: win/host/settings/WeatherGeneral.qml:45
 msgctxt "palette: colour of"
 msgid "Temperature:"
 msgstr "Температура:"
 
-#: weather/package/contents/ui/configGeneral.qml:72
+#: weather/package/contents/ui/configGeneral.qml:78
 #: win/host/settings/WeatherGeneral.qml:49
 msgctxt "palette: colour of"
 msgid "Secondary:"
 msgstr "Второстепенное:"
 
-#: weather/package/contents/ui/configGeneral.qml:75
+#: weather/package/contents/ui/configGeneral.qml:81
 msgctxt "palette: colour of"
 msgid "Card backdrop:"
 msgstr "Подложка карточки:"
 
-#: weather/package/contents/ui/configGeneral.qml:78
+#: weather/package/contents/ui/configGeneral.qml:84
 msgid "Backdrop opacity, %:"
 msgstr "Непрозрачность фона, %:"
 
-#: weather/package/contents/ui/configGeneral.qml:94
+#: weather/package/contents/ui/configGeneral.qml:100
 msgctxt "settings section"
 msgid "Layout & Weather Icon"
 msgstr "Разметка и иконка погоды"
 
-#: weather/package/contents/ui/configGeneral.qml:102
+#: weather/package/contents/ui/configGeneral.qml:108
 #: win/host/settings/WeatherGeneral.qml:19
 msgid "Width, characters:"
 msgstr "Ширина, символов:"
 
-#: weather/package/contents/ui/configGeneral.qml:105
+#: weather/package/contents/ui/configGeneral.qml:111
 msgid "ASCII weather icon:"
 msgstr "ASCII-иконка погоды:"
 
-#: weather/package/contents/ui/configGeneral.qml:108
+#: weather/package/contents/ui/configGeneral.qml:114
 #: win/host/settings/WeatherGeneral.qml:30
 msgctxt "icon placement"
 msgid "none"
 msgstr "нет"
 
-#: weather/package/contents/ui/configGeneral.qml:108
+#: weather/package/contents/ui/configGeneral.qml:114
 #: win/host/settings/WeatherGeneral.qml:30
 msgctxt "icon placement"
 msgid "on the left"
 msgstr "слева"
 
-#: weather/package/contents/ui/configGeneral.qml:111
+#: weather/package/contents/ui/configGeneral.qml:117
 msgid "Icon pixel scale:"
 msgstr "Масштаб иконки, px:"
 
-#: weather/package/contents/ui/configLocation.qml:57
+#: weather/package/contents/ui/configLocation.qml:58
 #: win/host/settings/WeatherLocation.qml:42
 msgctxt "typed coordinates out of range"
 msgid "latitude is −90…90, longitude −180…180"
 msgstr "широта −90…90, долгота −180…180"
 
-#: weather/package/contents/ui/configLocation.qml:73
+#: weather/package/contents/ui/configLocation.qml:74
 #: win/host/settings/WeatherLocation.qml:58
 msgctxt "geocoding in progress"
 msgid "searching…"
 msgstr "поиск…"
 
-#: weather/package/contents/ui/configLocation.qml:92
+#: weather/package/contents/ui/configLocation.qml:93
 #: win/host/settings/WeatherLocation.qml:77
 msgctxt "geocoding: no match"
 msgid "nothing found"
 msgstr "ничего не найдено"
 
-#: weather/package/contents/ui/configLocation.qml:94
+#: weather/package/contents/ui/configLocation.qml:95
 #: win/host/settings/WeatherLocation.qml:79
 msgctxt "geocoding: the request failed"
 msgid "the lookup failed — no network?"
 msgstr "поиск не удался — нет сети?"
 
-#: weather/package/contents/ui/configLocation.qml:129
+#: weather/package/contents/ui/configLocation.qml:130
 #: win/host/settings/WeatherLocation.qml:111
 msgid ""
 "The data is MET Norway's, under CC BY 4.0;\n"
@@ -633,7 +714,7 @@ msgstr ""
 "Данные принадлежат MET Norway и распространяются по лицензии CC BY 4.0;\n"
 "её условия просят указывать источник."
 
-#: weather/package/contents/ui/configLocation.qml:131
+#: weather/package/contents/ui/configLocation.qml:132
 #: win/host/settings/WeatherLocation.qml:113
 msgid ""
 "The data is WeatherAPI.com's; the free plan gives three forecast days\n"
@@ -642,7 +723,7 @@ msgstr ""
 "Данные принадлежат WeatherAPI.com; бесплатный тариф даёт три дня прогноза\n"
 "и просит указывать источник."
 
-#: weather/package/contents/ui/configLocation.qml:133
+#: weather/package/contents/ui/configLocation.qml:134
 #: win/host/settings/WeatherLocation.qml:115
 msgid ""
 "The data is Visual Crossing's; the free plan is a thousand records a day,\n"
@@ -652,7 +733,7 @@ msgstr ""
 "день,\n"
 "по одной на день прогноза, а условия сервиса просят указывать источник."
 
-#: weather/package/contents/ui/configLocation.qml:135
+#: weather/package/contents/ui/configLocation.qml:136
 #: win/host/settings/WeatherLocation.qml:117
 msgid ""
 "The data is Open-Meteo's, free for non-commercial use;\n"
@@ -662,137 +743,137 @@ msgstr ""
 "использования;\n"
 "их условия просят указывать источник."
 
-#: weather/package/contents/ui/configLocation.qml:147
+#: weather/package/contents/ui/configLocation.qml:148
 msgctxt "settings section"
 msgid "Weather Provider"
 msgstr "Источник погоды"
 
-#: weather/package/contents/ui/configLocation.qml:156
+#: weather/package/contents/ui/configLocation.qml:157
 #: win/host/settings/WeatherLocation.qml:124
 msgid "Source:"
 msgstr "Источник:"
 
-#: weather/package/contents/ui/configLocation.qml:157
+#: weather/package/contents/ui/configLocation.qml:158
 #: win/host/settings/WeatherLocation.qml:128
 msgctxt "weather source"
 msgid "Open-Meteo"
 msgstr "Open-Meteo"
 
-#: weather/package/contents/ui/configLocation.qml:157
+#: weather/package/contents/ui/configLocation.qml:158
 #: win/host/settings/WeatherLocation.qml:128
 msgctxt "weather source"
 msgid "MET Norway"
 msgstr "MET Norway"
 
-#: weather/package/contents/ui/configLocation.qml:158
+#: weather/package/contents/ui/configLocation.qml:159
 #: win/host/settings/WeatherLocation.qml:129
 msgctxt "weather source"
 msgid "WeatherAPI.com"
 msgstr "WeatherAPI.com"
 
-#: weather/package/contents/ui/configLocation.qml:158
+#: weather/package/contents/ui/configLocation.qml:159
 #: win/host/settings/WeatherLocation.qml:129
 msgctxt "weather source"
 msgid "Visual Crossing"
 msgstr "Visual Crossing"
 
-#: weather/package/contents/ui/configLocation.qml:164
+#: weather/package/contents/ui/configLocation.qml:165
 #: win/host/settings/WeatherLocation.qml:133
 msgid "API key:"
 msgstr "Ключ API:"
 
-#: weather/package/contents/ui/configLocation.qml:167
+#: weather/package/contents/ui/configLocation.qml:168
 #: win/host/settings/WeatherLocation.qml:138
 msgctxt "API key field placeholder"
 msgid "paste the key here"
 msgstr "вставьте ключ сюда"
 
-#: weather/package/contents/ui/configLocation.qml:173
+#: weather/package/contents/ui/configLocation.qml:174
 #: win/host/settings/WeatherLocation.qml:144
 msgctxt "where the key comes from"
 msgid "A free key: weatherapi.com/signup"
 msgstr "Бесплатный ключ: weatherapi.com/signup"
 
-#: weather/package/contents/ui/configLocation.qml:174
+#: weather/package/contents/ui/configLocation.qml:175
 #: win/host/settings/WeatherLocation.qml:145
 msgctxt "where the key comes from"
 msgid "A free key: visualcrossing.com/sign-up"
 msgstr "Бесплатный ключ: visualcrossing.com/sign-up"
 
-#: weather/package/contents/ui/configLocation.qml:182
+#: weather/package/contents/ui/configLocation.qml:183
 #: win/host/settings/WeatherLocation.qml:148
 msgctxt "settings section"
 msgid "Location"
 msgstr "Место"
 
-#: weather/package/contents/ui/configLocation.qml:190
+#: weather/package/contents/ui/configLocation.qml:191
 #: win/host/settings/WeatherLocation.qml:151
 msgid "Place:"
 msgstr "Место:"
 
-#: weather/package/contents/ui/configLocation.qml:196
+#: weather/package/contents/ui/configLocation.qml:197
 #: win/host/settings/WeatherLocation.qml:155
 msgctxt "search field placeholder"
 msgid "a city, or latitude, longitude"
 msgstr "город или широта, долгота"
 
-#: weather/package/contents/ui/configLocation.qml:202
+#: weather/package/contents/ui/configLocation.qml:203
 #: win/host/settings/WeatherLocation.qml:159
 msgctxt "look the place up"
 msgid "Search"
 msgstr "Найти"
 
-#: weather/package/contents/ui/configLocation.qml:209
+#: weather/package/contents/ui/configLocation.qml:210
 #: win/host/settings/WeatherLocation.qml:165
 msgid "Current:"
 msgstr "Сейчас:"
 
-#: weather/package/contents/ui/configLocation.qml:212
+#: weather/package/contents/ui/configLocation.qml:213
 #: win/host/settings/WeatherLocation.qml:172
 #, kde-format
 msgctxt "stored place: name (latitude, longitude)"
 msgid "%1 (%2, %3)"
 msgstr "%1 (%2, %3)"
 
-#: weather/package/contents/ui/configLocation.qml:214
+#: weather/package/contents/ui/configLocation.qml:215
 #: win/host/settings/WeatherLocation.qml:174
 msgctxt "no place stored"
 msgid "not set — guessed from the time zone"
 msgstr "не задано — угадано по часовому поясу"
 
-#: weather/package/contents/ui/configLocation.qml:219
+#: weather/package/contents/ui/configLocation.qml:220
 #: win/host/settings/WeatherLocation.qml:179
 msgctxt "forget the stored place"
 msgid "Clear"
 msgstr "Очистить"
 
-#: weather/package/contents/ui/configLocation.qml:255
+#: weather/package/contents/ui/configLocation.qml:256
 msgctxt "settings section"
 msgid "Forecast & Units"
 msgstr "Прогноз и единицы"
 
-#: weather/package/contents/ui/configLocation.qml:264
+#: weather/package/contents/ui/configLocation.qml:265
 #: win/host/settings/WeatherLocation.qml:211
 msgid "Units:"
 msgstr "Единицы:"
 
-#: weather/package/contents/ui/configLocation.qml:265
+#: weather/package/contents/ui/configLocation.qml:266
 #: win/host/settings/WeatherLocation.qml:214
 msgctxt "units: follow the locale's measurement system"
 msgid "by locale"
 msgstr "по локали"
 
-#: weather/package/contents/ui/configLocation.qml:270
+#: weather/package/contents/ui/configLocation.qml:271
 #: win/host/settings/WeatherLocation.qml:218
 msgid "Days:"
 msgstr "Дней:"
 
-#: weather/package/contents/ui/configLocation.qml:277
+#: weather/package/contents/ui/configLocation.qml:278
 #: win/host/settings/WeatherLocation.qml:222
 msgid "Attribution:"
 msgstr "Указание источника:"
 
-#: weather/package/contents/ui/configLocation.qml:278
+#: weather/package/contents/ui/configLocation.qml:279
 #: win/host/settings/WeatherLocation.qml:223
 msgid "show the source's line"
 msgstr "показывать строку с источником"
@@ -963,4 +1044,3 @@ msgstr "Прогноз"
 #~ "Пока клики проходят насквозь, обе кнопки мыши попадают на рабочий стол.\n"
 #~ "Виджет берёт мышь только в режиме правки рабочего стола:\n"
 #~ "там же его настройки, либо ./install.sh с ключом clicks off."
-

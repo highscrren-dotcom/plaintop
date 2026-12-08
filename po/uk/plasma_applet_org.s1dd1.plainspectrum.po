@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plaintop\n"
 "Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
-"POT-Creation-Date: 2026-11-24 21:04+0500\n"
+"POT-Creation-Date: 2026-12-08 17:54+0500\n"
 "PO-Revision-Date: 2026-09-22 13:49+0500\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Ukrainian\n"
@@ -24,24 +24,73 @@ msgctxt "the widget's header line"
 msgid "NOW PLAYING"
 msgstr "ЗАРАЗ ГРАЄ"
 
-#: player/shared/PlayerView.qml:234
+#: player/shared/PlayerView.qml:233
 msgctxt "no MPRIS player on the bus"
 msgid "no player"
 msgstr "немає плеєра"
 
-#: player/shared/PlayerView.qml:255
+#: player/shared/PlayerView.qml:256
 msgctxt "playback status"
 msgid "stopped"
 msgstr "зупинено"
 
-#: player/shared/PlayerView.qml:259 player/shared/PlayerView.qml:506
+#: player/shared/PlayerView.qml:261 player/shared/PlayerView.qml:510
 msgctxt "playback status"
 msgid "paused"
 msgstr "пауза"
 
-#: player/shared/PlayerView.qml:505
+#: player/shared/PlayerView.qml:509
 msgctxt "playback status"
 msgid "playing"
+msgstr ""
+
+#: shared/AdaptiveColors.js:18
+#, fuzzy
+msgctxt "color mode name"
+msgid "Manual Palette"
+msgstr "Палітра"
+
+#: shared/AdaptiveColors.js:19
+msgctxt "color mode hint"
+msgid ""
+"Use the chosen palette or custom colors directly without wallpaper sampling."
+msgstr ""
+
+#: shared/AdaptiveColors.js:23
+msgctxt "color mode name"
+msgid "Adaptive Contrast"
+msgstr ""
+
+#: shared/AdaptiveColors.js:24
+msgctxt "color mode hint"
+msgid ""
+"Keep palette hues while adjusting brightness and contrast to stay readable "
+"over the wallpaper."
+msgstr ""
+
+#: shared/AdaptiveColors.js:28
+#, fuzzy
+msgctxt "color mode name"
+msgid "Wallpaper Palette"
+msgstr "Палітра"
+
+#: shared/AdaptiveColors.js:29
+msgctxt "color mode hint"
+msgid ""
+"Extract harmonious colors from the wallpaper with local light/dark polarity "
+"and contrast protection."
+msgstr ""
+
+#: shared/AdaptiveColors.js:33
+msgctxt "color mode name"
+msgid "System Accent"
+msgstr ""
+
+#: shared/AdaptiveColors.js:34
+msgctxt "color mode hint"
+msgid ""
+"Derive a balanced palette from the KDE Plasma accent color aligned with the "
+"background."
 msgstr ""
 
 #: shared/Styles.js:11
@@ -214,41 +263,60 @@ msgctxt "font size"
 msgid "Size:"
 msgstr "Розмір:"
 
-#: shared/config/PaletteGallery.qml:21
+#: shared/config/PaletteGallery.qml:26
 #, fuzzy
 msgctxt "settings section"
 msgid "Color Palette"
 msgstr "Палітра"
 
-#: shared/config/PaletteGallery.qml:22
+#: shared/config/PaletteGallery.qml:27
 msgid "Choose a cohesive color scheme or customize individual colors below."
 msgstr ""
 
-#: shared/config/PaletteGallery.qml:68
-msgid "Applied palette to all active Plain widgets."
+#: shared/config/PaletteGallery.qml:73
+msgid "Applied color settings to all active Plain widgets."
 msgstr ""
 
-#: shared/config/PaletteGallery.qml:72 shared/config/StyleGallery.qml:46
+#: shared/config/PaletteGallery.qml:77 shared/config/StyleGallery.qml:46
 msgid "Could not reach Plasma shell via DBus."
 msgstr ""
 
-#: shared/config/PaletteGallery.qml:112
+#: shared/config/PaletteGallery.qml:118
+#, fuzzy
+msgid "Color Mode"
+msgstr "Палітра"
+
+#: shared/config/PaletteGallery.qml:182
+msgid "Sample wallpaper patch directly behind each widget"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:189
+msgid ""
+"Preset palettes below are stored for Manual Palette and Adaptive Contrast "
+"modes."
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:202
 msgid "Filter 25 palettes…"
 msgstr ""
 
-#: shared/config/PaletteGallery.qml:226
+#: shared/config/PaletteGallery.qml:316
 msgid "Apply palette to all Plain widgets"
 msgstr ""
 
-#: shared/config/PaletteGallery.qml:231
+#: shared/config/PaletteGallery.qml:316
+msgid "Apply color mode & palette to all Plain widgets"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:321
 msgid "Custom palette"
 msgstr ""
 
-#: shared/config/PaletteGallery.qml:247
+#: shared/config/PaletteGallery.qml:337
 msgid "Custom Colors & Backdrop"
 msgstr ""
 
-#: shared/config/PaletteGallery.qml:248
+#: shared/config/PaletteGallery.qml:338
 msgid "Fine-tune individual text, accent, and card colors"
 msgstr ""
 
@@ -268,11 +336,11 @@ msgstr ""
 msgid "Applied \"%1\" to all active Plain widgets."
 msgstr ""
 
-#: shared/config/StyleGallery.qml:223
+#: shared/config/StyleGallery.qml:224
 msgid "Active"
 msgstr ""
 
-#: shared/config/StyleGallery.qml:253
+#: shared/config/StyleGallery.qml:254
 msgid "Apply style to all Plain widgets"
 msgstr ""
 
@@ -292,261 +360,261 @@ msgctxt "settings page"
 msgid "Interaction & Audio"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:120
+#: spectrum/package/contents/ui/configGeneral.qml:126
 msgid "Primary bar color:"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:123
+#: spectrum/package/contents/ui/configGeneral.qml:129
 #, fuzzy
 msgid "High-frequency color:"
 msgstr "Колір високих частот:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:133
+#: spectrum/package/contents/ui/configGeneral.qml:139
 msgctxt "high-frequency colour"
 msgid "custom gradient"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:139
+#: spectrum/package/contents/ui/configGeneral.qml:145
 #, fuzzy
 msgid "Bar opacity, %:"
 msgstr "Непрозорість, %:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:142
+#: spectrum/package/contents/ui/configGeneral.qml:148
 msgctxt "palette: colour of"
 msgid "Card / disc backdrop:"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:145
+#: spectrum/package/contents/ui/configGeneral.qml:151
 #, fuzzy
 msgid "Backdrop opacity, %:"
 msgstr "Непрозорість, %:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:151
+#: spectrum/package/contents/ui/configGeneral.qml:157
 msgctxt "settings section"
 msgid "Shape Presets & Geometry"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:152
+#: spectrum/package/contents/ui/configGeneral.qml:158
 msgid "Start from a preset shape or fine-tune geometry manually."
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:158
+#: spectrum/package/contents/ui/configGeneral.qml:164
 msgid "Classic Ring"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:159
+#: spectrum/package/contents/ui/configGeneral.qml:165
 msgid "Minimal Arc"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:160
+#: spectrum/package/contents/ui/configGeneral.qml:166
 msgid "Bottom Equalizer"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:161
+#: spectrum/package/contents/ui/configGeneral.qml:167
 #, fuzzy
 msgid "LED Blocks"
 msgstr "Блоки"
 
-#: spectrum/package/contents/ui/configGeneral.qml:170
+#: spectrum/package/contents/ui/configGeneral.qml:176
 #: win/host/settings/SpectrumGeneral.qml:52
 msgid "Layout:"
 msgstr "Компонування:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:171
+#: spectrum/package/contents/ui/configGeneral.qml:177
 #: win/host/settings/SpectrumGeneral.qml:53
 msgctxt "layout"
 msgid "Ring"
 msgstr "Кільце"
 
-#: spectrum/package/contents/ui/configGeneral.qml:171
+#: spectrum/package/contents/ui/configGeneral.qml:177
 #: win/host/settings/SpectrumGeneral.qml:53
 msgctxt "layout"
 msgid "Line"
 msgstr "Лінія"
 
-#: spectrum/package/contents/ui/configGeneral.qml:173
+#: spectrum/package/contents/ui/configGeneral.qml:179
 #: win/host/settings/SpectrumGeneral.qml:56
 msgid "Bars:"
 msgstr "Кількість стовпчиків:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:176
+#: spectrum/package/contents/ui/configGeneral.qml:182
 #: win/host/settings/SpectrumGeneral.qml:60
 msgid "Radius, px:"
 msgstr "Радіус, px:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:179
+#: spectrum/package/contents/ui/configGeneral.qml:185
 #: win/host/settings/SpectrumGeneral.qml:65
 msgid "Span, °:"
 msgstr "Охоплення, °:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:182
+#: spectrum/package/contents/ui/configGeneral.qml:188
 #: win/host/settings/SpectrumGeneral.qml:70
 msgid "Start angle, °:"
 msgstr "Початковий кут, °:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:185
+#: spectrum/package/contents/ui/configGeneral.qml:191
 #: win/host/settings/SpectrumGeneral.qml:75
 msgid "Gap between bars, px:"
 msgstr "Проміжок між стовпчиками, px:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:188
+#: spectrum/package/contents/ui/configGeneral.qml:194
 #: win/host/settings/SpectrumGeneral.qml:80
 msgid "Bar thickness, px:"
 msgstr "Товщина стовпчика, px:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:191
+#: spectrum/package/contents/ui/configGeneral.qml:197
 #: win/host/settings/SpectrumGeneral.qml:84
 msgid "Length at silence, px:"
 msgstr "Довжина в тиші, px:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:194
+#: spectrum/package/contents/ui/configGeneral.qml:200
 #, fuzzy
 msgid "Extra length at peak, px:"
 msgstr "Додаткова довжина на максимумі, px:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:197
+#: spectrum/package/contents/ui/configGeneral.qml:203
 #: win/host/settings/SpectrumGeneral.qml:92
 msgid "Growth:"
 msgstr "Ріст:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:201
+#: spectrum/package/contents/ui/configGeneral.qml:207
 #: win/host/settings/SpectrumGeneral.qml:96
 msgctxt "growth"
 msgid "outward"
 msgstr "назовні"
 
-#: spectrum/package/contents/ui/configGeneral.qml:201
+#: spectrum/package/contents/ui/configGeneral.qml:207
 #: win/host/settings/SpectrumGeneral.qml:96
 msgctxt "growth"
 msgid "inward"
 msgstr "всередину"
 
-#: spectrum/package/contents/ui/configGeneral.qml:201
-#: spectrum/package/contents/ui/configGeneral.qml:202
+#: spectrum/package/contents/ui/configGeneral.qml:207
+#: spectrum/package/contents/ui/configGeneral.qml:208
 #: win/host/settings/SpectrumGeneral.qml:96
 #: win/host/settings/SpectrumGeneral.qml:97
 msgctxt "growth"
 msgid "both ways"
 msgstr "в обидва боки"
 
-#: spectrum/package/contents/ui/configGeneral.qml:202
+#: spectrum/package/contents/ui/configGeneral.qml:208
 #: win/host/settings/SpectrumGeneral.qml:97
 msgctxt "growth"
 msgid "up"
 msgstr "вгору"
 
-#: spectrum/package/contents/ui/configGeneral.qml:202
+#: spectrum/package/contents/ui/configGeneral.qml:208
 #: win/host/settings/SpectrumGeneral.qml:97
 msgctxt "growth"
 msgid "down"
 msgstr "вниз"
 
-#: spectrum/package/contents/ui/configGeneral.qml:205
+#: spectrum/package/contents/ui/configGeneral.qml:211
 #: win/host/settings/SpectrumGeneral.qml:118
 msgid "Element:"
 msgstr "Елемент:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:206
+#: spectrum/package/contents/ui/configGeneral.qml:212
 msgctxt "element shape"
 msgid "Solid bar"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:206
+#: spectrum/package/contents/ui/configGeneral.qml:212
 msgctxt "element shape"
 msgid "Segmented blocks"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:208
+#: spectrum/package/contents/ui/configGeneral.qml:214
 #, fuzzy
 msgid "Block height, px:"
 msgstr "Проміжок між блоками, px:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:211
+#: spectrum/package/contents/ui/configGeneral.qml:217
 #: win/host/settings/SpectrumGeneral.qml:127
 msgid "Block gap, px:"
 msgstr "Проміжок між блоками, px:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:215
+#: spectrum/package/contents/ui/configGeneral.qml:221
 msgid "Rounded bar ends"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:216
+#: spectrum/package/contents/ui/configGeneral.qml:222
 #, fuzzy
 msgid "Thin guide circle under bars"
 msgstr "тонка напрямна під стовпчиками"
 
-#: spectrum/package/contents/ui/configGeneral.qml:217
+#: spectrum/package/contents/ui/configGeneral.qml:223
 msgid "Mirror bands symmetrically around center"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:218
+#: spectrum/package/contents/ui/configGeneral.qml:224
 #, fuzzy
 msgid "Reverse band direction"
 msgstr "зворотний порядок смуг"
 
-#: spectrum/package/contents/ui/configGeneral.qml:219
+#: spectrum/package/contents/ui/configGeneral.qml:225
 msgid "Average left and right channels into one low-to-high sweep"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:223
+#: spectrum/package/contents/ui/configGeneral.qml:229
 msgctxt "settings section"
 msgid "Performance & Silence"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:229
+#: spectrum/package/contents/ui/configGeneral.qml:235
 msgid "Frame profile:"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:231
+#: spectrum/package/contents/ui/configGeneral.qml:237
 msgid "Eco (15 FPS)"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:236
+#: spectrum/package/contents/ui/configGeneral.qml:242
 msgid "Balanced (24 FPS)"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:241
+#: spectrum/package/contents/ui/configGeneral.qml:247
 msgid "Smooth (30 FPS)"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:247
+#: spectrum/package/contents/ui/configGeneral.qml:253
 msgid "Fade out cleanly when no audio is playing"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:250
+#: spectrum/package/contents/ui/configGeneral.qml:256
 msgid "Fine-tune Dynamics & Silence Timers"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:251
+#: spectrum/package/contents/ui/configGeneral.qml:257
 msgid "FPS, smoothing, and fade-out thresholds"
 msgstr ""
 
-#: spectrum/package/contents/ui/configGeneral.qml:259
+#: spectrum/package/contents/ui/configGeneral.qml:265
 #: win/host/settings/SpectrumGeneral.qml:195
 msgid "Data frames per second:"
 msgstr "Кадрів даних за секунду:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:262
+#: spectrum/package/contents/ui/configGeneral.qml:268
 #, fuzzy
 msgid "Bar smoothing, ms:"
 msgstr "Згладжування, мс:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:265
+#: spectrum/package/contents/ui/configGeneral.qml:271
 #: win/host/settings/SpectrumGeneral.qml:217
 msgid "Silence threshold, %:"
 msgstr "Поріг тиші, %:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:268
+#: spectrum/package/contents/ui/configGeneral.qml:274
 #, fuzzy
 msgid "Wait before hiding, ms:"
 msgstr "Чекати перед зникненням, мс:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:271
+#: spectrum/package/contents/ui/configGeneral.qml:277
 #, fuzzy
 msgid "Fade duration, ms:"
 msgstr "Поява і зникнення, мс:"
 
-#: spectrum/package/contents/ui/configGeneral.qml:274
+#: spectrum/package/contents/ui/configGeneral.qml:280
 #, fuzzy
 msgid "Idle polls per second:"
 msgstr "Опитувань за секунду в тиші:"
@@ -740,7 +808,7 @@ msgctxt "palette: colour of"
 msgid "Secondary:"
 msgstr "Другорядний:"
 
-#: spectrum/package/contents/ui/main.qml:242
+#: spectrum/package/contents/ui/main.qml:259
 #, kde-format
 msgid ""
 "Audio relay offline (port %1)\n"

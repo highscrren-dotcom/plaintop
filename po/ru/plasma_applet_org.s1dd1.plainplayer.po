@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plaintop\n"
 "Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
-"POT-Creation-Date: 2026-11-24 21:03+0500\n"
+"POT-Creation-Date: 2026-12-08 17:54+0500\n"
 "PO-Revision-Date: 2026-09-23 17:52+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -33,48 +33,50 @@ msgctxt "settings page"
 msgid "Interaction"
 msgstr "Взаимодействие"
 
-#: player/package/contents/ui/configGeneral.qml:64
+#: player/package/contents/ui/configGeneral.qml:70
 #: win/host/settings/PlayerGeneral.qml:29
 msgctxt "palette: colour of"
 msgid "Main text:"
 msgstr "Основной текст:"
 
-#: player/package/contents/ui/configGeneral.qml:67
+#: player/package/contents/ui/configGeneral.qml:73
 #: win/host/settings/PlayerGeneral.qml:33
 msgctxt "palette: colour of"
 msgid "Title:"
 msgstr "Название:"
 
-#: player/package/contents/ui/configGeneral.qml:70
+#: player/package/contents/ui/configGeneral.qml:76
 #: win/host/settings/PlayerGeneral.qml:37
 msgctxt "palette: colour of"
 msgid "Secondary:"
 msgstr "Второстепенное:"
 
-#: player/package/contents/ui/configGeneral.qml:73
+#: player/package/contents/ui/configGeneral.qml:79
 msgctxt "palette: colour of"
 msgid "Card backdrop:"
 msgstr "Подложка карточки:"
 
-#: player/package/contents/ui/configGeneral.qml:76
+#: player/package/contents/ui/configGeneral.qml:82
 msgid "Backdrop opacity, %:"
 msgstr "Непрозрачность фона, %:"
 
-#: player/package/contents/ui/configGeneral.qml:92
+#: player/package/contents/ui/configGeneral.qml:98
 msgctxt "settings section"
 msgid "Layout"
 msgstr "Разметка"
 
-#: player/package/contents/ui/configGeneral.qml:100
+#: player/package/contents/ui/configGeneral.qml:106
 #: win/host/settings/PlayerGeneral.qml:19
 msgid "Width, characters:"
 msgstr "Ширина, символов:"
 
-#: player/package/contents/ui/configGeneral.qml:105
+#: player/package/contents/ui/configGeneral.qml:111
 msgid ""
 "The widget is this many characters wide and five lines tall; longer titles "
 "are cut with an ellipsis."
-msgstr "Виджет занимает указанную ширину в символах и пять строк в высоту; длинные названия обрезаются многоточием."
+msgstr ""
+"Виджет занимает указанную ширину в символах и пять строк в высоту; длинные "
+"названия обрезаются многоточием."
 
 #: player/package/contents/ui/configPlayer.qml:38
 msgctxt "player picker: follow active"
@@ -148,25 +150,72 @@ msgctxt "the widget's header line"
 msgid "NOW PLAYING"
 msgstr "СЕЙЧАС ИГРАЕТ"
 
-#: player/shared/PlayerView.qml:234
+#: player/shared/PlayerView.qml:233
 msgctxt "no MPRIS player on the bus"
 msgid "no player"
 msgstr "нет плеера"
 
-#: player/shared/PlayerView.qml:255
+#: player/shared/PlayerView.qml:256
 msgctxt "playback status"
 msgid "stopped"
 msgstr "остановлено"
 
-#: player/shared/PlayerView.qml:259 player/shared/PlayerView.qml:506
+#: player/shared/PlayerView.qml:261 player/shared/PlayerView.qml:510
 msgctxt "playback status"
 msgid "paused"
 msgstr "пауза"
 
-#: player/shared/PlayerView.qml:505
+#: player/shared/PlayerView.qml:509
 msgctxt "playback status"
 msgid "playing"
 msgstr "играет"
+
+#: shared/AdaptiveColors.js:18
+msgctxt "color mode name"
+msgid "Manual Palette"
+msgstr "Вручную"
+
+#: shared/AdaptiveColors.js:19
+msgctxt "color mode hint"
+msgid ""
+"Use the chosen palette or custom colors directly without wallpaper sampling."
+msgstr "Использовать выбранную палитру или свои цвета напрямую без анализа обоев."
+
+#: shared/AdaptiveColors.js:23
+msgctxt "color mode name"
+msgid "Adaptive Contrast"
+msgstr "Адаптивный контраст"
+
+#: shared/AdaptiveColors.js:24
+msgctxt "color mode hint"
+msgid ""
+"Keep palette hues while adjusting brightness and contrast to stay readable "
+"over the wallpaper."
+msgstr "Сохранять оттенки палитры, подстраивая яркость и контраст для читаемости поверх обоев."
+
+#: shared/AdaptiveColors.js:28
+msgctxt "color mode name"
+msgid "Wallpaper Palette"
+msgstr "Палитра обоев"
+
+#: shared/AdaptiveColors.js:29
+msgctxt "color mode hint"
+msgid ""
+"Extract harmonious colors from the wallpaper with local light/dark polarity "
+"and contrast protection."
+msgstr "Подбирать гармоничные цвета по обоям с локальной сменой светлой/тёмной полярности и защитой контраста."
+
+#: shared/AdaptiveColors.js:33
+msgctxt "color mode name"
+msgid "System Accent"
+msgstr "Системный акцент"
+
+#: shared/AdaptiveColors.js:34
+msgctxt "color mode hint"
+msgid ""
+"Derive a balanced palette from the KDE Plasma accent color aligned with the "
+"background."
+msgstr "Строить сбалансированную палитру из акцентного цвета KDE Plasma с учётом яркости фона."
 
 #: shared/Styles.js:11
 msgctxt "design style name"
@@ -196,7 +245,8 @@ msgstr "Терминал"
 #: shared/Styles.js:80
 msgctxt "design style hint"
 msgid "Crisp TUI frame with block progress bars and double rules"
-msgstr "Чёткая псевдографическая рамка TUI с блочными шкалами и двойными линиями"
+msgstr ""
+"Чёткая псевдографическая рамка TUI с блочными шкалами и двойными линиями"
 
 #: shared/Styles.js:113
 msgctxt "design style name"
@@ -226,7 +276,8 @@ msgstr "Типографика"
 #: shared/Styles.js:182
 msgctxt "design style hint"
 msgid "Typographic sheet with top accent rule and ultra-fine progress lines"
-msgstr "Типографический лист с верхней акцентной линейкой и тонкими нитями шкал"
+msgstr ""
+"Типографический лист с верхней акцентной линейкой и тонкими нитями шкал"
 
 #: shared/Styles.js:215
 msgctxt "design style name"
@@ -288,28 +339,40 @@ msgid ""
 "Clicks outside the playback controls pass straight through to the desktop or "
 "windows behind the widget. Playback buttons and right-click on the controls "
 "stay clickable; in Plasma Edit Mode the entire widget becomes draggable."
-msgstr "Клики вне кнопок управления проходят сквозь виджет на рабочий стол и окна под ним. Кнопки плеера и ПКМ по ним остаются кликабельными; в режиме редактирования Plasma можно перетаскивать весь виджет."
+msgstr ""
+"Клики вне кнопок управления проходят сквозь виджет на рабочий стол и окна "
+"под ним. Кнопки плеера и ПКМ по ним остаются кликабельными; в режиме "
+"редактирования Plasma можно перетаскивать весь виджет."
 
 #: shared/config/ConfigMousePage.qml:24
 msgid ""
 "Empty areas and passive lines let mouse clicks pass through to the desktop. "
 "Interactive lines configured with click actions stay clickable, and Plasma "
 "Edit Mode always restores full move/configure handles."
-msgstr "Пустые области и пассивные строки пропускают клики на рабочий стол. Интерактивные строки с действиями остаются кликабельными, а режим редактирования Plasma всегда возвращает управление размером и положением."
+msgstr ""
+"Пустые области и пассивные строки пропускают клики на рабочий стол. "
+"Интерактивные строки с действиями остаются кликабельными, а режим "
+"редактирования Plasma всегда возвращает управление размером и положением."
 
 #: shared/config/ConfigMousePage.qml:26
 msgid ""
 "Empty spacing lets clicks pass through to the desktop. When notes are "
 "enabled, calendar day cells remain clickable to open day stickers; in Plasma "
 "Edit Mode the whole widget can always be dragged or configured."
-msgstr "Пустое пространство пропускает клики на рабочий стол. Когда заметки включены, ячейки дней остаются кликабельными для открытия стикера; в режиме редактирования Plasma можно перемещать весь виджет."
+msgstr ""
+"Пустое пространство пропускает клики на рабочий стол. Когда заметки "
+"включены, ячейки дней остаются кликабельными для открытия стикера; в режиме "
+"редактирования Plasma можно перемещать весь виджет."
 
 #: shared/config/ConfigMousePage.qml:28
 msgid ""
 "All mouse clicks and scrolling pass through the widget directly to the "
 "desktop wallpaper or icons underneath. To move, resize, or open settings "
 "again, enter Plasma Edit Mode on your desktop."
-msgstr "Все нажатия мыши и прокрутка проходят сквозь виджет на обои и значки рабочего стола. Чтобы переместить виджет или открыть настройки, включите режим редактирования Plasma."
+msgstr ""
+"Все нажатия мыши и прокрутка проходят сквозь виджет на обои и значки "
+"рабочего стола. Чтобы переместить виджет или открыть настройки, включите "
+"режим редактирования Plasma."
 
 #: shared/config/ConfigMousePage.qml:34
 msgid "Let clicks pass through to the desktop"
@@ -337,40 +400,58 @@ msgctxt "font size"
 msgid "Size:"
 msgstr "Кегль:"
 
-#: shared/config/PaletteGallery.qml:21
+#: shared/config/PaletteGallery.qml:26
 msgctxt "settings section"
 msgid "Color Palette"
 msgstr "Цветовая палитра"
 
-#: shared/config/PaletteGallery.qml:22
+#: shared/config/PaletteGallery.qml:27
 msgid "Choose a cohesive color scheme or customize individual colors below."
 msgstr "Выберите готовую цветовую схему или настройте отдельные цвета ниже."
 
-#: shared/config/PaletteGallery.qml:68
-msgid "Applied palette to all active Plain widgets."
-msgstr "Палитра применена ко всем активным виджетам Plain."
+#: shared/config/PaletteGallery.qml:73
+msgid "Applied color settings to all active Plain widgets."
+msgstr "Настройки цвета применены ко всем активным виджетам Plain."
 
-#: shared/config/PaletteGallery.qml:72 shared/config/StyleGallery.qml:46
+#: shared/config/PaletteGallery.qml:77 shared/config/StyleGallery.qml:46
 msgid "Could not reach Plasma shell via DBus."
 msgstr "Не удалось связаться с оболочкой Plasma через DBus."
 
-#: shared/config/PaletteGallery.qml:112
+#: shared/config/PaletteGallery.qml:118
+msgid "Color Mode"
+msgstr "Режим цвета"
+
+#: shared/config/PaletteGallery.qml:182
+msgid "Sample wallpaper patch directly behind each widget"
+msgstr "Брать участок обоев непосредственно под каждым виджетом"
+
+#: shared/config/PaletteGallery.qml:189
+msgid ""
+"Preset palettes below are stored for Manual Palette and Adaptive Contrast "
+"modes."
+msgstr "Палитры ниже сохраняются для режимов «Вручную» и «Адаптивный контраст»."
+
+#: shared/config/PaletteGallery.qml:202
 msgid "Filter 25 palettes…"
 msgstr "Поиск по 25 палитрам…"
 
-#: shared/config/PaletteGallery.qml:226
+#: shared/config/PaletteGallery.qml:316
 msgid "Apply palette to all Plain widgets"
 msgstr "Применить палитру ко всем виджетам Plain"
 
-#: shared/config/PaletteGallery.qml:231
+#: shared/config/PaletteGallery.qml:316
+msgid "Apply color mode & palette to all Plain widgets"
+msgstr "Применить режим цвета и палитру ко всем виджетам Plain"
+
+#: shared/config/PaletteGallery.qml:321
 msgid "Custom palette"
 msgstr "Своя палитра"
 
-#: shared/config/PaletteGallery.qml:247
+#: shared/config/PaletteGallery.qml:337
 msgid "Custom Colors & Backdrop"
 msgstr "Свои цвета и подложка"
 
-#: shared/config/PaletteGallery.qml:248
+#: shared/config/PaletteGallery.qml:338
 msgid "Fine-tune individual text, accent, and card colors"
 msgstr "Подстроить цвета текста, акцентов и карточки вручную"
 
@@ -383,18 +464,20 @@ msgstr "Стиль оформления"
 msgid ""
 "11 unified looks shared across Monitor, Spectrum, Player, Weather, and "
 "Calendar."
-msgstr "11 единых стилей оформления для Монитора, Спектра, Плеера, Погоды и Календаря."
+msgstr ""
+"11 единых стилей оформления для Монитора, Спектра, Плеера, Погоды и "
+"Календаря."
 
 #: shared/config/StyleGallery.qml:41
 #, kde-format
 msgid "Applied \"%1\" to all active Plain widgets."
 msgstr "Стиль «%1» применён ко всем активным виджетам Plain."
 
-#: shared/config/StyleGallery.qml:223
+#: shared/config/StyleGallery.qml:224
 msgid "Active"
 msgstr "Активен"
 
-#: shared/config/StyleGallery.qml:253
+#: shared/config/StyleGallery.qml:254
 msgid "Apply style to all Plain widgets"
 msgstr "Применить стиль ко всем виджетам Plain"
 
@@ -567,4 +650,3 @@ msgstr "показывать ряд кнопок: назад, пуск/пауз�
 #~ "Виджет берёт мышь только в режиме правки рабочего стола:\n"
 #~ "там же его настройки, либо ./install.sh с ключом clicks off.\n"
 #~ "Кнопки управления ловят мышь и тогда; остальной виджет её пропускает."
-

@@ -34,6 +34,12 @@
     <entry name="paperOpacity" type="Int">
       <default>94</default>
     </entry>
+    <entry name="colorMode" type="String">
+      <default>static</default>
+    </entry>
+    <entry name="adaptiveLocal" type="Bool">
+      <default>true</default>
+    </entry>
     <entry name="fontFamily" type="String">
       <default>JetBrainsMono Nerd Font Mono</default>
     </entry>

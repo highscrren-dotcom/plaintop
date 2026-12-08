@@ -99,12 +99,27 @@ PlasmoidItem {
         StyleChrome {
             anchors.fill: parent
             styleId: root.cfg.designStyle
-            colorFg: root.cfg.colorFg
-            colorAccent: root.cfg.colorAccent
-            colorDim: root.cfg.colorDim
-            colorValue: root.cfg.colorAccent
-            colorPaper: root.cfg.colorPaper
+            colorFg: colors.fg
+            colorAccent: colors.accent
+            colorDim: colors.dim
+            colorValue: colors.value
+            colorPaper: colors.paper
             paperOpacity: root.cfg.paperOpacity
+        }
+
+        ColorAdapter {
+            id: colors
+            host: rep
+            containment: Plasmoid.containment
+            mode: root.cfg.colorMode
+            localSample: root.cfg.adaptiveLocal
+            styleSpec: root.styleSpec
+            paperOpacity: root.cfg.paperOpacity
+            baseFg: root.cfg.colorFg
+            baseAccent: root.cfg.colorAccent
+            baseDim: root.cfg.colorDim
+            baseValue: root.cfg.colorAccent
+            basePaper: root.cfg.colorPaper
         }
 
         PlayerView {
@@ -124,9 +139,9 @@ PlasmoidItem {
 
             fontFamily: root.face
             fontSize: root.cfg.fontSize
-            colorFg: root.cfg.colorFg
-            colorAccent: root.cfg.colorAccent
-            colorDim: root.cfg.colorDim
+            colorFg: colors.fg
+            colorAccent: colors.accent
+            colorDim: colors.dim
         }
     }
 }

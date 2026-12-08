@@ -96,6 +96,12 @@
     <entry name="paperOpacity" type="Int">
       <default>94</default>
     </entry>
+    <entry name="colorMode" type="String">
+      <default>static</default>
+    </entry>
+    <entry name="adaptiveLocal" type="Bool">
+      <default>true</default>
+    </entry>
     <entry name="opacityPercent" type="Int">
       <default>100</default>
     </entry>

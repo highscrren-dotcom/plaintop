@@ -22,11 +22,12 @@ PlasmoidItem {
     readonly property int innerPadLeft: styleSpec.padX + styleSpec.padLeftExtra
     readonly property int innerPadTop: styleSpec.padY
     readonly property int innerPadRight: styleSpec.padX
+    readonly property int effectiveHeight: Math.max(cfg.widgetHeight, cfg.padTop + Math.ceil(fullRepresentationItem && fullRepresentationItem.contentHeight ? fullRepresentationItem.contentHeight : 0))
 
     Layout.minimumWidth: cfg.widgetWidth
-    Layout.minimumHeight: cfg.widgetHeight
+    Layout.minimumHeight: effectiveHeight
     Layout.preferredWidth: cfg.widgetWidth
-    Layout.preferredHeight: cfg.widgetHeight
+    Layout.preferredHeight: effectiveHeight
 
     readonly property var blocks: {
         const raw = cfg.blocksJson
@@ -140,7 +141,8 @@ PlasmoidItem {
         enabled: !passthrough.passing || root.cfg.actions
 
         implicitWidth: root.cfg.widgetWidth
-        implicitHeight: root.cfg.widgetHeight
+        implicitHeight: root.effectiveHeight
+        readonly property real contentHeight: view.contentHeight
 
         readonly property QtObject wrapperMask: passthrough.fallback ? wrapperBounds : wrapperFn
         readonly property QtObject rootMask: passthrough.fallback ? rootBounds : rootFn
@@ -193,14 +195,29 @@ PlasmoidItem {
             x: root.cfg.padLeft
             y: root.cfg.padTop
             width: Math.max(80, parent.width - x)
-            height: Math.max(80, parent.height - y)
+            height: Math.max(80, parent.height - y, Math.ceil(view.contentHeight))
             styleId: root.cfg.designStyle
-            colorFg: root.cfg.colorFg
-            colorAccent: root.cfg.colorAccent
-            colorDim: root.cfg.colorDim
-            colorValue: root.cfg.colorValue
-            colorPaper: root.cfg.colorPaper
+            colorFg: colors.fg
+            colorAccent: colors.accent
+            colorDim: colors.dim
+            colorValue: colors.value
+            colorPaper: colors.paper
             paperOpacity: root.cfg.paperOpacity
+        }
+
+        ColorAdapter {
+            id: colors
+            host: rep
+            containment: Plasmoid.containment
+            mode: root.cfg.colorMode
+            localSample: root.cfg.adaptiveLocal
+            styleSpec: root.styleSpec
+            paperOpacity: root.cfg.paperOpacity
+            baseFg: root.cfg.colorFg
+            baseAccent: root.cfg.colorAccent
+            baseDim: root.cfg.colorDim
+            baseValue: root.cfg.colorValue
+            basePaper: root.cfg.colorPaper
         }
 
         MonitorView {
@@ -220,10 +237,10 @@ PlasmoidItem {
             innerPadLeft: root.innerPadLeft
             innerPadTop: root.innerPadTop
 
-            colorFg: root.cfg.colorFg
-            colorAccent: root.cfg.colorAccent
-            colorDim: root.cfg.colorDim
-            colorValue: root.cfg.colorValue
+            colorFg: colors.fg
+            colorAccent: colors.accent
+            colorDim: colors.dim
+            colorValue: colors.value
 
             onActivate: (action, button, column, index, area) => {
                 anchor.x = area.x
@@ -253,11 +270,11 @@ PlasmoidItem {
             designStyle: root.cfg.designStyle
             fontFamily: root.face
             fontSize: root.cfg.fontSize
-            colorFg: root.cfg.colorFg
-            colorAccent: root.cfg.colorAccent
-            colorDim: root.cfg.colorDim
-            colorValue: root.cfg.colorValue
-            colorPaper: root.cfg.colorPaper
+            colorFg: colors.fg
+            colorAccent: colors.accent
+            colorDim: colors.dim
+            colorValue: colors.value
+            colorPaper: colors.paper
             paperOpacity: root.cfg.paperOpacity
             frame: root.cfg.frame
             onRun: it => root.runItem(menu.action ? menu.action.title : "", it)

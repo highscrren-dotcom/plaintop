@@ -330,12 +330,30 @@ PlasmoidItem {
         StyleChrome {
             anchors.fill: parent
             styleId: root.cfg.designStyle
-            colorFg: root.cfg.colorFg
-            colorAccent: root.cfg.colorAccent
-            colorDim: root.cfg.colorDim
-            colorValue: root.cfg.colorToday
-            colorPaper: root.cfg.colorPaper
+            colorFg: colors.fg
+            colorAccent: colors.accent
+            colorDim: colors.dim
+            colorValue: colors.today
+            colorPaper: colors.paper
             paperOpacity: root.cfg.paperOpacity
+        }
+
+        ColorAdapter {
+            id: colors
+            host: rep
+            containment: Plasmoid.containment
+            mode: root.cfg.colorMode
+            localSample: root.cfg.adaptiveLocal
+            styleSpec: root.styleSpec
+            paperOpacity: root.cfg.paperOpacity
+            baseFg: root.cfg.colorFg
+            baseAccent: root.cfg.colorAccent
+            baseDim: root.cfg.colorDim
+            baseValue: root.cfg.colorToday
+            baseToday: root.cfg.colorToday
+            baseNote: root.cfg.colorNote
+            baseHoliday: root.cfg.colorHoliday
+            basePaper: root.cfg.colorPaper
         }
 
         // The reminder sheet hangs from the alarm's day when the grid shows it, else from
@@ -375,13 +393,13 @@ PlasmoidItem {
 
             fontFamily: root.face
             fontSize: root.cfg.fontSize
-            colorFg: root.cfg.colorFg
-            colorAccent: root.cfg.colorAccent
-            colorDim: root.cfg.colorDim
-            colorToday: root.cfg.colorToday
-            colorNote: root.cfg.colorNote
-            colorHoliday: root.cfg.colorHoliday
-            colorPaper: root.cfg.colorPaper
+            colorFg: colors.fg
+            colorAccent: colors.accent
+            colorDim: colors.dim
+            colorToday: colors.today
+            colorNote: colors.note
+            colorHoliday: colors.holiday
+            colorPaper: colors.paper
             holidays: holidayDays.days
 
             onMissedClicked: a => {
@@ -422,13 +440,13 @@ PlasmoidItem {
 
             fontFamily: root.face
             fontSize: root.cfg.fontSize
-            colorFg: root.cfg.colorFg
-            colorAccent: root.cfg.colorAccent
-            colorDim: root.cfg.colorDim
-            colorValue: root.cfg.colorToday
-            colorNote: root.cfg.colorNote
-            colorHoliday: root.cfg.colorHoliday
-            colorPaper: root.cfg.colorPaper
+            colorFg: colors.fg
+            colorAccent: colors.accent
+            colorDim: colors.dim
+            colorValue: colors.today
+            colorNote: colors.note
+            colorHoliday: colors.holiday
+            colorPaper: colors.paper
             paperOpacity: root.cfg.paperOpacity
             frame: root.cfg.frame
             columns: root.cfg.stickerColumns
@@ -446,12 +464,12 @@ PlasmoidItem {
 
             fontFamily: root.face
             fontSize: root.cfg.fontSize
-            colorFg: root.cfg.colorFg
-            colorAccent: root.cfg.colorAccent
-            colorDim: root.cfg.colorDim
-            colorValue: root.cfg.colorToday
-            colorNote: root.cfg.colorNote
-            colorPaper: root.cfg.colorPaper
+            colorFg: colors.fg
+            colorAccent: colors.accent
+            colorDim: colors.dim
+            colorValue: colors.today
+            colorNote: colors.note
+            colorPaper: colors.paper
             paperOpacity: root.cfg.paperOpacity
             frame: root.cfg.frame
             columns: root.cfg.stickerColumns

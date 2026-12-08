@@ -47,6 +47,8 @@ spectrum/package/contents/ui/PlayerView.qml
 */package/contents/ui/StyleBar.qml
 */package/contents/ui/Passthrough.qml
 */package/contents/ui/Sheet.qml
+*/package/contents/ui/AdaptiveColors.js
+*/package/contents/ui/ColorAdapter.qml
 */package/contents/ui/config/
 
 # Копии сервиса реле в пакете визуализатора: источник — spectrum/

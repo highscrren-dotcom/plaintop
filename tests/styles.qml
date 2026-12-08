@@ -10,9 +10,15 @@ import QtTest
 import "../shared/Styles.js" as Styles
 import "../shared/Palettes.js" as Palettes
 import "../shared/FontHelper.js" as FontHelper
+import "../shared/AdaptiveColors.js" as AdaptiveColors
 
 TestCase {
+    id: testRoot
     name: "StylesAndComponents"
+    width: 400
+    height: 300
+    visible: true
+    when: windowShown
 
     function test_01_eleven_styles() {
         compare(Styles.LIST.length, 11, "expected 11 unified styles")
@@ -80,10 +86,11 @@ TestCase {
 
     function test_05_all_prepared_qml_compile() {
         const sharedUi = [
-            "Styles.js", "Palettes.js", "FontHelper.js"
+            "Styles.js", "Palettes.js", "FontHelper.js", "AdaptiveColors.js"
         ]
         const sharedComponents = [
             "StyleChrome.qml", "StyleBar.qml", "Passthrough.qml", "Sheet.qml",
+            "ColorAdapter.qml",
             "config/ConfigSection.qml", "config/CollapsibleSection.qml",
             "config/StyleGallery.qml", "config/PaletteGallery.qml",
             "config/FontPicker.qml", "config/ConfigMousePage.qml"
@@ -239,5 +246,109 @@ TestCase {
         verify(ringYs[2] > ringYs[0] && ringYs[2] < 0, "ring inward: blocks climb inward toward 0: " + JSON.stringify(ringYs))
 
         ring.destroy()
+    }
+
+    function _solidBuffer(r, g, b, w, h) {
+        const data = new Uint8ClampedArray(w * h * 4)
+        for (let i = 0; i < data.length; i += 4) {
+            data[i] = r; data[i + 1] = g; data[i + 2] = b; data[i + 3] = 255
+        }
+        return data
+    }
+
+    function test_07_adaptive_colors_and_monitor_content_height() {
+        const stock = {
+            fg: "#C8CCD4", accent: "#E05561", dim: "#6B7280",
+            value: "#8FB6E0", paper: "#141820", today: "#8FB6E0",
+            note: "#8FB6E0", holiday: "#C8A35A", spectrumLow: "#C8CCD4", spectrumHigh: ""
+        }
+
+        // 1. Static mode keeps input palette and empty spectrumHigh untouched.
+        const stRes = AdaptiveColors.resolve({ mode: "static", base: stock })
+        compare(stRes.fg, "#C8CCD4", "static preserves fg")
+        compare(stRes.paper, "#141820", "static preserves paper")
+        compare(stRes.spectrumHigh, "", "static preserves empty spectrumHigh")
+
+        // 2. Neutral snowy wallpaper sample triggers crisp light-surface / dark-ink polarity.
+        const snowSample = AdaptiveColors.analyzePixels(_solidBuffer(245, 247, 250, 16, 16), 16, 16)
+        verify(snowSample.isBright, "snowy sample detected as bright")
+        verify(snowSample.isAchromatic, "snowy near-white detected as achromatic")
+        const wpLight = AdaptiveColors.resolve({
+            mode: "wallpaper", base: stock, sample: snowSample,
+            styleSpec: Styles.get("card"), paperOpacity: 94
+        })
+        verify(AdaptiveColors.relLum(AdaptiveColors.parseHex(wpLight.fg)) < 0.15, "bright bg selects dark fg ink: " + wpLight.fg)
+        verify(AdaptiveColors.relLum(AdaptiveColors.parseHex(wpLight.paper)) > 0.70, "bright bg selects light card paper: " + wpLight.paper)
+        verify(AdaptiveColors.contrastRatio(AdaptiveColors.parseHex(wpLight.fg), AdaptiveColors.parseHex(wpLight.paper)) >= 5.0, "wallpaper light card meets >= 5.0 contrast")
+
+        // 3. Adaptive mode respects opaque card surface vs transparent background.
+        const adaptPlainOnSnow = AdaptiveColors.resolve({
+            mode: "adaptive", base: stock, sample: snowSample,
+            styleSpec: Styles.get("plainext"), paperOpacity: 94
+        })
+        verify(AdaptiveColors.relLum(AdaptiveColors.parseHex(adaptPlainOnSnow.fg)) < 0.25, "transparent style on snow adapts light fg to dark")
+        const adaptCardOnSnow = AdaptiveColors.resolve({
+            mode: "adaptive", base: stock, sample: snowSample,
+            styleSpec: Styles.get("card"), paperOpacity: 94
+        })
+        compare(adaptCardOnSnow.fg, "#C8CCD4", "opaque dark card shields fg from flipping dark over bright wallpaper")
+
+        // 4. Deep cobalt wallpaper sample triggers dark-tinted card + split-comp accent.
+        const blueSample = AdaptiveColors.analyzePixels(_solidBuffer(11, 79, 140, 16, 16), 16, 16)
+        verify(!blueSample.isBright, "cobalt sample detected as dark")
+        verify(!blueSample.isAchromatic, "cobalt sample detected as chromatic")
+        const wpDark = AdaptiveColors.resolve({
+            mode: "wallpaper", base: stock, sample: blueSample,
+            styleSpec: Styles.get("glass"), paperOpacity: 50
+        })
+        verify(AdaptiveColors.relLum(AdaptiveColors.parseHex(wpDark.fg)) > 0.55, "dark bg selects light fg ink: " + wpDark.fg)
+        verify(wpDark.accent !== wpDark.value, "wallpaper accent and value stay distinct")
+
+        // 5. System Accent mode builds distinct analogous/triadic roles.
+        const accRes = AdaptiveColors.resolve({
+            mode: "accent", base: stock, sample: blueSample,
+            styleSpec: Styles.get("card"), paperOpacity: 94, themeAccent: "#E67E22"
+        })
+        verify(accRes.accent !== accRes.value && accRes.value !== accRes.holiday, "accent mode produces multi-hue palette")
+        verify(AdaptiveColors.contrastRatio(AdaptiveColors.parseHex(accRes.fg), AdaptiveColors.parseHex(accRes.paper)) >= 5.0, "accent mode guarantees fg contrast")
+
+        // 6. Live ColorAdapter local region sampling over split bright/dark wallpaperOverride.
+        const hostBox = Qt.createQmlObject('import QtQuick; Item { width: 200; height: 100 }', testRoot)
+        const wp = Qt.createQmlObject('import QtQuick; Rectangle { width: 200; height: 100; Rectangle { x: 0; y: 0; width: 100; height: 100; color: "#F5F7FA" } Rectangle { x: 100; y: 0; width: 100; height: 100; color: "#0B4F8C" } }', hostBox)
+        const hL = Qt.createQmlObject('import QtQuick; Item { x: 10; y: 10; width: 70; height: 70 }', hostBox)
+        const hR = Qt.createQmlObject('import QtQuick; Item { x: 120; y: 10; width: 70; height: 70 }', hostBox)
+        const caComp = Qt.createComponent(Qt.resolvedUrl("../shared/ColorAdapter.qml"))
+        compare(caComp.status, Component.Ready, caComp.errorString())
+        const caL = caComp.createObject(hostBox, { host: hL, wallpaperOverride: wp, mode: "wallpaper", localSample: true })
+        const caR = caComp.createObject(hostBox, { host: hR, wallpaperOverride: wp, mode: "wallpaper", localSample: true })
+        waitForRendering(wp)
+        tryVerify(function() { return caL.sample !== null && caR.sample !== null }, 3000, "ColorAdapter samples both split regions")
+        verify(caL.globalSample !== null && caR.globalSample !== null, "ColorAdapter populates globalSample for suite cohesion")
+        verify(caL.sample.isBright && !caR.sample.isBright, "local sampling distinguishes left bright vs right dark wallpaper half")
+        verify(AdaptiveColors.relLum(AdaptiveColors.parseHex(caL.fg)) < 0.2 && AdaptiveColors.relLum(AdaptiveColors.parseHex(caR.fg)) > 0.55, "local ColorAdapter picks opposite ink polarities on same wallpaper")
+        hostBox.destroy()
+
+        // 7. MonitorView.contentHeight grows beyond widgetHeight for multi-disk lists (Issue #2 overflow).
+        const mvComp = Qt.createComponent(Qt.resolvedUrl("../monitor/package/contents/ui/MonitorView.qml"))
+        compare(mvComp.status, Component.Ready, mvComp.errorString())
+        function makeLines(n) {
+            const arr = []
+            for (let i = 0; i < n; i++) arr.push({ parts: [{ text: "DSK /mnt/d" + i + "  42%", role: "fg" }] })
+            return arr
+        }
+        const mvFew = mvComp.createObject(testRoot, {
+            width: 320, height: 100, innerPadTop: 12,
+            lines: makeLines(2), lines2: []
+        })
+        const mvMany = mvComp.createObject(testRoot, {
+            width: 320, height: 100, innerPadTop: 12,
+            lines: makeLines(20), lines2: []
+        })
+        waitForRendering(mvMany)
+        tryVerify(function() {
+            return mvMany.contentHeight > mvFew.contentHeight + mvMany.lineHeight * 15
+        }, 2000, "MonitorView.contentHeight reflects extra lines (" + mvFew.contentHeight + " vs " + mvMany.contentHeight + ")")
+        mvFew.destroy()
+        mvMany.destroy()
     }
 }
