@@ -10,16 +10,38 @@ export function escapeMarkup(text) {
         .replace(/'/g, '&apos;');
 }
 
-function span(text, color, extra = '') {
+export function span(text, color, extra = '') {
     return `<span foreground="${color}"${extra}>${escapeMarkup(text)}</span>`;
 }
 
-function progressBar(percent, fillChar, emptyChar, width = 18) {
+export function progressBar(percent, fillChar, emptyChar, width = 18) {
     const fc = Array.from(String(fillChar || '/'))[0] || '/';
     const ec = Array.from(String(emptyChar || ' '))[0] || ' ';
     const clamped = Math.max(0, Math.min(100, Number(percent) || 0));
     const filled = Math.round(clamped * width / 100);
     return fc.repeat(filled) + ec.repeat(width - filled);
+}
+
+export function fitParts(parts, columns = 44) {
+    let left = Math.max(1, Number(columns) || 44);
+    const out = [];
+    for (let i = 0; i < parts.length; ++i) {
+        const chars = Array.from(String(parts[i].text ?? ''));
+        if (chars.length > left) {
+            out.push({
+                text: chars.slice(0, Math.max(0, left - 1)).join('') + '…',
+                role: parts[i].role,
+            });
+            break;
+        }
+        out.push({text: chars.join(''), role: parts[i].role});
+        left -= chars.length;
+        if (left === 0 && parts.slice(i + 1).some(p => String(p.text ?? '').length > 0)) {
+            out[i] = {text: chars.slice(0, -1).join('') + '…', role: parts[i].role};
+            break;
+        }
+    }
+    return out;
 }
 
 export function formatMonitor(data, options = {}) {

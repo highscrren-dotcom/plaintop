@@ -2,15 +2,28 @@
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
 import {MonitorWidget} from './widgets/monitor.js';
+import {PlayerWidget} from './widgets/player.js';
+import {WeatherWidget} from './widgets/weather.js';
 
 export default class PlaintopExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
+        const _ = s => this.gettext(s);
         this._widgets = {
             monitor: {
                 key: 'enable-monitor',
                 instance: null,
-                create: () => new MonitorWidget(this._settings, s => this.gettext(s)),
+                create: () => new MonitorWidget(this._settings, _),
+            },
+            player: {
+                key: 'enable-player',
+                instance: null,
+                create: () => new PlayerWidget(this._settings, _),
+            },
+            weather: {
+                key: 'enable-weather',
+                instance: null,
+                create: () => new WeatherWidget(this._settings, _),
             },
         };
 

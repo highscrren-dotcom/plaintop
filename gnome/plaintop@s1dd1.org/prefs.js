@@ -7,21 +7,25 @@ import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/ex
 import * as AdaptiveColors from './shared/adaptive_colors.js';
 import * as Palettes from './shared/palettes.js';
 import * as Styles from './shared/styles.js';
+import * as Sources from './shared/weather_sources.js';
 
-function comboRow(settings, key, title, items) {
+function comboRow(settings, key, title, items, asInt = false) {
     const model = new Gtk.StringList();
     items.forEach(item => model.append(item.label));
     const row = new Adw.ComboRow({title, model});
     const sync = () => {
-        const cur = settings.get_string(key);
+        const cur = asInt ? settings.get_int(key) : settings.get_string(key);
         const idx = items.findIndex(item => item.id === cur);
         row.selected = idx >= 0 ? idx : 0;
     };
     sync();
     row.connect('notify::selected', () => {
         const chosen = items[row.selected];
-        if (chosen && settings.get_string(key) !== chosen.id) {
-            settings.set_string(key, chosen.id);
+        if (!chosen) return;
+        const cur = asInt ? settings.get_int(key) : settings.get_string(key);
+        if (cur !== chosen.id) {
+            if (asInt) settings.set_int(key, chosen.id);
+            else settings.set_string(key, chosen.id);
         }
     });
     const sig = settings.connect(`changed::${key}`, sync);
@@ -29,8 +33,8 @@ function comboRow(settings, key, title, items) {
     return row;
 }
 
-function bindEntryRow(settings, key, title) {
-    const row = new Adw.EntryRow({title});
+function bindEntryRow(settings, key, title, secret = false) {
+    const row = secret ? new Adw.PasswordEntryRow({title}) : new Adw.EntryRow({title});
     row.text = settings.get_string(key);
     row.connect('notify::text', () => {
         if (settings.get_string(key) !== row.text) {
@@ -43,6 +47,17 @@ function bindEntryRow(settings, key, title) {
     });
     row.connect('destroy', () => settings.disconnect(sig));
     return row;
+}
+
+function addSpinRows(group, settings, specs) {
+    for (const [key, title, lower, upper, step = 1, page = 5] of specs) {
+        const row = new Adw.SpinRow({
+            title,
+            adjustment: new Gtk.Adjustment({lower, upper, step_increment: step, page_increment: page}),
+        });
+        group.add(row);
+        settings.bind(key, row, 'value', Gio.SettingsBindFlags.DEFAULT);
+    }
 }
 
 export default class PlaintopPreferences extends ExtensionPreferences {
@@ -70,35 +85,39 @@ export default class PlaintopPreferences extends ExtensionPreferences {
             _('Design Style'),
             Styles.LIST.map(s => ({id: s.id, label: s.name}))
         ));
-
         themeGroup.add(comboRow(
             settings,
             'palette',
             _('Color Palette'),
             Palettes.LIST.map(p => ({id: p.id, label: p.title}))
         ));
-
         themeGroup.add(comboRow(
             settings,
             'color-mode',
             _('Color Mode'),
             AdaptiveColors.MODES.map(m => ({id: m.id, label: m.name}))
         ));
-
         themeGroup.add(bindEntryRow(settings, 'font-family', _('Font Family')));
+        addSpinRows(themeGroup, settings, [
+            ['font-size', _('Text Size (px)'), 8, 48, 1, 5],
+            ['opacity', _('Widget Opacity (%)'), 10, 100, 1, 10],
+            ['paper-opacity', _('Backdrop Card Opacity (%)'), 0, 100, 1, 10],
+        ]);
 
-        for (const [key, title, lower, upper] of [
-            ['font-size', _('Text Size (px)'), 8, 48],
-            ['opacity', _('Widget Opacity (%)'), 10, 100],
-            ['paper-opacity', _('Backdrop Card Opacity (%)'), 0, 100],
-        ]) {
-            const row = new Adw.SpinRow({
-                title,
-                adjustment: new Gtk.Adjustment({lower, upper, step_increment: 1, page_increment: 10}),
-            });
-            themeGroup.add(row);
-            settings.bind(key, row, 'value', Gio.SettingsBindFlags.DEFAULT);
-        }
+        const resetGroup = new Adw.PreferencesGroup();
+        appearancePage.add(resetGroup);
+        const resetBtn = new Gtk.Button({
+            label: _('Restore All Defaults'),
+            halign: Gtk.Align.CENTER,
+            margin_top: 6,
+            margin_bottom: 6,
+        });
+        resetBtn.connect('clicked', () => {
+            for (const key of settings.settings_schema.list_keys()) {
+                settings.reset(key);
+            }
+        });
+        resetGroup.add(resetBtn);
 
         // ── Page 2: Monitor Widget ─────────────────────────────────────────────────
         const monitorPage = new Adw.PreferencesPage({
@@ -113,34 +132,25 @@ export default class PlaintopPreferences extends ExtensionPreferences {
         });
         monitorPage.add(placeGroup);
 
-        const enableRow = new Adw.SwitchRow({title: _('Enable Monitor Widget')});
-        placeGroup.add(enableRow);
-        settings.bind('enable-monitor', enableRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+        const enableMonRow = new Adw.SwitchRow({title: _('Enable Monitor Widget')});
+        placeGroup.add(enableMonRow);
+        settings.bind('enable-monitor', enableMonRow, 'active', Gio.SettingsBindFlags.DEFAULT);
 
-        for (const [key, title, lower, upper] of [
-            ['monitor-index', _('Monitor Index (-1 = Primary)'), -1, 16],
-            ['offset-x', _('Left Offset (px)'), 0, 10000],
-            ['offset-y', _('Top Offset (px)'), 0, 10000],
-            ['refresh-seconds', _('Refresh Interval (seconds)'), 1, 60],
-            ['process-interval', _('Process Walk Interval (seconds)'), 2, 120],
-        ]) {
-            const row = new Adw.SpinRow({
-                title,
-                adjustment: new Gtk.Adjustment({lower, upper, step_increment: 1, page_increment: 5}),
-            });
-            placeGroup.add(row);
-            settings.bind(key, row, 'value', Gio.SettingsBindFlags.DEFAULT);
-        }
+        addSpinRows(placeGroup, settings, [
+            ['monitor-index', _('Monitor Index (-1 = Primary)'), -1, 16, 1, 1],
+            ['offset-x', _('Left Offset (px)'), 0, 10000, 1, 20],
+            ['offset-y', _('Top Offset (px)'), 0, 10000, 1, 20],
+            ['refresh-seconds', _('Refresh Interval (seconds)'), 1, 60, 1, 5],
+            ['process-interval', _('Process Walk Interval (seconds)'), 2, 120, 1, 5],
+        ]);
 
         const clockRow = new Adw.SwitchRow({title: _('12-Hour Clock (AM/PM)')});
         placeGroup.add(clockRow);
         settings.bind('clock-12h', clockRow, 'active', Gio.SettingsBindFlags.DEFAULT);
-
         placeGroup.add(bindEntryRow(settings, 'disk-mounts', _('Disk Mounts (comma-separated, e.g. /, /home)')));
 
         const sectionsGroup = new Adw.PreferencesGroup({title: _('Visible Sections')});
         monitorPage.add(sectionsGroup);
-
         for (const [key, title] of [
             ['date', _('Date & Clock')],
             ['system', _('Hostname, Distro & Kernel')],
@@ -162,17 +172,117 @@ export default class PlaintopPreferences extends ExtensionPreferences {
             settings.bind(`show-${key}`, row, 'active', Gio.SettingsBindFlags.DEFAULT);
         }
 
-        const resetBtn = new Gtk.Button({
-            label: _('Restore All Defaults'),
-            halign: Gtk.Align.CENTER,
-            margin_top: 12,
-            margin_bottom: 12,
+        // ── Page 3: Player Widget ──────────────────────────────────────────────────
+        const playerPage = new Adw.PreferencesPage({
+            title: _('Player'),
+            icon_name: 'multimedia-player-symbolic',
         });
-        resetBtn.connect('clicked', () => {
-            for (const key of settings.settings_schema.list_keys()) {
-                settings.reset(key);
-            }
+        window.add(playerPage);
+
+        const playerGroup = new Adw.PreferencesGroup({
+            title: _('MPRIS2 Player Widget'),
+            description: _('Reads active media players over the session D-Bus.'),
         });
-        sectionsGroup.add(resetBtn);
+        playerPage.add(playerGroup);
+
+        const enablePlayerRow = new Adw.SwitchRow({title: _('Enable Player Widget')});
+        playerGroup.add(enablePlayerRow);
+        settings.bind('enable-player', enablePlayerRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+
+        addSpinRows(playerGroup, settings, [
+            ['player-monitor-index', _('Monitor Index (-1 = Primary)'), -1, 16, 1, 1],
+            ['player-offset-x', _('Left Offset (px)'), 0, 10000, 1, 20],
+            ['player-offset-y', _('Top Offset (px)'), 0, 10000, 1, 20],
+            ['player-columns', _('Width in Characters'), 20, 100, 1, 4],
+        ]);
+
+        playerGroup.add(bindEntryRow(settings, 'player-filter', _('Player Filter (empty = auto)')));
+        playerGroup.add(comboRow(
+            settings,
+            'player-name-mode',
+            _('Player Name Formatting'),
+            [
+                {id: 0, label: _('Full Identity')},
+                {id: 1, label: _('Strip Browser Vendor Prefix')},
+                {id: 2, label: _('Hide Player Name')},
+                {id: 3, label: _('Hide Entire Header')},
+            ],
+            true
+        ));
+
+        for (const [key, title] of [
+            ['player-show-album', _('Show Album Line')],
+            ['player-show-controls', _('Show Playback Controls')],
+            ['player-click-through', _('Click-Through (Pass Clicks to Desktop)')],
+        ]) {
+            const row = new Adw.SwitchRow({title});
+            playerGroup.add(row);
+            settings.bind(key, row, 'active', Gio.SettingsBindFlags.DEFAULT);
+        }
+
+        // ── Page 4: Weather Widget ─────────────────────────────────────────────────
+        const weatherPage = new Adw.PreferencesPage({
+            title: _('Weather'),
+            icon_name: 'weather-clear-symbolic',
+        });
+        window.add(weatherPage);
+
+        const weatherPlaceGroup = new Adw.PreferencesGroup({
+            title: _('Weather Source & Location'),
+            description: _('Leave coordinates empty to auto-detect from your local timezone.'),
+        });
+        weatherPage.add(weatherPlaceGroup);
+
+        const enableWeatherRow = new Adw.SwitchRow({title: _('Enable Weather Widget')});
+        weatherPlaceGroup.add(enableWeatherRow);
+        settings.bind('enable-weather', enableWeatherRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+
+        const sourceLabels = {
+            'open-meteo': 'Open-Meteo (No API key)',
+            'met-no': 'MET Norway (No API key)',
+            'weatherapi': 'WeatherAPI.com (API key)',
+            'visual-crossing': 'Visual Crossing (API key)',
+        };
+        weatherPlaceGroup.add(comboRow(
+            settings,
+            'weather-source',
+            _('Forecast Provider'),
+            Sources.ids.map(id => ({id, label: _(sourceLabels[id] || id)}))
+        ));
+        weatherPlaceGroup.add(bindEntryRow(settings, 'weather-api-key', _('API Key (if required)'), true));
+        weatherPlaceGroup.add(bindEntryRow(settings, 'weather-place-name', _('Place Name Label')));
+        weatherPlaceGroup.add(bindEntryRow(settings, 'weather-latitude', _('Latitude')));
+        weatherPlaceGroup.add(bindEntryRow(settings, 'weather-longitude', _('Longitude')));
+
+        const weatherOptGroup = new Adw.PreferencesGroup({title: _('Layout & Units')});
+        weatherPage.add(weatherOptGroup);
+
+        weatherOptGroup.add(comboRow(
+            settings,
+            'weather-units',
+            _('Units'),
+            [
+                {id: 0, label: _('Automatic by Locale')},
+                {id: 1, label: _('Metric (°C, km/h)')},
+                {id: 2, label: _('Metric (°C, m/s)')},
+                {id: 3, label: _('Imperial (°F, mph)')},
+            ],
+            true
+        ));
+        addSpinRows(weatherOptGroup, settings, [
+            ['weather-monitor-index', _('Monitor Index (-1 = Primary)'), -1, 16, 1, 1],
+            ['weather-offset-x', _('Left Offset (px)'), 0, 10000, 1, 20],
+            ['weather-offset-y', _('Top Offset (px)'), 0, 10000, 1, 20],
+            ['weather-days', _('Forecast Days'), 1, 7, 1, 1],
+            ['weather-columns', _('Width in Characters'), 24, 100, 1, 4],
+        ]);
+        for (const [key, title] of [
+            ['weather-show-icon', _('Show ASCII Weather Icon')],
+            ['weather-attribution', _('Show Provider Attribution')],
+        ]) {
+            const row = new Adw.SwitchRow({title});
+            weatherOptGroup.add(row);
+            settings.bind(key, row, 'active', Gio.SettingsBindFlags.DEFAULT);
+        }
     }
 }

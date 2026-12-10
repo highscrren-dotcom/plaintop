@@ -60,6 +60,7 @@ export function buildBoxCss(styleSpec, colors, paperOpacity = 94) {
 }
 
 export function resolveTheme({
+    pluginId = 'org.s1dd1.plaintop',
     paletteId = 'stock',
     designStyle = 'plainext',
     colorMode = 'static',
@@ -69,12 +70,12 @@ export function resolveTheme({
     sample = null,
 } = {}) {
     const styleSpec = Styles.get(designStyle);
-    const wCfg = Palettes.colorsFor(paletteId, 'org.s1dd1.plaintop');
+    const wCfg = Palettes.colorsFor(paletteId, pluginId);
     const base = {
         fg: wCfg.colorFg || '#C8CCD4',
         accent: wCfg.colorAccent || '#E05561',
         dim: wCfg.colorDim || '#6B7280',
-        value: wCfg.colorValue || '#8FB6E0',
+        value: wCfg.colorValue || wCfg.colorAccent || '#8FB6E0',
         paper: wCfg.colorPaper || '#141820',
     };
 

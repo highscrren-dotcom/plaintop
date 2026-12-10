@@ -23,7 +23,12 @@ import {
     rate,
     topProcesses,
 } from '../core/readings.js';
-import {resolveTheme} from '../core/theme.js';
+import {
+    applyBoxAndLabelTheme,
+    createInterfaceThemeWatcher,
+    positionBox,
+    resolveWidgetTheme,
+} from '../core/ui_helpers.js';
 
 function localText(path) {
     try {
@@ -45,11 +50,11 @@ export class MonitorWidget {
         this._procTimer = 0;
         this._settingsId = 0;
         this._monitorsId = 0;
-        this._ifaceSettings = null;
-        this._ifaceId = 0;
+        this._themeWatcher = null;
 
         this._system = null;
         this._cpu = null;
+        this._procCpu = null;
         this._network = null;
         this._networkTick = 0;
         this._processes = null;
@@ -85,18 +90,10 @@ export class MonitorWidget {
         };
 
         this._monitorsId = Main.layoutManager.connect('monitors-changed', () => this.reposition());
-
-        try {
-            this._ifaceSettings = new Gio.Settings({schema_id: 'org.gnome.desktop.interface'});
-            this._ifaceId = this._ifaceSettings.connect('changed', (_s, key) => {
-                if (key === 'color-scheme' || key === 'accent-color') {
-                    this.applyStyle();
-                    this._updateFast();
-                }
-            });
-        } catch (_) {
-            this._ifaceSettings = null;
-        }
+        this._themeWatcher = createInterfaceThemeWatcher(() => {
+            this.applyStyle();
+            this._updateFast();
+        });
 
         this._settingsId = this._settings.connect('changed', (_s, key) => {
             if (key === 'refresh-seconds') {
@@ -115,62 +112,20 @@ export class MonitorWidget {
         this._updateFast();
     }
 
-    _readDesktopThemeHints() {
-        let preferDark = true;
-        let gnomeAccent = 'blue';
-        if (!this._ifaceSettings) return {preferDark, gnomeAccent};
-        const schema = this._ifaceSettings.settings_schema;
-        if (schema?.has_key('color-scheme')) {
-            const scheme = this._ifaceSettings.get_string('color-scheme');
-            if (scheme === 'prefer-light' || scheme === 'default') {
-                preferDark = scheme !== 'prefer-light';
-            }
-        }
-        if (schema?.has_key('accent-color')) {
-            gnomeAccent = this._ifaceSettings.get_string('accent-color') || 'blue';
-        }
-        return {preferDark, gnomeAccent};
-    }
-
     applyStyle() {
         if (!this._box || !this._label) return;
-        const {preferDark, gnomeAccent} = this._readDesktopThemeHints();
-        this._theme = resolveTheme({
-            paletteId: this._settings.get_string('palette'),
-            designStyle: this._settings.get_string('design-style'),
-            colorMode: this._settings.get_string('color-mode'),
-            paperOpacity: this._settings.get_int('paper-opacity'),
-            gnomeAccent,
-            preferDark,
-        });
-
-        this._box.set_style(this._theme.boxCss);
-        this._box.opacity = Math.round(this._settings.get_int('opacity') * 255 / 100);
-
-        const fontFamily = this._settings.get_string('font-family') || 'monospace';
-        const safeFamily = fontFamily.replace(/["\\;]/g, '');
-        const fontSize = this._settings.get_int('font-size');
-        const textShadow = this._theme.styleSpec?.surface
-            ? 'none'
-            : '0 1px 2px rgba(0, 0, 0, 0.55)';
-        this._label.set_style(
-            `font-family: "${safeFamily}", monospace; font-size: ${fontSize}px; ` +
-            `color: ${this._theme.colors.fg}; text-shadow: ${textShadow};`
-        );
+        this._theme = resolveWidgetTheme(this._settings, this._themeWatcher, 'org.s1dd1.plaintop');
+        applyBoxAndLabelTheme(this._box, this._label, this._settings, this._theme);
         this.reposition();
     }
 
     reposition() {
-        if (!this._box) return;
-        const monitors = Main.layoutManager.monitors || [];
-        const idx = this._settings.get_int('monitor-index');
-        const monitor = (idx >= 0 && idx < monitors.length)
-            ? monitors[idx]
-            : Main.layoutManager.primaryMonitor;
-        if (!monitor) return;
-        const ox = Math.min(this._settings.get_int('offset-x'), Math.max(0, monitor.width - 32));
-        const oy = Math.min(this._settings.get_int('offset-y'), Math.max(0, monitor.height - 32));
-        this._box.set_position(monitor.x + ox, monitor.y + oy);
+        positionBox(
+            this._box,
+            this._settings.get_int('monitor-index'),
+            this._settings.get_int('offset-x'),
+            this._settings.get_int('offset-y')
+        );
     }
 
     _startFastTimer() {
@@ -286,7 +241,7 @@ export class MonitorWidget {
                 this._settings.get_boolean('clock-12h')
             );
 
-            const theme = this._theme || resolveTheme();
+            const theme = this._theme || resolveWidgetTheme(this._settings, this._themeWatcher, 'org.s1dd1.plaintop');
             const markup = formatMonitor(
                 {
                     ...this._system,
@@ -334,11 +289,10 @@ export class MonitorWidget {
             this._settings.disconnect(this._settingsId);
             this._settingsId = 0;
         }
-        if (this._ifaceId && this._ifaceSettings) {
-            this._ifaceSettings.disconnect(this._ifaceId);
-            this._ifaceId = 0;
+        if (this._themeWatcher) {
+            this._themeWatcher.destroy();
+            this._themeWatcher = null;
         }
-        this._ifaceSettings = null;
         if (this._monitorsId) {
             Main.layoutManager.disconnect(this._monitorsId);
             this._monitorsId = 0;

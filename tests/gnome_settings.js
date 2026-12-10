@@ -5,6 +5,8 @@ import * as AdaptiveColors from '../gnome/plaintop@s1dd1.org/shared/adaptive_col
 import {BLOCKS} from '../gnome/plaintop@s1dd1.org/shared/blocks.js';
 import * as Palettes from '../gnome/plaintop@s1dd1.org/shared/palettes.js';
 import * as Styles from '../gnome/plaintop@s1dd1.org/shared/styles.js';
+import * as Icons from '../gnome/plaintop@s1dd1.org/shared/weather_icons.js';
+import * as Sources from '../gnome/plaintop@s1dd1.org/shared/weather_sources.js';
 
 function check(value, message) {
     if (!value) throw new Error(message);
@@ -32,6 +34,10 @@ check(settings.get_int('process-interval') === 8, 'default slower process-walk i
 check(settings.get_int('monitor-index') === -1, 'default monitor index (-1 primary)');
 check(settings.get_string('disk-mounts') === '/', 'default disk mounts');
 check(settings.get_boolean('show-disk-io') === false, 'disk-io probe off by default');
+check(settings.get_int('player-name-mode') === 0, 'default player-name-mode');
+check(settings.get_boolean('player-show-controls') === true, 'player controls enabled by default');
+check(settings.get_string('weather-source') === 'open-meteo', 'default weather source');
+check(settings.get_int('weather-days') === 3, 'default weather forecast days');
 
 // Range validation
 check(!schema.get_key('refresh-seconds').range_check(new GLib.Variant('i', 0)), 'reject zero refresh interval');
@@ -39,6 +45,8 @@ check(!schema.get_key('process-interval').range_check(new GLib.Variant('i', 1)),
 check(!schema.get_key('font-size').range_check(new GLib.Variant('i', 100)), 'reject huge font');
 check(!schema.get_key('paper-opacity').range_check(new GLib.Variant('i', 101)), 'reject >100 paper opacity');
 check(!schema.get_key('monitor-index').range_check(new GLib.Variant('i', -2)), 'reject <-1 monitor index');
+check(!schema.get_key('player-name-mode').range_check(new GLib.Variant('i', 4)), 'reject invalid player-name-mode');
+check(!schema.get_key('weather-days').range_check(new GLib.Variant('i', 9)), 'reject >7 weather days');
 
 // Live signals & reset
 let changed = false;
@@ -53,5 +61,7 @@ check(Styles.LIST.length === 11, 'GJS sees 11 styles');
 check(Palettes.LIST.length === 25, 'GJS sees 25 palettes');
 check(AdaptiveColors.MODES.length === 4, 'GJS sees 4 color modes');
 check(BLOCKS.length >= 20, 'GJS sees schema blocks');
+check(Sources.ids.length === 4, 'GJS sees 4 weather sources');
+check(Icons.forCode(0) === 'clear', 'GJS sees ASCII weather icons');
 
 print('GNOME settings: OK');

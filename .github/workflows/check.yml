@@ -38,6 +38,7 @@ jobs:
           glib-compile-schemas --strict gnome/plaintop@s1dd1.org/schemas
           gjs -m tests/gnome_readings.js
           gjs -m tests/gnome_format.js
+          gjs -m tests/gnome_player_weather.js
           GSETTINGS_BACKEND=memory gjs -m tests/gnome_settings.js
 
       - name: palette keys match the widgets' settings

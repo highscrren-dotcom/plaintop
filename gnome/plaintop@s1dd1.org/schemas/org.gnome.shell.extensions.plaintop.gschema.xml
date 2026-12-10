@@ -87,5 +87,76 @@
     <key name="show-up" type="b"><default>true</default></key>
     <key name="show-processes" type="b"><default>true</default></key>
     <key name="show-sparklines" type="b"><default>true</default></key>
+
+    <!-- Player placement & options -->
+    <key name="player-monitor-index" type="i">
+      <default>-1</default>
+      <range min="-1" max="16"/>
+    </key>
+    <key name="player-offset-x" type="i">
+      <default>32</default>
+      <range min="0" max="10000"/>
+    </key>
+    <key name="player-offset-y" type="i">
+      <default>680</default>
+      <range min="0" max="10000"/>
+    </key>
+    <key name="player-filter" type="s">
+      <default>''</default>
+    </key>
+    <key name="player-name-mode" type="i">
+      <default>0</default>
+      <range min="0" max="3"/>
+    </key>
+    <key name="player-show-album" type="b"><default>true</default></key>
+    <key name="player-show-controls" type="b"><default>true</default></key>
+    <key name="player-click-through" type="b"><default>false</default></key>
+    <key name="player-columns" type="i">
+      <default>44</default>
+      <range min="20" max="100"/>
+    </key>
+
+    <!-- Weather placement & source options -->
+    <key name="weather-monitor-index" type="i">
+      <default>-1</default>
+      <range min="-1" max="16"/>
+    </key>
+    <key name="weather-offset-x" type="i">
+      <default>460</default>
+      <range min="0" max="10000"/>
+    </key>
+    <key name="weather-offset-y" type="i">
+      <default>80</default>
+      <range min="0" max="10000"/>
+    </key>
+    <key name="weather-source" type="s">
+      <default>'open-meteo'</default>
+    </key>
+    <key name="weather-api-key" type="s">
+      <default>''</default>
+    </key>
+    <key name="weather-latitude" type="s">
+      <default>''</default>
+    </key>
+    <key name="weather-longitude" type="s">
+      <default>''</default>
+    </key>
+    <key name="weather-place-name" type="s">
+      <default>''</default>
+    </key>
+    <key name="weather-units" type="i">
+      <default>1</default>
+      <range min="0" max="3"/>
+    </key>
+    <key name="weather-days" type="i">
+      <default>3</default>
+      <range min="1" max="7"/>
+    </key>
+    <key name="weather-show-icon" type="b"><default>true</default></key>
+    <key name="weather-attribution" type="b"><default>true</default></key>
+    <key name="weather-columns" type="i">
+      <default>48</default>
+      <range min="24" max="100"/>
+    </key>
   </schema>
 </schemalist>
