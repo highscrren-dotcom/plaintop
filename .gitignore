@@ -70,3 +70,7 @@ win/host/calendar/Styles.js
 win/host/i18n/
 win/service/config/
 win/service/sounds/
+
+# Сгенерированные модули и скомпилированная схема GNOME Shell расширения: gnome/build.py
+gnome/plaintop@s1dd1.org/shared/
+gnome/plaintop@s1dd1.org/schemas/gschemas.compiled

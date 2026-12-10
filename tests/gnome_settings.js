@@ -1,18 +1,57 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+
+import * as AdaptiveColors from '../gnome/plaintop@s1dd1.org/shared/adaptive_colors.js';
+import {BLOCKS} from '../gnome/plaintop@s1dd1.org/shared/blocks.js';
+import * as Palettes from '../gnome/plaintop@s1dd1.org/shared/palettes.js';
+import * as Styles from '../gnome/plaintop@s1dd1.org/shared/styles.js';
+
+function check(value, message) {
+    if (!value) throw new Error(message);
+}
+
+const schemaDir = GLib.build_filenamev([GLib.get_current_dir(), 'gnome/plaintop@s1dd1.org/schemas']);
 const source = Gio.SettingsSchemaSource.new_from_directory(
-    GLib.build_filenamev([GLib.get_current_dir(), 'gnome/plaintop@plaintop/schemas']),
-    Gio.SettingsSchemaSource.get_default(), false);
+    schemaDir,
+    Gio.SettingsSchemaSource.get_default(),
+    false
+);
 const schema = source.lookup('org.gnome.shell.extensions.plaintop', false);
+check(schema !== null, 'GSettings schema org.gnome.shell.extensions.plaintop loads');
+
 const settings = new Gio.Settings({settings_schema: schema});
-function check(value, message) { if (!value) throw new Error(message); }
-check(settings.get_int('refresh-seconds') === 2, 'default interval');
-check(!schema.get_key('refresh-seconds').range_check(new GLib.Variant('i', 0)), 'reject zero interval');
+
+// Defaults
+check(settings.get_string('design-style') === 'plainext', 'default design-style');
+check(settings.get_string('palette') === 'stock', 'default palette');
+check(settings.get_string('color-mode') === 'static', 'default color-mode');
+check(settings.get_boolean('enable-monitor') === true, 'monitor enabled by default');
+check(settings.get_boolean('enable-player') === false, 'unported widgets disabled by default');
+check(settings.get_int('refresh-seconds') === 2, 'default refresh interval');
+check(settings.get_int('process-interval') === 8, 'default slower process-walk interval');
+check(settings.get_int('monitor-index') === -1, 'default monitor index (-1 primary)');
+check(settings.get_string('disk-mounts') === '/', 'default disk mounts');
+check(settings.get_boolean('show-disk-io') === false, 'disk-io probe off by default');
+
+// Range validation
+check(!schema.get_key('refresh-seconds').range_check(new GLib.Variant('i', 0)), 'reject zero refresh interval');
+check(!schema.get_key('process-interval').range_check(new GLib.Variant('i', 1)), 'reject too-fast process interval');
 check(!schema.get_key('font-size').range_check(new GLib.Variant('i', 100)), 'reject huge font');
+check(!schema.get_key('paper-opacity').range_check(new GLib.Variant('i', 101)), 'reject >100 paper opacity');
+check(!schema.get_key('monitor-index').range_check(new GLib.Variant('i', -2)), 'reject <-1 monitor index');
+
+// Live signals & reset
 let changed = false;
 settings.connect('changed::show-cpu', () => { changed = true; });
 settings.set_boolean('show-cpu', false);
 check(changed && !settings.get_boolean('show-cpu'), 'live visibility changes');
 settings.reset('show-cpu');
 check(settings.get_boolean('show-cpu'), 'reset visibility');
+
+// Verify generated ESM shared layers inside GJS runtime
+check(Styles.LIST.length === 11, 'GJS sees 11 styles');
+check(Palettes.LIST.length === 25, 'GJS sees 25 palettes');
+check(AdaptiveColors.MODES.length === 4, 'GJS sees 4 color modes');
+check(BLOCKS.length >= 20, 'GJS sees schema blocks');
+
 print('GNOME settings: OK');

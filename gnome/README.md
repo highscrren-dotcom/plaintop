@@ -1,47 +1,44 @@
-# GNOME Shell prototype
+# Plaintop for GNOME Shell (`plaintop@s1dd1.org`)
 
-This is an experimental native GNOME Shell 51 extension, not a complete port of
-plaintop. It displays the date, hostname, distribution, kernel, CPU usage, memory, swap,
-load averages, root filesystem usage, network throughput, battery charge when available,
-and uptime on the primary monitor. Network selection prefers the default IPv4 route,
-then the interface with the most traffic; rates appear after the first sample. It is non-interactive and sits in the background layer. The five Plasma
-widgets, sensor blocks, actions and translations have not yet been ported.
-The native preferences panel supports text size, opacity, position on the primary
-monitor, refresh interval, individual data visibility and restoring defaults. Desktop icon extensions may cover the text.
+Unified native GNOME Shell extension bringing Plaintop desktop widgets to GNOME 46–51 alongside the KDE Plasma 6 plasmoids and Windows 11 desktop hosts.
 
-Install for the current user:
+Based on the experimental GNOME Shell prototype started by [`chrl-hunter`](https://github.com/chrl-hunter/plaintop-gnome) under GPL-2.0, refactored into a single unified extension sharing Plaintop's palettes, visual style definitions, adaptive contrast engine, and schema blocks.
+
+## Phase 1 Status (Monitor MVP)
+- **Monitor widget (`Main.layoutManager._backgroundGroup`, `reactive: false`):** click-through desktop rendering for hostname, OS/kernel, 12h/24h clock, date, CPU + sparkline, hwmon CPU/NVMe temperatures, load averages, RAM/Swap, multi-mount disks (with `GiB`/`TiB` scaling), optional per-process write I/O, network throughput + sparkline, battery, and uptime.
+- **Compositor-friendly async probes (`core/probes.js`):** all `/proc` and `/sys` reads are asynchronous (`Gio.File`), and the heavy `/proc/<pid>` walk runs on a separate slower `process-interval` timer (default 8 s) rather than blocking every fast 1–2 s tick.
+- **Shared styling & palettes:** uses generated ES modules in `shared/` built from [../shared/Styles.js](../shared/Styles.js), [../shared/Palettes.js](../shared/Palettes.js), [../shared/AdaptiveColors.js](../shared/AdaptiveColors.js), and [../schema/](../schema/).
+- **Planned next phases ([#8](https://github.com/highscrren-dotcom/plaintop/issues/8)):** MPRIS Player (`Gio.DBus`), Weather (`Sources.js` + `Soup 3`), Spectrum (`St.DrawingArea` backed by `spectrum/relay.py`), Calendar (`notes.py`), and wallpaper pixel sampling.
+
+## Build, Install, and Package
+
+Requires `python3` and `glib-compile-schemas` (`libglib2.0-bin` / `glib2`).
 
 ```sh
-mkdir -p ~/.local/share/gnome-shell/extensions/plaintop@plaintop
-cp -r gnome/plaintop@plaintop/. ~/.local/share/gnome-shell/extensions/plaintop@plaintop/
-glib-compile-schemas --strict ~/.local/share/gnome-shell/extensions/plaintop@plaintop/schemas
-gnome-extensions enable plaintop@plaintop
+python3 gnome/build.py            # generate shared ESM wrappers & compile strict GSettings schema
+python3 gnome/build.py --install  # build and install to ~/.local/share/gnome-shell/extensions/plaintop@s1dd1.org
+python3 gnome/build.py --pack     # build and create dist/plaintop-gnome.zip
 ```
 
-Log out and back in after installing or updating: GNOME Shell can cache extension
-JavaScript even after disabling and enabling it. Disable with
-`gnome-extensions disable plaintop@plaintop`. This prototype has not been tested
-in a live GNOME session; compatibility with other Shell versions is not claimed.
-
-Open preferences after installing and restarting the session:
+Enable and open preferences in a live GNOME Shell session (restart session / log out and back in after first install on Wayland):
 
 ```sh
-gnome-extensions prefs plaintop@plaintop
+gnome-extensions enable plaintop@s1dd1.org
+gnome-extensions prefs plaintop@s1dd1.org
 ```
 
-Changes persist through GSettings and apply automatically without reinstalling.
-Offsets are measured from the top-left of the primary monitor. Battery and network
-rows appear only when their data is available. Disabling all rows hides the text;
-preferences remain accessible using the command above.
-
-Development checks:
+## Development Checks
 
 ```sh
-glib-compile-schemas --strict gnome/plaintop@plaintop/schemas
+python3 gnome/build.py
+glib-compile-schemas --strict gnome/plaintop@s1dd1.org/schemas
 gjs -m tests/gnome_readings.js
+gjs -m tests/gnome_format.js
 GSETTINGS_BACKEND=memory gjs -m tests/gnome_settings.js
 ```
 
-Live verification still required: open preferences in GNOME Shell 51, change each
-control, check persistence after logout, restore defaults, and disable/re-enable
-the extension. The preferences follow the [GNOME preferences API](https://gjs.guide/extensions/development/preferences.html).
+## Live GNOME Verification Checklist
+Since the maintainers primarily run KDE Plasma 6 and Windows, live testing on GNOME Shell (46–51, Wayland & X11) should verify:
+1. Extension loads cleanly with zero errors in `journalctl -f /usr/bin/gnome-shell`.
+2. Opening preferences (`gnome-extensions prefs plaintop@s1dd1.org`), changing styles/palettes/offsets/intervals, and restoring defaults.
+3. Screen lock/unlock cycle (`enable()` / `disable()`), multi-monitor hotplug (`monitors-changed`), and fractional scaling.
