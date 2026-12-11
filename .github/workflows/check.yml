@@ -39,6 +39,7 @@ jobs:
           gjs -m tests/gnome_readings.js
           gjs -m tests/gnome_format.js
           gjs -m tests/gnome_player_weather.js
+          gjs -m tests/gnome_spectrum_calendar.js
           GSETTINGS_BACKEND=memory gjs -m tests/gnome_settings.js
 
       - name: palette keys match the widgets' settings

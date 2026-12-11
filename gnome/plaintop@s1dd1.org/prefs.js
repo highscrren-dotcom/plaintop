@@ -284,5 +284,151 @@ export default class PlaintopPreferences extends ExtensionPreferences {
             weatherOptGroup.add(row);
             settings.bind(key, row, 'active', Gio.SettingsBindFlags.DEFAULT);
         }
+
+        // ── Page 5: Spectrum Widget ────────────────────────────────────────────────
+        const spectrumPage = new Adw.PreferencesPage({
+            title: _('Spectrum'),
+            icon_name: 'audio-x-generic-symbolic',
+        });
+        window.add(spectrumPage);
+
+        const specGroup = new Adw.PreferencesGroup({
+            title: _('Audio Visualizer'),
+            description: _('Reads live FFT bands from spectrum/relay.py over local HTTP.'),
+        });
+        spectrumPage.add(specGroup);
+
+        const enableSpectrumRow = new Adw.SwitchRow({title: _('Enable Spectrum Widget')});
+        specGroup.add(enableSpectrumRow);
+        settings.bind('enable-spectrum', enableSpectrumRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+
+        specGroup.add(comboRow(
+            settings,
+            'spectrum-layout',
+            _('Layout'),
+            [
+                {id: 0, label: _('Ring / Arc')},
+                {id: 1, label: _('Horizontal Line')},
+            ],
+            true
+        ));
+        specGroup.add(comboRow(
+            settings,
+            'spectrum-element',
+            _('Bar Style'),
+            [
+                {id: 0, label: _('Solid Bar')},
+                {id: 1, label: _('Segmented Blocks')},
+            ],
+            true
+        ));
+        specGroup.add(comboRow(
+            settings,
+            'spectrum-growth',
+            _('Growth Direction'),
+            [
+                {id: 0, label: _('Outward / Up')},
+                {id: 1, label: _('Inward / Down')},
+                {id: 2, label: _('Both Ways (Centered)')},
+            ],
+            true
+        ));
+
+        addSpinRows(specGroup, settings, [
+            ['spectrum-monitor-index', _('Monitor Index (-1 = Primary)'), -1, 16, 1, 1],
+            ['spectrum-offset-x', _('Left Offset (px)'), 0, 10000, 1, 20],
+            ['spectrum-offset-y', _('Top Offset (px)'), 0, 10000, 1, 20],
+            ['spectrum-relay-port', _('Relay HTTP Port'), 1024, 65535, 1, 10],
+            ['spectrum-bars', _('Bar Count'), 8, 256, 2, 16],
+            ['spectrum-radius', _('Ring Radius (px)'), 40, 900, 5, 25],
+            ['spectrum-span', _('Arc Span (degrees)'), 30, 360, 5, 30],
+            ['spectrum-start-angle', _('Start Angle (degrees)'), -360, 360, 5, 30],
+            ['spectrum-thickness', _('Bar Thickness (px)'), 1, 32, 1, 2],
+            ['spectrum-spacing', _('Line Bar Spacing (px)'), 0, 24, 1, 2],
+            ['spectrum-min-length', _('Minimum Length (px)'), 0, 80, 1, 5],
+            ['spectrum-max-length', _('Maximum Length (px)'), 16, 500, 5, 20],
+            ['spectrum-block-size', _('Segment Block Size (px)'), 2, 32, 1, 2],
+            ['spectrum-block-gap', _('Segment Block Gap (px)'), 1, 20, 1, 2],
+            ['spectrum-data-rate', _('Active Poll Rate (Hz)'), 5, 60, 1, 5],
+            ['spectrum-idle-rate', _('Idle Poll Rate (Hz)'), 1, 15, 1, 2],
+            ['spectrum-smooth-ms', _('Smoothing Time Constant (ms)'), 0, 400, 5, 25],
+        ]);
+
+        for (const [key, title] of [
+            ['spectrum-rounded', _('Rounded Bar Caps')],
+            ['spectrum-guide', _('Show Guide Ring / Baseline')],
+            ['spectrum-mono', _('Fold Stereo Channels to Mono')],
+            ['spectrum-mirror', _('Mirror Frequency Spectrum')],
+            ['spectrum-reverse', _('Reverse Band Order')],
+            ['spectrum-hide-when-quiet', _('Hide When Silent')],
+        ]) {
+            const row = new Adw.SwitchRow({title});
+            specGroup.add(row);
+            settings.bind(key, row, 'active', Gio.SettingsBindFlags.DEFAULT);
+        }
+
+        // ── Page 6: Calendar Widget ────────────────────────────────────────────────
+        const calendarPage = new Adw.PreferencesPage({
+            title: _('Calendar'),
+            icon_name: 'x-office-calendar-symbolic',
+        });
+        window.add(calendarPage);
+
+        const calPlaceGroup = new Adw.PreferencesGroup({
+            title: _('Calendar Grid & Notes'),
+            description: _('Uses bundled tools/notes.py for local .ics notes and CalDAV/Google sync.'),
+        });
+        calendarPage.add(calPlaceGroup);
+
+        const enableCalendarRow = new Adw.SwitchRow({title: _('Enable Calendar Widget')});
+        calPlaceGroup.add(enableCalendarRow);
+        settings.bind('enable-calendar', enableCalendarRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+
+        addSpinRows(calPlaceGroup, settings, [
+            ['calendar-monitor-index', _('Monitor Index (-1 = Primary)'), -1, 16, 1, 1],
+            ['calendar-offset-x', _('Left Offset (px)'), 0, 10000, 1, 20],
+            ['calendar-offset-y', _('Top Offset (px)'), 0, 10000, 1, 20],
+            ['calendar-months', _('Months Shown'), 1, 3, 1, 1],
+            ['calendar-cell-width', _('Cell Width (characters)'), 4, 6, 1, 1],
+        ]);
+
+        calPlaceGroup.add(comboRow(
+            settings,
+            'calendar-first-day',
+            _('First Day of Week'),
+            [
+                {id: 0, label: _('Automatic by Locale')},
+                {id: 1, label: _('Monday')},
+                {id: 7, label: _('Sunday')},
+                {id: 6, label: _('Saturday')},
+            ],
+            true
+        ));
+
+        for (const [key, title] of [
+            ['calendar-week-numbers', _('Show ISO Week Numbers')],
+            ['calendar-fill-days', _('Fill Adjacent Month Days')],
+            ['calendar-weekend-accent', _('Highlight Weekends')],
+        ]) {
+            const row = new Adw.SwitchRow({title});
+            calPlaceGroup.add(row);
+            settings.bind(key, row, 'active', Gio.SettingsBindFlags.DEFAULT);
+        }
+
+        const calNotesGroup = new Adw.PreferencesGroup({title: _('Notes & Synchronization')});
+        calendarPage.add(calNotesGroup);
+
+        const enableNotesRow = new Adw.SwitchRow({title: _('Enable Notes Integration')});
+        calNotesGroup.add(enableNotesRow);
+        settings.bind('calendar-notes-enabled', enableNotesRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+
+        calNotesGroup.add(bindEntryRow(settings, 'calendar-note-account', _('Note Account ID')));
+        addSpinRows(calNotesGroup, settings, [
+            ['calendar-sync-minutes', _('Sync Interval (minutes)'), 1, 120, 1, 5],
+            ['calendar-upcoming', _('Upcoming Lines'), 0, 10, 1, 1],
+        ]);
+        const calClickThroughRow = new Adw.SwitchRow({title: _('Click-Through (Hide Quick Note Bar)')});
+        calNotesGroup.add(calClickThroughRow);
+        settings.bind('calendar-click-through', calClickThroughRow, 'active', Gio.SettingsBindFlags.DEFAULT);
     }
 }

@@ -38,6 +38,12 @@ check(settings.get_int('player-name-mode') === 0, 'default player-name-mode');
 check(settings.get_boolean('player-show-controls') === true, 'player controls enabled by default');
 check(settings.get_string('weather-source') === 'open-meteo', 'default weather source');
 check(settings.get_int('weather-days') === 3, 'default weather forecast days');
+check(settings.get_boolean('enable-spectrum') === false, 'spectrum disabled by default');
+check(settings.get_boolean('enable-calendar') === false, 'calendar disabled by default');
+check(settings.get_int('spectrum-relay-port') === 8788, 'default spectrum relay port');
+check(settings.get_int('spectrum-bars') === 96, 'default spectrum bar count');
+check(settings.get_int('calendar-months') === 3, 'default calendar months');
+check(settings.get_string('calendar-note-account') === 'local', 'default calendar note account');
 
 // Range validation
 check(!schema.get_key('refresh-seconds').range_check(new GLib.Variant('i', 0)), 'reject zero refresh interval');
@@ -47,6 +53,10 @@ check(!schema.get_key('paper-opacity').range_check(new GLib.Variant('i', 101)), 
 check(!schema.get_key('monitor-index').range_check(new GLib.Variant('i', -2)), 'reject <-1 monitor index');
 check(!schema.get_key('player-name-mode').range_check(new GLib.Variant('i', 4)), 'reject invalid player-name-mode');
 check(!schema.get_key('weather-days').range_check(new GLib.Variant('i', 9)), 'reject >7 weather days');
+check(!schema.get_key('spectrum-growth').range_check(new GLib.Variant('i', 3)), 'reject invalid spectrum growth');
+check(!schema.get_key('spectrum-bars').range_check(new GLib.Variant('i', 4)), 'reject too few spectrum bars');
+check(!schema.get_key('calendar-months').range_check(new GLib.Variant('i', 4)), 'reject >3 calendar months');
+check(!schema.get_key('calendar-cell-width').range_check(new GLib.Variant('i', 3)), 'reject <4 calendar cell width');
 
 // Live signals & reset
 let changed = false;

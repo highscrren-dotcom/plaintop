@@ -1,8 +1,10 @@
 // Unified GNOME Shell extension orchestrator hosting Plaintop widgets.
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
+import {CalendarWidget} from './widgets/calendar.js';
 import {MonitorWidget} from './widgets/monitor.js';
 import {PlayerWidget} from './widgets/player.js';
+import {SpectrumWidget} from './widgets/spectrum.js';
 import {WeatherWidget} from './widgets/weather.js';
 
 export default class PlaintopExtension extends Extension {
@@ -15,6 +17,11 @@ export default class PlaintopExtension extends Extension {
                 instance: null,
                 create: () => new MonitorWidget(this._settings, _),
             },
+            spectrum: {
+                key: 'enable-spectrum',
+                instance: null,
+                create: () => new SpectrumWidget(this._settings),
+            },
             player: {
                 key: 'enable-player',
                 instance: null,
@@ -24,6 +31,11 @@ export default class PlaintopExtension extends Extension {
                 key: 'enable-weather',
                 instance: null,
                 create: () => new WeatherWidget(this._settings, _),
+            },
+            calendar: {
+                key: 'enable-calendar',
+                instance: null,
+                create: () => new CalendarWidget(this._settings, _, this.path),
             },
         };
 

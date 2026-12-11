@@ -20,6 +20,12 @@ export function resolveGnomeAccent(name) {
     return GNOME_ACCENTS[clean] || GNOME_ACCENTS.blue;
 }
 
+export function hexToRgba(hex, alpha = 1) {
+    const rgb = AdaptiveColors.parseHex(hex, [200, 204, 212]);
+    const a = Math.max(0, Math.min(1, Number(alpha) || 0));
+    return [rgb[0] / 255, rgb[1] / 255, rgb[2] / 255, a];
+}
+
 function rgbaCss(hex, alpha) {
     const rgb = AdaptiveColors.parseHex(hex, [20, 24, 32]);
     const a = Math.max(0, Math.min(1, Number(alpha) || 0)).toFixed(3);
@@ -72,11 +78,16 @@ export function resolveTheme({
     const styleSpec = Styles.get(designStyle);
     const wCfg = Palettes.colorsFor(paletteId, pluginId);
     const base = {
-        fg: wCfg.colorFg || '#C8CCD4',
-        accent: wCfg.colorAccent || '#E05561',
-        dim: wCfg.colorDim || '#6B7280',
-        value: wCfg.colorValue || wCfg.colorAccent || '#8FB6E0',
+        fg: wCfg.colorFg || wCfg.playerColorFg || wCfg.color || '#C8CCD4',
+        accent: wCfg.colorAccent || wCfg.playerColorAccent || '#E05561',
+        dim: wCfg.colorDim || wCfg.playerColorDim || '#6B7280',
+        value: wCfg.colorValue || wCfg.colorToday || wCfg.colorAccent || '#8FB6E0',
         paper: wCfg.colorPaper || '#141820',
+        today: wCfg.colorToday || wCfg.colorValue || '#8FB6E0',
+        note: wCfg.colorNote || wCfg.colorToday || wCfg.colorValue || '#8FB6E0',
+        holiday: wCfg.colorHoliday || '#C8A35A',
+        spectrumLow: wCfg.color || wCfg.colorFg || '#C8CCD4',
+        spectrumHigh: wCfg.colorHigh !== undefined ? wCfg.colorHigh : '',
     };
 
     const themeBg = preferDark ? '#1E1E1E' : '#FAFAFA';

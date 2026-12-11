@@ -28,3 +28,26 @@
     margin-right: 14px;
     color: #6B7280;
 }
+
+.plaintop-calendar-bar {
+    spacing: 10px;
+    margin-top: 6px;
+}
+
+.plaintop-calendar-btn {
+    padding: 2px 6px;
+    border-radius: 4px;
+    background-color: transparent;
+}
+
+.plaintop-calendar-btn:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+.plaintop-calendar-entry {
+    margin-top: 4px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}

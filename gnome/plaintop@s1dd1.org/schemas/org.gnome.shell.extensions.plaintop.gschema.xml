@@ -158,5 +158,135 @@
       <default>48</default>
       <range min="24" max="100"/>
     </key>
+
+    <!-- Spectrum placement, relay, and geometry -->
+    <key name="spectrum-monitor-index" type="i">
+      <default>-1</default>
+      <range min="-1" max="16"/>
+    </key>
+    <key name="spectrum-offset-x" type="i">
+      <default>640</default>
+      <range min="0" max="10000"/>
+    </key>
+    <key name="spectrum-offset-y" type="i">
+      <default>220</default>
+      <range min="0" max="10000"/>
+    </key>
+    <key name="spectrum-relay-port" type="i">
+      <default>8788</default>
+      <range min="1024" max="65535"/>
+    </key>
+    <key name="spectrum-layout" type="i">
+      <default>0</default>
+      <range min="0" max="1"/>
+    </key>
+    <key name="spectrum-element" type="i">
+      <default>0</default>
+      <range min="0" max="1"/>
+    </key>
+    <key name="spectrum-growth" type="i">
+      <default>0</default>
+      <range min="0" max="2"/>
+    </key>
+    <key name="spectrum-bars" type="i">
+      <default>96</default>
+      <range min="8" max="256"/>
+    </key>
+    <key name="spectrum-radius" type="i">
+      <default>180</default>
+      <range min="40" max="900"/>
+    </key>
+    <key name="spectrum-span" type="i">
+      <default>360</default>
+      <range min="30" max="360"/>
+    </key>
+    <key name="spectrum-start-angle" type="i">
+      <default>0</default>
+      <range min="-360" max="360"/>
+    </key>
+    <key name="spectrum-thickness" type="i">
+      <default>4</default>
+      <range min="1" max="32"/>
+    </key>
+    <key name="spectrum-spacing" type="i">
+      <default>2</default>
+      <range min="0" max="24"/>
+    </key>
+    <key name="spectrum-min-length" type="i">
+      <default>6</default>
+      <range min="0" max="80"/>
+    </key>
+    <key name="spectrum-max-length" type="i">
+      <default>120</default>
+      <range min="16" max="500"/>
+    </key>
+    <key name="spectrum-block-size" type="i">
+      <default>6</default>
+      <range min="2" max="32"/>
+    </key>
+    <key name="spectrum-block-gap" type="i">
+      <default>3</default>
+      <range min="1" max="20"/>
+    </key>
+    <key name="spectrum-rounded" type="b"><default>false</default></key>
+    <key name="spectrum-guide" type="b"><default>false</default></key>
+    <key name="spectrum-mono" type="b"><default>true</default></key>
+    <key name="spectrum-mirror" type="b"><default>false</default></key>
+    <key name="spectrum-reverse" type="b"><default>false</default></key>
+    <key name="spectrum-hide-when-quiet" type="b"><default>true</default></key>
+    <key name="spectrum-data-rate" type="i">
+      <default>24</default>
+      <range min="5" max="60"/>
+    </key>
+    <key name="spectrum-idle-rate" type="i">
+      <default>4</default>
+      <range min="1" max="15"/>
+    </key>
+    <key name="spectrum-smooth-ms" type="i">
+      <default>70</default>
+      <range min="0" max="400"/>
+    </key>
+
+    <!-- Calendar placement and notes options -->
+    <key name="calendar-monitor-index" type="i">
+      <default>-1</default>
+      <range min="-1" max="16"/>
+    </key>
+    <key name="calendar-offset-x" type="i">
+      <default>460</default>
+      <range min="0" max="10000"/>
+    </key>
+    <key name="calendar-offset-y" type="i">
+      <default>360</default>
+      <range min="0" max="10000"/>
+    </key>
+    <key name="calendar-months" type="i">
+      <default>3</default>
+      <range min="1" max="3"/>
+    </key>
+    <key name="calendar-cell-width" type="i">
+      <default>4</default>
+      <range min="4" max="6"/>
+    </key>
+    <key name="calendar-week-numbers" type="b"><default>true</default></key>
+    <key name="calendar-first-day" type="i">
+      <default>0</default>
+      <range min="0" max="7"/>
+    </key>
+    <key name="calendar-fill-days" type="b"><default>false</default></key>
+    <key name="calendar-weekend-accent" type="b"><default>true</default></key>
+    <key name="calendar-notes-enabled" type="b"><default>true</default></key>
+    <key name="calendar-sync-minutes" type="i">
+      <default>15</default>
+      <range min="1" max="120"/>
+    </key>
+    <key name="calendar-upcoming" type="i">
+      <default>3</default>
+      <range min="0" max="10"/>
+    </key>
+    <key name="calendar-note-account" type="s">
+      <default>'local'</default>
+    </key>
+    <key name="calendar-click-through" type="b"><default>false</default></key>
   </schema>
 </schemalist>

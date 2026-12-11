@@ -11,6 +11,7 @@ then validates and compiles the GSettings schema with `glib-compile-schemas --st
 """
 import importlib.util
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -22,6 +23,7 @@ GNOME = ROOT / "gnome"
 UUID = "plaintop@s1dd1.org"
 EXT = GNOME / UUID
 SHARED_OUT = EXT / "shared"
+TOOLS_OUT = EXT / "tools"
 SCHEMAS_DIR = EXT / "schemas"
 DEST_EXT = Path.home() / ".local" / "share" / "gnome-shell" / "extensions" / UUID
 DIST_ZIP = ROOT / "dist" / "plaintop-gnome.zip"
@@ -108,6 +110,20 @@ def build_shared():
     print(f"  ✓ generated GNOME ESM shared modules ({len(blocks)} blocks) → {SHARED_OUT.relative_to(ROOT)}/")
 
 
+def build_tools():
+    TOOLS_OUT.mkdir(parents=True, exist_ok=True)
+    files = [
+        ("calendar/package/contents/code/notes.py", "notes.py", 0o755),
+        ("spectrum/relay.py", "relay.py", 0o755),
+        ("spectrum/plainspectrum-relay.service", "plainspectrum-relay.service", 0o644),
+    ]
+    for src_rel, dest_name, mode in files:
+        dst = TOOLS_OUT / dest_name
+        shutil.copy2(ROOT / src_rel, dst)
+        os.chmod(dst, mode)
+    print(f"  ✓ bundled GNOME helper tools ({len(files)} files) → {TOOLS_OUT.relative_to(ROOT)}/")
+
+
 def compile_schemas():
     compiler = shutil.which("glib-compile-schemas")
     if not compiler:
@@ -144,6 +160,7 @@ def pack_extension():
 
 def main(argv):
     build_shared()
+    build_tools()
     compile_schemas()
     if "--install" in argv:
         install_extension()
