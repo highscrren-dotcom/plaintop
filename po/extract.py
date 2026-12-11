@@ -68,6 +68,11 @@ DOMAINS = {
                     "win/host/settings/CalendarAccounts.qml"] + WIN_COMMON,
         "schema": False,
     },
+    "plaintop-gnome": {
+        "sources": ["gnome/plaintop@s1dd1.org"],
+        "schema": False,
+        "keywords": ["-k_:1", "-kN_:1", "-kgettext:1", "-kngettext:1,2", "-kpgettext:1c,2"],
+    },
 }
 
 # Must match the contexts the editors pass when they translate vocabulary text.
@@ -144,7 +149,7 @@ def template(domain, spec):
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         parts = [tmp / "code.pot"]
-        xgettext(tracked(spec["sources"]), REPO, parts[0])
+        xgettext(tracked(spec["sources"]), REPO, parts[0], keywords=spec.get("keywords", KEYWORDS))
         if spec["schema"]:
             # A path that reads as what it is in the template's "#:" location lines.
             src = tmp / "schema" / "blocks.json"

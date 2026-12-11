@@ -1,0 +1,743 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the plaintop package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: plaintop\n"
+"Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
+"POT-Creation-Date: 2026-12-11 17:56+0500\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: gnome/plaintop@s1dd1.org/core/format.js:117
+msgid "load"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/format.js:159
+msgid "Disk write by process"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/format.js:162
+msgid "No active writes"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/format.js:171
+msgid "uptime"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/player_format.js:68
+msgid "NOW PLAYING"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/player_format.js:70
+msgid "no player"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/player_format.js:113
+msgid "stopped"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/player_format.js:128
+msgid "paused"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:8
+msgid "clear"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:9
+msgid "mostly clear"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:10
+msgid "partly cloudy"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:11
+msgid "overcast"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:12
+msgid "fog"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:13
+msgid "rime fog"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:14
+msgid "light drizzle"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:15
+msgid "drizzle"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:16
+msgid "heavy drizzle"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:17
+msgid "freezing drizzle"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:18
+msgid "heavy freezing drizzle"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:19
+msgid "light rain"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:20
+msgid "rain"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:21
+msgid "heavy rain"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:22
+msgid "freezing rain"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:23
+msgid "heavy freezing rain"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:24
+msgid "light snow"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:25
+msgid "snow"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:26
+msgid "heavy snow"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:27
+msgid "snow grains"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:28
+msgid "light showers"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:29
+msgid "showers"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:30
+msgid "heavy showers"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:31
+msgid "snow showers"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:32
+msgid "heavy snow showers"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:33
+msgid "thunderstorm"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:34
+msgid "thunderstorm with hail"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:35
+msgid "thunderstorm with heavy hail"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:71
+msgid "Weather data from MET Norway"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:73
+msgid "Powered by WeatherAPI.com"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:75
+msgid "Weather data provided by Visual Crossing"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:77
+msgid "Weather data by Open-Meteo.com"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:125
+msgid "set a location in extension settings"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:131
+msgid "set the API key in extension settings"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:138
+msgid "time zone"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:139
+msgid "offline"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:140
+msgid "bad key"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:143
+msgid "WEATHER"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:148
+msgid "no data yet"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:159
+msgid "feels"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/core/weather_format.js:164
+msgid "wind"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:71
+msgid "Appearance"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:77
+msgid "Style, Palette & Color Mode"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:78
+msgid "Shared visual theme across all active Plaintop widgets."
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:85
+msgid "Design Style"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:91
+msgid "Color Palette"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:97
+msgid "Color Mode"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:101
+msgid "Sample Wallpaper Behind Each Widget"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:102
+msgid ""
+"Analyze each widget's local desktop area instead of one screen-wide palette."
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:106
+msgid "Font Family"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:108
+msgid "Text Size (px)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:109
+msgid "Widget Opacity (%)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:110
+msgid "Backdrop Card Opacity (%)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:116
+msgid "Restore All Defaults"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:130
+msgid "Monitor"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:136
+msgid "Placement & Cadence"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:137
+msgid ""
+"Offsets are relative to the selected monitor (-1 uses the primary display)."
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:141
+msgid "Enable Monitor Widget"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:146 gnome/plaintop@s1dd1.org/prefs.js:199
+#: gnome/plaintop@s1dd1.org/prefs.js:279 gnome/plaintop@s1dd1.org/prefs.js:344
+#: gnome/plaintop@s1dd1.org/prefs.js:394
+msgid "Monitor Index (-1 = Primary)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:147 gnome/plaintop@s1dd1.org/prefs.js:200
+#: gnome/plaintop@s1dd1.org/prefs.js:280 gnome/plaintop@s1dd1.org/prefs.js:345
+#: gnome/plaintop@s1dd1.org/prefs.js:395
+msgid "Left Offset (px)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:148 gnome/plaintop@s1dd1.org/prefs.js:201
+#: gnome/plaintop@s1dd1.org/prefs.js:281 gnome/plaintop@s1dd1.org/prefs.js:346
+#: gnome/plaintop@s1dd1.org/prefs.js:396
+msgid "Top Offset (px)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:149
+msgid "Refresh Interval (seconds)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:150
+msgid "Process Walk Interval (seconds)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:153
+msgid "12-Hour Clock (AM/PM)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:156
+msgid "Disk Mounts (comma-separated, e.g. /, /home)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:158
+msgid "Visible Sections"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:161
+msgid "Date & Clock"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:162
+msgid "Hostname, Distro & Kernel"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:163
+msgid "CPU Usage"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:164
+msgid "Hardware Temperatures (CPU / NVMe)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:165
+msgid "Memory (RAM)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:166
+msgid "Swap Space"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:167
+msgid "Load Averages"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:168
+msgid "Disk Mounts"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:169
+msgid "Top Processes by Disk Write I/O"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:170
+msgid "Network Throughput"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:171
+msgid "Battery Status"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:172
+msgid "Uptime"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:173
+msgid "Top Processes (CPU / RAM)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:174
+msgid "Inline Sparklines"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:183
+msgid "Player"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:189
+msgid "MPRIS2 Player Widget"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:190
+msgid "Reads active media players over the session D-Bus."
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:194
+msgid "Enable Player Widget"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:202 gnome/plaintop@s1dd1.org/prefs.js:283
+msgid "Width in Characters"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:205
+msgid "Player Filter (empty = auto)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:209
+msgid "Player Name Formatting"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:211
+msgid "Full Identity"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:212
+msgid "Strip Browser Vendor Prefix"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:213
+msgid "Hide Player Name"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:214
+msgid "Hide Entire Header"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:220
+msgid "Show Album Line"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:221
+msgid "Show Playback Controls"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:222
+msgid "Click-Through (Pass Clicks to Desktop)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:231
+msgid "Weather"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:237
+msgid "Weather Source & Location"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:238
+msgid "Leave coordinates empty to auto-detect from your local timezone."
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:242
+msgid "Enable Weather Widget"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:247
+msgid "Open-Meteo (No API key)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:248
+msgid "MET Norway (No API key)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:249
+msgid "WeatherAPI.com (API key)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:250
+msgid "Visual Crossing (API key)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:255
+msgid "Forecast Provider"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:258
+msgid "API Key (if required)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:259
+msgid "Place Name Label"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:260
+msgid "Latitude"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:261
+msgid "Longitude"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:263
+msgid "Layout & Units"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:269
+msgid "Units"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:271 gnome/plaintop@s1dd1.org/prefs.js:406
+msgid "Automatic by Locale"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:272
+msgid "Metric (°C, km/h)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:273
+msgid "Metric (°C, m/s)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:274
+msgid "Imperial (°F, mph)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:282
+msgid "Forecast Days"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:286
+msgid "Show ASCII Weather Icon"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:287
+msgid "Show Provider Attribution"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:296
+msgid "Spectrum"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:302
+msgid "Audio Visualizer"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:303
+msgid "Reads live FFT bands from spectrum/relay.py over local HTTP."
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:307
+msgid "Enable Spectrum Widget"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:314
+msgid "Layout"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:316
+msgid "Ring / Arc"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:317
+msgid "Horizontal Line"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:324
+msgid "Bar Style"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:326
+msgid "Solid Bar"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:327
+msgid "Segmented Blocks"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:334
+msgid "Growth Direction"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:336
+msgid "Outward / Up"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:337
+msgid "Inward / Down"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:338
+msgid "Both Ways (Centered)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:347
+msgid "Relay HTTP Port"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:348
+msgid "Bar Count"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:349
+msgid "Ring Radius (px)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:350
+msgid "Arc Span (degrees)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:351
+msgid "Start Angle (degrees)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:352
+msgid "Bar Thickness (px)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:353
+msgid "Line Bar Spacing (px)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:354
+msgid "Minimum Length (px)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:355
+msgid "Maximum Length (px)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:356
+msgid "Segment Block Size (px)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:357
+msgid "Segment Block Gap (px)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:358
+msgid "Active Poll Rate (Hz)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:359
+msgid "Idle Poll Rate (Hz)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:360
+msgid "Smoothing Time Constant (ms)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:364
+msgid "Rounded Bar Caps"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:365
+msgid "Show Guide Ring / Baseline"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:366
+msgid "Fold Stereo Channels to Mono"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:367
+msgid "Mirror Frequency Spectrum"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:368
+msgid "Reverse Band Order"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:369
+msgid "Hide When Silent"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:378
+msgid "Calendar"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:384
+msgid "Calendar Grid & Notes"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:385
+msgid ""
+"Uses bundled tools/notes.py for local .ics notes and CalDAV/Google sync."
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:389
+msgid "Enable Calendar Widget"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:397
+msgid "Months Shown"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:398
+msgid "Cell Width (characters)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:404
+msgid "First Day of Week"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:407
+msgid "Monday"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:408
+msgid "Sunday"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:409
+msgid "Saturday"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:415
+msgid "Show ISO Week Numbers"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:416
+msgid "Fill Adjacent Month Days"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:417
+msgid "Highlight Weekends"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:424
+msgid "Notes & Synchronization"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:427
+msgid "Enable Notes Integration"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:431
+msgid "Note Account ID"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:433
+msgid "Sync Interval (minutes)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:434
+msgid "Upcoming Lines"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:436
+msgid "Click-Through (Hide Quick Note Bar)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/widgets/calendar.js:77
+msgid "Note"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/widgets/calendar.js:96
+msgid "Note for today (e.g. 14:30 Standup)…"
+msgstr ""

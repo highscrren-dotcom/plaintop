@@ -16,14 +16,15 @@ import {
 } from '../core/spectrum_math.js';
 import {hexToRgba} from '../core/theme.js';
 import {
-    createInterfaceThemeWatcher,
+    connectThemeSource,
     positionBox,
     resolveWidgetTheme,
 } from '../core/ui_helpers.js';
 
 export class SpectrumWidget {
-    constructor(settings) {
+    constructor(settings, themeService = null) {
         this._settings = settings;
+        this._themeService = themeService;
         this._cancel = null;
         this._session = null;
         this._area = null;
@@ -91,7 +92,7 @@ export class SpectrumWidget {
         Main.layoutManager._backgroundGroup.add_child(this._area);
 
         this._monitorsId = Main.layoutManager.connect('monitors-changed', () => this.reposition());
-        this._themeWatcher = createInterfaceThemeWatcher(() => {
+        this._themeWatcher = connectThemeSource(this._themeService, () => {
             this.applyStyle();
             this._queueRepaint();
         });
@@ -133,7 +134,14 @@ export class SpectrumWidget {
         this._opts = this._readOpts();
         this._geom = spectrumCanvasSize(this._opts);
         this._area.set_size(this._geom.width, this._geom.height);
-        this._theme = resolveWidgetTheme(this._settings, this._themeWatcher, 'org.s1dd1.plainspectrum');
+        this.reposition();
+        this._theme = resolveWidgetTheme(
+            this._settings,
+            this._themeService || this._themeWatcher,
+            'org.s1dd1.plainspectrum',
+            this._area,
+            this._settings.get_int('spectrum-monitor-index')
+        );
 
         if (this._theme.styleSpec?.spectrumPlate && this._theme.styleSpec?.surface) {
             this._area.set_style(this._theme.boxCss);
@@ -141,7 +149,6 @@ export class SpectrumWidget {
             this._area.set_style('background-color: transparent; border: none; border-radius: 0px;');
         }
         this._syncFade();
-        this.reposition();
     }
 
     reposition() {
@@ -323,7 +330,13 @@ export class SpectrumWidget {
         try {
             const [w, h] = area.get_surface_size();
             const opts = this._opts || this._readOpts();
-            const theme = this._theme || resolveWidgetTheme(this._settings, this._themeWatcher, 'org.s1dd1.plainspectrum');
+            const theme = this._theme || resolveWidgetTheme(
+                this._settings,
+                this._themeService || this._themeWatcher,
+                'org.s1dd1.plainspectrum',
+                this._area,
+                this._settings.get_int('spectrum-monitor-index')
+            );
             const c = theme.colors;
             const spec = theme.styleSpec || {};
 

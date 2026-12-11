@@ -97,6 +97,12 @@ export default class PlaintopPreferences extends ExtensionPreferences {
             _('Color Mode'),
             AdaptiveColors.MODES.map(m => ({id: m.id, label: m.name}))
         ));
+        const localSampleRow = new Adw.SwitchRow({
+            title: _('Sample Wallpaper Behind Each Widget'),
+            subtitle: _('Analyze each widget\'s local desktop area instead of one screen-wide palette.'),
+        });
+        themeGroup.add(localSampleRow);
+        settings.bind('adaptive-local', localSampleRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         themeGroup.add(bindEntryRow(settings, 'font-family', _('Font Family')));
         addSpinRows(themeGroup, settings, [
             ['font-size', _('Text Size (px)'), 8, 48, 1, 5],
@@ -238,16 +244,16 @@ export default class PlaintopPreferences extends ExtensionPreferences {
         settings.bind('enable-weather', enableWeatherRow, 'active', Gio.SettingsBindFlags.DEFAULT);
 
         const sourceLabels = {
-            'open-meteo': 'Open-Meteo (No API key)',
-            'met-no': 'MET Norway (No API key)',
-            'weatherapi': 'WeatherAPI.com (API key)',
-            'visual-crossing': 'Visual Crossing (API key)',
+            'open-meteo': _('Open-Meteo (No API key)'),
+            'met-no': _('MET Norway (No API key)'),
+            'weatherapi': _('WeatherAPI.com (API key)'),
+            'visual-crossing': _('Visual Crossing (API key)'),
         };
         weatherPlaceGroup.add(comboRow(
             settings,
             'weather-source',
             _('Forecast Provider'),
-            Sources.ids.map(id => ({id, label: _(sourceLabels[id] || id)}))
+            Sources.ids.map(id => ({id, label: sourceLabels[id] || id}))
         ));
         weatherPlaceGroup.add(bindEntryRow(settings, 'weather-api-key', _('API Key (if required)'), true));
         weatherPlaceGroup.add(bindEntryRow(settings, 'weather-place-name', _('Place Name Label')));

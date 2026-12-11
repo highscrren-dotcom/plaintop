@@ -74,4 +74,5 @@ win/service/sounds/
 # Сгенерированные модули, бандлы утилит и скомпилированная схема GNOME Shell расширения: gnome/build.py
 gnome/plaintop@s1dd1.org/shared/
 gnome/plaintop@s1dd1.org/tools/
+gnome/plaintop@s1dd1.org/locale/
 gnome/plaintop@s1dd1.org/schemas/gschemas.compiled

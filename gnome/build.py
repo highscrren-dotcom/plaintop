@@ -12,6 +12,7 @@ then validates and compiles the GSettings schema with `glib-compile-schemas --st
 import importlib.util
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -24,6 +25,7 @@ UUID = "plaintop@s1dd1.org"
 EXT = GNOME / UUID
 SHARED_OUT = EXT / "shared"
 TOOLS_OUT = EXT / "tools"
+LOCALE_OUT = EXT / "locale"
 SCHEMAS_DIR = EXT / "schemas"
 DEST_EXT = Path.home() / ".local" / "share" / "gnome-shell" / "extensions" / UUID
 DIST_ZIP = ROOT / "dist" / "plaintop-gnome.zip"
@@ -66,9 +68,8 @@ SHARED_MODULES = [
 ]
 
 
-def _load_schema_generator():
-    gen_path = ROOT / "monitor" / "generate.py"
-    spec = importlib.util.spec_from_file_location("monitor_generate", gen_path)
+def _load_module(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -91,7 +92,7 @@ def build_shared():
             encoding="utf-8",
         )
 
-    gen = _load_schema_generator()
+    gen = _load_module("monitor_generate", ROOT / "monitor" / "generate.py")
     widget = gen.load("widget.json")
     vocab = {k: v for k, v in gen.load("blocks.json").items() if not k.startswith("_")}
     errors = gen.check(widget, vocab)
@@ -122,6 +123,17 @@ def build_tools():
         shutil.copy2(ROOT / src_rel, dst)
         os.chmod(dst, mode)
     print(f"  ✓ bundled GNOME helper tools ({len(files)} files) → {TOOLS_OUT.relative_to(ROOT)}/")
+
+
+def build_locales():
+    po_build = _load_module("po_build", ROOT / "po" / "build.py")
+    try:
+        mos = po_build.build("plaintop-gnome", LOCALE_OUT)
+    except FileNotFoundError:
+        sys.exit("  ✗ msgfmt is missing — install gettext")
+    except subprocess.CalledProcessError as e:
+        sys.exit(f"  ✗ GNOME catalog failed to build: {e.cmd[-1]}")
+    print(f"  ✓ compiled GNOME gettext catalogs ({len(mos)} languages) → {LOCALE_OUT.relative_to(ROOT)}/")
 
 
 def compile_schemas():
@@ -158,14 +170,97 @@ def pack_extension():
     print(f"  ✓ packed {DIST_ZIP.relative_to(ROOT)} ({DIST_ZIP.stat().st_size // 1024} KiB)")
 
 
+def check_ego(check_zip=False):
+    errors = []
+    meta_path = EXT / "metadata.json"
+    try:
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        sys.exit(f"  ✗ invalid metadata.json: {exc}")
+
+    for field in ("uuid", "name", "description", "shell-version", "url", "settings-schema", "gettext-domain"):
+        if not meta.get(field):
+            errors.append(f"metadata.json missing required field {field!r}")
+    if meta.get("uuid") != EXT.name:
+        errors.append(f"metadata.json uuid {meta.get('uuid')!r} != folder name {EXT.name!r}")
+    if not isinstance(meta.get("shell-version"), list) or not meta.get("shell-version"):
+        errors.append("metadata.json shell-version must be a non-empty array")
+
+    runtime_files = [EXT / "extension.js"] + sorted((EXT / "core").glob("*.js")) + sorted((EXT / "widgets").glob("*.js"))
+    forbidden_runtime = [
+        (re.compile(r"from\s+['\"]gi://(?:Gtk|Gdk|Adw)['\"]"), "GTK/Adwaita import in Shell runtime"),
+        (re.compile(r"\bimports\.gi\."), "legacy GJS imports.gi usage"),
+        (re.compile(r"\bMainloop\b"), "legacy Mainloop import"),
+        (re.compile(r"\bspawn_command_line_sync\b"), "blocking GLib.spawn_command_line_sync"),
+    ]
+    for path in runtime_files:
+        txt = path.read_text(encoding="utf-8")
+        for pat, desc in forbidden_runtime:
+            if pat.search(txt):
+                errors.append(f"{path.relative_to(ROOT)}: {desc}")
+
+    prefs_txt = (EXT / "prefs.js").read_text(encoding="utf-8")
+    for pat, desc in [
+        (re.compile(r"from\s+['\"]gi://(?:St|Clutter|Meta|Shell)['\"]"), "GNOME Shell runtime import in prefs.js"),
+        (re.compile(r"resource:///org/gnome/shell/ui/"), "Shell UI resource import in prefs.js"),
+    ]:
+        if pat.search(prefs_txt):
+            errors.append(f"prefs.js: {desc}")
+
+    for req in (
+        SCHEMAS_DIR / "gschemas.compiled",
+        SHARED_OUT / "styles.js",
+        TOOLS_OUT / "notes.py",
+        TOOLS_OUT / "relay.py",
+    ):
+        if not req.is_file():
+            errors.append(f"missing built artifact: {req.relative_to(ROOT)}")
+
+    domain = meta.get("gettext-domain", "plaintop-gnome")
+    if not list(LOCALE_OUT.glob(f"*/LC_MESSAGES/{domain}.mo")):
+        errors.append(f"no compiled translations found in {LOCALE_OUT.relative_to(ROOT)}/")
+
+    if check_zip:
+        if not DIST_ZIP.is_file():
+            errors.append(f"missing bundle zip: {DIST_ZIP.relative_to(ROOT)}")
+        else:
+            with zipfile.ZipFile(DIST_ZIP, "r") as zf:
+                names = set(zf.namelist())
+            for name in names:
+                parts = Path(name).parts
+                if "__pycache__" in parts or ".git" in parts or name.endswith((".pyc", ".po", ".pot")):
+                    errors.append(f"forbidden file in bundle zip: {name}")
+            for req_zip in (
+                "metadata.json",
+                "extension.js",
+                "prefs.js",
+                "stylesheet.css",
+                "schemas/gschemas.compiled",
+                "tools/notes.py",
+                "tools/relay.py",
+                f"locale/ru/LC_MESSAGES/{domain}.mo",
+            ):
+                if req_zip not in names:
+                    errors.append(f"bundle zip missing {req_zip}")
+
+    if errors:
+        for e in errors:
+            print(f"  ✗ EGO check: {e}", file=sys.stderr)
+        sys.exit(1)
+    print(f"  ✓ EGO validation passed ({len(runtime_files)} runtime modules checked)")
+
+
 def main(argv):
     build_shared()
     build_tools()
+    build_locales()
     compile_schemas()
     if "--install" in argv:
         install_extension()
     if "--pack" in argv:
         pack_extension()
+    if "--check" in argv or "--pack" in argv:
+        check_ego(check_zip="--pack" in argv)
     return 0
 
 

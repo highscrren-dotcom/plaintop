@@ -24,7 +24,7 @@ jobs:
           python-version: "3.12"
 
       - name: gettext, shellcheck, and gjs
-        run: sudo apt-get update -q && sudo apt-get install -y -q gettext shellcheck gjs libglib2.0-bin
+        run: sudo apt-get update -q && sudo apt-get install -y -q gettext shellcheck gjs libglib2.0-bin gir1.2-gdkpixbuf-2.0
 
       - name: Python compiles
         run: python3 -m py_compile $(git ls-files '*.py')
@@ -34,12 +34,13 @@ jobs:
 
       - name: GNOME extension builds and passes GJS stands
         run: |
-          python3 gnome/build.py --pack
+          python3 gnome/build.py --pack --check
           glib-compile-schemas --strict gnome/plaintop@s1dd1.org/schemas
           gjs -m tests/gnome_readings.js
           gjs -m tests/gnome_format.js
           gjs -m tests/gnome_player_weather.js
           gjs -m tests/gnome_spectrum_calendar.js
+          gjs -m tests/gnome_wallpaper.js
           GSETTINGS_BACKEND=memory gjs -m tests/gnome_settings.js
 
       - name: palette keys match the widgets' settings

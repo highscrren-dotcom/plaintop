@@ -44,9 +44,39 @@ export function createInterfaceThemeWatcher(onChange) {
     };
 }
 
-export function resolveWidgetTheme(settings, themeWatcher, pluginId) {
-    const {preferDark, gnomeAccent} = themeWatcher
-        ? themeWatcher.hints()
+export function connectThemeSource(themeService, onChange) {
+    if (themeService && typeof themeService.subscribe === 'function') {
+        return {destroy: themeService.subscribe(onChange)};
+    }
+    return createInterfaceThemeWatcher(onChange);
+}
+
+export function getMonitorRect(monitorIndex = -1) {
+    const monitors = Main.layoutManager.monitors || [];
+    const m = (monitorIndex >= 0 && monitorIndex < monitors.length)
+        ? monitors[monitorIndex]
+        : Main.layoutManager.primaryMonitor;
+    if (!m) return null;
+    return {x: m.x, y: m.y, width: m.width, height: m.height};
+}
+
+export function getActorRect(actor) {
+    if (!actor) return null;
+    const w = Math.max(1, actor.width || actor.get_width?.() || 1);
+    const h = Math.max(1, actor.height || actor.get_height?.() || 1);
+    return {x: actor.x || 0, y: actor.y || 0, width: w, height: h};
+}
+
+export function resolveWidgetTheme(settings, themeServiceOrWatcher, pluginId, actor = null, monitorIndex = -1) {
+    if (themeServiceOrWatcher && typeof themeServiceOrWatcher.resolveForWidget === 'function') {
+        return themeServiceOrWatcher.resolveForWidget(
+            pluginId,
+            getMonitorRect(monitorIndex),
+            getActorRect(actor)
+        );
+    }
+    const {preferDark, gnomeAccent} = themeServiceOrWatcher
+        ? themeServiceOrWatcher.hints()
         : {preferDark: true, gnomeAccent: 'blue'};
     return resolveTheme({
         pluginId,

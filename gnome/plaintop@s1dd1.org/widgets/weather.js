@@ -7,7 +7,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {
     applyBoxAndLabelTheme,
-    createInterfaceThemeWatcher,
+    connectThemeSource,
     positionBox,
     resolveWidgetTheme,
 } from '../core/ui_helpers.js';
@@ -17,9 +17,10 @@ import * as Sources from '../shared/weather_sources.js';
 const GEOCODER_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 
 export class WeatherWidget {
-    constructor(settings, gettextFn) {
+    constructor(settings, gettextFn, themeService = null) {
         this._settings = settings;
         this._ = gettextFn || (s => s);
+        this._themeService = themeService;
         this._cancel = null;
         this._session = null;
         this._box = null;
@@ -71,7 +72,7 @@ export class WeatherWidget {
         Main.layoutManager._backgroundGroup.add_child(this._box);
 
         this._monitorsId = Main.layoutManager.connect('monitors-changed', () => this.reposition());
-        this._themeWatcher = createInterfaceThemeWatcher(() => {
+        this._themeWatcher = connectThemeSource(this._themeService, () => {
             this.applyStyle();
             this._render();
         });
@@ -306,7 +307,14 @@ export class WeatherWidget {
 
     applyStyle() {
         if (!this._box || !this._textLabel || !this._iconLabel) return;
-        this._theme = resolveWidgetTheme(this._settings, this._themeWatcher, 'org.s1dd1.plainweather');
+        this.reposition();
+        this._theme = resolveWidgetTheme(
+            this._settings,
+            this._themeService || this._themeWatcher,
+            'org.s1dd1.plainweather',
+            this._box,
+            this._settings.get_int('weather-monitor-index')
+        );
         applyBoxAndLabelTheme(this._box, this._textLabel, this._settings, this._theme);
 
         const iconSize = Math.max(4, Math.round(this._settings.get_int('font-size') * 0.36));
@@ -315,7 +323,6 @@ export class WeatherWidget {
             `font-family: "${safeFamily}", monospace; font-size: ${iconSize}px; ` +
             `color: ${this._theme.colors.dim}; line-height: 1.0;`
         );
-        this.reposition();
     }
 
     reposition() {
@@ -339,7 +346,13 @@ export class WeatherWidget {
         const src = Sources.get(srcId);
         const key = this._settings.get_string('weather-api-key').trim();
         const loc = this._coords();
-        const theme = this._theme || resolveWidgetTheme(this._settings, this._themeWatcher, 'org.s1dd1.plainweather');
+        const theme = this._theme || resolveWidgetTheme(
+            this._settings,
+            this._themeService || this._themeWatcher,
+            'org.s1dd1.plainweather',
+            this._box,
+            this._settings.get_int('weather-monitor-index')
+        );
 
         const vm = formatWeather(this._weather, {
             columns: this._settings.get_int('weather-columns'),

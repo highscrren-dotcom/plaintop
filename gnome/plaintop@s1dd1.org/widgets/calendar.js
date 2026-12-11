@@ -13,15 +13,16 @@ import {
 } from '../core/calendar_format.js';
 import {
     applyBoxAndLabelTheme,
-    createInterfaceThemeWatcher,
+    connectThemeSource,
     positionBox,
     resolveWidgetTheme,
 } from '../core/ui_helpers.js';
 
 export class CalendarWidget {
-    constructor(settings, gettextFn, extPath = '') {
+    constructor(settings, gettextFn, extPath = '', themeService = null) {
         this._settings = settings;
         this._ = gettextFn || (s => s);
+        this._themeService = themeService;
         this._notesScript = extPath ? GLib.build_filenamev([extPath, 'tools', 'notes.py']) : '';
 
         this._cancel = null;
@@ -110,7 +111,7 @@ export class CalendarWidget {
         Main.layoutManager._backgroundGroup.add_child(this._box);
 
         this._monitorsId = Main.layoutManager.connect('monitors-changed', () => this.reposition());
-        this._themeWatcher = createInterfaceThemeWatcher(() => {
+        this._themeWatcher = connectThemeSource(this._themeService, () => {
             this.applyStyle();
             this._render();
         });
@@ -239,7 +240,14 @@ export class CalendarWidget {
 
     applyStyle() {
         if (!this._box || !this._label) return;
-        this._theme = resolveWidgetTheme(this._settings, this._themeWatcher, 'org.s1dd1.plaincalendar');
+        this.reposition();
+        this._theme = resolveWidgetTheme(
+            this._settings,
+            this._themeService || this._themeWatcher,
+            'org.s1dd1.plaincalendar',
+            this._box,
+            this._settings.get_int('calendar-monitor-index')
+        );
         applyBoxAndLabelTheme(this._box, this._label, this._settings, this._theme);
 
         const c = this._theme.colors;
@@ -250,8 +258,6 @@ export class CalendarWidget {
         if (this._btnAdd) this._btnAdd.set_style(btnCss);
         if (this._btnSync) this._btnSync.set_style(btnCss);
         if (this._entry) this._entry.set_style(entryCss);
-
-        this.reposition();
     }
 
     reposition() {
@@ -268,7 +274,13 @@ export class CalendarWidget {
         const notesOn = this._settings.get_boolean('calendar-notes-enabled');
         const clickThrough = this._settings.get_boolean('calendar-click-through');
         const interactive = notesOn && !clickThrough;
-        const theme = this._theme || resolveWidgetTheme(this._settings, this._themeWatcher, 'org.s1dd1.plaincalendar');
+        const theme = this._theme || resolveWidgetTheme(
+            this._settings,
+            this._themeService || this._themeWatcher,
+            'org.s1dd1.plaincalendar',
+            this._box,
+            this._settings.get_int('calendar-monitor-index')
+        );
 
         const vm = formatCalendar(new Date(), this._notesDoc, {
             months: this._settings.get_int('calendar-months'),

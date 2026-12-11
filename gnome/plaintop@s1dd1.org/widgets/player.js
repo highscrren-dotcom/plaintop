@@ -7,7 +7,7 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import {formatPlayer, pickPlayer} from '../core/player_format.js';
 import {
     applyBoxAndLabelTheme,
-    createInterfaceThemeWatcher,
+    connectThemeSource,
     positionBox,
     resolveWidgetTheme,
 } from '../core/ui_helpers.js';
@@ -40,9 +40,10 @@ function parseMetadata(metaRaw) {
 }
 
 export class PlayerWidget {
-    constructor(settings, gettextFn) {
+    constructor(settings, gettextFn, themeService = null) {
         this._settings = settings;
         this._ = gettextFn || (s => s);
+        this._themeService = themeService;
         this._cancel = null;
         this._box = null;
         this._label = null;
@@ -93,7 +94,7 @@ export class PlayerWidget {
         Main.layoutManager._backgroundGroup.add_child(this._box);
 
         this._monitorsId = Main.layoutManager.connect('monitors-changed', () => this.reposition());
-        this._themeWatcher = createInterfaceThemeWatcher(() => {
+        this._themeWatcher = connectThemeSource(this._themeService, () => {
             this.applyStyle();
             this._render();
         });
@@ -356,7 +357,14 @@ export class PlayerWidget {
 
     applyStyle() {
         if (!this._box || !this._label) return;
-        this._theme = resolveWidgetTheme(this._settings, this._themeWatcher, 'org.s1dd1.plainplayer');
+        this.reposition();
+        this._theme = resolveWidgetTheme(
+            this._settings,
+            this._themeService || this._themeWatcher,
+            'org.s1dd1.plainplayer',
+            this._box,
+            this._settings.get_int('player-monitor-index')
+        );
         applyBoxAndLabelTheme(this._box, this._label, this._settings, this._theme);
 
         const c = this._theme.colors;
@@ -367,8 +375,6 @@ export class PlayerWidget {
         if (this._btnPrev) this._btnPrev.set_style(btnCss);
         if (this._btnPlay) this._btnPlay.set_style(playCss);
         if (this._btnNext) this._btnNext.set_style(btnCss);
-
-        this.reposition();
     }
 
     reposition() {
@@ -411,7 +417,13 @@ export class PlayerWidget {
 
         const showControls = this._settings.get_boolean('player-show-controls');
         const clickThrough = this._settings.get_boolean('player-click-through');
-        const theme = this._theme || resolveWidgetTheme(this._settings, this._themeWatcher, 'org.s1dd1.plainplayer');
+        const theme = this._theme || resolveWidgetTheme(
+            this._settings,
+            this._themeService || this._themeWatcher,
+            'org.s1dd1.plainplayer',
+            this._box,
+            this._settings.get_int('player-monitor-index')
+        );
 
         const vm = formatPlayer(chosen, {
             columns: this._settings.get_int('player-columns'),

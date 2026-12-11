@@ -1,6 +1,7 @@
 // Unified GNOME Shell extension orchestrator hosting Plaintop widgets.
 import {Extension} from 'resource:///org/gnome/shell/extensions/extension.js';
 
+import {ThemeService} from './core/wallpaper.js';
 import {CalendarWidget} from './widgets/calendar.js';
 import {MonitorWidget} from './widgets/monitor.js';
 import {PlayerWidget} from './widgets/player.js';
@@ -11,31 +12,34 @@ export default class PlaintopExtension extends Extension {
     enable() {
         this._settings = this.getSettings();
         const _ = s => this.gettext(s);
+        this._themeService = new ThemeService(this._settings);
+        this._themeService.enable();
+
         this._widgets = {
             monitor: {
                 key: 'enable-monitor',
                 instance: null,
-                create: () => new MonitorWidget(this._settings, _),
+                create: () => new MonitorWidget(this._settings, _, this._themeService),
             },
             spectrum: {
                 key: 'enable-spectrum',
                 instance: null,
-                create: () => new SpectrumWidget(this._settings),
+                create: () => new SpectrumWidget(this._settings, this._themeService),
             },
             player: {
                 key: 'enable-player',
                 instance: null,
-                create: () => new PlayerWidget(this._settings, _),
+                create: () => new PlayerWidget(this._settings, _, this._themeService),
             },
             weather: {
                 key: 'enable-weather',
                 instance: null,
-                create: () => new WeatherWidget(this._settings, _),
+                create: () => new WeatherWidget(this._settings, _, this._themeService),
             },
             calendar: {
                 key: 'enable-calendar',
                 instance: null,
-                create: () => new CalendarWidget(this._settings, _, this.path),
+                create: () => new CalendarWidget(this._settings, _, this.path, this._themeService),
             },
         };
 
@@ -75,6 +79,10 @@ export default class PlaintopExtension extends Extension {
             }
         }
         this._widgets = null;
+        if (this._themeService) {
+            this._themeService.disable();
+            this._themeService = null;
+        }
         this._settings = null;
     }
 }

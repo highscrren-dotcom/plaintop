@@ -74,6 +74,7 @@ export function resolveTheme({
     gnomeAccent = 'blue',
     preferDark = true,
     sample = null,
+    globalSample = null,
 } = {}) {
     const styleSpec = Styles.get(designStyle);
     const wCfg = Palettes.colorsFor(paletteId, pluginId);
@@ -117,6 +118,7 @@ export function resolveTheme({
         mode: colorMode,
         base,
         sample: effSample,
+        globalSample: globalSample || effSample,
         styleSpec,
         paperOpacity,
         themeAccent,

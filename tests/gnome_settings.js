@@ -27,6 +27,7 @@ const settings = new Gio.Settings({settings_schema: schema});
 check(settings.get_string('design-style') === 'plainext', 'default design-style');
 check(settings.get_string('palette') === 'stock', 'default palette');
 check(settings.get_string('color-mode') === 'static', 'default color-mode');
+check(settings.get_boolean('adaptive-local') === true, 'adaptive-local enabled by default');
 check(settings.get_boolean('enable-monitor') === true, 'monitor enabled by default');
 check(settings.get_boolean('enable-player') === false, 'unported widgets disabled by default');
 check(settings.get_int('refresh-seconds') === 2, 'default refresh interval');
@@ -73,5 +74,11 @@ check(AdaptiveColors.MODES.length === 4, 'GJS sees 4 color modes');
 check(BLOCKS.length >= 20, 'GJS sees schema blocks');
 check(Sources.ids.length === 4, 'GJS sees 4 weather sources');
 check(Icons.forCode(0) === 'clear', 'GJS sees ASCII weather icons');
+
+const ruMo = GLib.build_filenamev([
+    GLib.get_current_dir(),
+    'gnome/plaintop@s1dd1.org/locale/ru/LC_MESSAGES/plaintop-gnome.mo',
+]);
+check(GLib.file_test(ruMo, GLib.FileTest.IS_REGULAR), 'compiled Russian gettext catalog exists');
 
 print('GNOME settings: OK');

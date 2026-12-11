@@ -11,6 +11,9 @@
     <key name="color-mode" type="s">
       <default>'static'</default>
     </key>
+    <key name="adaptive-local" type="b">
+      <default>true</default>
+    </key>
     <key name="paper-opacity" type="i">
       <default>94</default>
       <range min="0" max="100"/>

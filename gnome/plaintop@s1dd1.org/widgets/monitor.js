@@ -25,24 +25,16 @@ import {
 } from '../core/readings.js';
 import {
     applyBoxAndLabelTheme,
-    createInterfaceThemeWatcher,
+    connectThemeSource,
     positionBox,
     resolveWidgetTheme,
 } from '../core/ui_helpers.js';
 
-function localText(path) {
-    try {
-        const [, bytes] = GLib.file_get_contents(path);
-        return new TextDecoder().decode(bytes).trim();
-    } catch (_) {
-        return '';
-    }
-}
-
 export class MonitorWidget {
-    constructor(settings, gettextFn) {
+    constructor(settings, gettextFn, themeService = null) {
         this._settings = settings;
         this._ = gettextFn || (s => s);
+        this._themeService = themeService;
         this._cancel = null;
         this._box = null;
         this._label = null;
@@ -86,11 +78,16 @@ export class MonitorWidget {
         this._system = {
             hostname: GLib.get_host_name(),
             os: GLib.get_os_info('PRETTY_NAME') || 'Linux',
-            kernel: localText('/proc/sys/kernel/osrelease'),
+            kernel: '',
         };
+        const cancel = this._cancel;
+        readText('/proc/sys/kernel/osrelease', cancel).then(k => {
+            if (!cancel || cancel !== this._cancel || cancel.is_cancelled() || !this._system) return;
+            this._system.kernel = k.trim();
+        }).catch(() => {});
 
         this._monitorsId = Main.layoutManager.connect('monitors-changed', () => this.reposition());
-        this._themeWatcher = createInterfaceThemeWatcher(() => {
+        this._themeWatcher = connectThemeSource(this._themeService, () => {
             this.applyStyle();
             this._updateFast();
         });
@@ -114,9 +111,15 @@ export class MonitorWidget {
 
     applyStyle() {
         if (!this._box || !this._label) return;
-        this._theme = resolveWidgetTheme(this._settings, this._themeWatcher, 'org.s1dd1.plaintop');
-        applyBoxAndLabelTheme(this._box, this._label, this._settings, this._theme);
         this.reposition();
+        this._theme = resolveWidgetTheme(
+            this._settings,
+            this._themeService || this._themeWatcher,
+            'org.s1dd1.plaintop',
+            this._box,
+            this._settings.get_int('monitor-index')
+        );
+        applyBoxAndLabelTheme(this._box, this._label, this._settings, this._theme);
     }
 
     reposition() {
@@ -241,7 +244,13 @@ export class MonitorWidget {
                 this._settings.get_boolean('clock-12h')
             );
 
-            const theme = this._theme || resolveWidgetTheme(this._settings, this._themeWatcher, 'org.s1dd1.plaintop');
+            const theme = this._theme || resolveWidgetTheme(
+                this._settings,
+                this._themeService || this._themeWatcher,
+                'org.s1dd1.plaintop',
+                this._box,
+                this._settings.get_int('monitor-index')
+            );
             const markup = formatMonitor(
                 {
                     ...this._system,
