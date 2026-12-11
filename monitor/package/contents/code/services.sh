@@ -86,26 +86,28 @@ cached() {
 # `grep -c .` on the filtered text: a here-string of nothing is one empty line, which it
 # does not count, where `grep -vc` would have counted it as one.
 pacman_updates() {
-    # pacman -Qu exits 1 with nothing to list: that is an answer, zero.
-    local out; out=$(LC_ALL=C pacman -Qu 2>/dev/null)
+    # pacman -Qu exits 1 with nothing to list: that is an answer, zero; 124 is timeout.
+    local out rc
+    out=$(timeout 8 env LC_ALL=C pacman -Qu 2>/dev/null); rc=$?
+    case "$rc" in 124|126|127) return 1 ;; esac
     grep -v '\[ignored\]' <<<"$out" | grep -c .; return 0
 }
 apt_updates() {
-    local out; out=$(LC_ALL=C apt-get -s -o Debug::NoLocking=1 upgrade 2>/dev/null) || return 1
+    local out; out=$(timeout 8 env LC_ALL=C apt-get -s -o Debug::NoLocking=1 upgrade 2>/dev/null) || return 1
     grep -c '^Inst ' <<<"$out"; return 0
 }
 dnf_updates() {
     # -C: cached metadata only. Exit 100 means "updates available", 0 none, 1 an error.
-    local out rc; out=$(LC_ALL=C dnf -q -C check-update 2>/dev/null); rc=$?
+    local out rc; out=$(timeout 8 env LC_ALL=C dnf -q -C check-update 2>/dev/null); rc=$?
     [ "$rc" -eq 0 ] || [ "$rc" -eq 100 ] || return 1
     grep -cE '^[[:alnum:]][^[:space:]]*\.[^[:space:]]+[[:space:]]+[^[:space:]]+[[:space:]]+[^[:space:]]+$' <<<"$out"; return 0
 }
 zypper_updates() {
-    local out; out=$(LC_ALL=C zypper --no-refresh -q lu 2>/dev/null) || return 1
+    local out; out=$(timeout 8 env LC_ALL=C zypper --no-refresh -q lu 2>/dev/null) || return 1
     grep -c '^v ' <<<"$out"; return 0
 }
 flatpak_updates() {
-    local out; out=$(LC_ALL=C flatpak remote-ls --updates --cached 2>/dev/null) || return 1
+    local out; out=$(timeout 8 env LC_ALL=C flatpak remote-ls --updates --cached 2>/dev/null) || return 1
     grep -c . <<<"$out"; return 0
 }
 

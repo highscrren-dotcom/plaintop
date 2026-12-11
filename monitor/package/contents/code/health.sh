@@ -20,19 +20,25 @@
 set -o pipefail
 n=${1:-3}
 
-sf=$(systemctl show -p NFailedUnits --value 2>/dev/null)
-uf=$(systemctl --user show -p NFailedUnits --value 2>/dev/null)
+sf=$(timeout 4 systemctl show -p NFailedUnits --value 2>/dev/null)
+uf=$(timeout 4 systemctl --user show -p NFailedUnits --value 2>/dev/null)
 printf 'failed|%s|%s\n' "${sf:-?}" "${uf:-?}"
 
 # ⚠️ --output-fields=PRIORITY is what makes `wc -l` count entries: `-o cat` alone prints
 # each MESSAGE, and a multi-line message counts as several. Without access to the system
 # journal journalctl exits 1 — by systemd's source (journal_access_check_and_warn →
 # -EACCES), not measured here: this user is in wheel — and pipefail carries that through.
-if ! se=$(journalctl --system -p err -b -q -o cat --output-fields=PRIORITY 2>/dev/null | wc -l); then
+if se=$(timeout 5 journalctl --system -p err -b -q -o cat --output-fields=PRIORITY 2>/dev/null | wc -l); then
+    :
+else
+    rc=$?
+    [ "$rc" -eq 124 ] && exit 0
     printf 'err|noaccess\n'
     exit 0
 fi
-ue=$(journalctl --user -p err -b -q -o cat --output-fields=PRIORITY 2>/dev/null | wc -l)
+rc=0
+ue=$(timeout 5 journalctl --user -p err -b -q -o cat --output-fields=PRIORITY 2>/dev/null | wc -l) || rc=$?
+[ "$rc" -eq 124 ] && ue="?"
 printf 'err|%s|%s\n' "$se" "${ue:-0}"
 
 # A pending reboot: Debian's flag file, or a running kernel whose modules directory is
@@ -49,7 +55,7 @@ fi
 # ident becomes the first field. The same message repeats (23 times here, one docker
 # start failure after another), hence the dedup before the cut. The cut itself runs under
 # C.UTF-8 so -c counts characters: under C it counts bytes and can split a multibyte one.
-LC_ALL=C journalctl --system -p err -b -q -r -n 40 -o short-iso --no-hostname 2>/dev/null \
+timeout 5 env LC_ALL=C journalctl --system -p err -b -q -r -n 40 -o short-iso --no-hostname 2>/dev/null \
     | grep -E '^[0-9]{4}-[0-9]{2}-[0-9]{2}T' | cut -d' ' -f2- \
     | sed -E 's/^([^ :[]+)(\[[0-9]+\])?: /\1|/' | awk '!seen[$0]++' | head -n "$n" \
     | LC_ALL=C.UTF-8 cut -c1-120 | sed 's/^/errline|/'
