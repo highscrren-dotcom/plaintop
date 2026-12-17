@@ -50,6 +50,13 @@ var LIST = [
         "colorNote": "#8FB6E0",
         "colorPaper": "#141820",
         "colorHoliday": "#C8A35A"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#C8CCD4",
+        "colorAccent": "#E05561",
+        "colorDim": "#6B7280",
+        "colorValue": "#8FB6E0",
+        "colorPaper": "#141820"
       }
     }
   },
@@ -98,6 +105,13 @@ var LIST = [
         "colorAccent": "#FFD27A",
         "colorDim": "#8A5F00",
         "colorToday": "#FFB000",
+        "colorPaper": "#141820"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#B87D00",
+        "colorAccent": "#FFD27A",
+        "colorDim": "#8A5F00",
+        "colorValue": "#FFB000",
         "colorPaper": "#141820"
       }
     }
@@ -150,6 +164,13 @@ var LIST = [
         "colorNote": "#F9E2AF",
         "colorPaper": "#1E1E2E",
         "colorHoliday": "#F38BA8"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#CDD6F4",
+        "colorAccent": "#F5C2E7",
+        "colorDim": "#6C7086",
+        "colorValue": "#89B4FA",
+        "colorPaper": "#1E1E2E"
       }
     }
   },
@@ -201,6 +222,13 @@ var LIST = [
         "colorNote": "#F5F749",
         "colorPaper": "#0B0C1E",
         "colorHoliday": "#FF2A6D"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#E0E0FF",
+        "colorAccent": "#FF2A6D",
+        "colorDim": "#6B5B95",
+        "colorValue": "#05D9E8",
+        "colorPaper": "#0B0C1E"
       }
     }
   },
@@ -252,6 +280,13 @@ var LIST = [
         "colorNote": "#F1FA8C",
         "colorPaper": "#282A36",
         "colorHoliday": "#FF5555"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#F8F8F2",
+        "colorAccent": "#FF79C6",
+        "colorDim": "#6272A4",
+        "colorValue": "#8BE9FD",
+        "colorPaper": "#282A36"
       }
     }
   },
@@ -303,6 +338,13 @@ var LIST = [
         "colorNote": "#FFD79A",
         "colorPaper": "#1C1210",
         "colorHoliday": "#FF6B35"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#F2D5B8",
+        "colorAccent": "#FF6B35",
+        "colorDim": "#8A6A58",
+        "colorValue": "#FFB562",
+        "colorPaper": "#1C1210"
       }
     }
   },
@@ -354,6 +396,13 @@ var LIST = [
         "colorNote": "#DBBC7F",
         "colorPaper": "#2D353B",
         "colorHoliday": "#E69875"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#D3C6AA",
+        "colorAccent": "#E67E80",
+        "colorDim": "#7A8478",
+        "colorValue": "#7FBBB3",
+        "colorPaper": "#2D353B"
       }
     }
   },
@@ -405,6 +454,13 @@ var LIST = [
         "colorNote": "#FABD2F",
         "colorPaper": "#282828",
         "colorHoliday": "#FB4934"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#EBDBB2",
+        "colorAccent": "#FE8019",
+        "colorDim": "#928374",
+        "colorValue": "#83A598",
+        "colorPaper": "#282828"
       }
     }
   },
@@ -456,6 +512,13 @@ var LIST = [
         "colorNote": "#FFFFFF",
         "colorPaper": "#0D1B2A",
         "colorHoliday": "#FF8FA3"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#E6F1FF",
+        "colorAccent": "#7FD1FF",
+        "colorDim": "#5C7A99",
+        "colorValue": "#B8E3FF",
+        "colorPaper": "#0D1B2A"
       }
     }
   },
@@ -507,6 +570,13 @@ var LIST = [
         "colorNote": "#E6C384",
         "colorPaper": "#1F1F28",
         "colorHoliday": "#E82424"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#DCD7BA",
+        "colorAccent": "#FF9E3B",
+        "colorDim": "#727169",
+        "colorValue": "#7E9CD8",
+        "colorPaper": "#1F1F28"
       }
     }
   },
@@ -558,6 +628,13 @@ var LIST = [
         "colorNote": "#99FF99",
         "colorPaper": "#041A0A",
         "colorHoliday": "#FF5555"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#33FF66",
+        "colorAccent": "#CCFFCC",
+        "colorDim": "#1F7A3A",
+        "colorValue": "#66FF99",
+        "colorPaper": "#041A0A"
       }
     }
   },
@@ -609,6 +686,13 @@ var LIST = [
         "colorNote": "#CCCCCC",
         "colorPaper": "#1A1A1A",
         "colorHoliday": "#999999"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#DDDDDD",
+        "colorAccent": "#FFFFFF",
+        "colorDim": "#777777",
+        "colorValue": "#BBBBBB",
+        "colorPaper": "#1A1A1A"
       }
     }
   },
@@ -660,6 +744,13 @@ var LIST = [
         "colorNote": "#E6DB74",
         "colorPaper": "#272822",
         "colorHoliday": "#FD971F"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#F8F8F2",
+        "colorAccent": "#F92672",
+        "colorDim": "#75715E",
+        "colorValue": "#66D9EF",
+        "colorPaper": "#272822"
       }
     }
   },
@@ -711,6 +802,13 @@ var LIST = [
         "colorNote": "#EBCB8B",
         "colorPaper": "#2E3440",
         "colorHoliday": "#BF616A"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#D8DEE9",
+        "colorAccent": "#88C0D0",
+        "colorDim": "#4C566A",
+        "colorValue": "#81A1C1",
+        "colorPaper": "#2E3440"
       }
     }
   },
@@ -762,6 +860,13 @@ var LIST = [
         "colorNote": "#FFE08A",
         "colorPaper": "#0F2A2E",
         "colorHoliday": "#FF6B6B"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#CFE9E5",
+        "colorAccent": "#2EC4B6",
+        "colorDim": "#4F7C78",
+        "colorValue": "#9BE7DD",
+        "colorPaper": "#0F2A2E"
       }
     }
   },
@@ -813,6 +918,13 @@ var LIST = [
         "colorNote": "#E5C07B",
         "colorPaper": "#282C34",
         "colorHoliday": "#BE5046"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#ABB2BF",
+        "colorAccent": "#E06C75",
+        "colorDim": "#5C6370",
+        "colorValue": "#61AFEF",
+        "colorPaper": "#282C34"
       }
     }
   },
@@ -864,6 +976,13 @@ var LIST = [
         "colorNote": "#B8860B",
         "colorPaper": "#FBFBF8",
         "colorHoliday": "#C0392B"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#2B2B2B",
+        "colorAccent": "#C0392B",
+        "colorDim": "#8A8A8A",
+        "colorValue": "#2E6DB4",
+        "colorPaper": "#FBFBF8"
       }
     }
   },
@@ -915,6 +1034,13 @@ var LIST = [
         "colorNote": "#F6C177",
         "colorPaper": "#191724",
         "colorHoliday": "#EB6F92"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#E0DEF4",
+        "colorAccent": "#EBBCBA",
+        "colorDim": "#6E6A86",
+        "colorValue": "#9CCFD8",
+        "colorPaper": "#191724"
       }
     }
   },
@@ -966,6 +1092,13 @@ var LIST = [
         "colorNote": "#E8D5A8",
         "colorPaper": "#2B2116",
         "colorHoliday": "#B5473A"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#D9C7A5",
+        "colorAccent": "#C97B4A",
+        "colorDim": "#7D6B50",
+        "colorValue": "#E8D5A8",
+        "colorPaper": "#2B2116"
       }
     }
   },
@@ -1017,6 +1150,13 @@ var LIST = [
         "colorNote": "#B58900",
         "colorPaper": "#002B36",
         "colorHoliday": "#DC322F"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#93A1A1",
+        "colorAccent": "#CB4B16",
+        "colorDim": "#586E75",
+        "colorValue": "#268BD2",
+        "colorPaper": "#002B36"
       }
     }
   },
@@ -1068,6 +1208,13 @@ var LIST = [
         "colorNote": "#B58900",
         "colorPaper": "#FDF6E3",
         "colorHoliday": "#DC322F"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#586E75",
+        "colorAccent": "#CB4B16",
+        "colorDim": "#93A1A1",
+        "colorValue": "#268BD2",
+        "colorPaper": "#FDF6E3"
       }
     }
   },
@@ -1117,6 +1264,13 @@ var LIST = [
         "colorDim": "#566A7C",
         "colorToday": "#5CCFF2",
         "colorPaper": "#141820"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#A9C0CF",
+        "colorAccent": "#FF8A3D",
+        "colorDim": "#566A7C",
+        "colorValue": "#5CCFF2",
+        "colorPaper": "#141820"
       }
     }
   },
@@ -1165,6 +1319,13 @@ var LIST = [
         "colorAccent": "#FF8A3D",
         "colorDim": "#566A7C",
         "colorToday": "#5CCFF2",
+        "colorPaper": "#141820"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#A9C0CF",
+        "colorAccent": "#FF8A3D",
+        "colorDim": "#566A7C",
+        "colorValue": "#5CCFF2",
         "colorPaper": "#141820"
       }
     }
@@ -1217,6 +1378,13 @@ var LIST = [
         "colorNote": "#E0AF68",
         "colorPaper": "#1A1B26",
         "colorHoliday": "#F7768E"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#C0CAF5",
+        "colorAccent": "#FF9E64",
+        "colorDim": "#565F89",
+        "colorValue": "#7AA2F7",
+        "colorPaper": "#1A1B26"
       }
     }
   },
@@ -1265,6 +1433,13 @@ var LIST = [
         "colorAccent": "#FFD27A",
         "colorDim": "#6F665A",
         "colorToday": "#FFB000",
+        "colorPaper": "#141820"
+      },
+      "org.s1dd1.plainprinter": {
+        "colorFg": "#C9BFAF",
+        "colorAccent": "#FFD27A",
+        "colorDim": "#6F665A",
+        "colorValue": "#FFB000",
         "colorPaper": "#141820"
       }
     }

@@ -47,6 +47,7 @@ What is in the repository:
 | **`player/`** | the "now playing" widget: track, position bar and controls as text, read from MPRIS through Plasma's media controller module; its view lives in `shared/`, since the visualizer draws it too | works |
 | **`weather/`** | the weather widget: now and the next days as text, from one of four sources over https — Open-Meteo by default — no service of its own | works |
 | **`calendar/`** | the calendar widget: a wall calendar's page as text — one month or three, week numbers, the weekends and today marked — everything from the locale, no service | works |
+| **`printer/`** | the Bambu Lab 3D printer monitor (read-only): progress, temperatures, fans, HMS diagnostics, auto AMS/AMS 2 Pro, on-demand camera and `plate_1.png` preview via a stdlib local relay | works (tested on P1S `01.11.00.00` Cloud Mode) |
 | **`win/`** | the same five widgets on Windows 11: bare-Qt window hosts behind QML-only shims of the Plasma modules, and one Python service for the readings — [win/README.md](win/README.md) | works — first run with windows on a real machine (the five windows and the tray in one QML engine; the idle budget and the settings measured there) |
 
 ⚠️ **About the mouse.** The *Mouse* setting lets both buttons through to the desktop: the
@@ -87,6 +88,7 @@ cd plaintop
 ./install.sh --player            # the "now playing" widget: plasmoid only
 ./install.sh --weather           # the weather widget: plasmoid only
 ./install.sh --calendar         # the calendar widget: plasmoid only
+./install.sh --printer           # the Bambu Lab printer monitor: plasmoid + relay service (creds in ~/.config/plainprinter/relay.env)
 ./install.sh --status            # what is installed and what is running
 ```
 

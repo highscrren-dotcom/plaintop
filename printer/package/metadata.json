@@ -1,0 +1,25 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "s1dd1"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Read-only Bambu Lab 3D printer monitor in the plaintop style: progress, temperatures, fans, HMS diagnostics, auto AMS/AMS 2 Pro, on-demand camera and plate preview.",
+        "Description[ru]": "Монитор 3D-принтера Bambu Lab (только чтение) в стиле plaintop: прогресс, температуры, вентиляторы, диагностика HMS, авто-секция AMS/AMS 2 Pro, камера и превью модели.",
+        "EnabledByDefault": true,
+        "FormFactors": [
+            "desktop"
+        ],
+        "Icon": "printer",
+        "Id": "org.s1dd1.plainprinter",
+        "License": "GPL-2.0+",
+        "Name": "plainprinter",
+        "Version": "0.1",
+        "Website": "https://github.com/highscrren-dotcom/plaintop",
+        "BugReportUrl": "https://github.com/highscrren-dotcom/plaintop/issues"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

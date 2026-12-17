@@ -19,6 +19,7 @@ spectrum/package/contents/locale/
 player/package/contents/locale/
 weather/package/contents/locale/
 calendar/package/contents/locale/
+printer/package/contents/locale/
 
 # Рабочие инструкции сессии — только локально, в публичный репозиторий не идут
 CLAUDE.md
@@ -55,6 +56,12 @@ spectrum/package/contents/ui/PlayerView.qml
 spectrum/package/contents/code/relay.py
 spectrum/package/contents/code/plainspectrum-relay.service
 
+# Копии общего вида и сервиса реле принтера: источник — printer/
+printer/package/contents/ui/PrinterView.qml
+printer/package/contents/code/relay.py
+printer/package/contents/code/setup.py
+printer/package/contents/code/plainprinter-relay.service
+
 # The Windows hosts' copies of the shared QML and the compiled catalogs: win/build.py
 win/host/monitor/
 win/host/spectrum/
@@ -76,3 +83,7 @@ gnome/plaintop@s1dd1.org/shared/
 gnome/plaintop@s1dd1.org/tools/
 gnome/plaintop@s1dd1.org/locale/
 gnome/plaintop@s1dd1.org/schemas/gschemas.compiled
+
+# Локальные секреты принтера (реальные ключи — в ~/.config/plainprinter/relay.env)
+.env
+printer/relay.env

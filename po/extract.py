@@ -68,6 +68,10 @@ DOMAINS = {
                     "win/host/settings/CalendarAccounts.qml"] + WIN_COMMON,
         "schema": False,
     },
+    "plasma_applet_org.s1dd1.plainprinter": {
+        "sources": ["shared", "shared/config", "printer/shared", "printer/package/contents"],
+        "schema": False,
+    },
     "plaintop-gnome": {
         "sources": ["gnome/plaintop@s1dd1.org"],
         "schema": False,

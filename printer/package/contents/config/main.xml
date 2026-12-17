@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd" >
+  <kcfgfile name=""/>
+
+  <group name="General">
+    <entry name="clickThrough" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="designStyle" type="String">
+      <default>plainext</default>
+    </entry>
+    <entry name="colorFg" type="String">
+      <default>#C8CCD4</default>
+    </entry>
+    <entry name="colorAccent" type="String">
+      <default>#E05561</default>
+    </entry>
+    <entry name="colorDim" type="String">
+      <default>#6B7280</default>
+    </entry>
+    <entry name="colorValue" type="String">
+      <default>#8FB6E0</default>
+    </entry>
+    <entry name="colorPaper" type="String">
+      <default>#141820</default>
+    </entry>
+    <entry name="paperOpacity" type="Int">
+      <default>94</default>
+    </entry>
+    <entry name="colorMode" type="String">
+      <default>static</default>
+    </entry>
+    <entry name="adaptiveLocal" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="fontFamily" type="String">
+      <default>JetBrainsMono Nerd Font Mono</default>
+    </entry>
+    <entry name="fontSize" type="Int">
+      <default>10</default>
+    </entry>
+    <entry name="columns" type="Int">
+      <default>52</default>
+    </entry>
+    <entry name="relayPort" type="Int">
+      <default>8789</default>
+    </entry>
+    <entry name="pollInterval" type="Int">
+      <default>2</default>
+    </entry>
+    <entry name="cameraRefreshSec" type="Int">
+      <default>3</default>
+    </entry>
+    <entry name="previewHeight" type="Int">
+      <default>180</default>
+    </entry>
+    <entry name="previewDefaultOpen" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="showTemps" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="showFans" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="showDiagnostics" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="showAms" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="showExternalSpool" type="Bool">
+      <default>false</default>
+    </entry>
+    <entry name="showCameraButton" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="showPlateButton" type="Bool">
+      <default>true</default>
+    </entry>
+  </group>
+
+</kcfg>

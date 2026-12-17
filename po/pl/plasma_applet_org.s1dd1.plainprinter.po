@@ -1,0 +1,850 @@
+# Polish translations for plaintop package.
+# Copyright (C) 2026 THE plaintop'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the plaintop package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: plaintop\n"
+"Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
+"POT-Creation-Date: 2026-12-17 20:18+0500\n"
+"PO-Revision-Date: 2026-12-17 19:20+0500\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
+
+#: printer/package/contents/config/config.qml:7
+msgctxt "settings page"
+msgid "Appearance"
+msgstr ""
+
+#: printer/package/contents/config/config.qml:13
+msgctxt "settings page"
+msgid "Printer & Blocks"
+msgstr ""
+
+#: printer/package/contents/config/config.qml:19
+msgctxt "settings page"
+msgid "Interaction"
+msgstr ""
+
+#: printer/package/contents/ui/SpeedSheet.qml:23
+#: printer/shared/PrinterView.qml:378
+msgctxt "print speed"
+msgid "Silent"
+msgstr ""
+
+#: printer/package/contents/ui/SpeedSheet.qml:24
+#: printer/shared/PrinterView.qml:379
+msgctxt "print speed"
+msgid "Standard"
+msgstr ""
+
+#: printer/package/contents/ui/SpeedSheet.qml:25
+#: printer/shared/PrinterView.qml:380
+msgctxt "print speed"
+msgid "Sport"
+msgstr ""
+
+#: printer/package/contents/ui/SpeedSheet.qml:26
+#: printer/shared/PrinterView.qml:381
+msgctxt "print speed"
+msgid "Ludicrous"
+msgstr ""
+
+#: printer/package/contents/ui/SpeedSheet.qml:29
+msgid "Print Speed"
+msgstr ""
+
+#: printer/package/contents/ui/SpeedSheet.qml:33
+msgid "Sending command…"
+msgstr ""
+
+#: printer/package/contents/ui/SpeedSheet.qml:37
+msgid "Read-only (ACS / Cloud Mode)"
+msgstr ""
+
+#: printer/package/contents/ui/SpeedSheet.qml:38
+msgid "Control needs LAN + Dev Mode"
+msgstr ""
+
+#: printer/package/contents/ui/configGeneral.qml:73
+msgctxt "palette: colour of"
+msgid "Main text:"
+msgstr "Tekst główny:"
+
+#: printer/package/contents/ui/configGeneral.qml:76
+msgctxt "palette: colour of"
+msgid "Active / alert:"
+msgstr ""
+
+#: printer/package/contents/ui/configGeneral.qml:79
+msgctxt "palette: colour of"
+msgid "Secondary:"
+msgstr "Drugorzędny:"
+
+#: printer/package/contents/ui/configGeneral.qml:82
+msgctxt "palette: colour of"
+msgid "Values / idle:"
+msgstr ""
+
+#: printer/package/contents/ui/configGeneral.qml:85
+msgctxt "palette: colour of"
+msgid "Card backdrop:"
+msgstr ""
+
+#: printer/package/contents/ui/configGeneral.qml:88
+msgid "Backdrop opacity, %:"
+msgstr ""
+
+#: printer/package/contents/ui/configGeneral.qml:104
+msgctxt "settings section"
+msgid "Layout"
+msgstr ""
+
+#: printer/package/contents/ui/configGeneral.qml:112
+msgid "Width, characters:"
+msgstr "Szerokość, znaków:"
+
+#: printer/package/contents/ui/configPrinter.qml:112
+#, kde-format
+msgid "Relay running (%1 · %2)"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:130
+msgid "Scanning local network (SSDP)…"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:139
+#, kde-format
+msgid "Found printers on LAN: %1"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:142
+msgid "No printers replied to SSDP — enter IP manually from printer screen"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:149
+msgid "LAN scan failed — enter IP manually"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:156
+msgid "Saving credentials and starting relay…"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:163
+msgid "Failed to prepare secure inbox"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:169
+msgid "Setup helper did not answer"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:191
+#, kde-format
+msgid "Saved · %1 · %2"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:195
+#: printer/package/contents/ui/configPrinter.qml:201
+msgid "Failed to apply configuration"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:207
+msgid "Checking relay…"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:219
+#, kde-format
+msgid "Relay OK (%1 · %2)"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:226
+#: printer/package/contents/ui/configPrinter.qml:230
+#, kde-format
+msgid "Relay did not answer on 127.0.0.1:%1"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:246
+msgctxt "settings section"
+msgid "Printer Connection"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:254
+msgid "IP / host:"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:261
+msgid "Serial number (SN):"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:265
+#, kde-format
+msgid "%1 (saved — leave blank to keep)"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:268
+msgid "LAN Access Code:"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:273
+msgid "Saved — leave blank to keep"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:276
+msgid "Display name (optional):"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:280
+msgid "Auto from model"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:289
+#, kde-format
+msgid "Detected model: %1 (camera via RTSPS :322)"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:289
+#, kde-format
+msgid "Detected model: %1 (camera via TLS :6000)"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:296
+msgid "RTSPS camera on X1/H2D requires ffmpeg to be installed."
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:301
+msgid "Allow speed control (LAN Only + Developer Mode only)"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:309
+msgid "Find on LAN"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:315
+msgid "Save & start relay"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:355
+msgid ""
+"Find IP & Access Code in printer Settings → WLAN, SN in Settings → Device "
+"(or Bambu Handy). Secrets are stored in ~/.config/plainprinter/relay.env "
+"(mode 0600), never in Plasma config."
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:360
+msgctxt "settings section"
+msgid "Local Relay Service"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:368
+msgid "Relay port:"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:371
+msgid "Poll interval, s:"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:380
+msgid "Test connection"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:395
+msgctxt "settings section"
+msgid "Displayed Blocks"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:397
+msgid "Temperatures (nozzle, bed, chamber if supported)"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:398
+msgid "Fans (part, aux, chamber where available)"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:399
+msgid "Diagnostics (clickable HMS codes & errors → Bambu Wiki)"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:400
+msgid "Auto-show AMS / AMS 2 Pro when connected"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:401
+msgid "External spool holder (vt_tray)"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:405
+msgctxt "settings section"
+msgid "Collapsible Preview"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:407
+msgid "Show [cam] camera preview toggle"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:408
+msgid "Show [mod] model plate preview toggle"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:409
+msgid "Open preview panel by default"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:417
+msgid "Camera refresh, s:"
+msgstr ""
+
+#: printer/package/contents/ui/configPrinter.qml:420
+msgid "Preview height, px:"
+msgstr ""
+
+#: printer/package/contents/ui/main.qml:127
+#, kde-format
+msgid "Speed change failed (HTTP %1)"
+msgstr ""
+
+#: printer/package/contents/ui/main.qml:139 printer/shared/PrinterView.qml:271
+msgid "Relay unreachable"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:148
+#, kde-format
+msgid "Relay unreachable on 127.0.0.1:%1"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:150
+msgid "Open settings to connect your printer"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:152
+msgid "Connecting to printer…"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:157
+msgid "Printer is powered off or unreachable"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:158
+msgid "No active print job"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:171
+#, kde-format
+msgid "Layer %1/%2"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:184
+msgid "Light on"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:185
+msgid "Light off"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:186
+msgid "Light flash"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:208
+msgctxt "part cooling fan"
+msgid "Part"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:210
+msgctxt "auxiliary fan"
+msgid "Aux"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:212
+msgctxt "chamber fan"
+msgid "Chmb"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:224
+#, kde-format
+msgid "Error %1"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:273
+msgid "Printer offline"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:275
+msgid "Camera unavailable"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:277
+msgid "Camera frame error"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:278
+msgid "Loading camera…"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:282 printer/shared/PrinterView.qml:287
+msgid "Loading model preview…"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:284
+msgid "No model preview"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:286
+msgid "Preview decode error"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:363
+msgctxt "printer state"
+msgid "IDLE"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:364
+msgctxt "printer state"
+msgid "PREPARE"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:365
+msgctxt "printer state"
+msgid "PRINTING"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:366
+msgctxt "printer state"
+msgid "PAUSED"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:367
+msgctxt "printer state"
+msgid "FINISH"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:368
+msgctxt "printer state"
+msgid "FAILED"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:369
+msgctxt "printer state"
+msgid "OFFLINE"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:370
+msgctxt "printer state"
+msgid "SETUP"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:371
+msgctxt "printer state"
+msgid "NO RELAY"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:372
+msgctxt "printer state"
+msgid "CONNECTING"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:388
+msgctxt "hms severity"
+msgid "fatal"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:389
+msgctxt "hms severity"
+msgid "serious"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:390
+msgctxt "hms severity"
+msgid "common"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:391
+msgctxt "hms severity"
+msgid "info"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:392
+msgctxt "hms severity"
+msgid "unknown"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:409 printer/shared/PrinterView.qml:411
+msgctxt "hours short"
+msgid "h"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:409 printer/shared/PrinterView.qml:412
+msgctxt "minutes short"
+msgid "m"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:418
+#, kde-format
+msgid "%1s ago"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:420
+#, kde-format
+msgid "%1m ago"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:421
+#, kde-format
+msgid "%1h ago"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:439
+#, kde-format
+msgid "AMS #%1"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:443
+#, kde-format
+msgid "H%1"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:447
+#, kde-format
+msgid "dry %1"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:628
+msgctxt "setup button"
+msgid "Configure"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:653
+msgctxt "camera toggle"
+msgid "cam"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:679
+msgctxt "model preview toggle"
+msgid "mod"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:861
+msgid "Nozzle"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:877
+msgid "Bed"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:894
+msgid "Chmb"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:920
+msgid "Fans"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:1074
+msgid "Spool"
+msgstr ""
+
+#: shared/AdaptiveColors.js:18
+#, fuzzy
+msgctxt "color mode name"
+msgid "Manual Palette"
+msgstr "Paleta"
+
+#: shared/AdaptiveColors.js:19
+msgctxt "color mode hint"
+msgid ""
+"Use the chosen palette or custom colors directly without wallpaper sampling."
+msgstr ""
+
+#: shared/AdaptiveColors.js:23
+msgctxt "color mode name"
+msgid "Adaptive Contrast"
+msgstr ""
+
+#: shared/AdaptiveColors.js:24
+msgctxt "color mode hint"
+msgid ""
+"Keep palette hues while adjusting brightness and contrast to stay readable "
+"over the wallpaper."
+msgstr ""
+
+#: shared/AdaptiveColors.js:28
+#, fuzzy
+msgctxt "color mode name"
+msgid "Wallpaper Palette"
+msgstr "Paleta"
+
+#: shared/AdaptiveColors.js:29
+msgctxt "color mode hint"
+msgid ""
+"Extract harmonious colors from the wallpaper with local light/dark polarity "
+"and contrast protection."
+msgstr ""
+
+#: shared/AdaptiveColors.js:33
+msgctxt "color mode name"
+msgid "System Accent"
+msgstr ""
+
+#: shared/AdaptiveColors.js:34
+msgctxt "color mode hint"
+msgid ""
+"Derive a balanced palette from the KDE Plasma accent color aligned with the "
+"background."
+msgstr ""
+
+#: shared/Styles.js:11
+msgctxt "design style name"
+msgid "PlainExt (Default)"
+msgstr ""
+
+#: shared/Styles.js:12
+msgctxt "design style hint"
+msgid "Original bare monospace text directly on the wallpaper"
+msgstr ""
+
+#: shared/Styles.js:45
+msgctxt "design style name"
+msgid "Frosted Glass"
+msgstr ""
+
+#: shared/Styles.js:46
+msgctxt "design style hint"
+msgid "Translucent smoked card with specular border and soft pill bars"
+msgstr ""
+
+#: shared/Styles.js:79
+msgctxt "design style name"
+msgid "Terminal Box"
+msgstr ""
+
+#: shared/Styles.js:80
+msgctxt "design style hint"
+msgid "Crisp TUI frame with block progress bars and double rules"
+msgstr ""
+
+#: shared/Styles.js:113
+msgctxt "design style name"
+msgid "Cyber HUD"
+msgstr ""
+
+#: shared/Styles.js:114
+msgctxt "design style hint"
+msgid "Tactical HUD brackets, segmented meters and dual radar rings"
+msgstr ""
+
+#: shared/Styles.js:147
+msgctxt "design style name"
+msgid "Breeze Card"
+msgstr ""
+
+#: shared/Styles.js:148
+msgctxt "design style hint"
+msgid "Elevated matte Plasma card with clean thin meters and rounded badges"
+msgstr ""
+
+#: shared/Styles.js:181
+msgctxt "design style name"
+msgid "Editorial Paper"
+msgstr ""
+
+#: shared/Styles.js:182
+msgctxt "design style hint"
+msgid "Typographic sheet with top accent rule and ultra-fine progress lines"
+msgstr ""
+
+#: shared/Styles.js:215
+msgctxt "design style name"
+msgid "Floating Pills"
+msgstr ""
+
+#: shared/Styles.js:216
+msgctxt "design style hint"
+msgid "Soft capsule frame with plump capsule bars and rounded highlights"
+msgstr ""
+
+#: shared/Styles.js:249
+msgctxt "design style name"
+msgid "Neon Glow"
+msgstr ""
+
+#: shared/Styles.js:250
+msgctxt "design style hint"
+msgid "Smoked dark glass with luminous accent rim and outer halo"
+msgstr ""
+
+#: shared/Styles.js:283
+msgctxt "design style name"
+msgid "Ultra Minimal"
+msgstr ""
+
+#: shared/Styles.js:284
+msgctxt "design style hint"
+msgid "No card background, whisper-thin hairline meters and quiet dividers"
+msgstr ""
+
+#: shared/Styles.js:317
+msgctxt "design style name"
+msgid "Retro CRT"
+msgstr ""
+
+#: shared/Styles.js:318
+msgctxt "design style hint"
+msgid "CRT monitor bezel with subtle scanlines and phosphor block bars"
+msgstr ""
+
+#: shared/Styles.js:351
+msgctxt "design style name"
+msgid "Accent Rail"
+msgstr ""
+
+#: shared/Styles.js:352
+msgctxt "design style hint"
+msgid "Translucent panel anchored by a bold vertical accent stripe"
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:17
+msgctxt "settings section"
+msgid "Desktop Mouse Behavior"
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:22
+msgid ""
+"Clicks outside the playback controls pass straight through to the desktop or "
+"windows behind the widget. Playback buttons and right-click on the controls "
+"stay clickable; in Plasma Edit Mode the entire widget becomes draggable."
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:24
+msgid ""
+"Empty areas and passive lines let mouse clicks pass through to the desktop. "
+"Interactive lines configured with click actions stay clickable, and Plasma "
+"Edit Mode always restores full move/configure handles."
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:26
+msgid ""
+"Empty spacing lets clicks pass through to the desktop. When notes are "
+"enabled, calendar day cells remain clickable to open day stickers; in Plasma "
+"Edit Mode the whole widget can always be dragged or configured."
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:28
+msgid ""
+"All mouse clicks and scrolling pass through the widget directly to the "
+"desktop wallpaper or icons underneath. To move, resize, or open settings "
+"again, enter Plasma Edit Mode on your desktop."
+msgstr ""
+
+#: shared/config/ConfigMousePage.qml:34
+#, fuzzy
+msgid "Let clicks pass through to the desktop"
+msgstr "przepuszczaj kliknięcia na pulpit"
+
+#: shared/config/FontPicker.qml:23
+msgctxt "settings section"
+msgid "Typography"
+msgstr ""
+
+#: shared/config/FontPicker.qml:24
+msgid "Monospace fonts keep columns and progress bars aligned."
+msgstr ""
+
+#: shared/config/FontPicker.qml:36
+msgid "Font family:"
+msgstr ""
+
+#: shared/config/FontPicker.qml:53
+msgid "Include proportional fonts (all system fonts)"
+msgstr ""
+
+#: shared/config/FontPicker.qml:59
+msgctxt "font size"
+msgid "Size:"
+msgstr "Rozmiar:"
+
+#: shared/config/PaletteGallery.qml:26
+#, fuzzy
+msgctxt "settings section"
+msgid "Color Palette"
+msgstr "Paleta"
+
+#: shared/config/PaletteGallery.qml:27
+msgid "Choose a cohesive color scheme or customize individual colors below."
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:73
+msgid "Applied color settings to all active Plain widgets."
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:77 shared/config/StyleGallery.qml:46
+msgid "Could not reach Plasma shell via DBus."
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:118
+#, fuzzy
+msgid "Color Mode"
+msgstr "Paleta"
+
+#: shared/config/PaletteGallery.qml:182
+msgid "Sample wallpaper patch directly behind each widget"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:189
+msgid ""
+"Preset palettes below are stored for Manual Palette and Adaptive Contrast "
+"modes."
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:202
+msgid "Filter 25 palettes…"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:316
+msgid "Apply palette to all Plain widgets"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:316
+msgid "Apply color mode & palette to all Plain widgets"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:321
+msgid "Custom palette"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:337
+msgid "Custom Colors & Backdrop"
+msgstr ""
+
+#: shared/config/PaletteGallery.qml:338
+msgid "Fine-tune individual text, accent, and card colors"
+msgstr ""
+
+#: shared/config/StyleGallery.qml:26
+msgctxt "settings section"
+msgid "Visual Design Style"
+msgstr ""
+
+#: shared/config/StyleGallery.qml:27
+msgid ""
+"11 unified looks shared across Monitor, Spectrum, Player, Weather, and "
+"Calendar."
+msgstr ""
+
+#: shared/config/StyleGallery.qml:41
+#, kde-format
+msgid "Applied \"%1\" to all active Plain widgets."
+msgstr ""
+
+#: shared/config/StyleGallery.qml:224
+msgid "Active"
+msgstr ""
+
+#: shared/config/StyleGallery.qml:254
+msgid "Apply style to all Plain widgets"
+msgstr ""

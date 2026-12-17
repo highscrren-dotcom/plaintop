@@ -21,7 +21,11 @@ WEATHER_DEST="$HOME/.local/share/plasma/plasmoids/$WEATHER_ID"
 CALENDAR_ID="org.s1dd1.plaincalendar"
 CALENDAR_SRC="$REPO/calendar/package"
 CALENDAR_DEST="$HOME/.local/share/plasma/plasmoids/$CALENDAR_ID"
+PRINTER_ID="org.s1dd1.plainprinter"
+PRINTER_SRC="$REPO/printer"
+PRINTER_DEST="$HOME/.local/share/plasma/plasmoids/$PRINTER_ID"
 RELAY_DEST="$HOME/.local/share/plainspectrum"
+PRINTER_RELAY_DEST="$HOME/.local/share/plainprinter"
 UNIT_DEST="$HOME/.config/systemd/user"
 
 red()  { printf '\033[31m%s\033[0m\n' "$*"; }
@@ -78,6 +82,16 @@ calendar_prepare() {
     rm -rf "$CALENDAR_SRC/contents/code/__pycache__"
 }
 
+printer_prepare() {
+    prepare_shared "$PRINTER_SRC/package/contents/ui" || return 1
+    cp "$PRINTER_SRC/shared/PrinterView.qml" "$PRINTER_SRC/package/contents/ui/" \
+        || { red "  ✗ printer shared files were not copied"; return 1; }
+    mkdir -p "$PRINTER_SRC/package/contents/code"
+    cp "$PRINTER_SRC/relay.py" "$PRINTER_SRC/setup.py" "$PRINTER_SRC/plainprinter-relay.service" \
+        "$PRINTER_SRC/package/contents/code/" || { red "  ✗ printer relay files were not bundled"; return 1; }
+    python3 "$REPO/po/build.py" plasma_applet_org.s1dd1.plainprinter "$PRINTER_SRC/package/contents/locale" || return 1
+}
+
 plasmashell_ready() {
     local i cmd
     cmd=$(command -v qdbus6 || command -v qdbus || true)
@@ -103,6 +117,22 @@ spectrum_relay_deploy() {
         grn "  ✓ relay service is running"
     else
         red "  ✗ relay service did not come up — journalctl --user -u plainspectrum-relay"; return 1
+    fi
+}
+
+printer_relay_deploy() {
+    mkdir -p "$PRINTER_RELAY_DEST" "$UNIT_DEST"
+    install -m 755 "$PRINTER_SRC/relay.py" "$PRINTER_RELAY_DEST/relay.py" && echo "  → $PRINTER_RELAY_DEST/relay.py"
+    install -m 644 "$PRINTER_SRC/plainprinter-relay.service" "$UNIT_DEST/" \
+        && echo "  → $UNIT_DEST/plainprinter-relay.service"
+    systemctl --user daemon-reload
+    systemctl --user enable --now plainprinter-relay.service >/dev/null 2>&1
+    systemctl --user restart plainprinter-relay.service
+    sleep 2
+    if systemctl --user --quiet is-active plainprinter-relay.service; then
+        grn "  ✓ printer relay service is running"
+    else
+        red "  ✗ printer relay service did not come up — journalctl --user -u plainprinter-relay"; return 1
     fi
 }
 
@@ -224,6 +254,28 @@ widget_status() {
         fi
     fi
 
+    if [ "$id" = "$PRINTER_ID" ]; then
+        local prel_diff=0 pair
+        for pair in "$PRINTER_SRC/relay.py:$PRINTER_RELAY_DEST/relay.py" \
+                    "$PRINTER_SRC/plainprinter-relay.service:$UNIT_DEST/plainprinter-relay.service"; do
+            cmp -s "${pair%%:*}" "${pair#*:}" \
+                || { red "  ≠ $(basename "${pair#*:}") — relay differs from the repo: ./install.sh --printer"; prel_diff=1; }
+        done
+        [ $prel_diff -eq 0 ] && grn "  ✓ relay deployed, files match the repo"
+        if systemctl --user --quiet is-active plainprinter-relay.service; then
+            local pport
+            pport=$(grep -oE "PRINTER_RELAY_PORT=[0-9]+" "$HOME/.config/plainprinter/relay.env" "$UNIT_DEST/plainprinter-relay.service" 2>/dev/null | head -1 | cut -d= -f2)
+            pport=${pport:-8789}
+            if curl -s --max-time 2 "http://127.0.0.1:$pport/health" | grep -q '"ok": true'; then
+                grn "  ✓ printer relay answers on port $pport"
+            else
+                red "  ≠ service is running, but port $pport returns no health data"
+            fi
+        else
+            dim "  printer relay service is not running"
+        fi
+    fi
+
     local n
     n=$(grep -c "^plugin=$id$" "$HOME/.config/plasma-org.kde.plasma.desktop-appletsrc" 2>/dev/null || true)
     if [ "${n:-0}" -gt 0 ]; then grn "  ✓ added to the desktop (instances: $n)"
@@ -238,6 +290,7 @@ spectrum_install() {
 player_install()   { widget_install "Player" "$PLAYER_ID" "$PLAYER_SRC" "$PLAYER_DEST" player_prepare; }
 weather_install()  { widget_install "Weather" "$WEATHER_ID" "$WEATHER_SRC" "$WEATHER_DEST" weather_prepare; }
 calendar_install() { widget_install "Calendar" "$CALENDAR_ID" "$CALENDAR_SRC" "$CALENDAR_DEST" calendar_prepare; }
+printer_install()  { widget_install "Printer" "$PRINTER_ID" "$PRINTER_SRC/package" "$PRINTER_DEST" printer_prepare printer_relay_deploy; }
 
 pack() {
     echo "== Building .plasmoid → dist/"
@@ -247,10 +300,11 @@ pack() {
     player_prepare || return 1
     weather_prepare || return 1
     calendar_prepare || return 1
+    printer_prepare || return 1
     mkdir -p "$REPO/dist"
     PACKED=()
     local src name out root
-    for src in "$PLASMOID_SRC" "$SPECTRUM_SRC/package" "$PLAYER_SRC" "$WEATHER_SRC" "$CALENDAR_SRC"; do
+    for src in "$PLASMOID_SRC" "$SPECTRUM_SRC/package" "$PLAYER_SRC" "$WEATHER_SRC" "$CALENDAR_SRC" "$PRINTER_SRC/package"; do
         name=$(python3 -c 'import json, sys
 k = json.load(open(sys.argv[1]))["KPlugin"]
 print(k["Name"] + "-" + k["Version"])' "$src/metadata.json") \
@@ -347,7 +401,17 @@ check_styles() {
     player_prepare || return 1
     weather_prepare || return 1
     calendar_prepare || return 1
+    printer_prepare || return 1
     run_qml_stand "Styles & QML stand" "tests/styles.qml" "all 11 styles, 25 palettes and prepared QML components passed"
+}
+
+check_printer() {
+    printer_prepare || return 1
+    echo "== Printer Python stands"
+    python3 -m unittest discover -s "$REPO/tests" -p 'test_printer_*.py' -v \
+        && grn "  ✓ printer smoke & relay tests passed" \
+        || { red "  ✗ printer Python tests failed"; return 1; }
+    run_qml_stand "Printer view stand" "tests/printer.qml" "printer view formats, toggles previews, shows AMS, and renders all styles"
 }
 
 check_notes() {
@@ -400,6 +464,7 @@ status() {
     echo; widget_status "Player" "$PLAYER_ID" "$PLAYER_SRC" "$PLAYER_DEST" "$REPO/player/shared"
     echo; widget_status "Weather" "$WEATHER_ID" "$WEATHER_SRC" "$WEATHER_DEST"
     echo; widget_status "Calendar" "$CALENDAR_ID" "$CALENDAR_SRC" "$CALENDAR_DEST"
+    echo; widget_status "Printer" "$PRINTER_ID" "$PRINTER_SRC/package" "$PRINTER_DEST" "$PRINTER_SRC/shared"
 }
 
 deps() {
@@ -420,16 +485,16 @@ usage() {
     cat <<EOF
 Usage: $0 SWITCH
 
-  --plasmoid | --spectrum | --player | --weather | --calendar   install one widget (and restart the shell)
-  --all                          install/upgrade all five widgets and the relay (single shell restart)
+  --plasmoid | --spectrum | --player | --weather | --calendar | --printer   install one widget (and restart the shell)
+  --all                          install/upgrade all five universal widgets and the spectrum relay (single shell restart)
   --status                       what is installed, what runs, what differs from the repo
   --deps                         the tools the widgets need
   --pack                         .plasmoid files into dist/, each test-installed
   --release VERSION              tag vVERSION, push it, GitHub release with the packages and checksums
   --clicks-on | --clicks-off     clicks through to the desktop, or the widgets take them
-  --palette NAME | --palette-save NAME   colours of the five widgets at once (palettes/)
+  --palette NAME | --palette-save NAME   colours of the widgets at once (palettes/)
   --styles | --style NAME        list or apply one of the 11 unified visual styles on desktop
-  --check-passthrough | --check-monitor | --check-notes | --check-relay | --check-weather | --check-styles
+  --check-passthrough | --check-monitor | --check-notes | --check-relay | --check-weather | --check-printer | --check-styles
 
 One switch per call; installing several widgets means several calls — each restarts
 plasmashell, and systemd rate-limits restarts (docs/GOTCHAS.md).
@@ -443,6 +508,7 @@ case "${1:-}" in
   --check-notes) check_notes; exit $? ;;
   --check-relay) check_relay; exit $? ;;
   --check-weather) check_weather; exit $? ;;
+  --check-printer) check_printer; exit $? ;;
   --check-styles) check_styles; exit $? ;;
   --deps)        deps; exit $? ;;
   --plasmoid)    plasmoid_install; exit $? ;;
@@ -452,6 +518,7 @@ case "${1:-}" in
   --player)      player_install; exit $? ;;
   --weather)     weather_install; exit $? ;;
   --calendar)    calendar_install; exit $? ;;
+  --printer)     printer_install; exit $? ;;
   --all)         install_all; exit $? ;;
   --clicks-off)  clicks_set false "widgets catch clicks (can be configured with the mouse)"; exit $? ;;
   --clicks-on)   clicks_set true "clicks pass through to the desktop"; exit $? ;;

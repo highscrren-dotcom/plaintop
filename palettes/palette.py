@@ -38,6 +38,7 @@ KEYS = {
                                                      "playerColorDim"]),
     "org.s1dd1.plaincalendar": ("calendar/package", ["colorFg", "colorAccent", "colorDim", "colorToday",
                                                        "colorNote", "colorPaper", "colorHoliday"]),
+    "org.s1dd1.plainprinter": ("printer/package", ["colorFg", "colorAccent", "colorDim", "colorValue", "colorPaper"]),
 }
 COLOUR = re.compile(r"^#(?:[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")
 ABOUT = "about"                       # {"title": "…", "note": "…"}: for the menus, not a widget
@@ -132,6 +133,8 @@ def generate():
         widgets = {}
         for plugin in KEYS:
             wvals = dict(values.get(plugin, {}))
+            if not wvals and plugin == "org.s1dd1.plainprinter" and mon:
+                wvals = {k: mon[k] for k in KEYS[plugin][1] if k in mon}
             if "colorPaper" not in wvals:
                 wvals["colorPaper"] = paper
             widgets[plugin] = wvals
@@ -182,6 +185,11 @@ def shell(script):
 
 def apply(name):
     palette = load(name, defaults())
+    if "org.s1dd1.plainprinter" not in palette and "org.s1dd1.plaintop" in palette:
+        mon = palette["org.s1dd1.plaintop"]
+        palette["org.s1dd1.plainprinter"] = {
+            k: mon[k] for k in KEYS["org.s1dd1.plainprinter"][1] if k in mon
+        }
     done = shell("""
 var P = %s;
 var out = [], ds = desktops();

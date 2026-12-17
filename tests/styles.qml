@@ -49,7 +49,8 @@ TestCase {
             "org.s1dd1.plainspectrum",
             "org.s1dd1.plainplayer",
             "org.s1dd1.plainweather",
-            "org.s1dd1.plaincalendar"
+            "org.s1dd1.plaincalendar",
+            "org.s1dd1.plainprinter"
         ]
         for (let i = 0; i < Palettes.LIST.length; i++) {
             const p = Palettes.LIST[i]
@@ -119,6 +120,10 @@ TestCase {
                 ui: ["main.qml", "CalendarView.qml", "Sticker.qml", "Reminder.qml", "Holidays.qml",
                      "configGeneral.qml", "configNotes.qml", "configHolidays.qml",
                      "configAccounts.qml", "configMouse.qml"]
+            },
+            {
+                base: "../printer/package/contents/",
+                ui: ["main.qml", "PrinterView.qml", "SpeedSheet.qml", "configGeneral.qml", "configPrinter.qml", "configMouse.qml"]
             }
         ]
         for (let i = 0; i < widgets.length; i++) {
