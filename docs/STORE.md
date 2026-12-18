@@ -29,6 +29,17 @@ the site by about an hour this time (at 06:48 UTC it still showed the old versio
 answered 429 to downloads through the tunnel, so the check went by MD5 fields, not downloads.
 GitHub release v0.3 carries all four packages, verified by download (sha256).
 
+✅ Uploaded & verified 2026-12-18 (sync with GitHub release `v0.7`, byte-identical MD5 verified
+in Pling uploader and public Files tabs): `plaintop` `0.7` (`e7c1c3b62394b5b43ae3f0a4e69340bd`),
+`plainspectrum` `0.6` (`aee6fb8f1f464ef59b997e0f53256565`), `plainplayer` `0.3`
+(`e611e47d9615016e220bb2118315db1a`), `plainweather` `0.3` (`8e3fc025e8e03baf7c5dac752df2c8be`),
+`plaincalendar` `0.5` (`03daccd8f5f273e12ed4a2933c06b0f8`), and new `plainprinter` `0.1`
+(`cef3f3ea7fa8209f46e857942bb6dd77`, https://store.kde.org/p/2384684/). Each product has 1
+active file with dotted version string, refreshed EN + RU descriptions, and a new changelog
+entry; previous active versions were archived (download counts kept). Note: Pling does not offer
+permanent deletion of already-archived files, so two earlier 0-download archived rows on
+`plaintop` remain in its archive table.
+
 ## Uploading
 
 The store is run by Pling, not by KDE; there is no review before a product goes live.
