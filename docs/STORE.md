@@ -116,8 +116,11 @@ so edits are not dropped when clicking Apply/OK without pressing Enter.
 - **License:** GPL-2.0-or-later
 - **Source / homepage:** https://github.com/highscrren-dotcom/plaintop
 - **Tags:** system monitor, conky, rainmeter, text, sensors, cpu, gpu, numa, battery, systemd, psi
-- **Images:** a square logo of the clock and a landscape gallery picture of the whole
-  monitor, both rendered offscreen by the real renderer in an English session
+- **Images:** a square logo of the clock and refreshed 2026-12-18 `plaintop 0.8` gallery
+  pictures rendered offscreen from live telemetry in an English session: two-column default
+  layout with auto-discovered disks and per-mount NVMe temps (`plaintop-gallery.png`), plus
+  a 3-style showcase (`glass · nord`, `terminal · matrix`, `cyberhud · cyberpunk` in
+  `plaintop-gallery-styles.png`). Portrait `docs/screenshot.png` updated for READMEs.
 
 **Summary:** A text system monitor for the desktop, in the spirit of the PlainExt Rainmeter skin.
 
