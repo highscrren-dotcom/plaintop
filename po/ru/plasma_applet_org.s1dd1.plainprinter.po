@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plaintop\n"
 "Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
-"POT-Creation-Date: 2026-12-17 20:18+0500\n"
+"POT-Creation-Date: 2026-12-18 23:26+0500\n"
 "PO-Revision-Date: 2026-12-17 19:20+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -32,6 +32,11 @@ msgstr "Принтер и блоки"
 msgctxt "settings page"
 msgid "Interaction"
 msgstr "Взаимодействие"
+
+#: printer/package/contents/config/config.qml:25
+msgctxt "settings page"
+msgid "Plaintop Suite"
+msgstr "Семейство Plaintop"
 
 #: printer/package/contents/ui/SpeedSheet.qml:23
 #: printer/shared/PrinterView.qml:378
@@ -235,7 +240,10 @@ msgid ""
 "Find IP & Access Code in printer Settings → WLAN, SN in Settings → Device "
 "(or Bambu Handy). Secrets are stored in ~/.config/plainprinter/relay.env "
 "(mode 0600), never in Plasma config."
-msgstr "IP и Access Code: Настройки → WLAN, SN: Настройки → Device (или Bambu Handy). Секреты хранятся в ~/.config/plainprinter/relay.env (права 0600), не в конфиге Plasma."
+msgstr ""
+"IP и Access Code: Настройки → WLAN, SN: Настройки → Device (или Bambu "
+"Handy). Секреты хранятся в ~/.config/plainprinter/relay.env (права 0600), не "
+"в конфиге Plasma."
 
 #: printer/package/contents/ui/configPrinter.qml:360
 msgctxt "settings section"
@@ -868,6 +876,92 @@ msgstr "Активен"
 msgid "Apply style to all Plain widgets"
 msgstr "Применить стиль ко всем виджетам Plain"
 
+#: shared/config/SuitePage.qml:22
+msgctxt "settings section"
+msgid "Plaintop Suite"
+msgstr "Семейство Plaintop"
+
+#: shared/config/SuitePage.qml:23
+msgid ""
+"Six matching desktop widgets sharing 11 visual styles, 25 palettes, and one-"
+"click desktop-wide theme sync."
+msgstr "Шесть согласованных виджетов рабочего стола: 11 единых стилей, 25 палитр и синхронизация оформления в один клик."
+
+#: shared/config/SuitePage.qml:31
+msgctxt "suite widget role"
+msgid "Text system monitor: CPU, GPU, RAM, disks, network, health, actions"
+msgstr "Текстовый монитор системы: CPU, GPU, ОЗУ, диски, сеть, здоровье, действия"
+
+#: shared/config/SuitePage.qml:39
+msgctxt "suite widget role"
+msgid "Audio visualizer: ring, arc or line via cava"
+msgstr "Визуализатор звука: кольцо, дуга или линия через cava"
+
+#: shared/config/SuitePage.qml:47
+msgctxt "suite widget role"
+msgid "Now playing: track, slash position bar and MPRIS controls"
+msgstr "Сейчас играет: трек, полоса позиции из слешей и кнопки MPRIS"
+
+#: shared/config/SuitePage.qml:55
+msgctxt "suite widget role"
+msgid "Weather: current conditions, ASCII sky icon and forecast"
+msgstr "Погода: сейчас, текстовая иконка неба и прогноз"
+
+#: shared/config/SuitePage.qml:63
+msgctxt "suite widget role"
+msgid "Wall calendar: 1 or 3 months, notes, reminders, CalDAV and holidays"
+msgstr "Настенный календарь: 1 или 3 месяца, заметки, напоминания, CalDAV и праздники"
+
+#: shared/config/SuitePage.qml:71
+msgctxt "suite widget role"
+msgid "Bambu Lab 3D printer monitor: progress, temps, fans, AMS, camera"
+msgstr "Монитор 3D-принтера Bambu Lab: прогресс, температуры, вентиляторы, AMS, камера"
+
+#: shared/config/SuitePage.qml:149
+msgid "Could not query installed widgets via kpackagetool6."
+msgstr "Не удалось проверить установленные виджеты через kpackagetool6."
+
+#: shared/config/SuitePage.qml:232
+msgid "Needs local relay (see GitHub)"
+msgstr "Нужен локальный релей (см. GitHub)"
+
+#: shared/config/SuitePage.qml:263
+msgctxt "suite widget status"
+msgid "Current"
+msgstr "Текущий"
+
+#: shared/config/SuitePage.qml:274
+msgctxt "suite widget status"
+msgid "Installed"
+msgstr "Установлен"
+
+#: shared/config/SuitePage.qml:284
+msgid "Open on KDE Store"
+msgstr "Открыть в KDE Store"
+
+#: shared/config/SuitePage.qml:291
+msgctxt "suite action"
+msgid "Get…"
+msgstr "Установить…"
+
+#: shared/config/SuitePage.qml:303
+msgid ""
+"In Plasma's Get New Widgets dialog, search for \"plaintop\" to see all 6 "
+"widgets together."
+msgstr "В окне «Загрузить новые виджеты» в Plasma введите «plaintop», чтобы увидеть все 6 виджетов сразу."
+
+#: shared/config/SuitePage.qml:319
+msgid "Browse in Get New Widgets"
+msgstr "Открыть в «Загрузить новые виджеты»"
+
+#: shared/config/SuitePage.qml:325
+msgid "GitHub & install.sh --all"
+msgstr "GitHub и install.sh --all"
+
+#: shared/config/SuitePage.qml:333
+msgid "Refresh"
+msgstr "Обновить"
+
 #~ msgid ""
 #~ "Printer host, serial number, and Access Code are kept outside Plasma in "
 #~ "~/.config/plainprinter/relay.env (mode 0600). All local operations stay "
@@ -879,4 +973,3 @@ msgstr "Применить стиль ко всем виджетам Plain"
 
 #~ msgid "Fill ~/.config/plainprinter/relay.env"
 #~ msgstr "Заполните ~/.config/plainprinter/relay.env"
-

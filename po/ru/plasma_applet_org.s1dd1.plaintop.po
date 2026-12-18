@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plaintop\n"
 "Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
-"POT-Creation-Date: 2026-12-18 21:48+0500\n"
+"POT-Creation-Date: 2026-12-18 23:26+0500\n"
 "PO-Revision-Date: 2026-09-22 13:25+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -32,6 +32,11 @@ msgstr "Блоки"
 msgctxt "settings page"
 msgid "Interaction"
 msgstr "Взаимодействие"
+
+#: monitor/package/contents/config/config.qml:25
+msgctxt "settings page"
+msgid "Plaintop Suite"
+msgstr "Семейство Plaintop"
 
 #: monitor/package/contents/ui/ActionMenu.qml:55
 msgctxt "line action: open the widget's settings dialog"
@@ -388,214 +393,214 @@ msgctxt "a line action failed: its exit code"
 msgid "exit code %1"
 msgstr "код выхода %1"
 
-#: monitor/shared/MonitorData.qml:1068
+#: monitor/shared/MonitorData.qml:1070
 #, kde-format
 msgctxt "uptime: days, abbreviated"
 msgid "%1d"
 msgstr "%1д"
 
-#: monitor/shared/MonitorData.qml:1069
+#: monitor/shared/MonitorData.qml:1071
 #, kde-format
 msgctxt "uptime: hours, abbreviated"
 msgid "%1h"
 msgstr "%1ч"
 
-#: monitor/shared/MonitorData.qml:1070
+#: monitor/shared/MonitorData.qml:1072
 #, kde-format
 msgctxt "uptime: minutes, abbreviated"
 msgid "%1m"
 msgstr "%1м"
 
-#: monitor/shared/MonitorData.qml:1077
+#: monitor/shared/MonitorData.qml:1079
 #, kde-format
 msgctxt "battery: hours and minutes of an estimate"
 msgid "%1h %2m"
 msgstr "%1ч %2м"
 
-#: monitor/shared/MonitorData.qml:1108
+#: monitor/shared/MonitorData.qml:1110
 msgctxt "battery: no current flowing, charged"
 msgid "full"
 msgstr "заряжена"
 
-#: monitor/shared/MonitorData.qml:1109
+#: monitor/shared/MonitorData.qml:1111
 msgctxt "battery: no current flowing"
 msgid "idle"
 msgstr "покой"
 
-#: monitor/shared/MonitorData.qml:1112
+#: monitor/shared/MonitorData.qml:1114
 #, kde-format
 msgctxt "battery: charging; the power and the time to full"
 msgid "charging  %1 W  %2 to full"
 msgstr "заряжается  %1 Вт  %2 до полной"
 
-#: monitor/shared/MonitorData.qml:1116
+#: monitor/shared/MonitorData.qml:1118
 #, kde-format
 msgctxt "battery: discharging; the power and the time left"
 msgid "discharging  %1 W  %2 left"
 msgstr "разряжается  %1 Вт  осталось %2"
 
-#: monitor/shared/MonitorData.qml:1119
+#: monitor/shared/MonitorData.qml:1121
 #, kde-format
 msgctxt "battery: wear, a percentage"
 msgid "health %1"
 msgstr "здоровье %1"
 
-#: monitor/shared/MonitorData.qml:1191
+#: monitor/shared/MonitorData.qml:1193
 #, kde-format
 msgctxt "line action: the block's own command"
 msgid "run %1"
 msgstr "выполнить %1"
 
-#: monitor/shared/MonitorData.qml:1198
+#: monitor/shared/MonitorData.qml:1200
 msgctxt "line action: open Plasma's System Monitor"
 msgid "System Monitor"
 msgstr "Системный монитор"
 
-#: monitor/shared/MonitorData.qml:1202
+#: monitor/shared/MonitorData.qml:1204
 msgctxt "line action: open Plasma's Info Center"
 msgid "system information"
 msgstr "сведения о системе"
 
-#: monitor/shared/MonitorData.qml:1208
+#: monitor/shared/MonitorData.qml:1210
 msgctxt "line action"
 msgid "date and time settings"
 msgstr "настройки даты и времени"
 
-#: monitor/shared/MonitorData.qml:1211
+#: monitor/shared/MonitorData.qml:1213
 msgctxt "line action"
 msgid "open in a terminal"
 msgstr "открыть в терминале"
 
-#: monitor/shared/MonitorData.qml:1215
+#: monitor/shared/MonitorData.qml:1217
 msgctxt "line action"
 msgid "open in the file manager"
 msgstr "открыть в файловом менеджере"
 
-#: monitor/shared/MonitorData.qml:1221
+#: monitor/shared/MonitorData.qml:1223
 msgctxt "line action"
 msgid "lock the screen"
 msgstr "заблокировать экран"
 
-#: monitor/shared/MonitorData.qml:1222
+#: monitor/shared/MonitorData.qml:1224
 msgctxt "line action"
 msgid "log out"
 msgstr "выйти из сеанса"
 
-#: monitor/shared/MonitorData.qml:1225
+#: monitor/shared/MonitorData.qml:1227
 msgctxt "line action"
 msgid "reboot"
 msgstr "перезагрузить"
 
-#: monitor/shared/MonitorData.qml:1226
+#: monitor/shared/MonitorData.qml:1228
 msgctxt "line action"
 msgid "power off"
 msgstr "выключить"
 
-#: monitor/shared/MonitorData.qml:1231
+#: monitor/shared/MonitorData.qml:1233
 #, kde-format
 msgctxt "line action: send SIGTERM to the process"
 msgid "terminate %1"
 msgstr "завершить %1"
 
-#: monitor/shared/MonitorData.qml:1233
+#: monitor/shared/MonitorData.qml:1235
 #, kde-format
 msgctxt "line action: send SIGKILL to the process"
 msgid "kill %1"
 msgstr "убить %1"
 
-#: monitor/shared/MonitorData.qml:1240
+#: monitor/shared/MonitorData.qml:1242
 msgctxt "line action: the package manager's update in a terminal"
 msgid "update in a terminal"
 msgstr "обновить в терминале"
 
-#: monitor/shared/MonitorData.qml:1247
+#: monitor/shared/MonitorData.qml:1249
 msgctxt "line action: list the containers in a terminal"
 msgid "containers in a terminal"
 msgstr "контейнеры в терминале"
 
-#: monitor/shared/MonitorData.qml:1250
+#: monitor/shared/MonitorData.qml:1252
 msgctxt "line action: list ollama's models in a terminal"
 msgid "models in a terminal"
 msgstr "модели в терминале"
 
-#: monitor/shared/MonitorData.qml:1253
+#: monitor/shared/MonitorData.qml:1255
 msgctxt "line action: open virt-manager"
 msgid "Virtual Machine Manager"
 msgstr "менеджер виртуальных машин"
 
-#: monitor/shared/MonitorData.qml:1265
+#: monitor/shared/MonitorData.qml:1267
 msgctxt "line action: systemctl status in a terminal"
 msgid "status"
 msgstr "статус"
 
-#: monitor/shared/MonitorData.qml:1266
+#: monitor/shared/MonitorData.qml:1268
 msgctxt "line action: systemctl start"
 msgid "start"
 msgstr "запустить"
 
-#: monitor/shared/MonitorData.qml:1267
+#: monitor/shared/MonitorData.qml:1269
 msgctxt "line action: systemctl stop"
 msgid "stop"
 msgstr "остановить"
 
-#: monitor/shared/MonitorData.qml:1268
+#: monitor/shared/MonitorData.qml:1270
 msgctxt "line action: systemctl restart"
 msgid "restart"
 msgstr "перезапустить"
 
-#: monitor/shared/MonitorData.qml:1269
+#: monitor/shared/MonitorData.qml:1271
 msgctxt "line action: the unit's journal in a terminal"
 msgid "journal"
 msgstr "журнал"
 
-#: monitor/shared/MonitorData.qml:1274
+#: monitor/shared/MonitorData.qml:1276
 msgctxt "line action"
 msgid "unmute"
 msgstr "включить звук"
 
-#: monitor/shared/MonitorData.qml:1274
+#: monitor/shared/MonitorData.qml:1276
 msgctxt "line action"
 msgid "mute"
 msgstr "выключить звук"
 
-#: monitor/shared/MonitorData.qml:1276
+#: monitor/shared/MonitorData.qml:1278
 msgctxt "line action"
 msgid "sound settings"
 msgstr "настройки звука"
 
-#: monitor/shared/MonitorData.qml:1280
+#: monitor/shared/MonitorData.qml:1282
 msgctxt "line action"
 msgid "open in the editor"
 msgstr "открыть в редакторе"
 
-#: monitor/shared/MonitorData.qml:1281
+#: monitor/shared/MonitorData.qml:1283
 msgctxt "line action: git pull in a terminal"
 msgid "git pull"
 msgstr "git pull"
 
-#: monitor/shared/MonitorData.qml:1286
+#: monitor/shared/MonitorData.qml:1288
 #, kde-format
 msgctxt "line action: this program's journal in a terminal"
 msgid "journal of %1"
 msgstr "журнал %1"
 
-#: monitor/shared/MonitorData.qml:1288
+#: monitor/shared/MonitorData.qml:1290
 msgctxt "line action: the journal's errors in a terminal"
 msgid "errors in a terminal"
 msgstr "ошибки в терминале"
 
-#: monitor/shared/MonitorData.qml:1311
+#: monitor/shared/MonitorData.qml:1313
 msgctxt "docker: the user is not in the docker group yet"
 msgid "needs re-login"
 msgstr "нужен перелогин"
 
-#: monitor/shared/MonitorData.qml:1312 monitor/shared/MonitorData.qml:1322
+#: monitor/shared/MonitorData.qml:1314 monitor/shared/MonitorData.qml:1324
 #, kde-format
 msgctxt "docker: running containers of all containers"
 msgid "%1 of %2"
 msgstr "%1 из %2"
 
-#: monitor/shared/MonitorData.qml:1318
+#: monitor/shared/MonitorData.qml:1320
 #, kde-format
 msgctxt "ollama: no model loaded; how many are installed"
 msgid "idle, %1 model"
@@ -604,18 +609,18 @@ msgstr[0] "простаивает, %1 модель"
 msgstr[1] "простаивает, %1 модели"
 msgstr[2] "простаивает, %1 моделей"
 
-#: monitor/shared/MonitorData.qml:1321
+#: monitor/shared/MonitorData.qml:1323
 msgctxt "podman: it cannot be reached"
 msgid "no access"
 msgstr "нет доступа"
 
-#: monitor/shared/MonitorData.qml:1325
+#: monitor/shared/MonitorData.qml:1327
 #, kde-format
 msgctxt "libvirt: running virtual machines of all"
 msgid "%1 of %2"
 msgstr "%1 из %2"
 
-#: monitor/shared/MonitorData.qml:1333
+#: monitor/shared/MonitorData.qml:1335
 #, kde-format
 msgctxt "pacman: pending updates"
 msgid "%1 update"
@@ -624,174 +629,174 @@ msgstr[0] "%1 обновление"
 msgstr[1] "%1 обновления"
 msgstr[2] "%1 обновлений"
 
-#: monitor/shared/MonitorData.qml:1342
+#: monitor/shared/MonitorData.qml:1344
 msgctxt "systemd unit state"
 msgid "active"
 msgstr "активен"
 
-#: monitor/shared/MonitorData.qml:1343
+#: monitor/shared/MonitorData.qml:1345
 msgctxt "systemd unit state"
 msgid "inactive"
 msgstr "остановлен"
 
-#: monitor/shared/MonitorData.qml:1344
+#: monitor/shared/MonitorData.qml:1346
 msgctxt "systemd unit state"
 msgid "failed"
 msgstr "упал"
 
-#: monitor/shared/MonitorData.qml:1345
+#: monitor/shared/MonitorData.qml:1347
 msgctxt "systemd unit state"
 msgid "starting"
 msgstr "запускается"
 
-#: monitor/shared/MonitorData.qml:1346
+#: monitor/shared/MonitorData.qml:1348
 msgctxt "systemd unit state"
 msgid "stopping"
 msgstr "останавливается"
 
-#: monitor/shared/MonitorData.qml:1347
+#: monitor/shared/MonitorData.qml:1349
 msgctxt "systemd unit state"
 msgid "reloading"
 msgstr "перечитывает"
 
-#: monitor/shared/MonitorData.qml:1348
+#: monitor/shared/MonitorData.qml:1350
 msgctxt "systemd unit state: no answer"
 msgid "unknown"
 msgstr "неизвестно"
 
-#: monitor/shared/MonitorData.qml:1389
+#: monitor/shared/MonitorData.qml:1391
 msgctxt "line action: open the widget's settings dialog"
 msgid "settings…"
 msgstr "настройки…"
 
-#: monitor/shared/MonitorData.qml:1408
+#: monitor/shared/MonitorData.qml:1410
 msgctxt "date line: a Qt date pattern, no year"
 msgid "dddd, MMMM d"
 msgstr "dddd, d MMMM"
 
-#: monitor/shared/MonitorData.qml:1480
+#: monitor/shared/MonitorData.qml:1482
 #, kde-format
 msgctxt "load average over 1, 5 and 15 minutes"
 msgid "load %1  %2  %3"
 msgstr "нагрузка %1  %2  %3"
 
-#: monitor/shared/MonitorData.qml:1500
+#: monitor/shared/MonitorData.qml:1502
 #, kde-format
 msgctxt "pressure: time every task stalled, memory and I/O"
 msgid "full  mem %1  io %2"
 msgstr "full  mem %1  io %2"
 
-#: monitor/shared/MonitorData.qml:1595
+#: monitor/shared/MonitorData.qml:1597
 msgctxt "disks: a configured mount point is absent"
 msgid "not mounted"
 msgstr "не смонтирован"
 
-#: monitor/shared/MonitorData.qml:1605
+#: monitor/shared/MonitorData.qml:1607
 #, kde-format
 msgctxt "uptime line"
 msgid "uptime %1"
 msgstr "аптайм %1"
 
-#: monitor/shared/MonitorData.qml:1613
+#: monitor/shared/MonitorData.qml:1615
 msgctxt "line action"
 msgid "network settings"
 msgstr "настройки сети"
 
-#: monitor/shared/MonitorData.qml:1614
+#: monitor/shared/MonitorData.qml:1616
 msgctxt "line action: ip addr in a terminal"
 msgid "addresses in a terminal"
 msgstr "адреса в терминале"
 
-#: monitor/shared/MonitorData.qml:1628
+#: monitor/shared/MonitorData.qml:1630
 #, kde-format
 msgctxt "network: traffic since boot, down and up"
 msgid "total %1 down, %2 up"
 msgstr "всего %1 вниз, %2 вверх"
 
-#: monitor/shared/MonitorData.qml:1632
+#: monitor/shared/MonitorData.qml:1634
 #, kde-format
 msgctxt "network: Wi-Fi signal strength"
 msgid "signal %1"
 msgstr "сигнал %1"
 
-#: monitor/shared/MonitorData.qml:1641
+#: monitor/shared/MonitorData.qml:1643
 #, kde-format
 msgctxt "disk I/O: read and write rates"
 msgid "I/O  R %1  W %2"
 msgstr "I/O  Чт %1  Зп %2"
 
-#: monitor/shared/MonitorData.qml:1685
+#: monitor/shared/MonitorData.qml:1687
 msgctxt "line action"
 msgid "energy settings"
 msgstr "настройки энергосбережения"
 
-#: monitor/shared/MonitorData.qml:1706
+#: monitor/shared/MonitorData.qml:1708
 msgctxt "health: failed systemd units"
 msgid "failed units"
 msgstr "упавшие юниты"
 
-#: monitor/shared/MonitorData.qml:1709 monitor/shared/MonitorData.qml:1721
+#: monitor/shared/MonitorData.qml:1711 monitor/shared/MonitorData.qml:1723
 #, kde-format
 msgctxt "health: a count for the system and one for the user session"
 msgid "%1 system, %2 user"
 msgstr "система %1, сессия %2"
 
-#: monitor/shared/MonitorData.qml:1711
+#: monitor/shared/MonitorData.qml:1713
 msgctxt "line action: systemctl --failed in a terminal"
 msgid "failed units in a terminal"
 msgstr "упавшие юниты в терминале"
 
-#: monitor/shared/MonitorData.qml:1716
+#: monitor/shared/MonitorData.qml:1718
 msgctxt "health: journal entries of priority error or worse"
 msgid "errors since boot"
 msgstr "ошибок с загрузки"
 
-#: monitor/shared/MonitorData.qml:1719
+#: monitor/shared/MonitorData.qml:1721
 msgctxt "health: the system journal cannot be read by this user"
 msgid "no access"
 msgstr "нет доступа"
 
-#: monitor/shared/MonitorData.qml:1725
+#: monitor/shared/MonitorData.qml:1727
 msgctxt "health: a kernel newer than the running one is installed"
 msgid "reboot"
 msgstr "перезагрузка"
 
-#: monitor/shared/MonitorData.qml:1726
+#: monitor/shared/MonitorData.qml:1728
 msgctxt "health: a reboot is pending"
 msgid "pending"
 msgstr "требуется"
 
-#: monitor/shared/MonitorData.qml:1727
+#: monitor/shared/MonitorData.qml:1729
 msgctxt "line action"
 msgid "reboot now"
 msgstr "перезагрузить сейчас"
 
-#: monitor/shared/MonitorData.qml:1732
+#: monitor/shared/MonitorData.qml:1734
 msgctxt "line action: menu title for a journal line"
 msgid "journal"
 msgstr "журнал"
 
-#: monitor/shared/MonitorData.qml:1761
+#: monitor/shared/MonitorData.qml:1763
 msgctxt "peripheral battery: charging"
 msgid "charging"
 msgstr "заряжается"
 
-#: monitor/shared/MonitorData.qml:1764
+#: monitor/shared/MonitorData.qml:1766
 msgctxt "line action"
 msgid "Bluetooth settings"
 msgstr "настройки Bluetooth"
 
-#: monitor/shared/MonitorData.qml:1782
+#: monitor/shared/MonitorData.qml:1784
 msgctxt "sound: the device is muted"
 msgid "muted"
 msgstr "без звука"
 
-#: monitor/shared/MonitorData.qml:1805
+#: monitor/shared/MonitorData.qml:1807
 msgctxt "repos: the path is not a git repository"
 msgid "not a repository"
 msgstr "не репозиторий"
 
-#: monitor/shared/MonitorData.qml:1826
+#: monitor/shared/MonitorData.qml:1828
 msgctxt "line action: the block's command, in a terminal"
 msgid "run in a terminal"
 msgstr "выполнить в терминале"
@@ -1114,6 +1119,92 @@ msgstr "Активен"
 #: shared/config/StyleGallery.qml:254
 msgid "Apply style to all Plain widgets"
 msgstr "Применить стиль ко всем виджетам Plain"
+
+#: shared/config/SuitePage.qml:22
+msgctxt "settings section"
+msgid "Plaintop Suite"
+msgstr "Семейство Plaintop"
+
+#: shared/config/SuitePage.qml:23
+msgid ""
+"Six matching desktop widgets sharing 11 visual styles, 25 palettes, and one-"
+"click desktop-wide theme sync."
+msgstr "Шесть согласованных виджетов рабочего стола: 11 единых стилей, 25 палитр и синхронизация оформления в один клик."
+
+#: shared/config/SuitePage.qml:31
+msgctxt "suite widget role"
+msgid "Text system monitor: CPU, GPU, RAM, disks, network, health, actions"
+msgstr "Текстовый монитор системы: CPU, GPU, ОЗУ, диски, сеть, здоровье, действия"
+
+#: shared/config/SuitePage.qml:39
+msgctxt "suite widget role"
+msgid "Audio visualizer: ring, arc or line via cava"
+msgstr "Визуализатор звука: кольцо, дуга или линия через cava"
+
+#: shared/config/SuitePage.qml:47
+msgctxt "suite widget role"
+msgid "Now playing: track, slash position bar and MPRIS controls"
+msgstr "Сейчас играет: трек, полоса позиции из слешей и кнопки MPRIS"
+
+#: shared/config/SuitePage.qml:55
+msgctxt "suite widget role"
+msgid "Weather: current conditions, ASCII sky icon and forecast"
+msgstr "Погода: сейчас, текстовая иконка неба и прогноз"
+
+#: shared/config/SuitePage.qml:63
+msgctxt "suite widget role"
+msgid "Wall calendar: 1 or 3 months, notes, reminders, CalDAV and holidays"
+msgstr "Настенный календарь: 1 или 3 месяца, заметки, напоминания, CalDAV и праздники"
+
+#: shared/config/SuitePage.qml:71
+msgctxt "suite widget role"
+msgid "Bambu Lab 3D printer monitor: progress, temps, fans, AMS, camera"
+msgstr "Монитор 3D-принтера Bambu Lab: прогресс, температуры, вентиляторы, AMS, камера"
+
+#: shared/config/SuitePage.qml:149
+msgid "Could not query installed widgets via kpackagetool6."
+msgstr "Не удалось проверить установленные виджеты через kpackagetool6."
+
+#: shared/config/SuitePage.qml:232
+msgid "Needs local relay (see GitHub)"
+msgstr "Нужен локальный релей (см. GitHub)"
+
+#: shared/config/SuitePage.qml:263
+msgctxt "suite widget status"
+msgid "Current"
+msgstr "Текущий"
+
+#: shared/config/SuitePage.qml:274
+msgctxt "suite widget status"
+msgid "Installed"
+msgstr "Установлен"
+
+#: shared/config/SuitePage.qml:284
+msgid "Open on KDE Store"
+msgstr "Открыть в KDE Store"
+
+#: shared/config/SuitePage.qml:291
+msgctxt "suite action"
+msgid "Get…"
+msgstr "Установить…"
+
+#: shared/config/SuitePage.qml:303
+msgid ""
+"In Plasma's Get New Widgets dialog, search for \"plaintop\" to see all 6 "
+"widgets together."
+msgstr "В окне «Загрузить новые виджеты» в Plasma введите «plaintop», чтобы увидеть все 6 виджетов сразу."
+
+#: shared/config/SuitePage.qml:319
+msgid "Browse in Get New Widgets"
+msgstr "Открыть в «Загрузить новые виджеты»"
+
+#: shared/config/SuitePage.qml:325
+msgid "GitHub & install.sh --all"
+msgstr "GitHub и install.sh --all"
+
+#: shared/config/SuitePage.qml:333
+msgid "Refresh"
+msgstr "Обновить"
 
 #: win/host/imports/plaintop/WidgetWindow.qml:178
 msgctxt "the widget's window menu"

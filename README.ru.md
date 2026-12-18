@@ -68,20 +68,22 @@ zypper, flatpak), названные вами юниты systemd, любые в�
 
 ## Установка
 
+![Семейство Plaintop — все 6 виджетов Plasma 6](docs/suite.png)
+
 **Из KDE Store** — в Plasma «Добавить виджеты… → Загрузить новые виджеты… → Загрузить
-виджеты Plasma...», поиск по имени:
+виджеты Plasma...» введите **`plaintop`**, чтобы увидеть сразу все шесть виджетов семейства
+(либо откройте вкладку *«Семейство Plaintop»* в настройках любого уже установленного виджета):
 
-- монитор, `plaintop` — [store.kde.org/p/2372814](https://store.kde.org/p/2372814/), без
-  репозитория;
-- визуализатор, `plainspectrum` — [store.kde.org/p/2372815](https://store.kde.org/p/2372815/);
-  без реле из репозитория (ниже) он ничего не рисует;
-- плеер, `plainplayer` — [store.kde.org/p/2373633](https://store.kde.org/p/2373633/);
-- погода, `plainweather` — [store.kde.org/p/2373634](https://store.kde.org/p/2373634/);
-- календарь, `plaincalendar` — [store.kde.org/p/2377077](https://store.kde.org/p/2377077/);
-- монитор 3D-принтера, `plainprinter` — [store.kde.org/p/2384684](https://store.kde.org/p/2384684/);
-  ему нужен локальный релей Bambu Lab (ниже).
+| Виджет | Назначение | KDE Store | Примечание |
+|---|---|---|---|
+| **`plaintop`** | монитор системы | [p/2372814](https://store.kde.org/p/2372814/) | без реле |
+| **`plainspectrum`** | визуализатор звука | [p/2372815](https://store.kde.org/p/2372815/) | нужен релей cava (`./install.sh --spectrum`) |
+| **`plainplayer`** | сейчас играет (MPRIS) | [p/2373633](https://store.kde.org/p/2373633/) | без реле |
+| **`plainweather`** | погода и прогноз | [p/2373634](https://store.kde.org/p/2373634/) | без реле |
+| **`plaincalendar`** | календарь, заметки, CalDAV | [p/2377077](https://store.kde.org/p/2377077/) | без реле |
+| **`plainprinter`** | 3D-принтер Bambu Lab | [p/2384684](https://store.kde.org/p/2384684/) | нужен релей (`./install.sh --printer`) |
 
-**Из репозитория** — все шесть виджетов и реле:
+**Из репозитория** — пять универсальных виджетов + релей cava (`./install.sh --all`) и опционально принтер Bambu Lab (`./install.sh --printer`):
 
 ```bash
 git clone https://github.com/highscrren-dotcom/plaintop.git

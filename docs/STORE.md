@@ -111,22 +111,36 @@ normalization and deduplication (no false *not mounted* or duplicate `root`); pe
 temperatures resolved for discovered partitions; live `TextField` saving in *Blocks* settings
 so edits are not dropped when clicking Apply/OK without pressing Enter.
 
+**0.9 — 2026-12-18 (sync with GitHub release `v0.9`).** What's new: Plaintop Suite tab in settings with local install detection and Get New Widgets deeplinks (kns://); unified Plaintop Suite metadata for 6/6 local Add Widgets search; sparkline warmup alignment and brighter accent separator rule.
+
 - **File:** `dist/plaintop-<version>.plasmoid`
 - **Category:** Plasma 6 Extensions → Monitoring
 - **License:** GPL-2.0-or-later
 - **Source / homepage:** https://github.com/highscrren-dotcom/plaintop
-- **Tags:** system monitor, conky, rainmeter, text, sensors, cpu, gpu, numa, battery, systemd, psi
+- **Tags:** system monitor, conky, rainmeter, text, sensors, cpu, gpu, numa, battery, systemd, psi, plaintop
 - **Images:** a square logo of the clock and refreshed 2026-12-18 `plaintop 0.8` gallery
   pictures rendered offscreen from live telemetry in an English session: two-column default
   layout with auto-discovered disks and per-mount NVMe temps (`plaintop-gallery.png`), plus
   a 3-style showcase (`glass · nord`, `terminal · matrix`, `cyberhud · cyberpunk` in
   `plaintop-gallery-styles.png`). Portrait `docs/screenshot.png` updated for READMEs.
 
-**Summary:** A text system monitor for the desktop, in the spirit of the PlainExt Rainmeter skin.
+**Summary:** Plaintop Suite: monospace system monitor for Plasma 6, in the spirit of the PlainExt skin for Rainmeter.
 
 **Description:**
 
 ```
+Plaintop Suite: monospace system monitor for Plasma 6, in the spirit of the PlainExt skin for Rainmeter.
+
+Plaintop Suite — 6 matching Plasma 6 widgets (11 styles, 25 palettes, one-click sync):
+• plaintop — system monitor: https://store.kde.org/p/2372814/ (this widget)
+• plainspectrum — audio visualizer (needs relay): https://store.kde.org/p/2372815/
+• plainplayer — now playing (MPRIS): https://store.kde.org/p/2373633/
+• plainweather — weather & forecast: https://store.kde.org/p/2373634/
+• plaincalendar — calendar, notes & CalDAV: https://store.kde.org/p/2377077/
+• plainprinter — Bambu Lab 3D printer (needs relay): https://store.kde.org/p/2384684/
+Tip for Plasma: search "plaintop" in Get New Widgets to see all 6 together, or open the Plaintop Suite tab in widget settings.
+Install via repo (./install.sh --all for 5 desktop widgets, --printer for Bambu Lab): https://github.com/highscrren-dotcom/plaintop
+
 A monospace, text-only system monitor for the Plasma 6 desktop, in the spirit of the
 PlainExt skin for Rainmeter: clock and date, system, CPU load overall and per NUMA node,
 the processor with temperatures and fan speeds, pressure stall information (PSI), top
@@ -178,6 +192,16 @@ GPU с VRAM, диски с температурой NVMe на точку мон�
 сеть, батарея, если она есть, docker/podman/libvirt/ollama/обновления, здоровье системы —
 упавшие юниты systemd, ошибки с загрузки, ожидающаяся перезагрузка, последние ошибки журнала —
 и паспорт железа с активными накопителями.
+
+Семейство Plaintop — 6 единых виджетов Plasma 6 (11 стилей, 25 палитр, синхронизация в один клик):
+• plaintop — монитор системы: https://store.kde.org/p/2372814/ (этот виджет)
+• plainspectrum — визуализатор звука (нужен релей): https://store.kde.org/p/2372815/
+• plainplayer — сейчас играет (MPRIS): https://store.kde.org/p/2373633/
+• plainweather — погода и прогноз: https://store.kde.org/p/2373634/
+• plaincalendar — календарь, заметки и CalDAV: https://store.kde.org/p/2377077/
+• plainprinter — 3D-принтер Bambu Lab (нужен релей): https://store.kde.org/p/2384684/
+В окне «Загрузить новые виджеты» в Plasma введите «plaintop», чтобы увидеть все 6 виджетов сразу, либо откройте вкладку «Семейство Plaintop» в настройках виджета.
+Установка из репозитория (./install.sh --all для 5 основных виджетов, --printer для Bambu Lab): https://github.com/highscrren-dotcom/plaintop
 
 Ещё есть своп, средняя нагрузка, ввод-вывод дисков, температуры любых датчиков, юниты
 systemd, батареи беспроводных устройств (upower), громкость звукового устройства, репозитории git, просто
@@ -237,18 +261,32 @@ mirrored frame.
 local wallpaper sampling, redesigned settings pages, and fixed up/down/both-ways growth for
 segmented blocks and line layout (#6).
 
+**0.7 — 2026-12-18 (sync with GitHub release `v0.9`).** What's new: Plaintop Suite tab in settings with local install detection and Get New Widgets deeplinks (kns://); unified Plaintop Suite metadata so searching plaintop finds all 6 widgets.
+
 - **File:** `dist/plainspectrum-<version>.plasmoid`
 - **Category:** Plasma 6 Extensions → Multimedia
 - **License:** GPL-2.0-or-later
 - **Source / homepage:** https://github.com/highscrren-dotcom/plaintop
-- **Tags:** audio, visualizer, spectrum, cava, music
+- **Tags:** audio, visualizer, spectrum, cava, music, plaintop
 - **Images:** the ring while music plays — it dissolves in silence, so a picture needs sound
 
-**Summary:** An audio visualizer in the spirit of PlainExt: a ring, an arc or a line. Needs its cava relay.
+**Summary:** Plaintop Suite: audio visualizer for Plasma 6 (ring, arc or line). Needs its local cava relay.
 
 **Description:**
 
 ```
+Plaintop Suite: audio visualizer for Plasma 6 (ring, arc or line). Needs its local cava relay.
+
+Plaintop Suite — 6 matching Plasma 6 widgets (11 styles, 25 palettes, one-click sync):
+• plaintop — system monitor: https://store.kde.org/p/2372814/
+• plainspectrum — audio visualizer (needs relay): https://store.kde.org/p/2372815/ (this widget)
+• plainplayer — now playing (MPRIS): https://store.kde.org/p/2373633/
+• plainweather — weather & forecast: https://store.kde.org/p/2373634/
+• plaincalendar — calendar, notes & CalDAV: https://store.kde.org/p/2377077/
+• plainprinter — Bambu Lab 3D printer (needs relay): https://store.kde.org/p/2384684/
+Tip for Plasma: search "plaintop" in Get New Widgets to see all 6 together, or open the Plaintop Suite tab in widget settings.
+Install via repo (./install.sh --all for 5 desktop widgets, --printer for Bambu Lab): https://github.com/highscrren-dotcom/plaintop
+
 plainspectrum — an audio visualizer for the Plasma 6 desktop, in the plain style of the
 PlainExt Rainmeter skin: one colour, square ends, no gradients, no glow. It draws the
 spectrum of whatever is playing as bars around a ring, along an arc or on a line, right
@@ -304,6 +342,16 @@ plainspectrum — визуализатор звука для рабочего с
 PlainExt для Rainmeter: один цвет, прямые концы, без градиентов и свечения. Рисует спектр
 того, что играет, штрихами по кольцу, по дуге или по линии — прямо на обоях.
 
+Семейство Plaintop — 6 единых виджетов Plasma 6 (11 стилей, 25 палитр, синхронизация в один клик):
+• plaintop — монитор системы: https://store.kde.org/p/2372814/
+• plainspectrum — визуализатор звука (нужен релей): https://store.kde.org/p/2372815/ (этот виджет)
+• plainplayer — сейчас играет (MPRIS): https://store.kde.org/p/2373633/
+• plainweather — погода и прогноз: https://store.kde.org/p/2373634/
+• plaincalendar — календарь, заметки и CalDAV: https://store.kde.org/p/2377077/
+• plainprinter — 3D-принтер Bambu Lab (нужен релей): https://store.kde.org/p/2384684/
+В окне «Загрузить новые виджеты» в Plasma введите «plaintop», чтобы увидеть все 6 виджетов сразу, либо откройте вкладку «Семейство Plaintop» в настройках виджета.
+Установка из репозитория (./install.sh --all для 5 основных виджетов, --printer для Bambu Lab): https://github.com/highscrren-dotcom/plaintop
+
 Что настраивается (правый клик → Настроить):
 • Форма — кольцо или линия (кольцо с охватом меньше 360° — дуга), число штрихов, радиус,
   охват и начальный угол, толщина штрихов и зазоры, длина в тишине и на максимуме, рост
@@ -358,19 +406,33 @@ Published 2026-09-24: https://store.kde.org/p/2373633/ (category Plasma 6 Multim
 sampling, redesigned settings pages, and a live "playing"/"paused" status indicator beside
 the controls.
 
+**0.4 — 2026-12-18 (sync with GitHub release `v0.9`).** What's new: Plaintop Suite tab in settings with local install detection and Get New Widgets deeplinks (kns://); unified Plaintop Suite metadata so searching plaintop finds all 6 widgets.
+
 - **File:** `dist/plainplayer-<version>.plasmoid`
 - **Category:** Plasma 6 Extensions → Multimedia
 - **License:** GPL-2.0-or-later
 - **Source / homepage:** https://github.com/highscrren-dotcom/plaintop
-- **Tags:** mpris, now playing, music, player, media, text
+- **Tags:** mpris, now playing, music, player, media, text, plaintop
 - **Images:** the five lines while a track plays — without a player it says "no player",
   so a picture needs music
 
-**Summary:** What is playing, as plain text: track, a slash position bar and text controls, in the plaintop style.
+**Summary:** Plaintop Suite: now playing widget for Plasma 6 as plain monospace text — track, progress bar and MPRIS controls.
 
 **Description:**
 
 ```
+Plaintop Suite: now playing widget for Plasma 6 as plain monospace text — track, progress bar and MPRIS controls.
+
+Plaintop Suite — 6 matching Plasma 6 widgets (11 styles, 25 palettes, one-click sync):
+• plaintop — system monitor: https://store.kde.org/p/2372814/
+• plainspectrum — audio visualizer (needs relay): https://store.kde.org/p/2372815/
+• plainplayer — now playing (MPRIS): https://store.kde.org/p/2373633/ (this widget)
+• plainweather — weather & forecast: https://store.kde.org/p/2373634/
+• plaincalendar — calendar, notes & CalDAV: https://store.kde.org/p/2377077/
+• plainprinter — Bambu Lab 3D printer (needs relay): https://store.kde.org/p/2384684/
+Tip for Plasma: search "plaintop" in Get New Widgets to see all 6 together, or open the Plaintop Suite tab in widget settings.
+Install via repo (./install.sh --all for 5 desktop widgets, --printer for Bambu Lab): https://github.com/highscrren-dotcom/plaintop
+
 plainplayer — "now playing" for the Plasma 6 desktop as plain monospace text, in the
 style of the plaintop monitor: no frames, no cover art. Five lines: a header with the
 player's name, artist — title, the album, a slash bar with the position and the time,
@@ -409,6 +471,16 @@ plainplayer — «сейчас играет» для рабочего стола
 <<  >  >> со статусом «играет» / «пауза» — текст с областью мыши под каждым знаком. Назад,
 пуск/пауза и вперёд работают по клику; то, чего плеер не умеет, показано приглушённо.
 
+Семейство Plaintop — 6 единых виджетов Plasma 6 (11 стилей, 25 палитр, синхронизация в один клик):
+• plaintop — монитор системы: https://store.kde.org/p/2372814/
+• plainspectrum — визуализатор звука (нужен релей): https://store.kde.org/p/2372815/
+• plainplayer — сейчас играет (MPRIS): https://store.kde.org/p/2373633/ (этот виджет)
+• plainweather — погода и прогноз: https://store.kde.org/p/2373634/
+• plaincalendar — календарь, заметки и CalDAV: https://store.kde.org/p/2377077/
+• plainprinter — 3D-принтер Bambu Lab (нужен релей): https://store.kde.org/p/2384684/
+В окне «Загрузить новые виджеты» в Plasma введите «plaintop», чтобы увидеть все 6 виджетов сразу, либо откройте вкладку «Семейство Plaintop» в настройках виджета.
+Установка из репозитория (./install.sh --all для 5 основных виджетов, --printer для Bambu Lab): https://github.com/highscrren-dotcom/plaintop
+
 MPRIS он читает через модуль штатного медиаконтроллера Plasma, так что видит всё, что
 видит контроллер Plasma: VLC, Spotify, браузер. Ставить сверх виджета ничего не нужно.
 Настройка «Плеер» привязывает его к одному плееру по имени (vlc, spotify, strawberry);
@@ -441,19 +513,33 @@ Published 2026-09-24: https://store.kde.org/p/2373634/ (category Plasma 6 Weathe
 *Adaptive Contrast*, *Wallpaper Palette*, *System Accent*) with per-widget local wallpaper
 sampling, and redesigned settings pages.
 
+**0.4 — 2026-12-18 (sync with GitHub release `v0.9`).** What's new: Plaintop Suite tab in settings with local install detection and Get New Widgets deeplinks (kns://); unified Plaintop Suite metadata so searching plaintop finds all 6 widgets.
+
 - **File:** `dist/plainweather-<version>.plasmoid`
 - **Category:** Plasma 6 Weather (as set on the store page)
 - **License:** GPL-2.0-or-later
 - **Source / homepage:** https://github.com/highscrren-dotcom/plaintop
-- **Tags:** weather, forecast, open-meteo, met.no, weatherapi, text
+- **Tags:** weather, forecast, open-meteo, met.no, weatherapi, text, plaintop
 - **Images:** the header, the current line and three forecast rows — needs a location set
   or guessed, and a network
 
-**Summary:** The weather as plain text — now and the next days — from Open-Meteo, in the plaintop style. Weather data by Open-Meteo.com.
+**Summary:** Plaintop Suite: weather widget for Plasma 6 as plain monospace text — current conditions, ASCII sky icon and forecast.
 
 **Description:**
 
 ```
+Plaintop Suite: weather widget for Plasma 6 as plain monospace text — current conditions, ASCII sky icon and forecast.
+
+Plaintop Suite — 6 matching Plasma 6 widgets (11 styles, 25 palettes, one-click sync):
+• plaintop — system monitor: https://store.kde.org/p/2372814/
+• plainspectrum — audio visualizer (needs relay): https://store.kde.org/p/2372815/
+• plainplayer — now playing (MPRIS): https://store.kde.org/p/2373633/
+• plainweather — weather & forecast: https://store.kde.org/p/2373634/ (this widget)
+• plaincalendar — calendar, notes & CalDAV: https://store.kde.org/p/2377077/
+• plainprinter — Bambu Lab 3D printer (needs relay): https://store.kde.org/p/2384684/
+Tip for Plasma: search "plaintop" in Get New Widgets to see all 6 together, or open the Plaintop Suite tab in widget settings.
+Install via repo (./install.sh --all for 5 desktop widgets, --printer for Bambu Lab): https://github.com/highscrren-dotcom/plaintop
+
 plainweather — the weather for the Plasma 6 desktop as plain monospace text, in the
 style of the plaintop monitor: no frames, no graphics. A header with the place, the
 current conditions — temperature, a word for the sky, what it feels like, wind and
@@ -501,6 +587,16 @@ plainweather — погода для рабочего стола Plasma 6 про
 прогноза, от 0 до 7: минимум, максимум, небо и вероятность осадков. Слева от строк —
 текущее небо картинкой из символов шрифта самого виджета: солнце, облако, дождь, снег,
 туман, молния; её можно выключить.
+
+Семейство Plaintop — 6 единых виджетов Plasma 6 (11 стилей, 25 палитр, синхронизация в один клик):
+• plaintop — монитор системы: https://store.kde.org/p/2372814/
+• plainspectrum — визуализатор звука (нужен релей): https://store.kde.org/p/2372815/
+• plainplayer — сейчас играет (MPRIS): https://store.kde.org/p/2373633/
+• plainweather — погода и прогноз: https://store.kde.org/p/2373634/ (этот виджет)
+• plaincalendar — календарь, заметки и CalDAV: https://store.kde.org/p/2377077/
+• plainprinter — 3D-принтер Bambu Lab (нужен релей): https://store.kde.org/p/2384684/
+В окне «Загрузить новые виджеты» в Plasma введите «plaintop», чтобы увидеть все 6 виджетов сразу, либо откройте вкладку «Семейство Plaintop» в настройках виджета.
+Установка из репозитория (./install.sh --all для 5 основных виджетов, --printer для Bambu Lab): https://github.com/highscrren-dotcom/plaintop
 
 Данные — из одного из четырёх источников, выбранного в настройках: Open-Meteo (по
 умолчанию) и MET Norway без ключа; WeatherAPI.com и Visual Crossing — с бесплатным ключом
@@ -565,20 +661,34 @@ Checked on the desktop 2026-10-04, Yandex included.
 *Adaptive Contrast*, *Wallpaper Palette*, *System Accent*) with per-widget local wallpaper
 sampling, and redesigned settings pages.
 
+**0.6 — 2026-12-18 (sync with GitHub release `v0.9`).** What's new: Plaintop Suite tab in settings with local install detection and Get New Widgets deeplinks (kns://); unified Plaintop Suite metadata so searching plaintop finds all 6 widgets.
+
 - **File:** `dist/plaincalendar-<version>.plasmoid`
 - **Category:** Plasma 6 Calendars (as set on the store page)
 - **License:** GPL-2.0-or-later
 - **Source / homepage:** https://github.com/highscrren-dotcom/plaintop
-- **Tags:** calendar, month, week numbers, text, monospace, notes, reminders, caldav, holidays
+- **Tags:** calendar, month, week numbers, text, monospace, notes, reminders, caldav, holidays, plaintop
 - **Images:** three months one under another, the week numbers, a weekend in red, today
   in brackets — needs no data, any machine renders it. Rendered 2026-10-04: a logo (the
   October block) and a gallery picture (three months), English locale, stock colours
 
-**Summary:** A wall calendar as plain text — one month or three, week numbers, the weekends and today marked — in the plaintop style.
+**Summary:** Plaintop Suite: wall calendar for Plasma 6 as plain monospace text — 1 or 3 months, notes, reminders, CalDAV and holidays.
 
 **Description:**
 
 ```
+Plaintop Suite: wall calendar for Plasma 6 as plain monospace text — 1 or 3 months, notes, reminders, CalDAV and holidays.
+
+Plaintop Suite — 6 matching Plasma 6 widgets (11 styles, 25 palettes, one-click sync):
+• plaintop — system monitor: https://store.kde.org/p/2372814/
+• plainspectrum — audio visualizer (needs relay): https://store.kde.org/p/2372815/
+• plainplayer — now playing (MPRIS): https://store.kde.org/p/2373633/
+• plainweather — weather & forecast: https://store.kde.org/p/2373634/
+• plaincalendar — calendar, notes & CalDAV: https://store.kde.org/p/2377077/ (this widget)
+• plainprinter — Bambu Lab 3D printer (needs relay): https://store.kde.org/p/2384684/
+Tip for Plasma: search "plaintop" in Get New Widgets to see all 6 together, or open the Plaintop Suite tab in widget settings.
+Install via repo (./install.sh --all for 5 desktop widgets, --printer for Bambu Lab): https://github.com/highscrren-dotcom/plaintop
+
 plaincalendar — a wall calendar for the Plasma 6 desktop as plain monospace text, in the
 style of the plaintop monitor: no frames, no graphics. The month's name and year, a row
 of weekday names, the days in seven columns with the ISO week number in front of every
@@ -640,6 +750,16 @@ plaincalendar — настенный календарь для рабочего 
 сделать понедельником или воскресеньем, а в пустых ячейках показать дни соседних
 месяцев.
 
+Семейство Plaintop — 6 единых виджетов Plasma 6 (11 стилей, 25 палитр, синхронизация в один клик):
+• plaintop — монитор системы: https://store.kde.org/p/2372814/
+• plainspectrum — визуализатор звука (нужен релей): https://store.kde.org/p/2372815/
+• plainplayer — сейчас играет (MPRIS): https://store.kde.org/p/2373633/
+• plainweather — погода и прогноз: https://store.kde.org/p/2373634/
+• plaincalendar — календарь, заметки и CalDAV: https://store.kde.org/p/2377077/ (этот виджет)
+• plainprinter — 3D-принтер Bambu Lab (нужен релей): https://store.kde.org/p/2384684/
+В окне «Загрузить новые виджеты» в Plasma введите «plaintop», чтобы увидеть все 6 виджетов сразу, либо откройте вкладку «Семейство Plaintop» в настройках виджета.
+Установка из репозитория (./install.sh --all для 5 основных виджетов, --printer для Bambu Lab): https://github.com/highscrren-dotcom/plaintop
+
 Заметки и календари: клик по дню открывает стикер у ячейки — лист в рамке из символов с
 событиями и задачами дня и вашими заметками, сколько угодно; день с записью красится своим цветом, а
 ближайшие записи перечислены под месяцами. Заметки — файлы iCalendar на вашем диске или
@@ -686,18 +806,32 @@ Plasma — десять языков, всё, кроме английского 
 
 Created 2026-12-18: https://store.kde.org/p/2384684/ (category Plasma 6 Extensions → Monitoring)
 
+**0.2 — 2026-12-18 (sync with GitHub release `v0.9`).** What's new: Plaintop Suite tab in settings with local install detection and Get New Widgets deeplinks (kns://); unified Plaintop Suite metadata so searching plaintop finds all 6 widgets.
+
 - **File:** `dist/plainprinter-<version>.plasmoid`
 - **Category:** Plasma 6 Extensions → Monitoring
 - **License:** GPL-2.0-or-later
 - **Source / homepage:** https://github.com/highscrren-dotcom/plaintop
-- **Tags:** 3d-printer, ams, bambu-lab, monitor, mqtt
+- **Tags:** 3d-printer, ams, bambu-lab, monitor, mqtt, plaintop, plasma, kde, widget, extension
 - **Images:** rendered offscreen 2026-12-18 from `PrinterView.qml` with synthetic P1S + AMS 2 Pro telemetry: `dist/store/plainprinter-logo.png` (512×512) and `dist/store/plainprinter-gallery.png` (1540×1080)
 
-**Summary:** Read-only Bambu Lab 3D printer monitor as plain text: progress, temps, fans, AMS/AMS 2 Pro, HMS links, camera & plate preview. Needs its local relay.
+**Summary:** Plaintop Suite: read-only Bambu Lab 3D printer monitor for Plasma 6. Needs its local relay.
 
 **Description:**
 
 ```
+Plaintop Suite: read-only Bambu Lab 3D printer monitor for Plasma 6. Needs its local relay.
+
+Plaintop Suite — 6 matching Plasma 6 widgets (11 styles, 25 palettes, one-click sync):
+• plaintop — system monitor: https://store.kde.org/p/2372814/
+• plainspectrum — audio visualizer (needs relay): https://store.kde.org/p/2372815/
+• plainplayer — now playing (MPRIS): https://store.kde.org/p/2373633/
+• plainweather — weather & forecast: https://store.kde.org/p/2373634/
+• plaincalendar — calendar, notes & CalDAV: https://store.kde.org/p/2377077/
+• plainprinter — Bambu Lab 3D printer (needs relay): https://store.kde.org/p/2384684/ (this widget)
+Tip for Plasma: search "plaintop" in Get New Widgets to see all 6 together, or open the Plaintop Suite tab in widget settings.
+Install via repo (./install.sh --all for 5 desktop widgets, --printer for Bambu Lab): https://github.com/highscrren-dotcom/plaintop
+
 plainprinter — a read-only Bambu Lab 3D printer monitor for the Plasma 6 desktop as plain monospace text, in the spirit of plaintop. Works with Bambu Lab model profiles (X1/X1C/X1E/P1P/P1S/A1/A1 mini/H2D) over your local network: job state and progress bar, layer count, ETA, active stage, nozzle / bed / chamber (where supported) temperatures, scaled cooling / aux / chamber fans, Wi-Fi signal, and clickable HMS and print error links opening the official Bambu Lab error wiki (e.bambulab.com). Tested on P1S (01.11.00.00, Cloud Mode).
 
 When an AMS or AMS 2 Pro is reported, an AMS section appears automatically with slot colors, filament types, remaining percentages, humidity, chamber temperature, and drying timer. Collapsible on-demand [cam] live snapshot (port 6000 / RTSPS, idle shutdown) and [mod] plate_1.png model preview (implicit FTPS port 990 with bounded disk cache) keep idle usage minimal. Read-only by default; opt-in speed selector (Silent / Standard / Sport / Ludicrous) can be enabled for LAN + Developer Mode printers.
@@ -720,6 +854,16 @@ devlog: https://t.me/s1dd1_logs
 ———
 
 plainprinter — монитор 3D-принтера Bambu Lab (только чтение) для рабочего стола Plasma 6 простым моноширинным текстом в стиле plaintop. Поддерживает профили моделей Bambu Lab (X1/X1C/X1E/P1P/P1S/A1/A1 mini/H2D) в локальной сети: статус и полоса прогресса печати, слои, ETA, текущая стадия, температуры сопла / стола / камеры (если есть у модели), скорости вентиляторов (cooling / aux / chamber), сигнал Wi-Fi и кликабельные ссылки HMS и ошибок печати на официальную вики Bambu Lab (e.bambulab.com). Проверено на P1S (01.11.00.00, Cloud Mode).
+
+Семейство Plaintop — 6 единых виджетов Plasma 6 (11 стилей, 25 палитр, синхронизация в один клик):
+• plaintop — монитор системы: https://store.kde.org/p/2372814/
+• plainspectrum — визуализатор звука (нужен релей): https://store.kde.org/p/2372815/
+• plainplayer — сейчас играет (MPRIS): https://store.kde.org/p/2373633/
+• plainweather — погода и прогноз: https://store.kde.org/p/2373634/
+• plaincalendar — календарь, заметки и CalDAV: https://store.kde.org/p/2377077/
+• plainprinter — 3D-принтер Bambu Lab (нужен релей): https://store.kde.org/p/2384684/ (этот виджет)
+В окне «Загрузить новые виджеты» в Plasma введите «plaintop», чтобы увидеть все 6 виджетов сразу, либо откройте вкладку «Семейство Plaintop» в настройках виджета.
+Установка из репозитория (./install.sh --all для 5 основных виджетов, --printer для Bambu Lab): https://github.com/highscrren-dotcom/plaintop
 
 При наличии AMS или AMS 2 Pro автоматически появляется секция AMS с цветами катушек, типом и остатком пластика, влажностью, температурой и таймером сушки. Сворачиваемые по запросу превью [cam] (камера на порту 6000 / RTSPS с автоотключением в простое) и [mod] (модель plate_1.png по FTPS 990 с ограниченным дисковым кэшем) не тратят ресурсы в фоне. По умолчанию виджет работает строго в режиме только чтения; опциональное переключение скорости (Silent / Standard / Sport / Ludicrous) включается отдельно для принтеров в LAN + Developer Mode.
 

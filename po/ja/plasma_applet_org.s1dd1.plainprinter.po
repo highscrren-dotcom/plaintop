@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plaintop\n"
 "Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
-"POT-Creation-Date: 2026-12-17 20:18+0500\n"
+"POT-Creation-Date: 2026-12-18 23:26+0500\n"
 "PO-Revision-Date: 2026-12-17 19:20+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -31,6 +31,11 @@ msgstr ""
 msgctxt "settings page"
 msgid "Interaction"
 msgstr ""
+
+#: printer/package/contents/config/config.qml:25
+msgctxt "settings page"
+msgid "Plaintop Suite"
+msgstr "Plaintop スイート"
 
 #: printer/package/contents/ui/SpeedSheet.qml:23
 #: printer/shared/PrinterView.qml:378
@@ -847,3 +852,89 @@ msgstr ""
 #: shared/config/StyleGallery.qml:254
 msgid "Apply style to all Plain widgets"
 msgstr ""
+
+#: shared/config/SuitePage.qml:22
+msgctxt "settings section"
+msgid "Plaintop Suite"
+msgstr "Plaintop スイート"
+
+#: shared/config/SuitePage.qml:23
+msgid ""
+"Six matching desktop widgets sharing 11 visual styles, 25 palettes, and one-"
+"click desktop-wide theme sync."
+msgstr "11のスタイル、25のパレット、ワンクリック同期を共有する6つの統一デザインウィジェット。"
+
+#: shared/config/SuitePage.qml:31
+msgctxt "suite widget role"
+msgid "Text system monitor: CPU, GPU, RAM, disks, network, health, actions"
+msgstr "テキストシステムモニター: CPU・GPU・RAM・ディスク・ネットワーク・健全性・操作"
+
+#: shared/config/SuitePage.qml:39
+msgctxt "suite widget role"
+msgid "Audio visualizer: ring, arc or line via cava"
+msgstr "オーディオビジュアライザー: cava によるリング・アーク・ライン表示"
+
+#: shared/config/SuitePage.qml:47
+msgctxt "suite widget role"
+msgid "Now playing: track, slash position bar and MPRIS controls"
+msgstr "再生中: 曲名、位置バー、MPRIS コントロール"
+
+#: shared/config/SuitePage.qml:55
+msgctxt "suite widget role"
+msgid "Weather: current conditions, ASCII sky icon and forecast"
+msgstr "天気: 現在の状況、ASCII 天気アイコン、予報"
+
+#: shared/config/SuitePage.qml:63
+msgctxt "suite widget role"
+msgid "Wall calendar: 1 or 3 months, notes, reminders, CalDAV and holidays"
+msgstr "壁掛けカレンダー: 1/3か月、メモ、リマインダー、CalDAV、祝日"
+
+#: shared/config/SuitePage.qml:71
+msgctxt "suite widget role"
+msgid "Bambu Lab 3D printer monitor: progress, temps, fans, AMS, camera"
+msgstr "Bambu Lab 3Dプリンターモニター: 進捗・温度・ファン・AMS・カメラ"
+
+#: shared/config/SuitePage.qml:149
+msgid "Could not query installed widgets via kpackagetool6."
+msgstr "kpackagetool6 でインストール済みウィジェットを確認できませんでした。"
+
+#: shared/config/SuitePage.qml:232
+msgid "Needs local relay (see GitHub)"
+msgstr "ローカルリレーが必要（GitHub を参照）"
+
+#: shared/config/SuitePage.qml:263
+msgctxt "suite widget status"
+msgid "Current"
+msgstr "現在のウィジェット"
+
+#: shared/config/SuitePage.qml:274
+msgctxt "suite widget status"
+msgid "Installed"
+msgstr "インストール済み"
+
+#: shared/config/SuitePage.qml:284
+msgid "Open on KDE Store"
+msgstr "KDE Store で開く"
+
+#: shared/config/SuitePage.qml:291
+msgctxt "suite action"
+msgid "Get…"
+msgstr "入手…"
+
+#: shared/config/SuitePage.qml:303
+msgid ""
+"In Plasma's Get New Widgets dialog, search for \"plaintop\" to see all 6 "
+"widgets together."
+msgstr "Plasma の「新しいウィジェットを入手」で「plaintop」と検索すると 6 つすべてが表示されます。"
+
+#: shared/config/SuitePage.qml:319
+msgid "Browse in Get New Widgets"
+msgstr "「新しいウィジェットを入手」で開く"
+
+#: shared/config/SuitePage.qml:325
+msgid "GitHub & install.sh --all"
+msgstr "GitHub と install.sh --all"
+
+#: shared/config/SuitePage.qml:333
+msgid "Refresh"
+msgstr "更新"

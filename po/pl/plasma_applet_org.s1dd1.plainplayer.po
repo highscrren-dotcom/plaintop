@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plaintop\n"
 "Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
-"POT-Creation-Date: 2026-12-08 17:54+0500\n"
+"POT-Creation-Date: 2026-12-18 23:26+0500\n"
 "PO-Revision-Date: 2026-09-23 17:52+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -33,6 +33,11 @@ msgstr "Odtwarzacz"
 msgctxt "settings page"
 msgid "Interaction"
 msgstr ""
+
+#: player/package/contents/config/config.qml:25
+msgctxt "settings page"
+msgid "Plaintop Suite"
+msgstr "Pakiet Plaintop"
 
 #: player/package/contents/ui/configGeneral.qml:70
 #: win/host/settings/PlayerGeneral.qml:29
@@ -475,6 +480,92 @@ msgstr ""
 #: shared/config/StyleGallery.qml:254
 msgid "Apply style to all Plain widgets"
 msgstr ""
+
+#: shared/config/SuitePage.qml:22
+msgctxt "settings section"
+msgid "Plaintop Suite"
+msgstr "Pakiet Plaintop"
+
+#: shared/config/SuitePage.qml:23
+msgid ""
+"Six matching desktop widgets sharing 11 visual styles, 25 palettes, and one-"
+"click desktop-wide theme sync."
+msgstr "Sześć spójnych widżetów pulpitu z 11 stylami, 25 paletami i synchronizacją motywu jednym kliknięciem."
+
+#: shared/config/SuitePage.qml:31
+msgctxt "suite widget role"
+msgid "Text system monitor: CPU, GPU, RAM, disks, network, health, actions"
+msgstr "Tekstowy monitor systemu: CPU, GPU, RAM, dyski, sieć, kondycja, akcje"
+
+#: shared/config/SuitePage.qml:39
+msgctxt "suite widget role"
+msgid "Audio visualizer: ring, arc or line via cava"
+msgstr "Wizualizator audio: pierścień, łuk lub linia przez cava"
+
+#: shared/config/SuitePage.qml:47
+msgctxt "suite widget role"
+msgid "Now playing: track, slash position bar and MPRIS controls"
+msgstr "Teraz odtwarzane: utwór, pasek postępu i sterowanie MPRIS"
+
+#: shared/config/SuitePage.qml:55
+msgctxt "suite widget role"
+msgid "Weather: current conditions, ASCII sky icon and forecast"
+msgstr "Pogoda: obecne warunki, ikona ASCII nieba i prognoza"
+
+#: shared/config/SuitePage.qml:63
+msgctxt "suite widget role"
+msgid "Wall calendar: 1 or 3 months, notes, reminders, CalDAV and holidays"
+msgstr "Kalendarz ścienny: 1 lub 3 miesiące, notatki, przypomnienia, CalDAV i święta"
+
+#: shared/config/SuitePage.qml:71
+msgctxt "suite widget role"
+msgid "Bambu Lab 3D printer monitor: progress, temps, fans, AMS, camera"
+msgstr "Monitor drukarki 3D Bambu Lab: postęp, temperatury, wentylatory, AMS, kamera"
+
+#: shared/config/SuitePage.qml:149
+msgid "Could not query installed widgets via kpackagetool6."
+msgstr "Nie udało się sprawdzić zainstalowanych widżetów przez kpackagetool6."
+
+#: shared/config/SuitePage.qml:232
+msgid "Needs local relay (see GitHub)"
+msgstr "Wymaga lokalnego przekaźnika (zobacz GitHub)"
+
+#: shared/config/SuitePage.qml:263
+msgctxt "suite widget status"
+msgid "Current"
+msgstr "Bieżący"
+
+#: shared/config/SuitePage.qml:274
+msgctxt "suite widget status"
+msgid "Installed"
+msgstr "Zainstalowano"
+
+#: shared/config/SuitePage.qml:284
+msgid "Open on KDE Store"
+msgstr "Otwórz w KDE Store"
+
+#: shared/config/SuitePage.qml:291
+msgctxt "suite action"
+msgid "Get…"
+msgstr "Pobierz…"
+
+#: shared/config/SuitePage.qml:303
+msgid ""
+"In Plasma's Get New Widgets dialog, search for \"plaintop\" to see all 6 "
+"widgets together."
+msgstr "W oknie „Pobierz nowe widżety” w Plasmie wyszukaj „plaintop”, aby zobaczyć wszystkie 6 widżetów razem."
+
+#: shared/config/SuitePage.qml:319
+msgid "Browse in Get New Widgets"
+msgstr "Przeglądaj w Pobierz nowe widżety"
+
+#: shared/config/SuitePage.qml:325
+msgid "GitHub & install.sh --all"
+msgstr "GitHub i install.sh --all"
+
+#: shared/config/SuitePage.qml:333
+msgid "Refresh"
+msgstr "Odśwież"
 
 #: win/host/imports/plaintop/WidgetWindow.qml:178
 msgctxt "the widget's window menu"

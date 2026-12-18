@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plaintop\n"
 "Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
-"POT-Creation-Date: 2026-12-08 17:54+0500\n"
+"POT-Creation-Date: 2026-12-18 23:26+0500\n"
 "PO-Revision-Date: 2026-09-23 17:52+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -32,6 +32,11 @@ msgstr "Плеер"
 msgctxt "settings page"
 msgid "Interaction"
 msgstr "Взаимодействие"
+
+#: player/package/contents/config/config.qml:25
+msgctxt "settings page"
+msgid "Plaintop Suite"
+msgstr "Семейство Plaintop"
 
 #: player/package/contents/ui/configGeneral.qml:70
 #: win/host/settings/PlayerGeneral.qml:29
@@ -179,7 +184,8 @@ msgstr "Вручную"
 msgctxt "color mode hint"
 msgid ""
 "Use the chosen palette or custom colors directly without wallpaper sampling."
-msgstr "Использовать выбранную палитру или свои цвета напрямую без анализа обоев."
+msgstr ""
+"Использовать выбранную палитру или свои цвета напрямую без анализа обоев."
 
 #: shared/AdaptiveColors.js:23
 msgctxt "color mode name"
@@ -191,7 +197,9 @@ msgctxt "color mode hint"
 msgid ""
 "Keep palette hues while adjusting brightness and contrast to stay readable "
 "over the wallpaper."
-msgstr "Сохранять оттенки палитры, подстраивая яркость и контраст для читаемости поверх обоев."
+msgstr ""
+"Сохранять оттенки палитры, подстраивая яркость и контраст для читаемости "
+"поверх обоев."
 
 #: shared/AdaptiveColors.js:28
 msgctxt "color mode name"
@@ -203,7 +211,9 @@ msgctxt "color mode hint"
 msgid ""
 "Extract harmonious colors from the wallpaper with local light/dark polarity "
 "and contrast protection."
-msgstr "Подбирать гармоничные цвета по обоям с локальной сменой светлой/тёмной полярности и защитой контраста."
+msgstr ""
+"Подбирать гармоничные цвета по обоям с локальной сменой светлой/тёмной "
+"полярности и защитой контраста."
 
 #: shared/AdaptiveColors.js:33
 msgctxt "color mode name"
@@ -215,7 +225,9 @@ msgctxt "color mode hint"
 msgid ""
 "Derive a balanced palette from the KDE Plasma accent color aligned with the "
 "background."
-msgstr "Строить сбалансированную палитру из акцентного цвета KDE Plasma с учётом яркости фона."
+msgstr ""
+"Строить сбалансированную палитру из акцентного цвета KDE Plasma с учётом "
+"яркости фона."
 
 #: shared/Styles.js:11
 msgctxt "design style name"
@@ -429,7 +441,8 @@ msgstr "Брать участок обоев непосредственно по
 msgid ""
 "Preset palettes below are stored for Manual Palette and Adaptive Contrast "
 "modes."
-msgstr "Палитры ниже сохраняются для режимов «Вручную» и «Адаптивный контраст»."
+msgstr ""
+"Палитры ниже сохраняются для режимов «Вручную» и «Адаптивный контраст»."
 
 #: shared/config/PaletteGallery.qml:202
 msgid "Filter 25 palettes…"
@@ -480,6 +493,92 @@ msgstr "Активен"
 #: shared/config/StyleGallery.qml:254
 msgid "Apply style to all Plain widgets"
 msgstr "Применить стиль ко всем виджетам Plain"
+
+#: shared/config/SuitePage.qml:22
+msgctxt "settings section"
+msgid "Plaintop Suite"
+msgstr "Семейство Plaintop"
+
+#: shared/config/SuitePage.qml:23
+msgid ""
+"Six matching desktop widgets sharing 11 visual styles, 25 palettes, and one-"
+"click desktop-wide theme sync."
+msgstr "Шесть согласованных виджетов рабочего стола: 11 единых стилей, 25 палитр и синхронизация оформления в один клик."
+
+#: shared/config/SuitePage.qml:31
+msgctxt "suite widget role"
+msgid "Text system monitor: CPU, GPU, RAM, disks, network, health, actions"
+msgstr "Текстовый монитор системы: CPU, GPU, ОЗУ, диски, сеть, здоровье, действия"
+
+#: shared/config/SuitePage.qml:39
+msgctxt "suite widget role"
+msgid "Audio visualizer: ring, arc or line via cava"
+msgstr "Визуализатор звука: кольцо, дуга или линия через cava"
+
+#: shared/config/SuitePage.qml:47
+msgctxt "suite widget role"
+msgid "Now playing: track, slash position bar and MPRIS controls"
+msgstr "Сейчас играет: трек, полоса позиции из слешей и кнопки MPRIS"
+
+#: shared/config/SuitePage.qml:55
+msgctxt "suite widget role"
+msgid "Weather: current conditions, ASCII sky icon and forecast"
+msgstr "Погода: сейчас, текстовая иконка неба и прогноз"
+
+#: shared/config/SuitePage.qml:63
+msgctxt "suite widget role"
+msgid "Wall calendar: 1 or 3 months, notes, reminders, CalDAV and holidays"
+msgstr "Настенный календарь: 1 или 3 месяца, заметки, напоминания, CalDAV и праздники"
+
+#: shared/config/SuitePage.qml:71
+msgctxt "suite widget role"
+msgid "Bambu Lab 3D printer monitor: progress, temps, fans, AMS, camera"
+msgstr "Монитор 3D-принтера Bambu Lab: прогресс, температуры, вентиляторы, AMS, камера"
+
+#: shared/config/SuitePage.qml:149
+msgid "Could not query installed widgets via kpackagetool6."
+msgstr "Не удалось проверить установленные виджеты через kpackagetool6."
+
+#: shared/config/SuitePage.qml:232
+msgid "Needs local relay (see GitHub)"
+msgstr "Нужен локальный релей (см. GitHub)"
+
+#: shared/config/SuitePage.qml:263
+msgctxt "suite widget status"
+msgid "Current"
+msgstr "Текущий"
+
+#: shared/config/SuitePage.qml:274
+msgctxt "suite widget status"
+msgid "Installed"
+msgstr "Установлен"
+
+#: shared/config/SuitePage.qml:284
+msgid "Open on KDE Store"
+msgstr "Открыть в KDE Store"
+
+#: shared/config/SuitePage.qml:291
+msgctxt "suite action"
+msgid "Get…"
+msgstr "Установить…"
+
+#: shared/config/SuitePage.qml:303
+msgid ""
+"In Plasma's Get New Widgets dialog, search for \"plaintop\" to see all 6 "
+"widgets together."
+msgstr "В окне «Загрузить новые виджеты» в Plasma введите «plaintop», чтобы увидеть все 6 виджетов сразу."
+
+#: shared/config/SuitePage.qml:319
+msgid "Browse in Get New Widgets"
+msgstr "Открыть в «Загрузить новые виджеты»"
+
+#: shared/config/SuitePage.qml:325
+msgid "GitHub & install.sh --all"
+msgstr "GitHub и install.sh --all"
+
+#: shared/config/SuitePage.qml:333
+msgid "Refresh"
+msgstr "Обновить"
 
 #: win/host/imports/plaintop/WidgetWindow.qml:178
 msgctxt "the widget's window menu"

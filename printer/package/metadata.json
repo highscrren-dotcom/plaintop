@@ -7,8 +7,8 @@
             }
         ],
         "Category": "System Information",
-        "Description": "Read-only Bambu Lab 3D printer monitor in the plaintop style: progress, temperatures, fans, HMS diagnostics, auto AMS/AMS 2 Pro, on-demand camera and plate preview.",
-        "Description[ru]": "Монитор 3D-принтера Bambu Lab (только чтение) в стиле plaintop: прогресс, температуры, вентиляторы, диагностика HMS, авто-секция AMS/AMS 2 Pro, камера и превью модели.",
+        "Description": "Plaintop Suite: read-only Bambu Lab 3D printer monitor — progress, temps, fans, HMS, auto AMS/AMS 2 Pro, camera and plate preview",
+        "Description[ru]": "Семейство Plaintop: монитор 3D-принтера Bambu Lab (только чтение) — прогресс, температуры, вентиляторы, HMS, авто AMS/AMS 2 Pro, камера и превью модели",
         "EnabledByDefault": true,
         "FormFactors": [
             "desktop"
@@ -17,7 +17,7 @@
         "Id": "org.s1dd1.plainprinter",
         "License": "GPL-2.0+",
         "Name": "plainprinter",
-        "Version": "0.1",
+        "Version": "0.2",
         "Website": "https://github.com/highscrren-dotcom/plaintop",
         "BugReportUrl": "https://github.com/highscrren-dotcom/plaintop/issues"
     },

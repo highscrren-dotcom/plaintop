@@ -94,36 +94,41 @@ TestCase {
             "ColorAdapter.qml",
             "config/ConfigSection.qml", "config/CollapsibleSection.qml",
             "config/StyleGallery.qml", "config/PaletteGallery.qml",
-            "config/FontPicker.qml", "config/ConfigMousePage.qml"
+            "config/FontPicker.qml", "config/ConfigMousePage.qml",
+            "config/SuitePage.qml"
         ]
         const widgets = [
             {
                 base: "../monitor/package/contents/",
                 ui: ["main.qml", "MonitorData.qml", "MonitorView.qml", "SensorRegistry.qml",
-                     "ActionMenu.qml", "configGeneral.qml", "configBlocks.qml", "configMouse.qml"]
+                     "ActionMenu.qml", "configGeneral.qml", "configBlocks.qml", "configMouse.qml",
+                     "configSuite.qml"]
             },
             {
                 base: "../spectrum/package/contents/",
                 ui: ["main.qml", "Spectrum.qml", "Ring.qml", "PlayerView.qml",
-                     "configGeneral.qml", "configPlayer.qml", "configMouse.qml"]
+                     "configGeneral.qml", "configPlayer.qml", "configMouse.qml", "configSuite.qml"]
             },
             {
                 base: "../player/package/contents/",
-                ui: ["main.qml", "PlayerView.qml", "configGeneral.qml", "configPlayer.qml", "configMouse.qml"]
+                ui: ["main.qml", "PlayerView.qml", "configGeneral.qml", "configPlayer.qml",
+                     "configMouse.qml", "configSuite.qml"]
             },
             {
                 base: "../weather/package/contents/",
-                ui: ["main.qml", "WeatherView.qml", "configGeneral.qml", "configLocation.qml", "configMouse.qml"]
+                ui: ["main.qml", "WeatherView.qml", "configGeneral.qml", "configLocation.qml",
+                     "configMouse.qml", "configSuite.qml"]
             },
             {
                 base: "../calendar/package/contents/",
                 ui: ["main.qml", "CalendarView.qml", "Sticker.qml", "Reminder.qml", "Holidays.qml",
                      "configGeneral.qml", "configNotes.qml", "configHolidays.qml",
-                     "configAccounts.qml", "configMouse.qml"]
+                     "configAccounts.qml", "configMouse.qml", "configSuite.qml"]
             },
             {
                 base: "../printer/package/contents/",
-                ui: ["main.qml", "PrinterView.qml", "SpeedSheet.qml", "configGeneral.qml", "configPrinter.qml", "configMouse.qml"]
+                ui: ["main.qml", "PrinterView.qml", "SpeedSheet.qml", "configGeneral.qml",
+                     "configPrinter.qml", "configMouse.qml", "configSuite.qml"]
             }
         ]
         for (let i = 0; i < widgets.length; i++) {
@@ -355,5 +360,41 @@ TestCase {
         }, 2000, "MonitorView.contentHeight reflects extra lines (" + mvFew.contentHeight + " vs " + mvMany.contentHeight + ")")
         mvFew.destroy()
         mvMany.destroy()
+    }
+
+    function test_08_suite_page_catalog_and_commands() {
+        const comp = Qt.createComponent(Qt.resolvedUrl("../monitor/package/contents/ui/config/SuitePage.qml"))
+        compare(comp.status, Component.Ready, "SuitePage load error: " + comp.errorString())
+        const page = comp.createObject(testRoot, {
+            currentPluginId: "org.s1dd1.plaintop",
+            autoDetect: false
+        })
+        verify(page !== null, "SuitePage instantiates cleanly")
+        compare(page.suiteWidgets.length, 6, "suite lists all 6 widgets")
+        const seen = ({})
+        for (let i = 0; i < page.suiteWidgets.length; i++) {
+            const w = page.suiteWidgets[i]
+            verify(/^org\.s1dd1\.plain[a-z]+$/.test(w.id), "valid plugin id: " + w.id)
+            verify(!seen[w.id], "unique plugin id: " + w.id)
+            seen[w.id] = true
+            verify(/^\d+$/.test(w.storeId), "numeric storeId for " + w.id + ": " + w.storeId)
+            const cmd = page.buildOpenCommand(w.storeId)
+            verify(cmd.indexOf("kns://plasmoids.knsrc/api.kde-look.org/" + w.storeId) >= 0,
+                   "open command targets kns:// URI for " + w.id)
+        }
+        compare(page.buildOpenCommand("abc;rm -rf /"), "", "rejects non-numeric storeId")
+        compare(page.buildOpenCommand(""), "", "rejects empty storeId")
+        verify(page.buildBrowseAllCommand().indexOf("knewstuff-dialog6 plasmoids.knsrc") >= 0,
+               "browse-all command targets plasmoids.knsrc")
+
+        const parsed = page.parseInstalledList(
+            "Listing KPackageType::Plasma/Applet\norg.kde.plasma.clock\n  org.s1dd1.plainweather  \norg.s1dd1.plainprinter\n"
+        )
+        compare(parsed["org.s1dd1.plaintop"], true, "current plugin always marked installed")
+        compare(parsed["org.s1dd1.plainweather"], true, "weather parsed with trimming")
+        compare(parsed["org.s1dd1.plainprinter"], true, "printer parsed")
+        compare(Boolean(parsed["org.s1dd1.plaincalendar"]), false, "uninstalled widget stays false")
+        compare(Boolean(parsed["org.kde.plasma.clock"]), false, "foreign widgets ignored")
+        page.destroy()
     }
 }

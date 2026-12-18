@@ -67,20 +67,22 @@ Why the engine changed: [docs/DECISIONS.md](docs/DECISIONS.md).
 
 ## Install
 
+![Plaintop Suite — all 6 Plasma 6 widgets](docs/suite.png)
+
 **From the KDE Store** — in Plasma *Add Widgets… → Get New Widgets… → Download New Plasma
-Widgets*, search for the name:
+Widgets*, search for **`plaintop`** to see all six matching widgets together (or open the
+*Plaintop Suite* tab in any installed widget's settings):
 
-- the monitor, `plaintop` — [store.kde.org/p/2372814](https://store.kde.org/p/2372814/), no
-  repository needed;
-- the visualizer, `plainspectrum` — [store.kde.org/p/2372815](https://store.kde.org/p/2372815/);
-  it draws nothing until the relay below is installed;
-- the player, `plainplayer` — [store.kde.org/p/2373633](https://store.kde.org/p/2373633/);
-- the weather, `plainweather` — [store.kde.org/p/2373634](https://store.kde.org/p/2373634/);
-- the calendar, `plaincalendar` — [store.kde.org/p/2377077](https://store.kde.org/p/2377077/);
-- the 3D printer monitor, `plainprinter` — [store.kde.org/p/2384684](https://store.kde.org/p/2384684/);
-  it needs the local Bambu Lab relay below.
+| Widget | Role | KDE Store | Note |
+|---|---|---|---|
+| **`plaintop`** | system monitor | [p/2372814](https://store.kde.org/p/2372814/) | no relay needed |
+| **`plainspectrum`** | audio visualizer | [p/2372815](https://store.kde.org/p/2372815/) | needs cava relay (`./install.sh --spectrum`) |
+| **`plainplayer`** | now playing (MPRIS) | [p/2373633](https://store.kde.org/p/2373633/) | no relay needed |
+| **`plainweather`** | weather & forecast | [p/2373634](https://store.kde.org/p/2373634/) | no relay needed |
+| **`plaincalendar`** | calendar, notes, CalDAV | [p/2377077](https://store.kde.org/p/2377077/) | no relay needed |
+| **`plainprinter`** | Bambu Lab 3D printer | [p/2384684](https://store.kde.org/p/2384684/) | needs local relay (`./install.sh --printer`) |
 
-**From the repository** — all six widgets and the relays:
+**From the repository** — five universal widgets + cava relay (`./install.sh --all`), plus optional Bambu Lab printer (`./install.sh --printer`):
 
 ```bash
 git clone https://github.com/highscrren-dotcom/plaintop.git

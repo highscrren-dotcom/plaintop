@@ -7,8 +7,8 @@
             }
         ],
         "Category": "Multimedia",
-        "Description": "Audio visualizer in the spirit of PlainExt: a ring, an arc or a line. Needs its cava relay — see the website",
-        "Description[ru]": "Визуализатор звука в духе PlainExt: кольцо, дуга или линия. Нужна служба-реле с cava — см. сайт проекта",
+        "Description": "Plaintop Suite: audio visualizer as a ring, arc or line. Needs its cava relay — see the website",
+        "Description[ru]": "Семейство Plaintop: визуализатор звука (кольцо, дуга или линия). Нужна служба-реле с cava — см. сайт проекта",
         "EnabledByDefault": true,
         "FormFactors": [
             "desktop"
@@ -17,7 +17,7 @@
         "Id": "org.s1dd1.plainspectrum",
         "License": "GPL-2.0+",
         "Name": "plainspectrum",
-        "Version": "0.6",
+        "Version": "0.7",
         "Website": "https://github.com/highscrren-dotcom/plaintop",
         "BugReportUrl": "https://github.com/highscrren-dotcom/plaintop/issues"
     },

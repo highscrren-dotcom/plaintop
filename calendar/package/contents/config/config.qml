@@ -32,4 +32,10 @@ ConfigModel {
         icon: "input-mouse"
         source: "configMouse.qml"
     }
+
+    ConfigCategory {
+        name: i18nc("settings page", "Plaintop Suite")
+        icon: "view-grid"
+        source: "configSuite.qml"
+    }
 }

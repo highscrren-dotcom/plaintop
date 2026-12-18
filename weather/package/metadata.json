@@ -7,8 +7,8 @@
             }
         ],
         "Category": "Online Services",
-        "Description": "Weather as plain text: now and the next days, in the plaintop style, from Open-Meteo, MET Norway, WeatherAPI.com or Visual Crossing. Weather data by Open-Meteo.com",
-        "Description[ru]": "Погода простым текстом: сейчас и на ближайшие дни, в стиле plaintop, из Open-Meteo, MET Norway, WeatherAPI.com или Visual Crossing. Данные о погоде: Open-Meteo.com",
+        "Description": "Plaintop Suite: weather as plain text — now and forecast from Open-Meteo, MET Norway, WeatherAPI.com or Visual Crossing",
+        "Description[ru]": "Семейство Plaintop: погода простым текстом — сейчас и прогноз из Open-Meteo, MET Norway, WeatherAPI.com или Visual Crossing",
         "EnabledByDefault": true,
         "FormFactors": [
             "desktop"
@@ -17,7 +17,7 @@
         "Id": "org.s1dd1.plainweather",
         "License": "GPL-2.0+",
         "Name": "plainweather",
-        "Version": "0.3",
+        "Version": "0.4",
         "Website": "https://github.com/highscrren-dotcom/plaintop",
         "BugReportUrl": "https://github.com/highscrren-dotcom/plaintop/issues"
     },

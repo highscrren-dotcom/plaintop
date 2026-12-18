@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plaintop\n"
 "Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
-"POT-Creation-Date: 2026-12-08 17:54+0500\n"
+"POT-Creation-Date: 2026-12-18 23:26+0500\n"
 "PO-Revision-Date: 2026-10-04 12:00+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -42,6 +42,11 @@ msgstr "账户"
 msgctxt "settings page"
 msgid "Interaction"
 msgstr ""
+
+#: calendar/package/contents/config/config.qml:37
+msgctxt "settings page"
+msgid "Plaintop Suite"
+msgstr "Plaintop 套件"
 
 #: calendar/package/contents/ui/Holidays.qml:40
 #: win/host/calendar/Holidays.qml:27
@@ -1159,6 +1164,92 @@ msgstr ""
 #: shared/config/StyleGallery.qml:254
 msgid "Apply style to all Plain widgets"
 msgstr ""
+
+#: shared/config/SuitePage.qml:22
+msgctxt "settings section"
+msgid "Plaintop Suite"
+msgstr "Plaintop 套件"
+
+#: shared/config/SuitePage.qml:23
+msgid ""
+"Six matching desktop widgets sharing 11 visual styles, 25 palettes, and one-"
+"click desktop-wide theme sync."
+msgstr "六个风格统一的桌面小组件，共享 11 种视觉样式、25 套配色与一键全局同步。"
+
+#: shared/config/SuitePage.qml:31
+msgctxt "suite widget role"
+msgid "Text system monitor: CPU, GPU, RAM, disks, network, health, actions"
+msgstr "纯文本系统监视器：CPU、GPU、内存、磁盘、网络、健康状态与操作"
+
+#: shared/config/SuitePage.qml:39
+msgctxt "suite widget role"
+msgid "Audio visualizer: ring, arc or line via cava"
+msgstr "音频可视化：基于 cava 的圆环、弧形或线条"
+
+#: shared/config/SuitePage.qml:47
+msgctxt "suite widget role"
+msgid "Now playing: track, slash position bar and MPRIS controls"
+msgstr "正在播放：曲目、斜杠进度条与 MPRIS 控制"
+
+#: shared/config/SuitePage.qml:55
+msgctxt "suite widget role"
+msgid "Weather: current conditions, ASCII sky icon and forecast"
+msgstr "天气：当前实况、ASCII 天气图标与预报"
+
+#: shared/config/SuitePage.qml:63
+msgctxt "suite widget role"
+msgid "Wall calendar: 1 or 3 months, notes, reminders, CalDAV and holidays"
+msgstr "挂历：单月或三月视图、笔记、提醒、CalDAV 与节假日"
+
+#: shared/config/SuitePage.qml:71
+msgctxt "suite widget role"
+msgid "Bambu Lab 3D printer monitor: progress, temps, fans, AMS, camera"
+msgstr "Bambu Lab 3D 打印机监视器：进度、温度、风扇、AMS 与摄像头"
+
+#: shared/config/SuitePage.qml:149
+msgid "Could not query installed widgets via kpackagetool6."
+msgstr "无法通过 kpackagetool6 查询已安装的小组件。"
+
+#: shared/config/SuitePage.qml:232
+msgid "Needs local relay (see GitHub)"
+msgstr "需要本地中继（见 GitHub）"
+
+#: shared/config/SuitePage.qml:263
+msgctxt "suite widget status"
+msgid "Current"
+msgstr "当前"
+
+#: shared/config/SuitePage.qml:274
+msgctxt "suite widget status"
+msgid "Installed"
+msgstr "已安装"
+
+#: shared/config/SuitePage.qml:284
+msgid "Open on KDE Store"
+msgstr "在 KDE Store 中打开"
+
+#: shared/config/SuitePage.qml:291
+msgctxt "suite action"
+msgid "Get…"
+msgstr "获取…"
+
+#: shared/config/SuitePage.qml:303
+msgid ""
+"In Plasma's Get New Widgets dialog, search for \"plaintop\" to see all 6 "
+"widgets together."
+msgstr "在 Plasma 的“获取新小组件”中搜索“plaintop”，即可一次看到全部 6 个小组件。"
+
+#: shared/config/SuitePage.qml:319
+msgid "Browse in Get New Widgets"
+msgstr "在“获取新小组件”中浏览"
+
+#: shared/config/SuitePage.qml:325
+msgid "GitHub & install.sh --all"
+msgstr "GitHub 与 install.sh --all"
+
+#: shared/config/SuitePage.qml:333
+msgid "Refresh"
+msgstr "刷新"
 
 #: win/host/imports/plaintop/WidgetWindow.qml:178
 msgctxt "the widget's window menu"

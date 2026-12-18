@@ -7,8 +7,8 @@
             }
         ],
         "Category": "Date and Time",
-        "Description": "A wall calendar as plain text: one month or three, week numbers, the weekends and today marked, in the plaintop style",
-        "Description[ru]": "Настенный календарь простым текстом: один месяц или три, номера недель, выходные и сегодняшний день, в стиле plaintop",
+        "Description": "Plaintop Suite: wall calendar as plain text — 1 or 3 months, notes, reminders, CalDAV and holidays",
+        "Description[ru]": "Семейство Plaintop: настенный календарь простым текстом — 1 или 3 месяца, заметки, напоминания, CalDAV и праздники",
         "EnabledByDefault": true,
         "FormFactors": [
             "desktop"
@@ -17,7 +17,7 @@
         "Id": "org.s1dd1.plaincalendar",
         "License": "GPL-2.0+",
         "Name": "plaincalendar",
-        "Version": "0.5",
+        "Version": "0.6",
         "Website": "https://github.com/highscrren-dotcom/plaintop",
         "BugReportUrl": "https://github.com/highscrren-dotcom/plaintop/issues"
     },
