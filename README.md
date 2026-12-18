@@ -76,9 +76,11 @@ Widgets*, search for the name:
   it draws nothing until the relay below is installed;
 - the player, `plainplayer` — [store.kde.org/p/2373633](https://store.kde.org/p/2373633/);
 - the weather, `plainweather` — [store.kde.org/p/2373634](https://store.kde.org/p/2373634/);
-- the calendar, `plaincalendar` — [store.kde.org/p/2377077](https://store.kde.org/p/2377077/).
+- the calendar, `plaincalendar` — [store.kde.org/p/2377077](https://store.kde.org/p/2377077/);
+- the 3D printer monitor, `plainprinter` — [store.kde.org/p/2384684](https://store.kde.org/p/2384684/);
+  it needs the local Bambu Lab relay below.
 
-**From the repository** — all five widgets and the relay:
+**From the repository** — all six widgets and the relays:
 
 ```bash
 git clone https://github.com/highscrren-dotcom/plaintop.git
@@ -95,7 +97,7 @@ cd plaintop
 The plasmoid lands in `~/.local/share/plasma/plasmoids/org.s1dd1.plaintop/`; the installer
 places it on the desktop, and *Add Widgets* works as usual. `./install.sh --pack` builds
 the same packages as `.plasmoid` files into `dist/`, for the KDE Store or a release;
-`./install.sh --release 0.5` tags, pushes and publishes a GitHub release with the five
+`./install.sh --release 0.7` tags, pushes and publishes a GitHub release with the six
 packages and their checksums. One switch per call: each install restarts `plasmashell`,
 and systemd rate-limits restarts.
 
@@ -341,7 +343,7 @@ controls row the same way. `docs/GOTCHAS.md` has the whole story: the four attem
 failed, the line that let the button go, and the mask.
 
 **Palettes.** `./install.sh --palette NAME` writes a palette into every instance of the
-five widgets at once, and `--palette-save NAME` keeps the desktop's current colours as
+six widgets at once, and `--palette-save NAME` keeps the desktop's current colours as
 `palettes/NAME.json`. `stock` is the defaults, read from each widget's `main.xml`. The repo
 carries twenty-four: the house ones — `amber` and `warm-ash` (amber on a dark wallpaper),
 `tachikoma` and `tachikoma-rooftops` (orange and cyan on blue-grey, the second with an orange
@@ -362,7 +364,7 @@ and *System Accent* (builds an analogous multi-hue scheme around the KDE Plasma 
 default, widgets sample only the local wallpaper patch directly beneath themselves so widgets parked
 over opposite bright and dark halves of a desktop wallpaper stay legible independently. Clicking
 *Apply color mode & palette to all Plain widgets* synchronizes the active mode, local sampling
-preference, and palette across all five widgets via D-Bus.
+preference, and palette across all six widgets via D-Bus.
 
 Two block types are deliberately open-ended:
 
@@ -373,7 +375,7 @@ So a new reading usually means a new row in the description, not a patch to the 
 
 ## Languages
 
-All five widgets and their settings pages follow Plasma's language (System Settings →
+All six widgets and their settings pages follow Plasma's language (System Settings →
 Region & Language); dates and decimal separators follow its Formats. There are
 ten: English, Russian, Ukrainian, German, French, Spanish, Brazilian Portuguese, Polish,
 Simplified Chinese and Japanese. Everything but English and Russian is a machine

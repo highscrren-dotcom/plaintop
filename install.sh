@@ -439,7 +439,7 @@ release() {
     (cd "$REPO/dist" && sha256sum "${PACKED[@]##*/}" > SHA256SUMS) || { red "  ✗ no checksums"; return 1; }
     local notes="$REPO/dist/RELEASE-v$version.md" f
     {
-        echo "plaintop v$version — the five widgets as .plasmoid packages, the same files that go to the KDE Store."
+        echo "plaintop v$version — the six widgets as .plasmoid packages, the same files that go to the KDE Store."
         echo
         echo "| Package | sha256 |"
         echo "|---|---|"

@@ -8,7 +8,7 @@ is not split into an `.ru.md` pair.
 The files to upload are built by:
 
 ```bash
-./install.sh --pack     # → dist/{plaintop,plainspectrum,plainplayer,plainweather,plaincalendar}-<version>.plasmoid
+./install.sh --pack     # → dist/{plaintop,plainspectrum,plainplayer,plainweather,plaincalendar,plainprinter}-<version>.plasmoid
 ```
 
 `--pack` installs each archive into a throwaway package root before reporting success,
@@ -71,7 +71,7 @@ duplicate button, a name per block, and the layout as JSON to edit or paste. Fix
 model line's "62/0°C" on a one-node machine and the redundant node line there; the GPU's
 power on AMD cards, which read "pwr 0W"; sparkline glyphs half a step too high.
 
-**0.5 — not uploaded yet.** What's new: active lines — a left click runs what a line is
+**0.5 — uploaded 2026-10-04.** What's new: active lines — a left click runs what a line is
 about (a bar opens System Monitor, a disk its folder, a systemd unit its status, a process
 asks before it is terminated, the sound line toggles mute, the uptime line locks, logs out,
 reboots or powers off after a question, the header opens the settings), a right click lists
@@ -80,6 +80,15 @@ pointer gets a frame; a block's lines can be switched off or given a command of 
 with the row's values filled in; while clicks pass through, only the active lines take the
 mouse. Settings for the terminal and the editor the actions use, the menu's frame and paper.
 Checked on the desktop 2026-10-04; the gallery picture shows the menu.
+
+**0.7 — 2026-12-18 (sync with GitHub release `v0.7`; `v0.6` was GitHub-only).** What's new:
+11 unified visual styles (`plainext`, `glass`, `terminal`, `cyberhud`, `card`, `paper`,
+`pill`, `neon`, `minimal`, `retro`, `sidebar`); 25 built-in palettes with one-click
+desktop-wide apply across all Plain widgets (with automatic widget reload); 4 Color Modes
+(*Manual Palette*, *Adaptive Contrast*, *Wallpaper Palette*, *System Accent*) with per-widget
+local wallpaper sampling; redesigned settings pages; auto-growing monitor frame (#2); per-mount
+NVMe temperatures, TiB sizes, and active drives in the hardware passport; 12-hour clock 1–12
+range fix (#4); command timeouts in `services.sh` and `health.sh`.
 
 - **File:** `dist/plaintop-<version>.plasmoid`
 - **Category:** Plasma 6 Extensions → Monitoring
@@ -97,14 +106,22 @@ Checked on the desktop 2026-10-04; the gallery picture shows the menu.
 A monospace, text-only system monitor for the Plasma 6 desktop, in the spirit of the
 PlainExt skin for Rainmeter: clock and date, system, CPU load overall and per NUMA node,
 the processor with temperatures and fan speeds, pressure stall information (PSI), top
-processes by CPU and by memory, RAM, GPU with VRAM, disks with NVMe temperature, uptime,
-network, the battery where there is one, docker/ollama/updates, system health — failed
-systemd units, errors since boot, the last journal errors — and a hardware spec sheet.
+processes by CPU and by memory, RAM, GPU with VRAM, disks with per-mount NVMe temperature
+and TiB sizes, uptime, network, the battery where there is one, docker/podman/libvirt/ollama/
+updates, system health — failed systemd units, errors since boot, a pending reboot, the last
+journal errors — and a hardware spec sheet showing active drives.
 
 Also on offer: swap, load average, disk I/O, temperatures of any sensors, systemd units,
 batteries of wireless devices (upower), the sound device's volume, git repositories, plain text
 and blank lines. A bar can turn red past a threshold and draw a sparkline of its recent
-values after it, and blocks can go into a second column.
+values after it, and blocks can go into a second column. The monitor frame grows automatically
+to fit enabled blocks.
+
+Part of the plaintop suite: 11 unified visual styles (plainext, glass, terminal, cyberhud,
+card, paper, pill, neon, minimal, retro, sidebar), 25 built-in palettes with one-click
+desktop-wide apply, and 4 color modes (Manual Palette, Adaptive Contrast, Wallpaper Palette,
+System Accent) with per-widget local wallpaper sampling so widgets over bright and dark
+regions of the wallpaper stay legible independently.
 
 The blocks, their order and their parameters are set on the Blocks page of the
 settings, where the machine's own sensors, interfaces and mount points are offered in
@@ -132,14 +149,22 @@ https://github.com/highscrren-dotcom/plaintop, devlog: https://t.me/s1dd1_logs
 Текстовый монитор системы для рабочего стола Plasma 6 в духе скина PlainExt для
 Rainmeter: часы и дата, система, загрузка CPU общая и по узлам NUMA, процессор с
 температурами и оборотами, данные о простоях (PSI), топ процессов по CPU и памяти, ОЗУ,
-GPU с VRAM, диски с температурой NVMe, аптайм, сеть, батарея, если она есть,
-docker/ollama/обновления, здоровье системы — упавшие юниты systemd, ошибки с загрузки,
-последние ошибки журнала — и паспорт железа.
+GPU с VRAM, диски с температурой NVMe на точку монтирования и размерами в TiB, аптайм,
+сеть, батарея, если она есть, docker/podman/libvirt/ollama/обновления, здоровье системы —
+упавшие юниты systemd, ошибки с загрузки, ожидающаяся перезагрузка, последние ошибки журнала —
+и паспорт железа с активными накопителями.
 
 Ещё есть своп, средняя нагрузка, ввод-вывод дисков, температуры любых датчиков, юниты
 systemd, батареи беспроводных устройств (upower), громкость звукового устройства, репозитории git, просто
 текст и пустые строки. Полоска может краснеть за порогом и рисовать после себя спарклайн
-недавних значений, а блоки — уходить во вторую колонку.
+недавних значений, а блоки — уходить во вторую колонку. Рамка монитора автоматически
+подстраивается по высоте под включённые блоки.
+
+Часть семейства plaintop: 11 единых стилей оформления (plainext, glass, terminal, cyberhud,
+card, paper, pill, neon, minimal, retro, sidebar), 25 встроенных палитр с применением на весь
+стол в один клик и 4 режима цвета (Ручная палитра, Адаптивный контраст, Палитра из обоев,
+Системный акцент) с локальной выборкой участка обоев под виджетом, чтобы виджеты на светлой
+и тёмной половинах обоев оставались читаемыми независимо.
 
 Набор блоков, порядок и параметры — на странице «Блоки» в настройках: там датчики,
 интерфейсы и точки монтирования этой машины предлагаются списками, блок можно
@@ -179,6 +204,13 @@ keeps cava's stereo frame, which is mirrored about its middle. Needs the relay f
 version (`./install.sh --spectrum`): an older relay ignores the request and serves the
 mirrored frame.
 
+**0.6 — 2026-12-18 (sync with GitHub release `v0.7`).** What's new: 11 unified visual styles
+(`plainext`, `glass`, `terminal`, `cyberhud`, `card`, `paper`, `pill`, `neon`, `minimal`,
+`retro`, `sidebar`), 25 built-in palettes with one-click desktop-wide apply, 4 Color Modes
+(*Manual Palette*, *Adaptive Contrast*, *Wallpaper Palette*, *System Accent*) with per-widget
+local wallpaper sampling, redesigned settings pages, and fixed up/down/both-ways growth for
+segmented blocks and line layout (#6).
+
 - **File:** `dist/plainspectrum-<version>.plasmoid`
 - **Category:** Plasma 6 Extensions → Multimedia
 - **License:** GPL-2.0-or-later
@@ -199,8 +231,8 @@ on the wallpaper.
 What you can set (right-click → Configure):
 • Shape — ring or line (a ring with a span under 360° is an arc), number of bars, radius,
   span and start angle, bar thickness and gaps, length at silence and at maximum, growth
-  outward / inward / both ways (up / down on a line), mirrored or reversed band order,
-  and Channels — one spectrum around the whole ring, or cava's stereo frame, mirrored
+  outward / inward / both ways (up / down / both ways on a line), mirrored or reversed band
+  order, and Channels — one spectrum around the whole ring, or cava's stereo frame, mirrored
   about its middle.
 • Appearance — solid bars or a ladder of blocks, rounded ends, colour, a second colour
   for the high frequencies, opacity, a thin guide circle.
@@ -211,6 +243,11 @@ What you can set (right-click → Configure):
   edge on a line): player, artist — title, album, a slash bar with the position, and the
   <<  >  >> controls, in their own font and colours. Off by default; the ring keeps its
   size, and with no player on the bus the centre stays empty.
+
+Part of the plaintop suite: 11 unified visual styles (plainext, glass, terminal, cyberhud,
+card, paper, pill, neon, minimal, retro, sidebar), 25 built-in palettes with one-click
+desktop-wide apply, and 4 color modes (Manual Palette, Adaptive Contrast, Wallpaper Palette,
+System Accent) with per-widget local wallpaper sampling.
 
 Light by design: the bars are ready-made rectangles moved by the scene graph and nothing
 is rasterized per frame, so the graphics card stays almost idle. Out of the box the
@@ -244,9 +281,9 @@ PlainExt для Rainmeter: один цвет, прямые концы, без г
 Что настраивается (правый клик → Настроить):
 • Форма — кольцо или линия (кольцо с охватом меньше 360° — дуга), число штрихов, радиус,
   охват и начальный угол, толщина штрихов и зазоры, длина в тишине и на максимуме, рост
-  наружу / внутрь / в обе стороны (у линии — вверх / вниз), зеркальный или обратный
-  порядок полос и «Каналы» — один спектр по всему кольцу или стереокадр cava, зеркальный
-  относительно середины.
+  наружу / внутрь / в обе стороны (у линии — вверх / вниз / в обе стороны), зеркальный или
+  обратный порядок полос и «Каналы» — один спектр по всему кольцу или стереокадр cava,
+  зеркальный относительно середины.
 • Вид — сплошные штрихи или лесенка из блоков, скруглённые концы, цвет, второй цвет для
   высоких частот, непрозрачность, тонкая направляющая окружность.
 • Поведение — кадров данных в секунду и сглаживание. В тишине кольцо растворяется и
@@ -256,6 +293,11 @@ PlainExt для Rainmeter: один цвет, прямые концы, без г
   плеер, исполнитель — название, альбом, полоса из косых с позицией и кнопки <<  >  >>,
   своим шрифтом и цветами. По умолчанию выключен; кольцо размера не меняет, а без плеера
   на шине центр остаётся пустым.
+
+Часть семейства plaintop: 11 единых стилей оформления (plainext, glass, terminal, cyberhud,
+card, paper, pill, neon, minimal, retro, sidebar), 25 встроенных палитр с применением на весь
+стол в один клик и 4 режима цвета (Ручная палитра, Адаптивный контраст, Палитра из обоев,
+Системный акцент) с локальной выборкой участка обоев под виджетом.
 
 Лёгкий по устройству: штрихи — готовые прямоугольники, их двигает граф сцены, покадровой
 растеризации нет, и видеокарта почти не нагружается. Сразу после установки виджет ловит
@@ -284,6 +326,12 @@ PlainExt для Rainmeter: один цвет, прямые концы, без г
 
 Published 2026-09-24: https://store.kde.org/p/2373633/ (category Plasma 6 Multimedia)
 
+**0.3 — 2026-12-18 (sync with GitHub release `v0.7`).** What's new: 11 unified visual styles,
+25 built-in palettes with one-click desktop-wide apply, 4 Color Modes (*Manual Palette*,
+*Adaptive Contrast*, *Wallpaper Palette*, *System Accent*) with per-widget local wallpaper
+sampling, redesigned settings pages, and a live "playing"/"paused" status indicator beside
+the controls.
+
 - **File:** `dist/plainplayer-<version>.plasmoid`
 - **Category:** Plasma 6 Extensions → Multimedia
 - **License:** GPL-2.0-or-later
@@ -300,18 +348,24 @@ Published 2026-09-24: https://store.kde.org/p/2373633/ (category Plasma 6 Multim
 plainplayer — "now playing" for the Plasma 6 desktop as plain monospace text, in the
 style of the plaintop monitor: no frames, no cover art. Five lines: a header with the
 player's name, artist — title, the album, a slash bar with the position and the time,
-and the controls <<  >  >> — text with a mouse area under each glyph. Previous,
-play/pause and next work with a click; a control the player cannot do is dimmed.
+and the controls <<  >  >> with a live "playing" / "paused" status — text with a mouse area
+under each glyph. Previous, play/pause and next work with a click; a control the player
+cannot do is dimmed.
 
 It reads MPRIS through the module behind Plasma's own media controller, so whatever
 Plasma's controller sees, it sees: VLC, Spotify, a browser. Nothing to install beyond
 the widget. The Player setting pins it to one player by name (vlc, spotify,
 strawberry); empty means whoever is playing.
 
-Settings (right-click → Configure): font, size, width in characters, three colours,
-the album line and the controls row on or off, the player filter. The Mouse page lets
-both buttons through to the desktop like the other plaintop widgets — except on the
-controls row: <<  >  >> stay clickable, and a click anywhere else on the widget lands
+Part of the plaintop suite: 11 unified visual styles (plainext, glass, terminal, cyberhud,
+card, paper, pill, neon, minimal, retro, sidebar), 25 built-in palettes with one-click
+desktop-wide apply, and 4 color modes (Manual Palette, Adaptive Contrast, Wallpaper Palette,
+System Accent) with per-widget local wallpaper sampling.
+
+Settings (right-click → Configure): style, palette, color mode, font, size, width in
+characters, colours, the album line and the controls row on or off, the player filter. The
+Mouse page lets both buttons through to the desktop like the other plaintop widgets — except
+on the controls row: <<  >  >> stay clickable, and a click anywhere else on the widget lands
 on the desktop. The same lines can be shown in the centre of the plainspectrum ring,
 as an option there.
 
@@ -326,19 +380,24 @@ devlog: https://t.me/s1dd1_logs
 plainplayer — «сейчас играет» для рабочего стола Plasma 6 простым моноширинным текстом,
 в стиле монитора plaintop: без рамок и обложек. Пять строк: заголовок с именем плеера,
 исполнитель — название, альбом, полоса из косых с позицией и временем и кнопки
-<<  >  >> — текст с областью мыши под каждым знаком. Назад, пуск/пауза и вперёд
-работают по клику; то, чего плеер не умеет, показано приглушённо.
+<<  >  >> со статусом «играет» / «пауза» — текст с областью мыши под каждым знаком. Назад,
+пуск/пауза и вперёд работают по клику; то, чего плеер не умеет, показано приглушённо.
 
 MPRIS он читает через модуль штатного медиаконтроллера Plasma, так что видит всё, что
 видит контроллер Plasma: VLC, Spotify, браузер. Ставить сверх виджета ничего не нужно.
 Настройка «Плеер» привязывает его к одному плееру по имени (vlc, spotify, strawberry);
 пустая — показан тот, кто играет.
 
-Настройки (правый клик → Настроить): шрифт, кегль, ширина в знаках, три цвета, строка
-альбома и строка кнопок вкл/выкл, фильтр плеера. Страница «Мышь» пропускает на стол обе
-кнопки, как у других виджетов plaintop, — кроме строки кнопок: <<  >  >> остаются
-нажимаемыми, а клик в любом другом месте виджета попадает на стол. Те же строки можно
-показать в центре кольца plainspectrum — там это настройка.
+Часть семейства plaintop: 11 единых стилей оформления (plainext, glass, terminal, cyberhud,
+card, paper, pill, neon, minimal, retro, sidebar), 25 встроенных палитр с применением на весь
+стол в один клик и 4 режима цвета (Ручная палитра, Адаптивный контраст, Палитра из обоев,
+Системный акцент) с локальной выборкой участка обоев под виджетом.
+
+Настройки (правый клик → Настроить): стиль, палитра, режим цвета, шрифт, кегль, ширина в
+знаках, цвета, строка альбома и строка кнопок вкл/выкл, фильтр плеера. Страница «Мышь»
+пропускает на стол обе кнопки, как у других виджетов plaintop, — кроме строки кнопок:
+<<  >  >> остаются нажимаемыми, а клик в любом другом месте виджета попадает на стол. Те же
+строки можно показать в центре кольца plainspectrum — там это настройка.
 
 Интерфейс говорит на языке Plasma — десять языков, всё, кроме английского и русского,
 переведено машинно, исправления приветствуются.
@@ -350,6 +409,11 @@ MPRIS он читает через модуль штатного медиако�
 ## plainweather — weather
 
 Published 2026-09-24: https://store.kde.org/p/2373634/ (category Plasma 6 Weather)
+
+**0.3 — 2026-12-18 (sync with GitHub release `v0.7`).** What's new: 11 unified visual styles,
+25 built-in palettes with one-click desktop-wide apply, 4 Color Modes (*Manual Palette*,
+*Adaptive Contrast*, *Wallpaper Palette*, *System Accent*) with per-widget local wallpaper
+sampling, and redesigned settings pages.
 
 - **File:** `dist/plainweather-<version>.plasmoid`
 - **Category:** Plasma 6 Weather (as set on the store page)
@@ -384,15 +448,21 @@ widget guesses the city from the time zone and says so in the header. It never a
 geolocation service where you are. Units follow the locale (°F and mph in the US) or are
 chosen by hand.
 
+Part of the plaintop suite: 11 unified visual styles (plainext, glass, terminal, cyberhud,
+card, paper, pill, neon, minimal, retro, sidebar), 25 built-in palettes with one-click
+desktop-wide apply, and 4 color modes (Manual Palette, Adaptive Contrast, Wallpaper Palette,
+System Accent) with per-widget local wallpaper sampling.
+
 Every source's terms ask for attribution — the last line of the widget names the source
 in use, on by default: Weather data by Open-Meteo.com (free for non-commercial use, CC BY
 4.0); Weather data from MET Norway (CC BY 4.0); Powered by WeatherAPI.com; Weather data
 provided by Visual Crossing.
 
-Right-click → Configure: font, size, width, three colours; source and key, location,
-units, days, the attribution line; the Mouse page lets both buttons through to the
-desktop like the other plaintop widgets. The interface follows Plasma's language — ten
-languages, all but English and Russian machine-translated, corrections welcome.
+Right-click → Configure: style, palette, color mode, font, size, width, colours; source
+and key, location, units, days, the attribution line; the Mouse page lets both buttons
+through to the desktop like the other plaintop widgets. The interface follows Plasma's
+language — ten languages, all but English and Russian machine-translated, corrections
+welcome.
 
 Source, issues, details: https://github.com/highscrren-dotcom/plaintop,
 devlog: https://t.me/s1dd1_logs
@@ -419,15 +489,20 @@ plainweather — погода для рабочего стола Plasma 6 про
 находитесь, у служб геолокации он не спрашивает. Единицы — по локали (в США °F и mph)
 или вручную.
 
+Часть семейства plaintop: 11 единых стилей оформления (plainext, glass, terminal, cyberhud,
+card, paper, pill, neon, minimal, retro, sidebar), 25 встроенных палитр с применением на весь
+стол в один клик и 4 режима цвета (Ручная палитра, Адаптивный контраст, Палитра из обоев,
+Системный акцент) с локальной выборкой участка обоев под виджетом.
+
 Условия каждого источника просят указывать его — последняя строка виджета называет тот,
 что используется, включена по умолчанию: «Данные о погоде: Open-Meteo.com» (бесплатно
 для некоммерческого использования, CC BY 4.0); «Данные о погоде: MET Norway» (CC BY 4.0);
 «При поддержке WeatherAPI.com»; «Данные о погоде: Visual Crossing».
 
-Правый клик → Настроить: шрифт, кегль, ширина, три цвета; источник и ключ, место,
-единицы, дни, строка источника; страница «Мышь» пропускает на стол обе кнопки, как у
-других виджетов plaintop. Интерфейс говорит на языке Plasma — десять языков, всё, кроме
-английского и русского, переведено машинно, исправления приветствуются.
+Правый клик → Настроить: стиль, палитра, режим цвета, шрифт, кегль, ширина, цвета; источник
+и ключ, место, единицы, дни, строка источника; страница «Мышь» пропускает на стол обе
+кнопки, как у других виджетов plaintop. Интерфейс говорит на языке Plasma — десять языков,
+всё, кроме английского и русского, переведено машинно, исправления приветствуются.
 
 Исходники, вопросы, подробности: https://github.com/highscrren-dotcom/plaintop,
 дневник разработки: https://t.me/s1dd1_logs
@@ -446,7 +521,7 @@ an account's calendar. Accounts on a new page, any number: Yandex and iCloud (Ca
 password), Google (CalDAV, OAuth login once), any CalDAV server, read-only ICS links. The
 description below says so; Yandex was tried end to end, the others not yet.
 
-**0.3 — not uploaded yet.** What's new: reminders. Under the note the sticker has a time
+**0.3 — uploaded 2026-10-04.** What's new: reminders. Under the note the sticker has a time
 field and a "remind" row — none, minutes or an hour before a timed note, or at a set hour
 of an all-day one; typing "14:30 Dentist" or "!Buy milk" into the note does the same; both are VALARMs, so the account's phone rings too. The accounts'
 events ring by their own alarms. A due alarm opens a sheet by the day's cell with snooze,
@@ -458,6 +533,11 @@ Holidays: Plasma's own 170 regions (the choice shared with the clock's calendar)
 the weekends' colour, other holidays and optional world days in a colour of their own, named
 in the sticker.
 Checked on the desktop 2026-10-04, Yandex included.
+
+**0.5 — 2026-12-18 (sync with GitHub release `v0.7`).** What's new: 11 unified visual styles,
+25 built-in palettes with one-click desktop-wide apply, 4 Color Modes (*Manual Palette*,
+*Adaptive Contrast*, *Wallpaper Palette*, *System Accent*) with per-widget local wallpaper
+sampling, and redesigned settings pages.
 
 - **File:** `dist/plaincalendar-<version>.plasmoid`
 - **Category:** Plasma 6 Calendars (as set on the store page)
@@ -506,11 +586,17 @@ the calendar of Plasma's clock). A day off takes the weekends' colour;
 with "every holiday" the other days of the plans take a colour of their own, and so can the
 best known world days of the UN and UNESCO. The sticker names them.
 
-Right-click → Configure: months (one or three), week numbers, the first day of the
-week, the weekends' colour, the neighbouring months; font, size, cell width, the colours;
-the Notes page — on or off, where a note goes, how often accounts are read, the sticker's
-frame and paper; the Holidays page; the Accounts page; the Mouse page lets clicks through to the desktop
-everywhere but on the days, like the other plaintop widgets. The default font is JetBrainsMono Nerd Font Mono; any monospace font works. The
+Part of the plaintop suite: 11 unified visual styles (plainext, glass, terminal, cyberhud,
+card, paper, pill, neon, minimal, retro, sidebar), 25 built-in palettes with one-click
+desktop-wide apply, and 4 color modes (Manual Palette, Adaptive Contrast, Wallpaper Palette,
+System Accent) with per-widget local wallpaper sampling.
+
+Right-click → Configure: style, palette, color mode, months (one or three), week numbers,
+the first day of the week, the weekends' colour, the neighbouring months; font, size, cell
+width, the colours; the Notes page — on or off, where a note goes, how often accounts are
+read, the sticker's frame and paper; the Holidays page; the Accounts page; the Mouse page
+lets clicks through to the desktop everywhere but on the days, like the other plaintop
+widgets. The default font is JetBrainsMono Nerd Font Mono; any monospace font works. The
 interface follows Plasma's language — ten languages, all but English and Russian
 machine-translated, corrections welcome.
 
@@ -552,14 +638,76 @@ Python 3 (только стандартная библиотека) из пак�
 остальные дни из планов получают свой цвет, как и самые известные мировые дни ООН и ЮНЕСКО.
 Стикер их называет.
 
-Правый клик → Настроить: месяцы (один или три), номера недель, первый день недели, цвет
-выходных, соседние месяцы; шрифт, кегль, ширина ячейки, цвета; страница «Заметки» —
-включить или выключить, куда писать заметку, как часто читать аккаунты, рамка и бумага
-стикера; страница «Праздники»; страница «Аккаунты»; страница «Мышь» пропускает клики на стол везде, кроме дней,
-как у других виджетов plaintop. Шрифт по умолчанию —
+Часть семейства plaintop: 11 единых стилей оформления (plainext, glass, terminal, cyberhud,
+card, paper, pill, neon, minimal, retro, sidebar), 25 встроенных палитр с применением на весь
+стол в один клик и 4 режима цвета (Ручная палитра, Адаптивный контраст, Палитра из обоев,
+Системный акцент) с локальной выборкой участка обоев под виджетом.
+
+Правый клик → Настроить: стиль, палитра, режим цвета, месяцы (один или три), номера недель,
+первый день недели, цвет выходных, соседние месяцы; шрифт, кегль, ширина ячейки, цвета;
+страница «Заметки» — включить или выключить, куда писать заметку, как часто читать аккаунты,
+рамка и бумага стикера; страница «Праздники»; страница «Аккаунты»; страница «Мышь» пропускает
+клики на стол везде, кроме дней, как у других виджетов plaintop. Шрифт по умолчанию —
 JetBrainsMono Nerd Font Mono; подойдёт любой моноширинный. Интерфейс говорит на языке
 Plasma — десять языков, всё, кроме английского и русского, переведено машинно,
 исправления приветствуются.
+
+Исходники, вопросы, подробности: https://github.com/highscrren-dotcom/plaintop,
+дневник разработки: https://t.me/s1dd1_logs
+```
+
+## plainprinter — Bambu Lab 3D printer monitor
+
+Created 2026-12-18: https://store.kde.org/p/2384684/ (category Plasma 6 Extensions → Monitoring)
+
+- **File:** `dist/plainprinter-<version>.plasmoid`
+- **Category:** Plasma 6 Extensions → Monitoring
+- **License:** GPL-2.0-or-later
+- **Source / homepage:** https://github.com/highscrren-dotcom/plaintop
+- **Tags:** 3d-printer, ams, bambu-lab, monitor, mqtt
+- **Images:** rendered offscreen 2026-12-18 from `PrinterView.qml` with synthetic P1S + AMS 2 Pro telemetry: `dist/store/plainprinter-logo.png` (512×512) and `dist/store/plainprinter-gallery.png` (1540×1080)
+
+**Summary:** Read-only Bambu Lab 3D printer monitor as plain text: progress, temps, fans, AMS/AMS 2 Pro, HMS links, camera & plate preview. Needs its local relay.
+
+**Description:**
+
+```
+plainprinter — a read-only Bambu Lab 3D printer monitor for the Plasma 6 desktop as plain monospace text, in the spirit of plaintop. Works with Bambu Lab model profiles (X1/X1C/X1E/P1P/P1S/A1/A1 mini/H2D) over your local network: job state and progress bar, layer count, ETA, active stage, nozzle / bed / chamber (where supported) temperatures, scaled cooling / aux / chamber fans, Wi-Fi signal, and clickable HMS and print error links opening the official Bambu Lab error wiki (e.bambulab.com). Tested on P1S (01.11.00.00, Cloud Mode).
+
+When an AMS or AMS 2 Pro is reported, an AMS section appears automatically with slot colors, filament types, remaining percentages, humidity, chamber temperature, and drying timer. Collapsible on-demand [cam] live snapshot (port 6000 / RTSPS, idle shutdown) and [mod] plate_1.png model preview (implicit FTPS port 990 with bounded disk cache) keep idle usage minimal. Read-only by default; opt-in speed selector (Silent / Standard / Sport / Ludicrous) can be enabled for LAN + Developer Mode printers.
+
+Part of the plaintop suite: 11 unified visual styles (plainext, glass, terminal, cyberhud, card, paper, pill, neon, minimal, retro, sidebar), 25 built-in palettes with one-click desktop-wide apply, and 4 color modes (Manual Palette, Adaptive Contrast, Wallpaper Palette, System Accent) with per-widget local wallpaper sampling. Out of the box the widget takes clicks normally; the Mouse setting lets clicks pass through to the desktop everywhere except interactive controls ([cam], [mod], speed selector, HMS/error links, and [Configure]).
+
+The interface follows Plasma's language: English, Russian, Ukrainian, German, French, Spanish, Brazilian Portuguese, Polish, Simplified Chinese, Japanese — all but English and Russian machine-translated, corrections welcome.
+
+⚠️ The widget alone cannot talk to the printer over MQTTS/FTPS. It reads a small pure-stdlib local HTTP relay (127.0.0.1:8789, Python 3, systemd user unit) that a widget cannot install by itself:
+
+  git clone https://github.com/highscrren-dotcom/plaintop
+  cd plaintop
+  ./install.sh --printer
+
+Connection setup (optional SSDP discovery, IP, serial, access code) is available right in the widget's settings GUI — credentials stay in ~/.config/plainprinter/relay.env with mode 0600 and are never exposed in logs or HTTP responses.
+
+Source, issues, details: https://github.com/highscrren-dotcom/plaintop,
+devlog: https://t.me/s1dd1_logs
+
+———
+
+plainprinter — монитор 3D-принтера Bambu Lab (только чтение) для рабочего стола Plasma 6 простым моноширинным текстом в стиле plaintop. Поддерживает профили моделей Bambu Lab (X1/X1C/X1E/P1P/P1S/A1/A1 mini/H2D) в локальной сети: статус и полоса прогресса печати, слои, ETA, текущая стадия, температуры сопла / стола / камеры (если есть у модели), скорости вентиляторов (cooling / aux / chamber), сигнал Wi-Fi и кликабельные ссылки HMS и ошибок печати на официальную вики Bambu Lab (e.bambulab.com). Проверено на P1S (01.11.00.00, Cloud Mode).
+
+При наличии AMS или AMS 2 Pro автоматически появляется секция AMS с цветами катушек, типом и остатком пластика, влажностью, температурой и таймером сушки. Сворачиваемые по запросу превью [cam] (камера на порту 6000 / RTSPS с автоотключением в простое) и [mod] (модель plate_1.png по FTPS 990 с ограниченным дисковым кэшем) не тратят ресурсы в фоне. По умолчанию виджет работает строго в режиме только чтения; опциональное переключение скорости (Silent / Standard / Sport / Ludicrous) включается отдельно для принтеров в LAN + Developer Mode.
+
+Часть семейства plaintop: 11 единых стилей оформления (plainext, glass, terminal, cyberhud, card, paper, pill, neon, minimal, retro, sidebar), 25 встроенных палитр с применением на весь стол в один клик и 4 режима цвета (Ручная палитра, Адаптивный контраст, Палитра из обоев, Системный акцент) с локальной выборкой участка обоев под виджетом. Сразу после установки виджет принимает клики как обычно; настройка «Мышь» пропускает клики на рабочий стол везде, кроме интерактивных элементов ([cam], [mod], скорость, ссылки HMS/ошибок и [Configure]).
+
+Интерфейс говорит на языке Plasma: английский, русский, украинский, немецкий, французский, испанский, португальский (Бразилия), польский, китайский и японский — всё, кроме английского и русского, переведено машинно, исправления приветствуются.
+
+⚠️ Сам по себе виджет не подключается к принтеру по MQTTS/FTPS. Данные отдаёт небольшая локальная служба-реле (127.0.0.1:8789, Python 3 без сторонних библиотек, пользовательский юнит systemd), которую виджет не может установить сам:
+
+  git clone https://github.com/highscrren-dotcom/plaintop
+  cd plaintop
+  ./install.sh --printer
+
+Настроить подключение (IP, серийный номер, код доступа, опциональный поиск по SSDP) можно прямо из настроек виджета — секреты хранятся в ~/.config/plainprinter/relay.env с правами 0600 и никогда не попадают в логи или HTTP-ответы.
 
 Исходники, вопросы, подробности: https://github.com/highscrren-dotcom/plaintop,
 дневник разработки: https://t.me/s1dd1_logs
