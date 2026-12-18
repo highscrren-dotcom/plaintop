@@ -42,7 +42,7 @@ except ImportError:
 
 WINDOWS = mw.WINDOWS
 HIDDEN = mw.HIDDEN
-SCRIPTS = ("services.sh", "health.sh", "units.sh", "sound.sh", "repos.sh", "peripherals.sh", "storage.sh")
+SCRIPTS = ("services.sh", "health.sh", "units.sh", "sound.sh", "repos.sh", "peripherals.sh", "storage.sh", "disks.sh")
 # The host appends " # <ms>" to an action's command so the same text runs twice; the QML's
 # own lines end in "2>/dev/null". cmd.exe knows neither, so both go before anything runs.
 NONCE = re.compile(r"\s*#\s*\d+\s*$")
@@ -284,6 +284,76 @@ def df(args):
             continue
         pct = math.ceil(u.used * 100 / (u.used + u.free)) if u.used + u.free else 0
         rows.append(f"{target} {u.total} {u.used} {pct}%")
+    return "".join(r + "\n" for r in rows), "".join(e + "\n" for e in errors), code
+
+
+def _norm_mount(target):
+    t = str(target or "").strip()
+    while len(t) > 1 and t.endswith("/"):
+        t = t[:-1]
+    return t
+
+
+def _discover_drives():
+    """Return real mounted drives: "/" for the system drive (or mounted root), plus other drives."""
+    sys_drive = os.environ.get("SystemDrive", "C:").upper() if WINDOWS else ""
+    out = []
+    seen = set()
+    if psutil:
+        try:
+            parts = psutil.disk_partitions(all=False)
+        except Exception:
+            parts = []
+        for p in parts:
+            opts = str(p.opts or "").lower()
+            if "cdrom" in opts or not p.fstype:
+                continue
+            mp = str(p.mountpoint or "")
+            if WINDOWS:
+                label = "/" if mp[:2].upper() == sys_drive else mp[:2].upper()
+            else:
+                label = _norm_mount(mp)
+            if label and label not in seen:
+                seen.add(label)
+                out.append(label)
+    if not out:
+        out.append("/")
+    if "/" in out:
+        out = ["/"] + [d for d in out if d != "/"]
+    return out
+
+
+def disks(args):
+    """Emulate monitor/package/contents/code/disks.sh: --list, or [--auto] [MOUNT...]."""
+    list_mode = "--list" in args
+    auto_mode = "--auto" in args
+    explicit = [_norm_mount(a) for a in args if a not in ("--list", "--auto", "--") and _norm_mount(a)]
+    if list_mode:
+        return "".join(d + "\n" for d in _discover_drives()), "", 0
+    targets = []
+    is_auto = set()
+    seen = set()
+    if auto_mode:
+        for d in _discover_drives():
+            is_auto.add(d)
+            if d not in seen:
+                seen.add(d)
+                targets.append(d)
+    for m in explicit:
+        if m not in seen:
+            seen.add(m)
+            targets.append(m)
+    rows, errors, code = [], [], 0
+    for target in targets:
+        try:
+            u = psutil.disk_usage(df_target(target)) if psutil else shutil.disk_usage(df_target(target))
+        except Exception as e:
+            errors.append(f"disks: {target}: {e}")
+            code = 1
+            continue
+        pct = math.ceil(u.used * 100 / (u.used + u.free)) if u.used + u.free else 0
+        kind = "auto" if target in is_auto else "disk"
+        rows.append(f"{kind}|{u.total}|{u.used}|{pct}|{target}")
     return "".join(r + "\n" for r in rows), "".join(e + "\n" for e in errors), code
 
 
@@ -582,7 +652,7 @@ def peripherals(args):
 
 
 EMULATORS = {"cpulist": cpulist, "lscpu": lscpu, "board": board, "loadavg": loadavg, "df": df,
-             "services": services, "health": health, "units": units, "sound": sound,
+             "disks": disks, "services": services, "health": health, "units": units, "sound": sound,
              "repos": repos, "peripherals": peripherals, "storage": lambda args: ""}
 
 

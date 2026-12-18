@@ -187,7 +187,8 @@ output format from Windows sources, and runs anything else through `cmd.exe /c` 
 | `LC_ALL=C lscpu` | `Model name:`, `Socket(s):`, `Core(s) per socket:`, `Thread(s) per core:` lines |
 | `cat …/board_vendor …/board_name …/bios_version …` | three lines from the registry's `HARDWARE\DESCRIPTION\System\BIOS` |
 | `cat /proc/loadavg` | `psutil.getloadavg()` |
-| `timeout 5 df -B1 --output=target,size,used,pcent MOUNTS` | a header line, then `target size used N%` per mount; `/` means the system drive, `D:` or `D:\` a drive |
+| `timeout 5 df -B1 --output=target,size,used,pcent MOUNTS` | a header line, then `target size used N%` per mount; `/` means the system drive, `D:` or `D:\` a drive (kept for backwards compatibility) |
+| `bash …/disks.sh [--list \| [--auto] MOUNTS]` | `--list`: mounted drives one per line (`/` first); otherwise `auto\|size\|used\|pct\|target` or `disk\|size\|used\|pct\|target` |
 | `bash …/services.sh` | `docker\|running\|total` when docker answers, `ollama\|…` as the script, `winget\|N` pending upgrades (cached 30 min) |
 | `bash …/health.sh N` | `failed\|<automatic services not running>\|0`, `err\|<System log errors since boot>\|<Application log errors>`, up to N `errline\|<source>\|<message>` newest first, `reboot\|yes` from the Windows Update / CBS reboot keys |
 | `bash …/units.sh [--user] 'svc' …` | `svc\|state` with running → active, stopped → inactive, start_pending → activating, stop_pending → deactivating, unknown → inactive |

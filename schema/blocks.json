@@ -238,10 +238,8 @@
     "params": {
       "mounts": {
         "type": "stringlist",
-        "name": "Mount points",
-        "default": [
-          "/"
-        ],
+        "name": "Mount points (empty — find all)",
+        "default": [],
         "pick": "mount"
       },
       "nvme_temp": {

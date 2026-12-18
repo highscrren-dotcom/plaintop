@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plaintop\n"
 "Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
-"POT-Creation-Date: 2026-12-08 17:54+0500\n"
+"POT-Creation-Date: 2026-12-18 21:48+0500\n"
 "PO-Revision-Date: 2026-09-22 13:25+0500\n"
 "Last-Translator: Machine translation\n"
 "Language-Team: Brazilian Portuguese\n"
@@ -60,142 +60,142 @@ msgctxt "the block is in the second column"
 msgid "(right column)"
 msgstr "(coluna direita)"
 
-#: monitor/package/contents/ui/configBlocks.qml:153
+#: monitor/package/contents/ui/configBlocks.qml:173
 #: win/host/settings/MonitorBlocks.qml:170
 #, kde-format
 msgid "Not valid JSON: %1"
 msgstr "JSON inválido: %1"
 
-#: monitor/package/contents/ui/configBlocks.qml:157
+#: monitor/package/contents/ui/configBlocks.qml:177
 #: win/host/settings/MonitorBlocks.qml:174
 msgid "The layout must be a list of blocks"
 msgstr "O layout deve ser uma lista de blocos"
 
-#: monitor/package/contents/ui/configBlocks.qml:164
+#: monitor/package/contents/ui/configBlocks.qml:184
 #: win/host/settings/MonitorBlocks.qml:181
 #, kde-format
 msgid "Block %1 needs an id and a type"
 msgstr "O bloco %1 precisa de id e type"
 
-#: monitor/package/contents/ui/configBlocks.qml:168
+#: monitor/package/contents/ui/configBlocks.qml:188
 #: win/host/settings/MonitorBlocks.qml:185
 #, kde-format
 msgid "Block %1: unknown type “%2”"
 msgstr "Bloco %1: tipo “%2” desconhecido"
 
-#: monitor/package/contents/ui/configBlocks.qml:172
+#: monitor/package/contents/ui/configBlocks.qml:192
 #: win/host/settings/MonitorBlocks.qml:189
 #, kde-format
 msgid "Block %1: the id “%2” is used twice"
 msgstr "Bloco %1: o id “%2” é usado duas vezes"
 
-#: monitor/package/contents/ui/configBlocks.qml:283
+#: monitor/package/contents/ui/configBlocks.qml:305
 msgctxt "settings section"
 msgid "Quick Layout Presets"
 msgstr ""
 
-#: monitor/package/contents/ui/configBlocks.qml:284
+#: monitor/package/contents/ui/configBlocks.qml:306
 msgid ""
 "Switch between clean desktop layouts or customize individual sensor blocks "
 "below."
 msgstr ""
 
-#: monitor/package/contents/ui/configBlocks.qml:290
+#: monitor/package/contents/ui/configBlocks.qml:312
 msgid "Classic"
 msgstr ""
 
-#: monitor/package/contents/ui/configBlocks.qml:291
+#: monitor/package/contents/ui/configBlocks.qml:313
 msgid "Minimal Essential"
 msgstr ""
 
-#: monitor/package/contents/ui/configBlocks.qml:292
+#: monitor/package/contents/ui/configBlocks.qml:314
 msgid "Two-Column Balanced"
 msgstr ""
 
-#: monitor/package/contents/ui/configBlocks.qml:293
+#: monitor/package/contents/ui/configBlocks.qml:315
 msgid "Full Diagnostics"
 msgstr ""
 
-#: monitor/package/contents/ui/configBlocks.qml:350
+#: monitor/package/contents/ui/configBlocks.qml:371
 #: win/host/settings/MonitorBlocks.qml:306
 msgid "Up"
 msgstr "Subir"
 
-#: monitor/package/contents/ui/configBlocks.qml:357
+#: monitor/package/contents/ui/configBlocks.qml:378
 #: win/host/settings/MonitorBlocks.qml:312
 msgid "Down"
 msgstr "Descer"
 
-#: monitor/package/contents/ui/configBlocks.qml:364
+#: monitor/package/contents/ui/configBlocks.qml:385
 #: win/host/settings/MonitorBlocks.qml:318
 msgid "Duplicate"
 msgstr "Duplicar"
 
-#: monitor/package/contents/ui/configBlocks.qml:371
+#: monitor/package/contents/ui/configBlocks.qml:392
 #: win/host/settings/MonitorBlocks.qml:324
 msgid "Remove"
 msgstr "Remover"
 
-#: monitor/package/contents/ui/configBlocks.qml:378
+#: monitor/package/contents/ui/configBlocks.qml:399
 #: win/host/settings/MonitorBlocks.qml:330
 msgid "Reset"
 msgstr "Redefinir"
 
-#: monitor/package/contents/ui/configBlocks.qml:396
+#: monitor/package/contents/ui/configBlocks.qml:417
 #: win/host/settings/MonitorBlocks.qml:348
 msgid "Add block"
 msgstr "Adicionar bloco"
 
-#: monitor/package/contents/ui/configBlocks.qml:409
+#: monitor/package/contents/ui/configBlocks.qml:430
 #: win/host/settings/MonitorBlocks.qml:362
 msgid "Name:"
 msgstr "Nome:"
 
-#: monitor/package/contents/ui/configBlocks.qml:412
+#: monitor/package/contents/ui/configBlocks.qml:433
 #: win/host/settings/MonitorBlocks.qml:366
 msgctxt "placeholder for the block's own name"
 msgid "optional, shown in the list"
 msgstr "opcional, aparece na lista"
 
-#: monitor/package/contents/ui/configBlocks.qml:417
+#: monitor/package/contents/ui/configBlocks.qml:439
 #: win/host/settings/MonitorBlocks.qml:371
 msgid "Column:"
 msgstr "Coluna:"
 
-#: monitor/package/contents/ui/configBlocks.qml:418
+#: monitor/package/contents/ui/configBlocks.qml:440
 #: win/host/settings/MonitorBlocks.qml:373
 msgctxt "the widget's column"
 msgid "left"
 msgstr "esquerda"
 
-#: monitor/package/contents/ui/configBlocks.qml:418
+#: monitor/package/contents/ui/configBlocks.qml:440
 #: win/host/settings/MonitorBlocks.qml:373
 msgctxt "the widget's column"
 msgid "right"
 msgstr "direita"
 
-#: monitor/package/contents/ui/configBlocks.qml:427
+#: monitor/package/contents/ui/configBlocks.qml:449
 #: win/host/settings/MonitorBlocks.qml:382
 msgid "Active:"
 msgstr "Ativo:"
 
-#: monitor/package/contents/ui/configBlocks.qml:428
+#: monitor/package/contents/ui/configBlocks.qml:450
 #: win/host/settings/MonitorBlocks.qml:384
 msgid "the block's lines take clicks"
 msgstr "as linhas do bloco recebem cliques"
 
-#: monitor/package/contents/ui/configBlocks.qml:434
+#: monitor/package/contents/ui/configBlocks.qml:456
 #: win/host/settings/MonitorBlocks.qml:390
 msgid "Click:"
 msgstr "Clique:"
 
-#: monitor/package/contents/ui/configBlocks.qml:437
+#: monitor/package/contents/ui/configBlocks.qml:459
 #: win/host/settings/MonitorBlocks.qml:394
 msgctxt "placeholder for the block's own click command"
 msgid "a command of your own; {name} {pid} {path} {unit} {value} are filled in"
 msgstr "um comando seu; {name} {pid} {path} {unit} {value} são preenchidos"
 
-#: monitor/package/contents/ui/configBlocks.qml:506
+#: monitor/package/contents/ui/configBlocks.qml:536
 #, kde-format
 msgctxt "pick list: how many the machine offers"
 msgid "pick from %1…"
@@ -203,25 +203,25 @@ msgid_plural "pick from %1…"
 msgstr[0] "escolher entre %1…"
 msgstr[1] "escolher entre %1…"
 
-#: monitor/package/contents/ui/configBlocks.qml:507
+#: monitor/package/contents/ui/configBlocks.qml:537
 msgctxt "pick list: the machine offers nothing"
 msgid "nothing found"
 msgstr "nada encontrado"
 
-#: monitor/package/contents/ui/configBlocks.qml:528
+#: monitor/package/contents/ui/configBlocks.qml:563
 msgid "Layout JSON (Import / Export)"
 msgstr ""
 
-#: monitor/package/contents/ui/configBlocks.qml:529
+#: monitor/package/contents/ui/configBlocks.qml:564
 msgid "Inspect or paste a complete layout configuration"
 msgstr ""
 
-#: monitor/package/contents/ui/configBlocks.qml:549
+#: monitor/package/contents/ui/configBlocks.qml:584
 #: win/host/settings/MonitorBlocks.qml:482
 msgid "Apply JSON"
 msgstr "Aplicar JSON"
 
-#: monitor/package/contents/ui/configBlocks.qml:555
+#: monitor/package/contents/ui/configBlocks.qml:590
 #: win/host/settings/MonitorBlocks.qml:486
 msgid "Reload from the list"
 msgstr "Recarregar da lista"
@@ -390,214 +390,214 @@ msgctxt "a line action failed: its exit code"
 msgid "exit code %1"
 msgstr "código de saída %1"
 
-#: monitor/shared/MonitorData.qml:989
+#: monitor/shared/MonitorData.qml:1068
 #, kde-format
 msgctxt "uptime: days, abbreviated"
 msgid "%1d"
 msgstr "%1d"
 
-#: monitor/shared/MonitorData.qml:990
+#: monitor/shared/MonitorData.qml:1069
 #, kde-format
 msgctxt "uptime: hours, abbreviated"
 msgid "%1h"
 msgstr "%1h"
 
-#: monitor/shared/MonitorData.qml:991
+#: monitor/shared/MonitorData.qml:1070
 #, kde-format
 msgctxt "uptime: minutes, abbreviated"
 msgid "%1m"
 msgstr "%1min"
 
-#: monitor/shared/MonitorData.qml:998
+#: monitor/shared/MonitorData.qml:1077
 #, kde-format
 msgctxt "battery: hours and minutes of an estimate"
 msgid "%1h %2m"
 msgstr "%1h %2min"
 
-#: monitor/shared/MonitorData.qml:1029
+#: monitor/shared/MonitorData.qml:1108
 msgctxt "battery: no current flowing, charged"
 msgid "full"
 msgstr "cheia"
 
-#: monitor/shared/MonitorData.qml:1030
+#: monitor/shared/MonitorData.qml:1109
 msgctxt "battery: no current flowing"
 msgid "idle"
 msgstr "ociosa"
 
-#: monitor/shared/MonitorData.qml:1033
+#: monitor/shared/MonitorData.qml:1112
 #, kde-format
 msgctxt "battery: charging; the power and the time to full"
 msgid "charging  %1 W  %2 to full"
 msgstr "carregando  %1 W  %2 até encher"
 
-#: monitor/shared/MonitorData.qml:1037
+#: monitor/shared/MonitorData.qml:1116
 #, kde-format
 msgctxt "battery: discharging; the power and the time left"
 msgid "discharging  %1 W  %2 left"
 msgstr "descarregando  %1 W  restam %2"
 
-#: monitor/shared/MonitorData.qml:1040
+#: monitor/shared/MonitorData.qml:1119
 #, kde-format
 msgctxt "battery: wear, a percentage"
 msgid "health %1"
 msgstr "saúde %1"
 
-#: monitor/shared/MonitorData.qml:1112
+#: monitor/shared/MonitorData.qml:1191
 #, kde-format
 msgctxt "line action: the block's own command"
 msgid "run %1"
 msgstr "executar %1"
 
-#: monitor/shared/MonitorData.qml:1119
+#: monitor/shared/MonitorData.qml:1198
 msgctxt "line action: open Plasma's System Monitor"
 msgid "System Monitor"
 msgstr "Monitor do Sistema"
 
-#: monitor/shared/MonitorData.qml:1123
+#: monitor/shared/MonitorData.qml:1202
 msgctxt "line action: open Plasma's Info Center"
 msgid "system information"
 msgstr "informações do sistema"
 
-#: monitor/shared/MonitorData.qml:1129
+#: monitor/shared/MonitorData.qml:1208
 msgctxt "line action"
 msgid "date and time settings"
 msgstr "configurações de data e hora"
 
-#: monitor/shared/MonitorData.qml:1132
+#: monitor/shared/MonitorData.qml:1211
 msgctxt "line action"
 msgid "open in a terminal"
 msgstr "abrir num terminal"
 
-#: monitor/shared/MonitorData.qml:1136
+#: monitor/shared/MonitorData.qml:1215
 msgctxt "line action"
 msgid "open in the file manager"
 msgstr "abrir no gerenciador de arquivos"
 
-#: monitor/shared/MonitorData.qml:1142
+#: monitor/shared/MonitorData.qml:1221
 msgctxt "line action"
 msgid "lock the screen"
 msgstr "bloquear a tela"
 
-#: monitor/shared/MonitorData.qml:1143
+#: monitor/shared/MonitorData.qml:1222
 msgctxt "line action"
 msgid "log out"
 msgstr "encerrar a sessão"
 
-#: monitor/shared/MonitorData.qml:1146
+#: monitor/shared/MonitorData.qml:1225
 msgctxt "line action"
 msgid "reboot"
 msgstr "reiniciar"
 
-#: monitor/shared/MonitorData.qml:1147
+#: monitor/shared/MonitorData.qml:1226
 msgctxt "line action"
 msgid "power off"
 msgstr "desligar"
 
-#: monitor/shared/MonitorData.qml:1152
+#: monitor/shared/MonitorData.qml:1231
 #, kde-format
 msgctxt "line action: send SIGTERM to the process"
 msgid "terminate %1"
 msgstr "encerrar %1"
 
-#: monitor/shared/MonitorData.qml:1154
+#: monitor/shared/MonitorData.qml:1233
 #, kde-format
 msgctxt "line action: send SIGKILL to the process"
 msgid "kill %1"
 msgstr "matar %1"
 
-#: monitor/shared/MonitorData.qml:1161
+#: monitor/shared/MonitorData.qml:1240
 msgctxt "line action: the package manager's update in a terminal"
 msgid "update in a terminal"
 msgstr "atualizar num terminal"
 
-#: monitor/shared/MonitorData.qml:1168
+#: monitor/shared/MonitorData.qml:1247
 msgctxt "line action: list the containers in a terminal"
 msgid "containers in a terminal"
 msgstr "contêineres num terminal"
 
-#: monitor/shared/MonitorData.qml:1171
+#: monitor/shared/MonitorData.qml:1250
 msgctxt "line action: list ollama's models in a terminal"
 msgid "models in a terminal"
 msgstr "modelos num terminal"
 
-#: monitor/shared/MonitorData.qml:1174
+#: monitor/shared/MonitorData.qml:1253
 msgctxt "line action: open virt-manager"
 msgid "Virtual Machine Manager"
 msgstr "gerenciador de máquinas virtuais"
 
-#: monitor/shared/MonitorData.qml:1186
+#: monitor/shared/MonitorData.qml:1265
 msgctxt "line action: systemctl status in a terminal"
 msgid "status"
 msgstr "estado"
 
-#: monitor/shared/MonitorData.qml:1187
+#: monitor/shared/MonitorData.qml:1266
 msgctxt "line action: systemctl start"
 msgid "start"
 msgstr "iniciar"
 
-#: monitor/shared/MonitorData.qml:1188
+#: monitor/shared/MonitorData.qml:1267
 msgctxt "line action: systemctl stop"
 msgid "stop"
 msgstr "parar"
 
-#: monitor/shared/MonitorData.qml:1189
+#: monitor/shared/MonitorData.qml:1268
 msgctxt "line action: systemctl restart"
 msgid "restart"
 msgstr "reiniciar"
 
-#: monitor/shared/MonitorData.qml:1190
+#: monitor/shared/MonitorData.qml:1269
 msgctxt "line action: the unit's journal in a terminal"
 msgid "journal"
 msgstr "registro"
 
-#: monitor/shared/MonitorData.qml:1195
+#: monitor/shared/MonitorData.qml:1274
 msgctxt "line action"
 msgid "unmute"
 msgstr "ativar o som"
 
-#: monitor/shared/MonitorData.qml:1195
+#: monitor/shared/MonitorData.qml:1274
 msgctxt "line action"
 msgid "mute"
 msgstr "silenciar"
 
-#: monitor/shared/MonitorData.qml:1197
+#: monitor/shared/MonitorData.qml:1276
 msgctxt "line action"
 msgid "sound settings"
 msgstr "configurações de som"
 
-#: monitor/shared/MonitorData.qml:1201
+#: monitor/shared/MonitorData.qml:1280
 msgctxt "line action"
 msgid "open in the editor"
 msgstr "abrir no editor"
 
-#: monitor/shared/MonitorData.qml:1202
+#: monitor/shared/MonitorData.qml:1281
 msgctxt "line action: git pull in a terminal"
 msgid "git pull"
 msgstr "git pull"
 
-#: monitor/shared/MonitorData.qml:1207
+#: monitor/shared/MonitorData.qml:1286
 #, kde-format
 msgctxt "line action: this program's journal in a terminal"
 msgid "journal of %1"
 msgstr "registro de %1"
 
-#: monitor/shared/MonitorData.qml:1209
+#: monitor/shared/MonitorData.qml:1288
 msgctxt "line action: the journal's errors in a terminal"
 msgid "errors in a terminal"
 msgstr "erros num terminal"
 
-#: monitor/shared/MonitorData.qml:1232
+#: monitor/shared/MonitorData.qml:1311
 msgctxt "docker: the user is not in the docker group yet"
 msgid "needs re-login"
 msgstr "requer novo login"
 
-#: monitor/shared/MonitorData.qml:1233 monitor/shared/MonitorData.qml:1243
+#: monitor/shared/MonitorData.qml:1312 monitor/shared/MonitorData.qml:1322
 #, kde-format
 msgctxt "docker: running containers of all containers"
 msgid "%1 of %2"
 msgstr "%1 de %2"
 
-#: monitor/shared/MonitorData.qml:1239
+#: monitor/shared/MonitorData.qml:1318
 #, kde-format
 msgctxt "ollama: no model loaded; how many are installed"
 msgid "idle, %1 model"
@@ -605,18 +605,18 @@ msgid_plural "idle, %1 models"
 msgstr[0] "ocioso, %1 modelo"
 msgstr[1] "ocioso, %1 modelos"
 
-#: monitor/shared/MonitorData.qml:1242
+#: monitor/shared/MonitorData.qml:1321
 msgctxt "podman: it cannot be reached"
 msgid "no access"
 msgstr "sem acesso"
 
-#: monitor/shared/MonitorData.qml:1246
+#: monitor/shared/MonitorData.qml:1325
 #, kde-format
 msgctxt "libvirt: running virtual machines of all"
 msgid "%1 of %2"
 msgstr "%1 de %2"
 
-#: monitor/shared/MonitorData.qml:1254
+#: monitor/shared/MonitorData.qml:1333
 #, kde-format
 msgctxt "pacman: pending updates"
 msgid "%1 update"
@@ -624,174 +624,174 @@ msgid_plural "%1 updates"
 msgstr[0] "%1 atualização"
 msgstr[1] "%1 atualizações"
 
-#: monitor/shared/MonitorData.qml:1263
+#: monitor/shared/MonitorData.qml:1342
 msgctxt "systemd unit state"
 msgid "active"
 msgstr "ativo"
 
-#: monitor/shared/MonitorData.qml:1264
+#: monitor/shared/MonitorData.qml:1343
 msgctxt "systemd unit state"
 msgid "inactive"
 msgstr "inativo"
 
-#: monitor/shared/MonitorData.qml:1265
+#: monitor/shared/MonitorData.qml:1344
 msgctxt "systemd unit state"
 msgid "failed"
 msgstr "falhou"
 
-#: monitor/shared/MonitorData.qml:1266
+#: monitor/shared/MonitorData.qml:1345
 msgctxt "systemd unit state"
 msgid "starting"
 msgstr "iniciando"
 
-#: monitor/shared/MonitorData.qml:1267
+#: monitor/shared/MonitorData.qml:1346
 msgctxt "systemd unit state"
 msgid "stopping"
 msgstr "parando"
 
-#: monitor/shared/MonitorData.qml:1268
+#: monitor/shared/MonitorData.qml:1347
 msgctxt "systemd unit state"
 msgid "reloading"
 msgstr "recarregando"
 
-#: monitor/shared/MonitorData.qml:1269
+#: monitor/shared/MonitorData.qml:1348
 msgctxt "systemd unit state: no answer"
 msgid "unknown"
 msgstr "desconhecido"
 
-#: monitor/shared/MonitorData.qml:1310
+#: monitor/shared/MonitorData.qml:1389
 msgctxt "line action: open the widget's settings dialog"
 msgid "settings…"
 msgstr "configurações…"
 
-#: monitor/shared/MonitorData.qml:1329
+#: monitor/shared/MonitorData.qml:1408
 msgctxt "date line: a Qt date pattern, no year"
 msgid "dddd, MMMM d"
 msgstr "dddd, d 'de' MMMM"
 
-#: monitor/shared/MonitorData.qml:1401
+#: monitor/shared/MonitorData.qml:1480
 #, kde-format
 msgctxt "load average over 1, 5 and 15 minutes"
 msgid "load %1  %2  %3"
 msgstr "carga %1  %2  %3"
 
-#: monitor/shared/MonitorData.qml:1421
+#: monitor/shared/MonitorData.qml:1500
 #, kde-format
 msgctxt "pressure: time every task stalled, memory and I/O"
 msgid "full  mem %1  io %2"
 msgstr "full  mem %1  io %2"
 
-#: monitor/shared/MonitorData.qml:1498
+#: monitor/shared/MonitorData.qml:1595
 msgctxt "disks: a configured mount point is absent"
 msgid "not mounted"
 msgstr "não montado"
 
-#: monitor/shared/MonitorData.qml:1506
+#: monitor/shared/MonitorData.qml:1605
 #, kde-format
 msgctxt "uptime line"
 msgid "uptime %1"
 msgstr "tempo ativo %1"
 
-#: monitor/shared/MonitorData.qml:1514
+#: monitor/shared/MonitorData.qml:1613
 msgctxt "line action"
 msgid "network settings"
 msgstr "configurações de rede"
 
-#: monitor/shared/MonitorData.qml:1515
+#: monitor/shared/MonitorData.qml:1614
 msgctxt "line action: ip addr in a terminal"
 msgid "addresses in a terminal"
 msgstr "endereços num terminal"
 
-#: monitor/shared/MonitorData.qml:1529
+#: monitor/shared/MonitorData.qml:1628
 #, kde-format
 msgctxt "network: traffic since boot, down and up"
 msgid "total %1 down, %2 up"
 msgstr "total %1 baixados, %2 enviados"
 
-#: monitor/shared/MonitorData.qml:1533
+#: monitor/shared/MonitorData.qml:1632
 #, kde-format
 msgctxt "network: Wi-Fi signal strength"
 msgid "signal %1"
 msgstr "sinal %1"
 
-#: monitor/shared/MonitorData.qml:1542
+#: monitor/shared/MonitorData.qml:1641
 #, kde-format
 msgctxt "disk I/O: read and write rates"
 msgid "I/O  R %1  W %2"
 msgstr "E/S  L %1  G %2"
 
-#: monitor/shared/MonitorData.qml:1586
+#: monitor/shared/MonitorData.qml:1685
 msgctxt "line action"
 msgid "energy settings"
 msgstr "configurações de energia"
 
-#: monitor/shared/MonitorData.qml:1607
+#: monitor/shared/MonitorData.qml:1706
 msgctxt "health: failed systemd units"
 msgid "failed units"
 msgstr "unidades com falha"
 
-#: monitor/shared/MonitorData.qml:1610 monitor/shared/MonitorData.qml:1622
+#: monitor/shared/MonitorData.qml:1709 monitor/shared/MonitorData.qml:1721
 #, kde-format
 msgctxt "health: a count for the system and one for the user session"
 msgid "%1 system, %2 user"
 msgstr "%1 sistema, %2 usuário"
 
-#: monitor/shared/MonitorData.qml:1612
+#: monitor/shared/MonitorData.qml:1711
 msgctxt "line action: systemctl --failed in a terminal"
 msgid "failed units in a terminal"
 msgstr "unidades com falha num terminal"
 
-#: monitor/shared/MonitorData.qml:1617
+#: monitor/shared/MonitorData.qml:1716
 msgctxt "health: journal entries of priority error or worse"
 msgid "errors since boot"
 msgstr "erros desde o boot"
 
-#: monitor/shared/MonitorData.qml:1620
+#: monitor/shared/MonitorData.qml:1719
 msgctxt "health: the system journal cannot be read by this user"
 msgid "no access"
 msgstr "sem acesso"
 
-#: monitor/shared/MonitorData.qml:1626
+#: monitor/shared/MonitorData.qml:1725
 msgctxt "health: a kernel newer than the running one is installed"
 msgid "reboot"
 msgstr "reinicialização"
 
-#: monitor/shared/MonitorData.qml:1627
+#: monitor/shared/MonitorData.qml:1726
 msgctxt "health: a reboot is pending"
 msgid "pending"
 msgstr "pendente"
 
-#: monitor/shared/MonitorData.qml:1628
+#: monitor/shared/MonitorData.qml:1727
 msgctxt "line action"
 msgid "reboot now"
 msgstr "reiniciar agora"
 
-#: monitor/shared/MonitorData.qml:1633
+#: monitor/shared/MonitorData.qml:1732
 msgctxt "line action: menu title for a journal line"
 msgid "journal"
 msgstr "registro"
 
-#: monitor/shared/MonitorData.qml:1662
+#: monitor/shared/MonitorData.qml:1761
 msgctxt "peripheral battery: charging"
 msgid "charging"
 msgstr "carregando"
 
-#: monitor/shared/MonitorData.qml:1665
+#: monitor/shared/MonitorData.qml:1764
 msgctxt "line action"
 msgid "Bluetooth settings"
 msgstr "configurações de Bluetooth"
 
-#: monitor/shared/MonitorData.qml:1683
+#: monitor/shared/MonitorData.qml:1782
 msgctxt "sound: the device is muted"
 msgid "muted"
 msgstr "mudo"
 
-#: monitor/shared/MonitorData.qml:1706
+#: monitor/shared/MonitorData.qml:1805
 msgctxt "repos: the path is not a git repository"
 msgid "not a repository"
 msgstr "não é um repositório"
 
-#: monitor/shared/MonitorData.qml:1727
+#: monitor/shared/MonitorData.qml:1826
 msgctxt "line action: the block's command, in a terminal"
 msgid "run in a terminal"
 msgstr "executar num terminal"
@@ -1588,8 +1588,8 @@ msgstr "Discos"
 
 #: schema/blocks.json:47
 msgctxt "schema: parameter name"
-msgid "Mount points"
-msgstr "Pontos de montagem"
+msgid "Mount points (empty — find all)"
+msgstr "Pontos de montagem (vazio — encontrar todos)"
 
 #: schema/blocks.json:48
 msgctxt "schema: parameter name"
@@ -1929,6 +1929,10 @@ msgstr "Casas decimais"
 msgctxt "schema: parameter name"
 msgid "Alert from (0 — never)"
 msgstr "Alerta a partir de (0 — nunca)"
+
+#~ msgctxt "schema: parameter name"
+#~ msgid "Mount points"
+#~ msgstr "Pontos de montagem"
 
 #~ msgid ""
 #~ "While clicks go through, both buttons land on the desktop everywhere but "

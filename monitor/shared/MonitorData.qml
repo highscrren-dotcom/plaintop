@@ -186,7 +186,52 @@ Item {
     // What this machine actually has; the settings hold a preference, not a promise.
     property SensorRegistry registry: SensorRegistry {}
 
-    readonly property var mounts: blockParam("disks", "mounts", ["/"])
+    function normalizeMount(m) {
+        let s = String(m || "").trim()
+        while (s.length > 1 && s.endsWith("/"))
+            s = s.slice(0, -1)
+        return s
+    }
+
+    function mountsOf(p) {
+        const out = []
+        const seen = ({})
+        const raw = (p && Array.isArray(p.mounts)) ? p.mounts : []
+        for (let i = 0; i < raw.length; i++) {
+            const m = normalizeMount(raw[i])
+            if (m.length > 0 && !seen[m]) {
+                seen[m] = true
+                out.push(m)
+            }
+        }
+        return out
+    }
+
+    readonly property bool hasAutoDisks: {
+        for (const b of blocks) {
+            if (b.type !== "disks" || b.enabled === false) continue
+            if (mountsOf(b.params || {}).length === 0) return true
+        }
+        return false
+    }
+
+    readonly property var explicitMounts: {
+        const out = []
+        const seen = ({})
+        for (const b of blocks) {
+            if (b.type !== "disks" || b.enabled === false) continue
+            const list = mountsOf(b.params || {})
+            for (let i = 0; i < list.length; i++) {
+                if (!seen[list[i]]) {
+                    seen[list[i]] = true
+                    out.push(list[i])
+                }
+            }
+        }
+        return out
+    }
+
+    readonly property var mounts: explicitMounts
 
     // ⚠️ Every machine-specific id goes through the registry: a preference is used when
     // the machine has it, otherwise the sensor is discovered. Hardcoded ids rot — the NVMe
@@ -654,8 +699,24 @@ Item {
     }
 
     readonly property bool needStorage: liveSensors && (hasBlock("disks") || hasBlock("passport"))
+    readonly property string storageMountsKey: {
+        const seen = ({})
+        const list = []
+        const add = function(m) {
+            const n = normalizeMount(m)
+            if (n.length > 0 && !seen[n]) {
+                seen[n] = true
+                list.push(n)
+            }
+        }
+        for (let i = 0; i < explicitMounts.length; i++) add(explicitMounts[i])
+        for (let i = 0; i < diskRows.length; i++) add(diskRows[i].target)
+        if (list.length === 0 && hasAutoDisks) add("/")
+        list.sort()
+        return list.join("\n")
+    }
     readonly property string storageCmd: needStorage
-        ? ("bash " + codeDir + "/storage.sh" + (mounts.length > 0 ? " " + quoted(mounts) : ""))
+        ? ("bash " + codeDir + "/storage.sh" + (storageMountsKey.length > 0 ? " " + quoted(storageMountsKey.split("\n")) : ""))
         : ""
 
     P5Support.DataSource {
@@ -672,7 +733,7 @@ Item {
                     if (!line) continue
                     const f = line.split("|")
                     if (f[0] === "mount" && f.length >= 3)
-                        map[f[1]] = f.slice(2).join("|").trim()
+                        map[monitor.normalizeMount(f[1])] = f.slice(2).join("|").trim()
                     else if (f[0] === "dsk" && f.length >= 2) {
                         const label = f.slice(1).join("|").trim()
                         if (label.length > 0) models.push(label)
@@ -686,28 +747,46 @@ Item {
     }
 
     // Filesystems: the sensors key them by disk UUID, while the mount points are what
-    // we need — so take df, the way conky did.
+    // we need — so disks.sh wraps discovery (--auto) and timeout-guarded df -B1.
     property var diskRows: []
+    readonly property string disksCmd: {
+        if (!liveSensors || !hasBlock("disks")) return ""
+        const parts = ["bash " + codeDir + "/disks.sh"]
+        if (hasAutoDisks) parts.push("--auto")
+        if (explicitMounts.length > 0) parts.push(quoted(explicitMounts))
+        return parts.join(" ")
+    }
 
     P5Support.DataSource {
         id: slow
         engine: "executable"
         // ⚠️ Once every 10 s, not on every tick: each run is a fork in the shell process.
         interval: 10000
-        connectedSources: [
-            // ⚠️ Under a timeout: a network mount that stopped answering hangs df, and with
-            // it this source — the other lines went on, this block froze.
-            "timeout 5 df -B1 --output=target,size,used,pcent " + monitor.mounts.join(" ") + " 2>/dev/null"
-        ]
+        connectedSources: monitor.disksCmd.length > 0 ? [monitor.disksCmd] : []
 
         onNewData: function(source, data) {
             const rows = []
-            // The first line is the df header, and it is localized; parse by position.
-            for (const line of String(data.stdout).trim().split("\n").slice(1)) {
-                const f = line.trim().split(/\s+/)
-                if (f.length < 4) continue
-                rows.push({ target: f[0], size: Number(f[1]), used: Number(f[2]),
-                            pct: Number(String(f[3]).replace("%", "")) })
+            const byTarget = ({})
+            for (const line of String(data.stdout).split("\n")) {
+                if (!line.trim()) continue
+                const f = line.split("|")
+                if (f.length < 5) continue
+                const isAuto = f[0] === "auto"
+                const target = monitor.normalizeMount(f.slice(4).join("|"))
+                if (target.length === 0) continue
+                if (byTarget[target]) {
+                    if (isAuto) byTarget[target].auto = true
+                    continue
+                }
+                const row = {
+                    target: target,
+                    size: Number(f[1]),
+                    used: Number(f[2]),
+                    pct: Number(String(f[3]).replace("%", "")),
+                    auto: isAuto
+                }
+                byTarget[target] = row
+                rows.push(row)
             }
             monitor.diskRows = rows
         }
@@ -1475,27 +1554,47 @@ Item {
             }
 
             case "disks": {
-                for (const d of diskRows) {
+                const req = mountsOf(p)
+                const byTarget = ({})
+                for (let i = 0; i < diskRows.length; i++) {
+                    const row = diskRows[i]
+                    const key = normalizeMount(row.target)
+                    if (key.length > 0 && !byTarget[key])
+                        byTarget[key] = row
+                }
+                const emitDisk = function(d) {
                     // The root mount is labelled "root", not "/": the bar beside it is made of slashes too,
                     // and "/   //" read as one thing. Other mounts keep their last path element.
-                    const name = d.target === "/" ? "root" : d.target.split("/").pop()
-                    const vars = { name: name, path: d.target, value: d.pct }
+                    const target = normalizeMount(d.target)
+                    const name = target === "/" ? "root" : target.split("/").pop()
+                    const vars = { name: name, path: target, value: d.pct }
                     out.push(attach(warnLine(barRow(name, d.pct, 4), d.pct, Number(p.warn) || 0),
-                                    b, d.target, diskItems(d.target), vars))
+                                    b, target, diskItems(target), vars))
                     let note = "F: " + storageSize(d.size - d.used) + "  T: " + storageSize(d.size)
                     if (p.nvme_temp !== false) {
-                        const sid = nvmeSensorFor(d.target, p)
+                        const sid = nvmeSensorFor(target, p)
                         const t = sid.length > 0 ? Math.round(num(sid, 0)) : 0
                         if (t > 0) note += "  nvme " + t + "°C"
                     }
-                    out.push(attach(line(note, "dim"), b, d.target, diskItems(d.target), vars))
+                    out.push(attach(line(note, "dim"), b, target, diskItems(target), vars))
                 }
-                // Configured but not mounted: say so instead of staying silent.
-                for (const m of (p.mounts || [])) {
-                    if (!diskRows.some(d => d.target === m))
-                        out.push(line((m === "/" ? "root" : m.split("/").pop()) + " | "
-                                      + tr.i18nc("disks: a configured mount point is absent",
-                                                 "not mounted"), "dim"))
+                if (req.length === 0) {
+                    for (let i = 0; i < diskRows.length; i++) {
+                        if (diskRows[i].auto !== false)
+                            emitDisk(diskRows[i])
+                    }
+                } else {
+                    for (let i = 0; i < req.length; i++) {
+                        const m = req[i]
+                        if (byTarget[m]) {
+                            emitDisk(byTarget[m])
+                        } else {
+                            // Configured but not mounted: say so instead of staying silent.
+                            out.push(line((m === "/" ? "root" : m.split("/").pop()) + " | "
+                                          + tr.i18nc("disks: a configured mount point is absent",
+                                                     "not mounted"), "dim"))
+                        }
+                    }
                 }
                 break
             }

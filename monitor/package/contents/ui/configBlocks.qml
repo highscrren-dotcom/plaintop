@@ -143,6 +143,26 @@ KCM.SimpleKCM {
         save()
     }
 
+    // Live updates while typing: mutate in place and write cfg_blocksJson without replacing
+    // `blocks`, so the focused TextField is not rebuilt mid-keystroke and Apply/OK never
+    // drops edits made without pressing Enter.
+    function setParamLive(key, value) {
+        if (selected < 0 || selected >= blocks.length) return
+        blocks[selected].params = blocks[selected].params || ({})
+        blocks[selected].params[key] = value
+        cfg_blocksJson = JSON.stringify(blocks)
+        if (!jsonArea.activeFocus)
+            jsonArea.text = JSON.stringify(blocks, null, 2)
+    }
+
+    function setFieldLive(key, value) {
+        if (selected < 0 || selected >= blocks.length) return
+        blocks[selected][key] = value
+        cfg_blocksJson = JSON.stringify(blocks)
+        if (!jsonArea.activeFocus)
+            jsonArea.text = JSON.stringify(blocks, null, 2)
+    }
+
     // The layout typed as JSON: checked against the vocabulary before it replaces the
     // working copy, so a typo names its block rather than emptying the widget.
     function applyJson(text) {
@@ -220,12 +240,14 @@ KCM.SimpleKCM {
 
     property var mounts: []
 
+    readonly property string disksScript: Qt.resolvedUrl("../code/disks.sh").toString().replace("file://", "")
+
     P5Support.DataSource {
         engine: "executable"
         interval: 0
-        connectedSources: ["timeout 5 df -x tmpfs -x devtmpfs -x efivarfs -x squashfs -x overlay --output=target 2>/dev/null | tail -n +2"]
+        connectedSources: ["bash '" + page.disksScript.replace(/'/g, "'\\''") + "' --list"]
         onNewData: function(source, data) {
-            page.mounts = String(data.stdout).trim().split("\n").filter(m => m.length > 0)
+            page.mounts = String(data.stdout).split("\n").map(m => m.trim()).filter(m => m.length > 0)
             disconnectSource(source)
         }
     }
@@ -307,7 +329,6 @@ KCM.SimpleKCM {
                     model: listModel
                     clip: true
                     currentIndex: page.selected
-                    onCurrentIndexChanged: page.selected = currentIndex
 
                     delegate: ItemDelegate {
                         width: list.width
@@ -410,6 +431,7 @@ KCM.SimpleKCM {
                 Layout.fillWidth: true
                 text: page.selected >= 0 ? String(page.blocks[page.selected].name || "") : ""
                 placeholderText: i18nc("placeholder for the block's own name", "optional, shown in the list")
+                onTextEdited: page.setFieldLive("name", text)
                 onEditingFinished: page.setField("name", text)
             }
 
@@ -435,6 +457,7 @@ KCM.SimpleKCM {
                 Layout.fillWidth: true
                 text: page.selected >= 0 ? String(page.blocks[page.selected].click || "") : ""
                 placeholderText: i18nc("placeholder for the block's own click command", "a command of your own; {name} {pid} {path} {unit} {value} are filled in")
+                onTextEdited: page.setFieldLive("click", text)
                 onEditingFinished: page.setField("click", text)
             }
         }
@@ -483,6 +506,13 @@ KCM.SimpleKCM {
                             text: modelData.type === "stringlist"
                                   ? page.listOf(modelData.value).join(", ")
                                   : String(modelData.value || "")
+                            onTextEdited: {
+                                if (modelData.type === "stringlist")
+                                    page.setParamLive(modelData.key,
+                                        text.split(",").map(s => s.trim()).filter(s => s.length > 0))
+                                else
+                                    page.setParamLive(modelData.key, text)
+                            }
                             onEditingFinished: {
                                 if (modelData.type === "stringlist")
                                     page.setParam(modelData.key,
@@ -508,7 +538,12 @@ KCM.SimpleKCM {
                             onActivated: {
                                 const chosen = String(model[currentIndex])
                                 if (modelData.type === "stringlist") {
-                                    const cur = page.listOf(modelData.value)
+                                    const rawCur = (page.selected >= 0 && page.selected < page.blocks.length
+                                                    && page.blocks[page.selected].params
+                                                    && page.blocks[page.selected].params[modelData.key] !== undefined)
+                                                   ? page.blocks[page.selected].params[modelData.key]
+                                                   : modelData.value
+                                    const cur = page.listOf(rawCur)
                                     if (cur.indexOf(chosen) < 0)
                                         cur.push(chosen)
                                     page.setParam(modelData.key, cur)

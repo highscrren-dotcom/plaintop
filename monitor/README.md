@@ -54,9 +54,12 @@ beside it is made of slashes too, and `/   //` read as one thing. Other mounts k
 last element of their path. The labels are four characters — `root`, `home`, `data`,
 `boot` — and the bar gives up one so the percentage column stays aligned with the
 three-character labels of the other bars; a longer name is cut. Volumes from `1 TiB` up
-are formatted in `TiB`, and `package/contents/code/storage.sh` resolves mount points to
-their backing NVMe temperature sensors (showing each NVMe mount's own temperature) and
-lists active physical drives (`DSK | …`, grouped as `Nx Model`) for the `passport` block.
+are formatted in `TiB`, `package/contents/code/disks.sh` discovers mounted real
+filesystems when `mounts` is empty (deduplicating Btrfs subvolumes by backing device,
+skipping virtual/boot mounts, and preserving spaces in paths), and
+`package/contents/code/storage.sh` resolves mount points to their backing NVMe
+temperature sensors (showing each NVMe mount's own temperature) and lists active
+physical drives (`DSK | …`, grouped as `Nx Model`) for the `passport` block.
 
 Since 0.5 the lines are **active**: a left click runs what a line is about — a bar opens
 System Monitor, a disk its folder, a unit its status, a process asks before it is ended,
@@ -153,7 +156,7 @@ in the tree for reference (decision 9); the settings file is left where it is.
 The data comes from **ksystemstats** via `org.kde.ksysguard.sensors` — hundreds of
 ready-made sensors — and the process lists from `org.kde.ksysguard.process`. Commands fill
 in only what the sensors lack: the NUMA layout, CPU model and board are read once at start
-(`/sys`, `lscpu`), usage by mount point comes from `df` every 10 s, docker/ollama/pending
+(`/sys`, `lscpu`), usage by mount point comes from `package/contents/code/disks.sh` (`df -B1`) every 10 s, docker/ollama/pending
 updates from `package/contents/code/services.sh`, system health from
 `package/contents/code/health.sh` (`systemctl` and `journalctl`, only while the block is
 enabled), plus whatever custom command blocks you add; pressure and battery readings are

@@ -92,7 +92,7 @@ with the row's values filled in; while clicks pass through, only the active line
 mouse. Settings for the terminal and the editor the actions use, the menu's frame and paper.
 Checked on the desktop 2026-10-04; the gallery picture shows the menu.
 
-**0.7 — 2026-12-18 (sync with GitHub release `v0.7`; `v0.6` was GitHub-only).** What's new:
+**0.7 — uploaded 2026-12-18 (sync with GitHub release `v0.7`; `v0.6` was GitHub-only).** What's new:
 11 unified visual styles (`plainext`, `glass`, `terminal`, `cyberhud`, `card`, `paper`,
 `pill`, `neon`, `minimal`, `retro`, `sidebar`); 25 built-in palettes with one-click
 desktop-wide apply across all Plain widgets (with automatic widget reload); 4 Color Modes
@@ -100,6 +100,15 @@ desktop-wide apply across all Plain widgets (with automatic widget reload); 4 Co
 local wallpaper sampling; redesigned settings pages; auto-growing monitor frame (#2); per-mount
 NVMe temperatures, TiB sizes, and active drives in the hardware passport; 12-hour clock 1–12
 range fix (#4); command timeouts in `services.sh` and `health.sh`.
+
+**0.8 — 2026-12-18 (sync with GitHub release `v0.8`).** What's new: the Disks block now
+automatically discovers all real mounted partitions when *Mount points* is empty (now the
+default, deduplicating Btrfs subvolumes by backing device and skipping virtual/boot mounts);
+new `disks.sh` wrapper with safe quoting and `size|used|pct|target` parsing so paths with
+spaces work cleanly; per-block filtering for multiple/duplicated Disks blocks; trailing-slash
+normalization and deduplication (no false *not mounted* or duplicate `root`); per-mount NVMe
+temperatures resolved for discovered partitions; live `TextField` saving in *Blocks* settings
+so edits are not dropped when clicking Apply/OK without pressing Enter.
 
 - **File:** `dist/plaintop-<version>.plasmoid`
 - **Category:** Plasma 6 Extensions → Monitoring
@@ -138,8 +147,9 @@ The blocks, their order and their parameters are set on the Blocks page of the
 settings, where the machine's own sensors, interfaces and mount points are offered in
 lists, a block can be duplicated and named, and the whole layout can be edited or pasted
 as JSON; a block can also be any ksystemstats sensor or any command. Sensors specific to
-a machine — fans, NVMe, the network interface — are found on the machine itself.
-Data comes from ksystemstats, the same service as Plasma's System Monitor.
+a machine — fans, NVMe, mounted partitions, the network interface — are found on the machine
+itself (or picked in *Blocks → Disks*). Data comes from ksystemstats, the same service as
+Plasma's System Monitor.
 
 The interface follows Plasma's language: English, Russian, Ukrainian, German, French,
 Spanish, Brazilian Portuguese, Polish, Simplified Chinese, Japanese — all but English and
@@ -181,7 +191,8 @@ card, paper, pill, neon, minimal, retro, sidebar), 25 встроенных па�
 интерфейсы и точки монтирования этой машины предлагаются списками, блок можно
 продублировать и назвать, а всю раскладку — править или вставить как JSON; блоком может быть
 любой датчик ksystemstats или любая команда. Привязанные к машине датчики — вентиляторы,
-NVMe, сетевой интерфейс — находятся на самой машине. Данные берутся у ksystemstats — той
+NVMe, смонтированные разделы, сетевой интерфейс — находятся на самой машине (или
+выбираются вручную в «Блоки → Диски»). Данные берутся у ksystemstats — той
 же службы, что у «Системного монитора» Plasma. Интерфейс говорит на языке Plasma: английский,
 русский, украинский, немецкий, французский, испанский, португальский (Бразилия), польский,
 китайский и японский — всё, кроме английского и русского, переведено машинно, исправления

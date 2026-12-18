@@ -124,7 +124,7 @@ found on the machine the widget runs on:
 |---|---|---|
 | Network interface | among the connected hardware interfaces: the one with a gateway, then the one that carried the most traffic | settings → *Blocks* → *Network*, the interface parameter; empty means "find it" |
 | Fan and NVMe sensors | by pattern among the sensors this machine reports | settings → *Blocks* → *Processor* / *Disks*, the sensor parameters; empty means "by pattern" |
-| Mount points | `/` only — a mount point is a choice, not something to guess | settings → *Blocks* → *Disks*, the mount list |
+| Mount points | auto-discovered from real mounted filesystems (deduplicated by backing device; boot and virtual mounts skipped) | settings → *Blocks* → *Disks*, the mount list; empty means "find all" |
 | Header text | yours to write; empty by default, so only the hostname shows | settings → *Blocks* → *Header* |
 
 The retired window editor offered these as pick lists with live values; the plasmoid's

@@ -96,9 +96,7 @@
       "type": "disks",
       "enabled": true,
       "params": {
-        "mounts": [
-          "/"
-        ],
+        "mounts": [],
         "nvme_temp": true,
         "nvmeSensor": ""
       }

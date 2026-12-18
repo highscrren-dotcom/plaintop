@@ -466,5 +466,56 @@ Item {
 
             monitor.registry.ids = ["cpu/all/usage", "memory/physical/usedPercent"]
         }
+
+        function test_23_disks_auto_multiblock_spaces_and_trailing_slash() {
+            reset()
+            const GiB = 1073741824
+            monitor.diskRows = [
+                { target: "/", size: 100 * GiB, used: 40 * GiB, pct: 40, auto: true },
+                { target: "/fast", size: 200 * GiB, used: 50 * GiB, pct: 25, auto: true },
+                { target: "/mnt/My Games", size: 500 * GiB, used: 250 * GiB, pct: 50, auto: false }
+            ]
+
+            // Auto-discovery (empty mounts): shows auto rows only, skips explicit-only rows.
+            let lines = show([{ id: "d", type: "disks", enabled: true, params: { mounts: [], nvme_temp: false } }])
+            compare(lines.length, 4, texts(lines))
+            verify(/^root\s/.test(text(lines[0])), "auto includes root: " + texts(lines))
+            verify(/^fast\s/.test(text(lines[2])), "auto includes /fast: " + texts(lines))
+            verify(!/My Games/.test(texts(lines).join("\n")), "auto omits explicit-only rows")
+
+            // Two disks blocks: each block renders only its own mounts, preserving spaces.
+            const twoBlocks = [
+                { id: "d1", type: "disks", enabled: true, params: { mounts: ["/"], nvme_temp: false } },
+                { id: "d2", type: "disks", enabled: true, params: { mounts: ["/fast", "/mnt/My Games"], nvme_temp: false } }
+            ]
+            monitor.blocks = twoBlocks
+            lines = monitor.lines
+            compare(lines.length, 6, texts(lines))
+            compare(lines[0].action.title, "/", "first block shows root only")
+            compare(lines[2].action.title, "/fast", "second block shows /fast")
+            compare(lines[4].action.title, "/mnt/My Games", "second block preserves spaces in mount path")
+            compare(lines[4].action.items[0].run, "xdg-open '/mnt/My Games'", "action quotes path with spaces")
+            compare(monitor.explicitMounts.length, 3, "explicitMounts collects union across all disks blocks")
+            verify(monitor.storageMountsKey.indexOf("/mnt/My Games") >= 0 && monitor.storageMountsKey.indexOf("/fast") >= 0,
+                   "storageMountsKey includes union of mounts: " + monitor.storageMountsKey)
+
+            // Verify quoted disksCmd when liveSensors is toggled on temporarily.
+            monitor.liveSensors = true
+            verify(monitor.disksCmd.indexOf("disks.sh '/' '/fast' '/mnt/My Games'") >= 0,
+                   "disksCmd quotes all multi-block mounts: " + monitor.disksCmd)
+            monitor.liveSensors = false
+
+            // Trailing slash matches normalized target with no false "not mounted".
+            lines = show([{ id: "d", type: "disks", enabled: true, params: { mounts: ["/fast/"], nvme_temp: false } }])
+            compare(lines.length, 2, texts(lines))
+            compare(lines[0].action.title, "/fast")
+
+            // Unmounted / duplicate entries: root rendered once, absent mount reported once.
+            monitor.diskRows = [{ target: "/", size: 100 * GiB, used: 40 * GiB, pct: 40, auto: true }]
+            lines = show([{ id: "d", type: "disks", enabled: true, params: { mounts: ["/", "/", "/mnt/offline"], nvme_temp: false } }])
+            compare(lines.length, 3, texts(lines))
+            verify(/^root\s/.test(text(lines[0])), "root appears once")
+            verify(/offline \| not mounted/.test(text(lines[2])), "missing mount reported once: " + text(lines[2]))
+        }
     }
 }

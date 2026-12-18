@@ -596,6 +596,8 @@ def test_dispatch():
         ("bash " + CODE + "/sound.sh", ("sound", [])),
         ("bash " + CODE + "/repos.sh '~/plaintop' '/srv/x y'", ("repos", ["~/plaintop", "/srv/x y"])),
         ("bash " + CODE + "/storage.sh '/' '/fast'", ("storage", ["/", "/fast"])),
+        ("bash " + CODE + "/disks.sh --auto", ("disks", ["--auto"])),
+        ("bash " + CODE + "/disks.sh '/' 'D:' '/mnt/My Drive'", ("disks", ["/", "D:", "/mnt/My Drive"])),
         ("bash " + CODE + "/services.sh # 1759600000000", ("services", [])),
         ("echo hello # 1759600000000", ("shell", ["echo hello"])),
         ("echo hello 2>/dev/null", ("shell", ["echo hello"])),
@@ -660,6 +662,25 @@ def test_df():
     if not os.path.exists("D:\\"):
         ok([f for f in table if f[0] == "D:"] == [] and r["exit code"] == 1 and "D:" in r["stderr"], "df: a drive that is not there: no row, an error, exit 1")
     print("  ✓ df: the table the disks block parses")
+
+
+def test_disks_script():
+    rl = ex.run("bash " + CODE + "/disks.sh --list")
+    drives = [l for l in rl["stdout"].splitlines() if l.strip()]
+    ok(rl["exit code"] == 0 and "/" in drives, "disks.sh --list includes '/': " + repr(rl))
+    ra = ex.run("bash " + CODE + "/disks.sh --auto")
+    arows = rows(ra)
+    ok(ra["exit code"] == 0 and len(arows) >= 1, "disks.sh --auto returns rows: " + repr(ra))
+    ok(all(len(f) >= 5 and f[0] == "auto" and f[1].isdigit() and f[2].isdigit() and f[3].isdigit() for f in arows),
+       "disks.sh --auto row format auto|size|used|pct|target: " + repr(arows))
+    rm = ex.run("bash " + CODE + "/disks.sh '/' '/nonexistent_mount_xyz'")
+    mrows = rows(rm)
+    ok(any(len(f) >= 5 and f[0] == "disk" and "|".join(f[4:]) == "/" for f in mrows),
+       "disks.sh explicit '/' returns disk|...: " + repr(mrows))
+    ok(not any("nonexistent_mount_xyz" in r for r in rm["stdout"].splitlines()),
+       "disks.sh omits missing mount from stdout: " + repr(rm))
+    ok(rm["exit code"] == 1, "disks.sh returns exit 1 when an explicit mount is missing")
+    print("  ✓ disks.sh: --list, --auto, and explicit mounts")
 
 
 def test_services():
@@ -1168,6 +1189,7 @@ if __name__ == "__main__":
     test_dispatch()
     test_hardware_lines()
     test_df()
+    test_disks_script()
     test_services()
     test_health()
     test_units_sound_repos_peripherals()
