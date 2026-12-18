@@ -971,7 +971,7 @@ Item {
     }
 
     // `max` scales the glyphs — 100 for a percentage; 0 scales to the window's own peak,
-    // for rates. Left-padded to `width`, so the line keeps its length while it fills.
+    // for rates. Left-aligned while warming up so glyphs stay right beside the value.
     function spark(key, width, max) {
         const glyphs = Array.from(sparkGlyphs)
         const values = hist[key] || []
@@ -986,7 +986,7 @@ Item {
         // reaches it: half is "▄", not the rounded-up "▅"; zero still shows the lowest.
         const n = glyphs.length
         const shown = values.slice(-width)
-        let out = " ".repeat(Math.max(0, width - shown.length))
+        let out = ""
         for (const v of shown)
             out += glyphs[Math.max(0, Math.ceil(Math.max(0, Math.min(1, v / top)) * n) - 1)]
         return out
@@ -995,7 +995,9 @@ Item {
     // "  ▁▂▃▅▇" after a bar, or nothing while the block keeps no history.
     function sparkTail(key, p, max) {
         const keep = Math.max(0, Number(p.history) || 0)
-        return keep > 0 ? "  " + spark(key, keep, max) : ""
+        if (keep === 0) return ""
+        const s = spark(key, keep, max)
+        return s.length > 0 ? "  " + s : ""
     }
 
     // What each block's history follows; run on every tick before the lines are rebuilt.

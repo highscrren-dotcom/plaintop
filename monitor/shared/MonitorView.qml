@@ -203,6 +203,8 @@ Item {
                         ? Array.from(String(lineItem.modelData.parts[0].text || "")).length : 35
                     implicitWidth: Math.max(40, Math.round(sepCols * view.charWidth))
                     implicitHeight: view.lineHeight
+                    width: implicitWidth
+                    height: implicitHeight
 
                     Rectangle {
                         visible: view.ruleMode === "accent"
@@ -220,7 +222,7 @@ Item {
                         height: 1
                         color: view.ruleMode === "accent" ? view.colorAccent
                             : (view.ruleMode === "subtle" ? view.colorFg : view.colorDim)
-                        opacity: view.ruleMode === "subtle" ? 0.16 : 0.45
+                        opacity: view.ruleMode === "accent" ? 0.65 : (view.ruleMode === "subtle" ? 0.16 : 0.45)
                     }
                 }
 

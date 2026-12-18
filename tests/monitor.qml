@@ -160,13 +160,24 @@ Item {
             reset()
             const blocks = [{ id: "cpu", type: "cpu", enabled: true, params: { per_socket: false, model_line: false, top_processes: 0, history: 4 } }]
             monitor.blocks = blocks
-            for (const v of [0, 50, 100, 100]) {
+            monitor.publish("cpu/all/usage", 0, true)
+            monitor.tick++
+            let l = text(find(monitor.lines, /^CPU /))
+            verify(/%$/.test(l), "no trailing spaces before first sample: " + JSON.stringify(l))
+            for (const v of [0, 50]) {
                 monitor.publish("cpu/all/usage", v, true)
                 monitor.sample()
                 monitor.tick++
             }
-            const l = text(find(monitor.lines, /^CPU /))
-            verify(/  ▁▄██$/.test(l), "four samples drawn after the bar: " + l)
+            l = text(find(monitor.lines, /^CPU /))
+            verify(/%  ▁▄$/.test(l), "warming sparkline sits right beside percent: " + JSON.stringify(l))
+            for (const v of [100, 100]) {
+                monitor.publish("cpu/all/usage", v, true)
+                monitor.sample()
+                monitor.tick++
+            }
+            l = text(find(monitor.lines, /^CPU /))
+            verify(/%  ▁▄██$/.test(l), "four samples drawn after the bar: " + JSON.stringify(l))
         }
 
         function test_06_clock_formats() {
