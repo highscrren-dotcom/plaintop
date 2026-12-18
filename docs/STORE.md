@@ -40,6 +40,23 @@ entry; previous active versions were archived (download counts kept). Note: Plin
 permanent deletion of already-archived files, so two earlier 0-download archived rows on
 `plaintop` remain in its archive table.
 
+✅ Uploaded & verified 2026-12-18 (sync with GitHub release `v0.9`, Plaintop Suite discovery
+funnel, byte-identical MD5s with `dist/*` / GitHub Release `v0.9`): `plaintop` `0.9`
+(`5a845e41e10d6bcce66cc6964da2159b`), `plainspectrum` `0.7` (`25d6610291de747369c32bd089b856f7`),
+`plainplayer` `0.4` (`cd31c4e411565619deff29be7cb48840`), `plainweather` `0.4`
+(`c87534fdae64428acbbc29fe0714dfa2`), `plaincalendar` `0.6` (`5b91626fb666fc2f85b309e45632f4be`),
+and `plainprinter` `0.2` (`55fbdfeaa7da7daf2010b93e789540d3`). Every product has 1 active file,
+`Plaintop Suite:` at the start of Description (for OS *Get New Widgets* tiles), EN + RU
+cross-links with bare `https://store.kde.org/p/...` URLs, `plaintop-suite.png` (`docs/suite.png`,
+1540×1080 Nord/Glass) appended to the gallery keeping existing logos/slides, and `plaintop`
+inside Pling's hard 5-user-tag cap (system tags such as `plasma`, `kde`, `widget`, `extension`
+are auto-assigned by Pling). Live OCS API already confirmed 4/6 flushed (`plaintop`,
+`plainspectrum`, `plainplayer`, `plainweather` — `md5_ok=True`, `Plaintop Suite:` summary,
+`plaintop` tag, `plaintop-suite.png`); `plaincalendar` `0.6` and `plainprinter` `0.2` were
+verified directly on `store.kde.org` and in Pling's uploader (API cache lag in progress).
+`https://store.kde.org/find?search=plaintop&f=tags` and OCS `categories=705&search=plaintop`
+both return all 6 widgets.
+
 ## Uploading
 
 The store is run by Pling, not by KDE; there is no review before a product goes live.
@@ -117,12 +134,12 @@ so edits are not dropped when clicking Apply/OK without pressing Enter.
 - **Category:** Plasma 6 Extensions → Monitoring
 - **License:** GPL-2.0-or-later
 - **Source / homepage:** https://github.com/highscrren-dotcom/plaintop
-- **Tags:** system monitor, conky, rainmeter, text, sensors, cpu, gpu, numa, battery, systemd, psi, plaintop
+- **Tags:** cpu, gpu, plaintop, sensors, system-monitor (Pling 5-user-tag limit; `monitor` swapped for `plaintop`; system tags auto-assigned)
 - **Images:** a square logo of the clock and refreshed 2026-12-18 `plaintop 0.8` gallery
   pictures rendered offscreen from live telemetry in an English session: two-column default
   layout with auto-discovered disks and per-mount NVMe temps (`plaintop-gallery.png`), plus
   a 3-style showcase (`glass · nord`, `terminal · matrix`, `cyberhud · cyberpunk` in
-  `plaintop-gallery-styles.png`). Portrait `docs/screenshot.png` updated for READMEs.
+  `plaintop-gallery-styles.png`), plus the unified suite showcase `plaintop-suite.png` (`docs/suite.png`, 1540×1080) appended 2026-12-18. Portrait `docs/screenshot.png` updated for READMEs.
 
 **Summary:** Plaintop Suite: monospace system monitor for Plasma 6, in the spirit of the PlainExt skin for Rainmeter.
 
@@ -267,8 +284,8 @@ segmented blocks and line layout (#6).
 - **Category:** Plasma 6 Extensions → Multimedia
 - **License:** GPL-2.0-or-later
 - **Source / homepage:** https://github.com/highscrren-dotcom/plaintop
-- **Tags:** audio, visualizer, spectrum, cava, music, plaintop
-- **Images:** the ring while music plays — it dissolves in silence, so a picture needs sound
+- **Tags:** audio, cava, plaintop, spectrum, visualizer (Pling 5-user-tag limit; `-music` swapped for `plaintop`)
+- **Images:** the ring while music plays — it dissolves in silence, so a picture needs sound; plus appended `plaintop-suite.png` (`docs/suite.png`, 1540×1080)
 
 **Summary:** Plaintop Suite: audio visualizer for Plasma 6 (ring, arc or line). Needs its local cava relay.
 
@@ -412,9 +429,9 @@ the controls.
 - **Category:** Plasma 6 Extensions → Multimedia
 - **License:** GPL-2.0-or-later
 - **Source / homepage:** https://github.com/highscrren-dotcom/plaintop
-- **Tags:** mpris, now playing, music, player, media, text, plaintop
+- **Tags:** media, mpris, now-playing, plaintop, player (Pling 5-user-tag limit; `-music` swapped for `plaintop`)
 - **Images:** the five lines while a track plays — without a player it says "no player",
-  so a picture needs music
+  so a picture needs music; plus appended `plaintop-suite.png` (`docs/suite.png`, 1540×1080)
 
 **Summary:** Plaintop Suite: now playing widget for Plasma 6 as plain monospace text — track, progress bar and MPRIS controls.
 
@@ -519,9 +536,9 @@ sampling, and redesigned settings pages.
 - **Category:** Plasma 6 Weather (as set on the store page)
 - **License:** GPL-2.0-or-later
 - **Source / homepage:** https://github.com/highscrren-dotcom/plaintop
-- **Tags:** weather, forecast, open-meteo, met.no, weatherapi, text, plaintop
+- **Tags:** forecast, plaintop, text, weather, weatherapi (Pling 5-user-tag limit; `plaintop` added alongside the 4 existing tags)
 - **Images:** the header, the current line and three forecast rows — needs a location set
-  or guessed, and a network
+  or guessed, and a network; plus appended `plaintop-suite.png` (`docs/suite.png`, 1540×1080)
 
 **Summary:** Plaintop Suite: weather widget for Plasma 6 as plain monospace text — current conditions, ASCII sky icon and forecast.
 
@@ -667,10 +684,10 @@ sampling, and redesigned settings pages.
 - **Category:** Plasma 6 Calendars (as set on the store page)
 - **License:** GPL-2.0-or-later
 - **Source / homepage:** https://github.com/highscrren-dotcom/plaintop
-- **Tags:** calendar, month, week numbers, text, monospace, notes, reminders, caldav, holidays, plaintop
+- **Tags:** calendar, month, plaintop, text, week (Pling 5-user-tag limit; `numbers` swapped for `plaintop`)
 - **Images:** three months one under another, the week numbers, a weekend in red, today
   in brackets — needs no data, any machine renders it. Rendered 2026-10-04: a logo (the
-  October block) and a gallery picture (three months), English locale, stock colours
+  October block) and a gallery picture (three months), English locale, stock colours; plus appended `plaintop-suite.png` (`docs/suite.png`, 1540×1080)
 
 **Summary:** Plaintop Suite: wall calendar for Plasma 6 as plain monospace text — 1 or 3 months, notes, reminders, CalDAV and holidays.
 
@@ -812,8 +829,8 @@ Created 2026-12-18: https://store.kde.org/p/2384684/ (category Plasma 6 Extensio
 - **Category:** Plasma 6 Extensions → Monitoring
 - **License:** GPL-2.0-or-later
 - **Source / homepage:** https://github.com/highscrren-dotcom/plaintop
-- **Tags:** 3d-printer, ams, bambu-lab, monitor, mqtt, plaintop, plasma, kde, widget, extension
-- **Images:** rendered offscreen 2026-12-18 from `PrinterView.qml` with synthetic P1S + AMS 2 Pro telemetry: `dist/store/plainprinter-logo.png` (512×512) and `dist/store/plainprinter-gallery.png` (1540×1080)
+- **Tags:** 3d-printer, ams, bambu-lab, mqtt, plaintop (Pling 5-user-tag limit; `monitor` swapped for `plaintop`; system tags are managed by Pling)
+- **Images:** rendered offscreen 2026-12-18 from `PrinterView.qml` with synthetic P1S + AMS 2 Pro telemetry: `dist/store/plainprinter-logo.png` (512×512), `dist/store/plainprinter-gallery.png` (1540×1080), and appended `dist/store/plaintop-suite.png` (`docs/suite.png`, 1540×1080)
 
 **Summary:** Plaintop Suite: read-only Bambu Lab 3D printer monitor for Plasma 6. Needs its local relay.
 
