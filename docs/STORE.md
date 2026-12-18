@@ -101,7 +101,8 @@ local wallpaper sampling; redesigned settings pages; auto-growing monitor frame 
 NVMe temperatures, TiB sizes, and active drives in the hardware passport; 12-hour clock 1–12
 range fix (#4); command timeouts in `services.sh` and `health.sh`.
 
-**0.8 — 2026-12-18 (sync with GitHub release `v0.8`).** What's new: the Disks block now
+**0.8 — uploaded & verified 2026-12-18 (sync with GitHub release `v0.8`, MD5
+`c41f88c23c4588e1580638890bbb10f0`, `plaintop-0.7.plasmoid` archived with 17 downloads).** What's new: the Disks block now
 automatically discovers all real mounted partitions when *Mount points* is empty (now the
 default, deduplicating Btrfs subvolumes by backing device and skipping virtual/boot mounts);
 new `disks.sh` wrapper with safe quoting and `size|used|pct|target` parsing so paths with
