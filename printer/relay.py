@@ -16,6 +16,7 @@ import ftplib
 import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import io
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -42,14 +43,14 @@ MAX_PLATE_CACHE_FILES = 32
 MAX_MQTT_REMAINING_LENGTH = 268_435_455
 
 MODEL_PROFILES = {
-    "00M": {"model": "X1C", "camera": "rtsps", "has_chamber_sensor": True, "has_aux_fan": True, "has_chamber_fan": True},
-    "00W": {"model": "X1", "camera": "rtsps", "has_chamber_sensor": True, "has_aux_fan": True, "has_chamber_fan": True},
-    "03W": {"model": "X1E", "camera": "rtsps", "has_chamber_sensor": True, "has_aux_fan": True, "has_chamber_fan": True},
-    "01S": {"model": "P1P", "camera": "bambu_jpeg", "has_chamber_sensor": False, "has_aux_fan": False, "has_chamber_fan": False},
-    "01P": {"model": "P1S", "camera": "bambu_jpeg", "has_chamber_sensor": False, "has_aux_fan": True, "has_chamber_fan": True},
-    "030": {"model": "A1 mini", "camera": "bambu_jpeg", "has_chamber_sensor": False, "has_aux_fan": False, "has_chamber_fan": False},
-    "039": {"model": "A1", "camera": "bambu_jpeg", "has_chamber_sensor": False, "has_aux_fan": False, "has_chamber_fan": False},
-    "094": {"model": "H2D", "camera": "rtsps", "has_chamber_sensor": True, "has_aux_fan": True, "has_chamber_fan": True},
+    "00M": {"model": "X1C", "camera": "rtsps", "has_chamber_sensor": True, "has_aux_fan": True, "has_chamber_fan": True, "nozzle_max": 300, "bed_max": 110},
+    "00W": {"model": "X1", "camera": "rtsps", "has_chamber_sensor": True, "has_aux_fan": True, "has_chamber_fan": True, "nozzle_max": 300, "bed_max": 110},
+    "03W": {"model": "X1E", "camera": "rtsps", "has_chamber_sensor": True, "has_aux_fan": True, "has_chamber_fan": True, "nozzle_max": 320, "bed_max": 120},
+    "01S": {"model": "P1P", "camera": "bambu_jpeg", "has_chamber_sensor": False, "has_aux_fan": False, "has_chamber_fan": False, "nozzle_max": 300, "bed_max": 100},
+    "01P": {"model": "P1S", "camera": "bambu_jpeg", "has_chamber_sensor": False, "has_aux_fan": True, "has_chamber_fan": True, "nozzle_max": 300, "bed_max": 100},
+    "030": {"model": "A1 mini", "camera": "bambu_jpeg", "has_chamber_sensor": False, "has_aux_fan": False, "has_chamber_fan": False, "nozzle_max": 300, "bed_max": 80},
+    "039": {"model": "A1", "camera": "bambu_jpeg", "has_chamber_sensor": False, "has_aux_fan": False, "has_chamber_fan": False, "nozzle_max": 300, "bed_max": 100},
+    "094": {"model": "H2D", "camera": "rtsps", "has_chamber_sensor": True, "has_aux_fan": True, "has_chamber_fan": True, "nozzle_max": 350, "bed_max": 120},
 }
 FALLBACK_PROFILE = {
     "model": "Bambu Lab",
@@ -57,6 +58,14 @@ FALLBACK_PROFILE = {
     "has_chamber_sensor": False,
     "has_aux_fan": True,
     "has_chamber_fan": True,
+    "nozzle_max": 300,
+    "bed_max": 100,
+}
+
+FAN_P_INDICES = {
+    "cooling": 1,
+    "aux": 2,
+    "chamber": 3,
 }
 
 STAGE_NAMES = {
@@ -194,6 +203,24 @@ def resolve_profile(serial="", model_override="auto"):
     return dict(FALLBACK_PROFILE)
 
 
+def sanitize_bind_host(host, allow_control=False):
+    """Restrict HTTP bind address to loopback/private LAN/WG when control is enabled."""
+    raw = str(host or "").strip() or "127.0.0.1"
+    if not allow_control:
+        return raw
+    if raw.lower() == "localhost":
+        return "127.0.0.1"
+    try:
+        addr = ipaddress.ip_address(raw)
+    except ValueError:
+        _log_err(f"Refusing non-IP bind host {raw!r} with control enabled; falling back to 127.0.0.1")
+        return "127.0.0.1"
+    if addr.is_unspecified or not (addr.is_loopback or addr.is_private):
+        _log_err(f"Refusing non-LAN bind host {raw!r} with control enabled; falling back to 127.0.0.1")
+        return "127.0.0.1"
+    return raw
+
+
 def load_config(env_path=None, environ=None):
     """Build runtime config from env file overlaid with process environment."""
     proc_env = os.environ if environ is None else environ
@@ -224,6 +251,9 @@ def load_config(env_path=None, environ=None):
     if cam_mode not in ("auto", "bambu_jpeg", "rtsps", "off"):
         cam_mode = "auto"
 
+    allow_control = _parse_bool(merged.get("PRINTER_ALLOW_CONTROL"), False)
+    relay_host = sanitize_bind_host(merged.get("PRINTER_RELAY_HOST", "127.0.0.1"), allow_control)
+
     return {
         "env_path": str(target_env),
         "host": merged.get("PRINTER_HOST", "192.168.1.53").strip(),
@@ -231,7 +261,7 @@ def load_config(env_path=None, environ=None):
         "serial": merged.get("PRINTER_SERIAL", "").strip(),
         "name": merged.get("PRINTER_NAME", "").strip(),
         "model_override": merged.get("PRINTER_MODEL", "auto").strip(),
-        "relay_host": merged.get("PRINTER_RELAY_HOST", "127.0.0.1").strip() or "127.0.0.1",
+        "relay_host": relay_host,
         "relay_port": _parse_int(merged.get("PRINTER_RELAY_PORT"), 8789, 1, 65535),
         "mqtt_port": _parse_int(merged.get("PRINTER_MQTT_PORT"), 8883, 1, 65535),
         "camera_port": _parse_int(merged.get("PRINTER_CAMERA_PORT"), 6000, 1, 65535),
@@ -240,7 +270,7 @@ def load_config(env_path=None, environ=None):
         "camera_idle_sec": _parse_int(merged.get("PRINTER_CAMERA_IDLE_SEC"), 12, 5, 120),
         "ftps_enabled": _parse_bool(merged.get("PRINTER_FTPS_ENABLED"), True),
         "pushall_interval_sec": _parse_int(merged.get("PRINTER_PUSHALL_INTERVAL_SEC"), 300, 300, 3600),
-        "allow_control": _parse_bool(merged.get("PRINTER_ALLOW_CONTROL"), False),
+        "allow_control": allow_control,
         "cache_dir": str(Path(merged.get("PRINTER_CACHE_DIR") or DEFAULT_CACHE_DIR).expanduser()),
     }
 
@@ -572,6 +602,15 @@ def normalize_telemetry(raw_print, profile, meta):
         },
         "ams": ams_info,
         "external_spool": ext_spool,
+        "limits": {
+            "nozzle_max": int(profile.get("nozzle_max", 300)),
+            "bed_max": int(profile.get("bed_max", 100)),
+            "fan_pwm_max": 255,
+            "ams_dry_temp_min": 45,
+            "ams_dry_temp_max": 65,
+            "ams_dry_hours_min": 1,
+            "ams_dry_hours_max": 24,
+        },
         "camera": dict(meta.get("camera") or {"mode": "off", "available": False, "active": False, "reason": ""}),
         "plate": dict(meta.get("plate") or {"available": False, "loading": False, "etag": "", "job_file": ""}),
     }
@@ -762,36 +801,212 @@ class MqttWorker:
         self._cmd_lock = threading.Lock()
         self._pending_cmds = []
         self._inflight = {}
-        self._seq_counter = 100
+        self._active_actions = set()
+        self._recent_actions = {}
+        self._seq_counter = 0
 
-    def send_speed(self, level, timeout=2.5):
-        """Queue a print_speed command (1..4) for delivery on the MQTT thread."""
-        if not isinstance(level, int) or isinstance(level, bool) or level not in (1, 2, 3, 4):
-            return False, 400, "level must be 1..4"
+    def send_command(self, action_key, payload_builder, verify_fn=None, reply_section="print", timeout=3.5, cooldown_s=0.8):
+        """Queue a typed command on the MQTT thread with double-click dedup and report verification."""
         if self.state.get_raw_snapshot()[3] != "online":
-            return False, 503, "printer offline"
+            return False, 503, "printer offline", {}
         event = threading.Event()
+        now = time.monotonic()
         with self._cmd_lock:
+            if action_key in self._active_actions or (now - self._recent_actions.get(action_key, -1e9)) < cooldown_s:
+                return False, 409, "command already in progress", {}
             self._seq_counter += 1
             seq = str(self._seq_counter)
+            payload = payload_builder(seq)
             entry = {
                 "seq": seq,
-                "level": level,
+                "action_key": action_key,
+                "payload": payload,
+                "reply_section": reply_section,
+                "verify_fn": verify_fn,
                 "event": event,
                 "result": None,
                 "reason": "",
+                "accepted": False,
+                "confirmed": False,
             }
+            self._active_actions.add(action_key)
             self._pending_cmds.append(entry)
-        event.wait(timeout=timeout)
-        with self._cmd_lock:
-            self._inflight.pop(seq, None)
-            if entry in self._pending_cmds:
-                self._pending_cmds.remove(entry)
+        try:
+            event.wait(timeout=timeout)
+        finally:
+            with self._cmd_lock:
+                self._inflight.pop(seq, None)
+                if entry in self._pending_cmds:
+                    self._pending_cmds.remove(entry)
+                self._active_actions.discard(action_key)
+                self._recent_actions[action_key] = time.monotonic()
         res = entry["result"]
+        meta = {
+            "confirmed": bool(entry["confirmed"]),
+            "accepted": bool(entry["accepted"]),
+            "sequence_id": seq,
+        }
         if res is not None and str(res).strip().lower() in ("fail", "failed", "error"):
             reason = str(entry["reason"] or res).strip()
-            return False, 502, f"printer rejected command: {reason}"
-        return True, 200, ""
+            return False, 502, f"printer rejected command: {reason}", meta
+        return True, 200, "", meta
+
+    def send_job(self, action, timeout=3.5):
+        """Pause, resume, or stop the current print job."""
+        if action not in ("pause", "resume", "stop"):
+            return False, 400, "action must be pause, resume, or stop", {}
+
+        def _verify(ps):
+            st = str(ps.get("gcode_state") or "").upper()
+            if action == "pause":
+                return st == "PAUSE"
+            if action == "resume":
+                return st in ("RUNNING", "PREPARE")
+            return st in ("IDLE", "FAILED", "FINISH")
+
+        return self.send_command(
+            action_key="job",
+            payload_builder=lambda seq: {"print": {"sequence_id": seq, "command": action}},
+            verify_fn=_verify,
+            reply_section="print",
+            timeout=timeout,
+        )
+
+    def send_light(self, mode, timeout=3.5):
+        """Turn chamber_light on or off via ledctrl and confirm in lights_report."""
+        if mode not in ("on", "off"):
+            return False, 400, "mode must be on or off", {}
+        return self.send_command(
+            action_key="light",
+            payload_builder=lambda seq: {
+                "system": {
+                    "sequence_id": seq,
+                    "command": "ledctrl",
+                    "led_node": "chamber_light",
+                    "led_mode": mode,
+                    "led_on_time": 500,
+                    "led_off_time": 500,
+                    "loop_times": 0,
+                    "interval_time": 0,
+                }
+            },
+            verify_fn=lambda ps: _normalize_light(ps.get("lights_report")) == mode,
+            reply_section="system",
+            timeout=timeout,
+        )
+
+    def send_speed(self, level, timeout=3.5):
+        """Set print speed profile (1..4)."""
+        if not isinstance(level, int) or isinstance(level, bool) or level not in (1, 2, 3, 4):
+            return False, 400, "level must be 1..4", {}
+        return self.send_command(
+            action_key="speed",
+            payload_builder=lambda seq: {"print": {"sequence_id": seq, "command": "print_speed", "param": str(level)}},
+            verify_fn=lambda ps: _to_int(ps.get("spd_lvl"), 0) == level,
+            reply_section="print",
+            timeout=timeout,
+        )
+
+    def send_temp(self, target, temp, timeout=3.5):
+        """Set nozzle or bed target temperature using strictly validated M104/M140."""
+        if target not in ("nozzle", "bed"):
+            return False, 400, "target must be nozzle or bed", {}
+        if not isinstance(temp, int) or isinstance(temp, bool):
+            return False, 400, "temp must be an integer", {}
+        profile = self.state.get_profile()
+        max_temp = int(profile.get("nozzle_max", 300) if target == "nozzle" else profile.get("bed_max", 100))
+        if not (0 <= temp <= max_temp):
+            return False, 400, f"{target} temp must be 0..{max_temp}", {}
+        gcode = f"M104 S{temp}\n" if target == "nozzle" else f"M140 S{temp}\n"
+        key = "nozzle_target_temper" if target == "nozzle" else "bed_target_temper"
+        return self.send_command(
+            action_key=f"temp:{target}",
+            payload_builder=lambda seq: {"print": {"sequence_id": seq, "command": "gcode_line", "param": gcode}},
+            verify_fn=lambda ps: round(_to_float(ps.get(key), -1)) == temp,
+            reply_section="print",
+            timeout=timeout,
+        )
+
+    def send_fan(self, fan, pwm, timeout=3.5):
+        """Set part/aux/chamber fan PWM (0..255) using strictly validated M106."""
+        if fan not in FAN_P_INDICES:
+            return False, 400, "fan must be cooling, aux, or chamber", {}
+        profile = self.state.get_profile()
+        if fan == "aux" and not profile.get("has_aux_fan"):
+            return False, 400, "aux fan not supported on this model", {}
+        if fan == "chamber" and not profile.get("has_chamber_fan"):
+            return False, 400, "chamber fan not supported on this model", {}
+        if not isinstance(pwm, int) or isinstance(pwm, bool) or not (0 <= pwm <= 255):
+            return False, 400, "pwm must be 0..255", {}
+        p_idx = FAN_P_INDICES[fan]
+        gcode = f"M106 P{p_idx} S{pwm}\n"
+        raw_key = {"cooling": "cooling_fan_speed", "aux": "big_fan1_speed", "chamber": "big_fan2_speed"}[fan]
+        target_pct = round(pwm * 100 / 255)
+        return self.send_command(
+            action_key=f"fan:{fan}",
+            payload_builder=lambda seq: {"print": {"sequence_id": seq, "command": "gcode_line", "param": gcode}},
+            verify_fn=lambda ps: raw_key in ps and abs((parse_fan_pct(ps.get(raw_key)) or 0) - target_pct) <= 7,
+            reply_section="print",
+            timeout=timeout,
+        )
+
+    def send_ams_dry(self, ams_id, mode, temp=55, duration=6, cooling_temp=None, rotate_tray=False, timeout=3.5):
+        """Start or stop AMS 2 Pro filament drying with strict temperature/duration bounds."""
+        if not isinstance(ams_id, int) or isinstance(ams_id, bool) or not (0 <= ams_id <= 3):
+            return False, 400, "ams_id must be 0..3", {}
+        if not isinstance(mode, int) or isinstance(mode, bool) or mode not in (0, 1):
+            return False, 400, "mode must be 0 or 1", {}
+        if not isinstance(rotate_tray, bool):
+            return False, 400, "rotate_tray must be boolean", {}
+        raw_print = self.state.get_raw_snapshot()[0]
+        ams_units = ((raw_print.get("ams") or {}).get("ams")) if isinstance(raw_print.get("ams"), dict) else None
+        connected_ids = {_to_int(u.get("id"), -1) for u in (ams_units or []) if isinstance(u, dict)}
+        if ams_id not in connected_ids:
+            return False, 400, "AMS unit not connected", {}
+        if mode == 1:
+            if not isinstance(temp, int) or isinstance(temp, bool) or not (45 <= temp <= 65):
+                return False, 400, "drying temp must be 45..65", {}
+            if not isinstance(duration, int) or isinstance(duration, bool) or not (1 <= duration <= 24):
+                return False, 400, "drying duration must be 1..24 hours", {}
+            if cooling_temp is None:
+                cooling_temp = min(45, temp)
+            if not isinstance(cooling_temp, int) or isinstance(cooling_temp, bool) or not (35 <= cooling_temp <= temp):
+                return False, 400, f"cooling_temp must be 35..{temp}", {}
+            dry_temp = temp
+            dry_cool = cooling_temp
+            dry_hours = duration
+        else:
+            dry_temp = 0
+            dry_cool = 0
+            dry_hours = 0
+
+        def _verify(ps):
+            ams_blk = ps.get("ams") if isinstance(ps.get("ams"), dict) else {}
+            for unit in ams_blk.get("ams") or []:
+                if isinstance(unit, dict) and _to_int(unit.get("id"), -1) == ams_id:
+                    dt = _to_int(unit.get("dry_time"), 0) or 0
+                    return dt > 0 if mode == 1 else dt == 0
+            return False
+
+        return self.send_command(
+            action_key=f"ams_dry:{ams_id}",
+            payload_builder=lambda seq: {
+                "print": {
+                    "sequence_id": seq,
+                    "command": "ams_filament_drying",
+                    "ams_id": ams_id,
+                    "mode": mode,
+                    "temp": dry_temp,
+                    "cooling_temp": dry_cool,
+                    "duration": dry_hours,
+                    "humidity": 0,
+                    "rotate_tray": bool(rotate_tray),
+                }
+            },
+            verify_fn=_verify,
+            reply_section="print",
+            timeout=timeout,
+        )
 
     def start(self):
         if self._thread is not None and self._thread.is_alive():
@@ -887,13 +1102,7 @@ class MqttWorker:
                     for entry in to_send:
                         self._inflight[entry["seq"]] = entry
                 for entry in to_send:
-                    cmd_payload = json.dumps({
-                        "print": {
-                            "sequence_id": entry["seq"],
-                            "command": "print_speed",
-                            "param": str(entry["level"]),
-                        }
-                    }).encode("utf-8")
+                    cmd_payload = json.dumps(entry["payload"]).encode("utf-8")
                     tls_sock.sendall(_build_publish(request_topic, cmd_payload))
                 tls_sock.settimeout(0.25)
                 try:
@@ -932,28 +1141,61 @@ class MqttWorker:
             decoded = json.loads(payload.decode("utf-8"))
         except (UnicodeDecodeError, json.JSONDecodeError):
             return
-        if isinstance(decoded, dict):
-            self.state.merge_payload(decoded)
-            ps = decoded.get("print")
-            if isinstance(ps, dict):
-                seq = str(ps.get("sequence_id") or "")
-                cmd = str(ps.get("command") or "")
-                if seq and (cmd == "print_speed" or "result" in ps):
-                    with self._cmd_lock:
-                        entry = self._inflight.pop(seq, None)
-                    if entry is not None:
-                        if "result" in ps:
-                            entry["result"] = ps.get("result")
-                            entry["reason"] = str(ps.get("reason") or "")
-                        elif "reason" in ps and ps.get("reason"):
-                            entry["result"] = "fail"
-                            entry["reason"] = str(ps.get("reason"))
-                        elif ps.get("msg") not in (None, 0, "0"):
-                            entry["result"] = "fail"
-                            entry["reason"] = f"msg {ps.get('msg')}"
-                        else:
-                            entry["result"] = "success"
+        if not isinstance(decoded, dict):
+            return
+        self.state.merge_payload(decoded)
+        merged_print = self.state.get_raw_snapshot()[0]
+        with self._cmd_lock:
+            inflight_items = list(self._inflight.items())
+        for seq, entry in inflight_items:
+            sec = decoded.get(entry.get("reply_section", "print"))
+            if isinstance(sec, dict) and str(sec.get("sequence_id") or "") == seq:
+                if "result" in sec:
+                    res_val = str(sec.get("result") or "").strip().lower()
+                    if res_val in ("fail", "failed", "error"):
+                        entry["result"] = "fail"
+                        entry["reason"] = str(sec.get("reason") or res_val)
+                        with self._cmd_lock:
+                            self._inflight.pop(seq, None)
                         entry["event"].set()
+                        continue
+                    if res_val == "success":
+                        entry["accepted"] = True
+                        entry["result"] = "success"
+                elif sec.get("command") == entry.get("payload", {}).get(entry.get("reply_section", "print"), {}).get("command"):
+                    if "reason" in sec and sec.get("reason") and str(sec.get("reason")).strip().lower() != "success":
+                        entry["result"] = "fail"
+                        entry["reason"] = str(sec.get("reason"))
+                        with self._cmd_lock:
+                            self._inflight.pop(seq, None)
+                        entry["event"].set()
+                        continue
+                    if sec.get("msg") not in (None, 0, "0"):
+                        entry["result"] = "fail"
+                        entry["reason"] = f"msg {sec.get('msg')}"
+                        with self._cmd_lock:
+                            self._inflight.pop(seq, None)
+                        entry["event"].set()
+                        continue
+                    entry["accepted"] = True
+                    entry["result"] = "success"
+
+            verify_fn = entry.get("verify_fn")
+            if verify_fn is not None:
+                try:
+                    matched = bool(verify_fn(merged_print))
+                except Exception:
+                    matched = False
+                if matched:
+                    entry["confirmed"] = True
+                    entry["result"] = entry["result"] or "success"
+                    with self._cmd_lock:
+                        self._inflight.pop(seq, None)
+                    entry["event"].set()
+            elif entry["accepted"]:
+                with self._cmd_lock:
+                    self._inflight.pop(seq, None)
+                entry["event"].set()
 
 
 def _build_camera_auth(access_code):
@@ -1487,6 +1729,12 @@ def make_http_server(bind_host, bind_port, state, camera, plates, mqtt=None):
                 return
             self._send_json(501, {"error": "control not implemented"})
 
+        def _unpack_cmd_result(self, res):
+            if len(res) == 4:
+                return res
+            ok, code, err = res
+            return ok, code, err, {}
+
         def do_POST(self):  # noqa: N802
             if not self._check_origin():
                 return
@@ -1495,7 +1743,15 @@ def make_http_server(bind_host, bind_port, state, camera, plates, mqtt=None):
                 self._send_json(403, {"error": "read-only mode (enable PRINTER_ALLOW_CONTROL=1 for LAN + Developer Mode)"})
                 return
             path = urlparse(self.path).path
-            if path != "/control/speed":
+            allowed_paths = (
+                "/control/job",
+                "/control/light",
+                "/control/speed",
+                "/control/temp",
+                "/control/fan",
+                "/control/ams-dry",
+            )
+            if path not in allowed_paths:
                 self._send_json(404, {"error": "not found"})
                 return
             try:
@@ -1512,16 +1768,91 @@ def make_http_server(bind_host, bind_port, state, camera, plates, mqtt=None):
             except (UnicodeDecodeError, json.JSONDecodeError):
                 self._send_json(400, {"error": "invalid JSON"})
                 return
-            level = body.get("level") if isinstance(body, dict) else None
-            if not isinstance(level, int) or isinstance(level, bool) or level not in (1, 2, 3, 4):
-                self._send_json(400, {"error": "level must be 1..4"})
+            if not isinstance(body, dict):
+                self._send_json(400, {"error": "JSON object expected"})
                 return
             if mqtt is None:
                 self._send_json(503, {"error": "mqtt worker unavailable"})
                 return
-            ok, code, err = mqtt.send_speed(level)
+
+            if path == "/control/job":
+                action = body.get("action")
+                if action not in ("pause", "resume", "stop"):
+                    self._send_json(400, {"error": "action must be pause, resume, or stop"})
+                    return
+                ok, code, err, meta = self._unpack_cmd_result(mqtt.send_job(action))
+                extra = {"action": action}
+            elif path == "/control/light":
+                mode = body.get("mode")
+                if mode not in ("on", "off"):
+                    self._send_json(400, {"error": "mode must be on or off"})
+                    return
+                ok, code, err, meta = self._unpack_cmd_result(mqtt.send_light(mode))
+                extra = {"mode": mode}
+            elif path == "/control/speed":
+                level = body.get("level")
+                if not isinstance(level, int) or isinstance(level, bool) or level not in (1, 2, 3, 4):
+                    self._send_json(400, {"error": "level must be 1..4"})
+                    return
+                ok, code, err, meta = self._unpack_cmd_result(mqtt.send_speed(level))
+                extra = {"level": level}
+            elif path == "/control/temp":
+                target = body.get("target")
+                temp = body.get("temp")
+                if target not in ("nozzle", "bed"):
+                    self._send_json(400, {"error": "target must be nozzle or bed"})
+                    return
+                if not isinstance(temp, int) or isinstance(temp, bool):
+                    self._send_json(400, {"error": "temp must be an integer"})
+                    return
+                ok, code, err, meta = self._unpack_cmd_result(mqtt.send_temp(target, temp))
+                extra = {"target": target, "temp": temp}
+            elif path == "/control/fan":
+                fan = body.get("fan")
+                if fan not in FAN_P_INDICES:
+                    self._send_json(400, {"error": "fan must be cooling, aux, or chamber"})
+                    return
+                if "pwm" in body and body.get("pwm") is not None:
+                    pwm = body.get("pwm")
+                    if not isinstance(pwm, int) or isinstance(pwm, bool) or not (0 <= pwm <= 255):
+                        self._send_json(400, {"error": "pwm must be 0..255"})
+                        return
+                elif "percent" in body and body.get("percent") is not None:
+                    pct = body.get("percent")
+                    if not isinstance(pct, int) or isinstance(pct, bool) or not (0 <= pct <= 100):
+                        self._send_json(400, {"error": "percent must be 0..100"})
+                        return
+                    pwm = round(pct * 255 / 100)
+                else:
+                    self._send_json(400, {"error": "pwm (0..255) or percent (0..100) required"})
+                    return
+                ok, code, err, meta = self._unpack_cmd_result(mqtt.send_fan(fan, pwm))
+                extra = {"fan": fan, "pwm": pwm}
+            else:  # /control/ams-dry
+                ams_id = body.get("ams_id", 0)
+                mode = body.get("mode")
+                temp = body.get("temp", 55)
+                duration = body.get("duration", 6)
+                cooling_temp = body.get("cooling_temp", None)
+                rotate_tray = body.get("rotate_tray", False)
+                ok, code, err, meta = self._unpack_cmd_result(
+                    mqtt.send_ams_dry(
+                        ams_id=ams_id,
+                        mode=mode,
+                        temp=temp,
+                        duration=duration,
+                        cooling_temp=cooling_temp,
+                        rotate_tray=rotate_tray,
+                    )
+                )
+                extra = {"ams_id": ams_id, "mode": mode}
+
             if ok:
-                self._send_json(200, {"ok": True, "level": level})
+                payload = {"ok": True}
+                payload.update(extra)
+                if isinstance(meta, dict):
+                    payload.update(meta)
+                self._send_json(200, payload)
             else:
                 self._send_json(code, {"error": err})
 

@@ -188,6 +188,25 @@ class ProfileAndNormalizationTests(unittest.TestCase):
         self.assertEqual(merged["hms"], [])
         self.assertEqual(merged["nozzle_temper"], 200.0)
 
+    def test_sanitize_bind_host_and_model_limits(self):
+        self.assertEqual(relay.sanitize_bind_host("127.0.0.1", allow_control=True), "127.0.0.1")
+        self.assertEqual(relay.sanitize_bind_host("localhost", allow_control=True), "127.0.0.1")
+        self.assertEqual(relay.sanitize_bind_host("192.168.1.10", allow_control=True), "192.168.1.10")
+        self.assertEqual(relay.sanitize_bind_host("10.8.0.2", allow_control=True), "10.8.0.2")
+        self.assertEqual(relay.sanitize_bind_host("0.0.0.0", allow_control=True), "127.0.0.1")
+        self.assertEqual(relay.sanitize_bind_host("::", allow_control=True), "127.0.0.1")
+        self.assertEqual(relay.sanitize_bind_host("8.8.8.8", allow_control=True), "127.0.0.1")
+        self.assertEqual(relay.sanitize_bind_host("0.0.0.0", allow_control=False), "0.0.0.0")
+
+        p1s = relay.normalize_telemetry({}, relay.resolve_profile("01P123"), {"connection": "online"})
+        self.assertEqual(p1s["limits"]["nozzle_max"], 300)
+        self.assertEqual(p1s["limits"]["bed_max"], 100)
+        a1m = relay.normalize_telemetry({}, relay.resolve_profile("030123"), {"connection": "online"})
+        self.assertEqual(a1m["limits"]["bed_max"], 80)
+        h2d = relay.normalize_telemetry({}, relay.resolve_profile("094123"), {"connection": "online"})
+        self.assertEqual(h2d["limits"]["nozzle_max"], 350)
+        self.assertEqual(h2d["limits"]["bed_max"], 120)
+
 
 class LifecycleAndHttpTests(unittest.TestCase):
     def _make_cfg(self, cache_dir):
@@ -394,6 +413,185 @@ class LifecycleAndHttpTests(unittest.TestCase):
                     )
                 self.assertEqual(ctx_rej.exception.code, 502)
                 ctx_rej.exception.close()
+
+                # No raw gcode endpoint allowed -> 404
+                with self.assertRaises(HTTPError) as ctx_raw:
+                    urlopen(
+                        Request(f"{base}/control/gcode", data=b'{"gcode":"G28"}', headers={"Content-Type": "application/json"}, method="POST"),
+                        timeout=2,
+                    )
+                self.assertEqual(ctx_raw.exception.code, 404)
+                ctx_raw.exception.close()
+            finally:
+                stop.set()
+                server.shutdown()
+                server.server_close()
+                thread.join(timeout=2)
+
+    def test_mqtt_worker_payloads_validation_and_cooldown(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = self._make_cfg(tmp)
+            cfg["allow_control"] = True
+            state = relay.RelayState(cfg)
+            state.merge_payload({
+                "print": {
+                    "gcode_state": "RUNNING",
+                    "nozzle_target_temper": 220,
+                    "bed_target_temper": 55,
+                    "cooling_fan_speed": "0",
+                    "big_fan1_speed": "0",
+                    "big_fan2_speed": "9",
+                    "lights_report": [{"node": "chamber_light", "mode": "off"}],
+                    "ams": {"ams": [{"id": "0", "dry_time": 0, "tray": []}]},
+                }
+            })
+            stop = threading.Event()
+            worker = relay.MqttWorker(state, stop)
+
+            # Intercept send_command to inspect exact payloads and verify_fn without live sockets
+            captured = []
+
+            def fake_send(action_key, payload_builder, verify_fn=None, reply_section="print", timeout=3.5, cooldown_s=0.8):
+                seq = str(len(captured) + 1)
+                payload = payload_builder(seq)
+                captured.append((action_key, payload, reply_section, verify_fn))
+                return True, 200, "", {"confirmed": True, "accepted": True, "sequence_id": seq}
+
+            worker.send_command = fake_send
+
+            self.assertEqual(worker.send_job("pause")[1], 200)
+            self.assertEqual(worker.send_job("stop")[1], 200)
+            self.assertEqual(worker.send_job("destroy")[1], 400)
+            self.assertEqual(worker.send_light("on")[1], 200)
+            self.assertEqual(worker.send_light("blink")[1], 400)
+            self.assertEqual(worker.send_temp("nozzle", 220)[1], 200)
+            self.assertEqual(worker.send_temp("nozzle", 301)[1], 400)
+            self.assertEqual(worker.send_temp("nozzle", True)[1], 400)
+            self.assertEqual(worker.send_temp("bed", 60)[1], 200)
+            self.assertEqual(worker.send_temp("bed", 101)[1], 400)
+            self.assertEqual(worker.send_fan("cooling", 128)[1], 200)
+            self.assertEqual(worker.send_fan("aux", 255)[1], 200)
+            self.assertEqual(worker.send_fan("chamber", 64)[1], 200)
+            self.assertEqual(worker.send_fan("cooling", 256)[1], 400)
+            self.assertEqual(worker.send_ams_dry(0, 1, temp=55, duration=6, rotate_tray=True)[1], 200)
+            self.assertEqual(worker.send_ams_dry(0, 1, temp=44, duration=6)[1], 400)
+            self.assertEqual(worker.send_ams_dry(0, 1, temp=66, duration=6)[1], 400)
+            self.assertEqual(worker.send_ams_dry(0, 1, temp=55, duration=0)[1], 400)
+            self.assertEqual(worker.send_ams_dry(0, 1, temp=55, duration=25)[1], 400)
+            self.assertEqual(worker.send_ams_dry(1, 1, temp=55, duration=6)[1], 400)  # unit 1 not connected
+
+            by_key = {}
+            for key, payload, section, _vf in captured:
+                by_key.setdefault(key, []).append((payload, section))
+            self.assertEqual(by_key["light"][0][1], "system")
+            self.assertEqual(by_key["light"][0][0]["system"]["command"], "ledctrl")
+            self.assertEqual(by_key["temp:nozzle"][0][0]["print"]["param"], "M104 S220\n")
+            self.assertEqual(by_key["temp:bed"][0][0]["print"]["param"], "M140 S60\n")
+            self.assertEqual(by_key["fan:cooling"][0][0]["print"]["param"], "M106 P1 S128\n")
+            self.assertEqual(by_key["fan:aux"][0][0]["print"]["param"], "M106 P2 S255\n")
+            self.assertEqual(by_key["fan:chamber"][0][0]["print"]["param"], "M106 P3 S64\n")
+            self.assertEqual(by_key["ams_dry:0"][0][0]["print"]["command"], "ams_filament_drying")
+            self.assertTrue(by_key["ams_dry:0"][0][0]["print"]["rotate_tray"])
+
+            # A1 rejects aux/chamber fans and A1 mini caps bed at 80°C
+            a1_state = relay.RelayState(dict(cfg, serial="03900A123456789"))
+            a1_worker = relay.MqttWorker(a1_state, stop)
+            a1_worker.send_command = fake_send
+            self.assertEqual(a1_worker.send_fan("aux", 100)[1], 400)
+            self.assertEqual(a1_worker.send_fan("chamber", 100)[1], 400)
+
+            a1m_state = relay.RelayState(dict(cfg, serial="03000A123456789"))
+            a1m_worker = relay.MqttWorker(a1m_state, stop)
+            a1m_worker.send_command = fake_send
+            self.assertEqual(a1m_worker.send_temp("bed", 81)[1], 400)
+
+            # Verify real double-click cooldown returns 409
+            real_worker = relay.MqttWorker(state, stop)
+            ok1, code1, _e1, _m1 = real_worker.send_command("light", lambda s: {"system": {"sequence_id": s}}, timeout=0.05, cooldown_s=5.0)
+            self.assertTrue(ok1)
+            self.assertEqual(code1, 200)
+            ok2, code2, _e2, _m2 = real_worker.send_command("light", lambda s: {"system": {"sequence_id": s}}, timeout=0.05, cooldown_s=5.0)
+            self.assertFalse(ok2)
+            self.assertEqual(code2, 409)
+
+    def test_all_http_control_endpoints(self):
+        class FullStubMqtt:
+            def __init__(self):
+                self.calls = []
+
+            def send_job(self, action):
+                self.calls.append(("job", action))
+                return True, 200, "", {"confirmed": True}
+
+            def send_light(self, mode):
+                self.calls.append(("light", mode))
+                return True, 200, "", {"confirmed": True}
+
+            def send_speed(self, level):
+                self.calls.append(("speed", level))
+                return True, 200, "", {"confirmed": True}
+
+            def send_temp(self, target, temp):
+                self.calls.append(("temp", target, temp))
+                return True, 200, "", {"confirmed": True}
+
+            def send_fan(self, fan, pwm):
+                self.calls.append(("fan", fan, pwm))
+                return True, 200, "", {"confirmed": True}
+
+            def send_ams_dry(self, ams_id=0, mode=0, temp=55, duration=6, cooling_temp=None, rotate_tray=False):
+                self.calls.append(("ams_dry", ams_id, mode, temp, duration, rotate_tray))
+                return True, 200, "", {"confirmed": True}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = self._make_cfg(tmp)
+            cfg["allow_control"] = True
+            state = relay.RelayState(cfg)
+            stop = threading.Event()
+            cam = relay.CameraManager(state, stop, frame_fetcher=lambda _c: SAMPLE_JPEG)
+            plates = relay.PlateCacheManager(state, stop, ftps_fetcher=lambda _c, _cands: None)
+            stub = FullStubMqtt()
+            server = relay.make_http_server("127.0.0.1", 0, state, cam, plates, mqtt=stub)
+            port = server.server_address[1]
+            thread = threading.Thread(target=server.serve_forever, daemon=True)
+            thread.start()
+            try:
+                base = f"http://127.0.0.1:{port}"
+
+                def post(ep, body):
+                    req = Request(
+                        f"{base}{ep}",
+                        data=json.dumps(body).encode("utf-8"),
+                        headers={"Content-Type": "application/json"},
+                        method="POST",
+                    )
+                    with urlopen(req, timeout=2) as resp:
+                        return resp.status, json.loads(resp.read().decode("utf-8"))
+
+                self.assertEqual(post("/control/job", {"action": "pause"})[0], 200)
+                self.assertEqual(post("/control/light", {"mode": "on"})[0], 200)
+                self.assertEqual(post("/control/temp", {"target": "nozzle", "temp": 220})[0], 200)
+                self.assertEqual(post("/control/fan", {"fan": "cooling", "percent": 50})[1]["pwm"], 128)
+                self.assertEqual(post("/control/ams-dry", {"ams_id": 0, "mode": 1, "temp": 55, "duration": 6, "rotate_tray": True})[0], 200)
+
+                for ep, bad in (
+                    ("/control/job", {"action": "halt"}),
+                    ("/control/light", {"mode": "flash"}),
+                    ("/control/temp", {"target": "chamber", "temp": 50}),
+                    ("/control/fan", {"fan": "cooling", "pwm": 300}),
+                    ("/control/fan", {"fan": "cooling", "percent": 101}),
+                ):
+                    with self.assertRaises(HTTPError) as ctx_err:
+                        post(ep, bad)
+                    self.assertEqual(ctx_err.exception.code, 400)
+                    ctx_err.exception.close()
+
+                # Read-only toggle blocks all endpoints with 403
+                state.update_config(dict(cfg, allow_control=False))
+                with self.assertRaises(HTTPError) as ctx_ro:
+                    post("/control/light", {"mode": "off"})
+                self.assertEqual(ctx_ro.exception.code, 403)
+                ctx_ro.exception.close()
             finally:
                 stop.set()
                 server.shutdown()

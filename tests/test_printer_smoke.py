@@ -313,5 +313,39 @@ class CameraAndFtpsTests(unittest.TestCase):
         self.assertTrue(client._implicit_tls_ready)
 
 
+class WriteLightHelperTests(unittest.TestCase):
+    def test_extract_chamber_light(self):
+        self.assertEqual(
+            smoke.extract_chamber_light({"print": {"lights_report": [{"node": "chamber_light", "mode": "ON"}]}}),
+            "on",
+        )
+        self.assertEqual(
+            smoke.extract_chamber_light({"print": {"lights_report": [{"node": "work_light", "mode": "on"}, {"node": "chamber_light", "mode": "off"}]}}),
+            "off",
+        )
+        self.assertEqual(smoke.extract_chamber_light({"print": {"lights_report": []}}), "unknown")
+        self.assertEqual(smoke.extract_chamber_light({}), "unknown")
+
+    def test_build_ledctrl_payload_and_validation(self):
+        payload = smoke.build_ledctrl_payload(3, "on")
+        self.assertEqual(
+            payload,
+            {
+                "system": {
+                    "sequence_id": "3",
+                    "command": "ledctrl",
+                    "led_node": "chamber_light",
+                    "led_mode": "on",
+                    "led_on_time": 500,
+                    "led_off_time": 500,
+                    "loop_times": 0,
+                    "interval_time": 0,
+                }
+            },
+        )
+        with self.assertRaises(ValueError):
+            smoke.build_ledctrl_payload(1, "flashing")
+
+
 if __name__ == "__main__":
     unittest.main()

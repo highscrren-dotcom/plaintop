@@ -530,6 +530,216 @@ def check_mqtt(host, port, access_code, serial, timeout_s=8.0):
     }
 
 
+def extract_chamber_light(telemetry):
+    """Extract chamber_light mode from merged Bambu telemetry, or 'unknown'."""
+    if not isinstance(telemetry, dict):
+        return "unknown"
+    print_data = telemetry.get("print")
+    if not isinstance(print_data, dict):
+        return "unknown"
+    lights = print_data.get("lights_report")
+    if not isinstance(lights, list):
+        return "unknown"
+    for entry in lights:
+        if isinstance(entry, dict) and entry.get("node") == "chamber_light":
+            mode = str(entry.get("mode") or "").strip().lower()
+            if mode:
+                return mode
+    return "unknown"
+
+
+def build_ledctrl_payload(sequence_id, mode):
+    """Build Bambu Lab ledctrl MQTT payload for chamber_light ('on' or 'off')."""
+    if mode not in ("on", "off"):
+        raise ValueError(f"invalid chamber_light mode: {mode!r} (expected 'on' or 'off')")
+    return {
+        "system": {
+            "sequence_id": str(sequence_id),
+            "command": "ledctrl",
+            "led_node": "chamber_light",
+            "led_mode": mode,
+            "led_on_time": 500,
+            "led_off_time": 500,
+            "loop_times": 0,
+            "interval_time": 0,
+        }
+    }
+
+
+def check_mqtt_write_light(host, port, access_code, serial, timeout_s=12.0, pause_s=1.5):
+    """Safe write smoke test toggling chamber_light and confirming via lights_report."""
+    t0 = time.monotonic()
+    overall_deadline = t0 + max(15.0, float(timeout_s))
+    pause = max(0.0, float(pause_s))
+    report_topic = f"device/{serial}/report"
+    request_topic = f"device/{serial}/request"
+    ctx = _unverified_tls_context()
+    merged = {}
+    transitions = []
+    initial_mode = "unknown"
+    final_mode = "unknown"
+
+    raw_sock = socket.create_connection((host, port), timeout=timeout_s)
+    tls_sock = ctx.wrap_socket(raw_sock, server_hostname=None)
+    try:
+        tls_version = tls_sock.version()
+        client_id = f"pp-wsmk-{os.getpid() & 0xFFFF:04x}"
+        tls_sock.sendall(build_connect_packet(client_id, "bblp", access_code, keepalive=60))
+
+        pkt_hdr, pkt_body = read_mqtt_packet(tls_sock)
+        if (pkt_hdr >> 4) != 2 or len(pkt_body) < 2:
+            raise RuntimeError(f"expected CONNACK, got packet type {pkt_hdr >> 4}")
+        rc = pkt_body[1]
+        if rc != 0:
+            reason = CONNACK_REASONS.get(rc, f"code {rc}")
+            raise RuntimeError(f"MQTT CONNACK rejected: {reason}")
+
+        tls_sock.sendall(build_subscribe_packet(1, report_topic, qos=0))
+
+        def handle_publish(hdr, body, target_seq=None, reply_holder=None):
+            nonlocal merged
+            _topic, payload, qos, pid = parse_publish_body(hdr, body)
+            if qos == 1 and pid is not None:
+                tls_sock.sendall(struct.pack("!BBH", 0x40, 2, pid))
+            try:
+                decoded = json.loads(payload.decode("utf-8"))
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                return
+            if not isinstance(decoded, dict):
+                return
+            merged = deep_merge_state(merged, decoded)
+            if reply_holder is not None and target_seq is not None:
+                sys_blk = decoded.get("system")
+                if isinstance(sys_blk, dict) and str(sys_blk.get("sequence_id") or "") == str(target_seq):
+                    if "result" in sys_blk or "reason" in sys_blk or "err_code" in sys_blk:
+                        reply_holder["reply"] = {
+                            "command": sys_blk.get("command"),
+                            "result": sys_blk.get("result"),
+                            "reason": sys_blk.get("reason"),
+                            "err_code": sys_blk.get("err_code"),
+                        }
+
+        suback_code = None
+        while suback_code is None:
+            remaining = overall_deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError("timed out waiting for SUBACK")
+            tls_sock.settimeout(remaining)
+            pkt_hdr, pkt_body = read_mqtt_packet(tls_sock)
+            pkt_type = pkt_hdr >> 4
+            if pkt_type == 9 and len(pkt_body) >= 3:
+                suback_code = pkt_body[2]
+                if suback_code == 0x80:
+                    raise RuntimeError("MQTT SUBSCRIBE rejected (return code 0x80)")
+            elif pkt_type == 3:
+                handle_publish(pkt_hdr, pkt_body)
+
+        pushall_payload = json.dumps(
+            {"pushing": {"sequence_id": "0", "command": "pushall"}}
+        ).encode("utf-8")
+        tls_sock.sendall(build_publish_packet(request_topic, pushall_payload))
+
+        init_deadline = min(overall_deadline, time.monotonic() + 4.0)
+        while time.monotonic() < init_deadline:
+            initial_mode = extract_chamber_light(merged)
+            if initial_mode != "unknown":
+                break
+            wait = min(0.4, init_deadline - time.monotonic())
+            tls_sock.settimeout(max(0.05, wait))
+            try:
+                pkt_hdr, pkt_body = read_mqtt_packet(tls_sock)
+            except (socket.timeout, TimeoutError):
+                continue
+            if (pkt_hdr >> 4) == 3:
+                handle_publish(pkt_hdr, pkt_body)
+
+        initial_mode = extract_chamber_light(merged)
+        steps = ["off", "on", "off"] if initial_mode == "on" else ["on", "off"]
+
+        for idx, target_mode in enumerate(steps, start=1):
+            seq = str(idx)
+            step_start = time.monotonic()
+            reply_holder = {"reply": None}
+            payload = json.dumps(build_ledctrl_payload(seq, target_mode)).encode("utf-8")
+            tls_sock.sendall(build_publish_packet(request_topic, payload))
+
+            step_deadline = min(overall_deadline, step_start + 5.0)
+            fallback_pushall_sent = False
+            observed = "unknown"
+            while time.monotonic() < step_deadline:
+                now = time.monotonic()
+                if (
+                    not fallback_pushall_sent
+                    and reply_holder["reply"] is not None
+                    and str(reply_holder["reply"].get("result") or "").lower() == "success"
+                    and (now - step_start) >= 2.0
+                ):
+                    fallback_pushall_sent = True
+                    fb_payload = json.dumps(
+                        {"pushing": {"sequence_id": f"{seq}p", "command": "pushall"}}
+                    ).encode("utf-8")
+                    tls_sock.sendall(build_publish_packet(request_topic, fb_payload))
+                wait = min(0.3, step_deadline - now)
+                tls_sock.settimeout(max(0.05, wait))
+                try:
+                    pkt_hdr, pkt_body = read_mqtt_packet(tls_sock)
+                except (socket.timeout, TimeoutError):
+                    continue
+                if (pkt_hdr >> 4) == 3:
+                    handle_publish(pkt_hdr, pkt_body, target_seq=seq, reply_holder=reply_holder)
+                    observed = extract_chamber_light(merged)
+                    if observed == target_mode:
+                        break
+                    if reply_holder["reply"] is not None:
+                        res = str(reply_holder["reply"].get("result") or "").lower()
+                        if res in ("fail", "failed", "error"):
+                            break
+
+            observed = extract_chamber_light(merged)
+            latency_ms = int((time.monotonic() - step_start) * 1000)
+            transitions.append({
+                "seq": seq,
+                "target": target_mode,
+                "observed": observed,
+                "ok": observed == target_mode,
+                "latency_ms": latency_ms,
+                "reply": reply_holder["reply"],
+            })
+            if idx < len(steps) and pause > 0:
+                pause_deadline = time.monotonic() + pause
+                while time.monotonic() < pause_deadline:
+                    wait = min(0.3, pause_deadline - time.monotonic())
+                    tls_sock.settimeout(max(0.05, wait))
+                    try:
+                        pkt_hdr, pkt_body = read_mqtt_packet(tls_sock)
+                    except (socket.timeout, TimeoutError):
+                        continue
+                    if (pkt_hdr >> 4) == 3:
+                        handle_publish(pkt_hdr, pkt_body)
+
+        final_mode = extract_chamber_light(merged)
+    finally:
+        try:
+            tls_sock.sendall(b"\xe0\x00")
+        except OSError:
+            pass
+        try:
+            tls_sock.close()
+        except OSError:
+            pass
+
+    elapsed_ms = int((time.monotonic() - t0) * 1000)
+    ok = bool(transitions) and all(item["ok"] for item in transitions)
+    return {
+        "ok": ok,
+        "tls_version": tls_version,
+        "elapsed_ms": elapsed_ms,
+        "initial_mode": initial_mode,
+        "transitions": transitions,
+        "final_mode": final_mode,
+    }
+
+
 # ── Camera (:6000) helpers ────────────────────────────────────────────────────
 
 def build_camera_auth(access_code):
@@ -872,6 +1082,19 @@ def _print_ftps_report(result):
             print(f"  plate extract: FAIL ({plate.get('error')})")
 
 
+def _print_write_light_report(result):
+    status = "PASS" if result["ok"] else "FAIL"
+    print(f"\n[MQTT Write Test: ledctrl chamber_light] {status} ({result['elapsed_ms']} ms, {result['tls_version']})")
+    print(f"  initial_mode={result['initial_mode']} final_mode={result['final_mode']}")
+    for step in result["transitions"]:
+        step_status = "PASS" if step["ok"] else "FAIL"
+        reply_txt = f" reply={step['reply']}" if step.get("reply") is not None else ""
+        print(
+            f"  - seq={step['seq']} target={step['target']} observed={step['observed']} "
+            f"[{step_status}, {step['latency_ms']} ms]{reply_txt}"
+        )
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         description="Read-only smoke test for Bambu Lab local MQTTS (:8883), camera (:6000), and FTPS (:990)."
@@ -901,6 +1124,17 @@ def build_parser():
         "--extract-plate",
         action="store_true",
         help="Also download first .3mf and extract Metadata/plate_1.png over FTPS",
+    )
+    parser.add_argument(
+        "--test-write-light",
+        action="store_true",
+        help="Opt-in safe write check: toggle chamber_light via ledctrl and confirm in lights_report",
+    )
+    parser.add_argument(
+        "--light-pause",
+        type=float,
+        default=1.5,
+        help="Pause in seconds between chamber_light transitions (default: 1.5)",
     )
     return parser
 
@@ -1004,6 +1238,25 @@ def main(argv=None):
         except Exception as exc:
             failed += 1
             print(f"\n[FTPS :990] FAIL: {sanitize_text(exc, access_code, serial)}")
+
+    if args.test_write_light:
+        executed += 1
+        try:
+            write_res = check_mqtt_write_light(
+                host,
+                cfg["mqtt_port"],
+                access_code,
+                serial,
+                timeout_s=max(12.0, args.mqtt_timeout + 4.0),
+                pause_s=args.light_pause,
+            )
+            write_res["transitions"] = sanitize_obj(write_res["transitions"], access_code, serial)
+            _print_write_light_report(write_res)
+            if not write_res["ok"]:
+                failed += 1
+        except Exception as exc:
+            failed += 1
+            print(f"\n[MQTT Write Test: ledctrl chamber_light] FAIL: {sanitize_text(exc, access_code, serial)}")
 
     print(f"\nSummary: {executed - failed}/{executed} checks passed.")
     return 0 if failed == 0 else 1

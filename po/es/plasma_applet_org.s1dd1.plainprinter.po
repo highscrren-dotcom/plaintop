@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: plaintop\n"
 "Report-Msgid-Bugs-To: https://github.com/highscrren-dotcom/plaintop/issues\n"
-"POT-Creation-Date: 2026-12-18 23:26+0500\n"
+"POT-Creation-Date: 2026-12-30 16:02+0500\n"
 "PO-Revision-Date: 2026-12-17 19:20+0500\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -37,36 +37,186 @@ msgctxt "settings page"
 msgid "Plaintop Suite"
 msgstr "Suite Plaintop"
 
+#: printer/package/contents/ui/ControlSheet.qml:79
+#: printer/package/contents/ui/ControlSheet.qml:100
+#: printer/package/contents/ui/main.qml:146
+#: printer/package/contents/ui/main.qml:154
+msgid "Printer Control"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:89
+msgid "Aux Fan"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:90
+msgid "Chamber Fan"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:91
+msgid "Part Cooling Fan"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:96
+msgid "Stop Print"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:97
+msgid "Bed Temperature"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:97
+msgid "Nozzle Temperature"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:99
+#, kde-format
+msgid "AMS #%1 Drying"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:107
+msgid "Stop current print job?"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:108
+msgid "[ yes, stop print ]"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:109
+#: printer/package/contents/ui/ControlSheet.qml:135
+#: printer/package/contents/ui/ControlSheet.qml:146
+#: printer/package/contents/ui/ControlSheet.qml:153
+#: printer/package/contents/ui/ControlSheet.qml:174
+msgid "[ cancel ]"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:114
+#, kde-format
+msgid "Set bed to %1°C?"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:114
+#, kde-format
+msgid "Set nozzle to %1°C?"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:115
+msgid "[ yes, apply ]"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:116
+#: printer/package/contents/ui/ControlSheet.qml:159
+msgid "[ back ]"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:119
+#, kde-format
+msgid "Target: %1°C (0..%2)"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:124
+msgid "Off (0°)"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:134
+#, kde-format
+msgid "[ apply %1°C ]"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:139
+#, fuzzy, kde-format
+msgid "Current: %1%"
+msgstr "Actual"
+
+#: printer/package/contents/ui/ControlSheet.qml:151
+msgid "Active drying cycle"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:152
+msgid "[ stop drying ]"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:157
+#, kde-format
+msgid "Start AMS #%1: %2°C / %3h?"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:158
+msgid "[ yes, start ]"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:162
+#, kde-format
+msgid "Temp: %1°C (45..65)"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:163
+msgid "Temp -5°C"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:164
+msgid "Temp +5°C"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:165
+#, kde-format
+msgid "Duration: %1h (1..24)"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:166
+msgid "Time -1h"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:167
+msgid "Time +1h"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:168
+msgid "Rotate trays"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:172
+msgid "Requires 24V 4A PSU on AMS 2 Pro"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:173
+msgid "[ start drying ]"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:177
+msgid "[ ok ]"
+msgstr ""
+
+#: printer/package/contents/ui/ControlSheet.qml:277
+#: printer/package/contents/ui/SpeedSheet.qml:33
+msgid "Sending command…"
+msgstr ""
+
 #: printer/package/contents/ui/SpeedSheet.qml:23
-#: printer/shared/PrinterView.qml:378
+#: printer/shared/PrinterView.qml:409
 msgctxt "print speed"
 msgid "Silent"
 msgstr ""
 
 #: printer/package/contents/ui/SpeedSheet.qml:24
-#: printer/shared/PrinterView.qml:379
+#: printer/shared/PrinterView.qml:410
 msgctxt "print speed"
 msgid "Standard"
 msgstr ""
 
 #: printer/package/contents/ui/SpeedSheet.qml:25
-#: printer/shared/PrinterView.qml:380
+#: printer/shared/PrinterView.qml:411
 msgctxt "print speed"
 msgid "Sport"
 msgstr ""
 
 #: printer/package/contents/ui/SpeedSheet.qml:26
-#: printer/shared/PrinterView.qml:381
+#: printer/shared/PrinterView.qml:412
 msgctxt "print speed"
 msgid "Ludicrous"
 msgstr ""
 
 #: printer/package/contents/ui/SpeedSheet.qml:29
 msgid "Print Speed"
-msgstr ""
-
-#: printer/package/contents/ui/SpeedSheet.qml:33
-msgid "Sending command…"
 msgstr ""
 
 #: printer/package/contents/ui/SpeedSheet.qml:37
@@ -223,7 +373,9 @@ msgid "RTSPS camera on X1/H2D requires ffmpeg to be installed."
 msgstr ""
 
 #: printer/package/contents/ui/configPrinter.qml:301
-msgid "Allow speed control (LAN Only + Developer Mode only)"
+msgid ""
+"Allow printer control (pause/stop, light, speed, temps, fans, AMS dry — LAN "
+"+ Dev Mode only)"
 msgstr ""
 
 #: printer/package/contents/ui/configPrinter.qml:309
@@ -308,248 +460,259 @@ msgstr ""
 msgid "Preview height, px:"
 msgstr ""
 
-#: printer/package/contents/ui/main.qml:127
+#: printer/package/contents/ui/main.qml:135
 #, kde-format
-msgid "Speed change failed (HTTP %1)"
+msgid "Command failed (HTTP %1)"
 msgstr ""
 
-#: printer/package/contents/ui/main.qml:139 printer/shared/PrinterView.qml:271
+#: printer/package/contents/ui/main.qml:152
+#: printer/package/contents/ui/main.qml:154 printer/shared/PrinterView.qml:280
 msgid "Relay unreachable"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:148
+#: printer/shared/PrinterView.qml:157
 #, kde-format
 msgid "Relay unreachable on 127.0.0.1:%1"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:150
+#: printer/shared/PrinterView.qml:159
 msgid "Open settings to connect your printer"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:152
+#: printer/shared/PrinterView.qml:161
 msgid "Connecting to printer…"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:157
+#: printer/shared/PrinterView.qml:166
 msgid "Printer is powered off or unreachable"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:158
+#: printer/shared/PrinterView.qml:167
 msgid "No active print job"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:171
+#: printer/shared/PrinterView.qml:180
 #, kde-format
 msgid "Layer %1/%2"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:184
+#: printer/shared/PrinterView.qml:193
 msgid "Light on"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:185
+#: printer/shared/PrinterView.qml:194
 msgid "Light off"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:186
+#: printer/shared/PrinterView.qml:195
 msgid "Light flash"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:208
+#: printer/shared/PrinterView.qml:217 printer/shared/PrinterView.qml:1091
 msgctxt "part cooling fan"
 msgid "Part"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:210
+#: printer/shared/PrinterView.qml:219 printer/shared/PrinterView.qml:1120
 msgctxt "auxiliary fan"
 msgid "Aux"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:212
+#: printer/shared/PrinterView.qml:221 printer/shared/PrinterView.qml:1149
 msgctxt "chamber fan"
 msgid "Chmb"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:224
+#: printer/shared/PrinterView.qml:233
 #, kde-format
 msgid "Error %1"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:273
+#: printer/shared/PrinterView.qml:282
 msgid "Printer offline"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:275
+#: printer/shared/PrinterView.qml:284
 msgid "Camera unavailable"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:277
+#: printer/shared/PrinterView.qml:286
 msgid "Camera frame error"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:278
+#: printer/shared/PrinterView.qml:287
 msgid "Loading camera…"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:282 printer/shared/PrinterView.qml:287
+#: printer/shared/PrinterView.qml:291 printer/shared/PrinterView.qml:296
 msgid "Loading model preview…"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:284
+#: printer/shared/PrinterView.qml:293
 msgid "No model preview"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:286
+#: printer/shared/PrinterView.qml:295
 msgid "Preview decode error"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:363
+#: printer/shared/PrinterView.qml:394
 msgctxt "printer state"
 msgid "IDLE"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:364
+#: printer/shared/PrinterView.qml:395
 msgctxt "printer state"
 msgid "PREPARE"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:365
+#: printer/shared/PrinterView.qml:396
 msgctxt "printer state"
 msgid "PRINTING"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:366
+#: printer/shared/PrinterView.qml:397
 msgctxt "printer state"
 msgid "PAUSED"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:367
+#: printer/shared/PrinterView.qml:398
 msgctxt "printer state"
 msgid "FINISH"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:368
+#: printer/shared/PrinterView.qml:399
 msgctxt "printer state"
 msgid "FAILED"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:369
+#: printer/shared/PrinterView.qml:400
 msgctxt "printer state"
 msgid "OFFLINE"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:370
+#: printer/shared/PrinterView.qml:401
 msgctxt "printer state"
 msgid "SETUP"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:371
+#: printer/shared/PrinterView.qml:402
 msgctxt "printer state"
 msgid "NO RELAY"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:372
+#: printer/shared/PrinterView.qml:403
 msgctxt "printer state"
 msgid "CONNECTING"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:388
+#: printer/shared/PrinterView.qml:419
 msgctxt "hms severity"
 msgid "fatal"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:389
+#: printer/shared/PrinterView.qml:420
 msgctxt "hms severity"
 msgid "serious"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:390
+#: printer/shared/PrinterView.qml:421
 msgctxt "hms severity"
 msgid "common"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:391
+#: printer/shared/PrinterView.qml:422
 msgctxt "hms severity"
 msgid "info"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:392
+#: printer/shared/PrinterView.qml:423
 msgctxt "hms severity"
 msgid "unknown"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:409 printer/shared/PrinterView.qml:411
+#: printer/shared/PrinterView.qml:440 printer/shared/PrinterView.qml:442
 msgctxt "hours short"
 msgid "h"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:409 printer/shared/PrinterView.qml:412
+#: printer/shared/PrinterView.qml:440 printer/shared/PrinterView.qml:443
 msgctxt "minutes short"
 msgid "m"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:418
+#: printer/shared/PrinterView.qml:449
 #, kde-format
 msgid "%1s ago"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:420
+#: printer/shared/PrinterView.qml:451
 #, kde-format
 msgid "%1m ago"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:421
+#: printer/shared/PrinterView.qml:452
 #, kde-format
 msgid "%1h ago"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:439
+#: printer/shared/PrinterView.qml:470
 #, kde-format
 msgid "AMS #%1"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:443
+#: printer/shared/PrinterView.qml:474
 #, kde-format
 msgid "H%1"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:447
+#: printer/shared/PrinterView.qml:478
 #, kde-format
 msgid "dry %1"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:628
+#: printer/shared/PrinterView.qml:718
 msgctxt "setup button"
 msgid "Configure"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:653
+#: printer/shared/PrinterView.qml:743
 msgctxt "camera toggle"
 msgid "cam"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:679
+#: printer/shared/PrinterView.qml:769
 msgctxt "model preview toggle"
 msgid "mod"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:861
+#: printer/shared/PrinterView.qml:971
 msgid "Nozzle"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:877
+#: printer/shared/PrinterView.qml:1005
 msgid "Bed"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:894
+#: printer/shared/PrinterView.qml:1040
 msgid "Chmb"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:920
+#: printer/shared/PrinterView.qml:1067
 msgid "Fans"
 msgstr ""
 
-#: printer/shared/PrinterView.qml:1074
+#: printer/shared/PrinterView.qml:1260
+msgctxt "stop ams drying"
+msgid "stop dry"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:1260
+msgctxt "start ams drying"
+msgid "dry"
+msgstr ""
+
+#: printer/shared/PrinterView.qml:1344
 msgid "Spool"
 msgstr ""
 
@@ -862,12 +1025,15 @@ msgstr "Suite Plaintop"
 msgid ""
 "Six matching desktop widgets sharing 11 visual styles, 25 palettes, and one-"
 "click desktop-wide theme sync."
-msgstr "Seis widgets de escritorio a juego con 11 estilos visuales, 25 paletas y sincronización en un clic."
+msgstr ""
+"Seis widgets de escritorio a juego con 11 estilos visuales, 25 paletas y "
+"sincronización en un clic."
 
 #: shared/config/SuitePage.qml:31
 msgctxt "suite widget role"
 msgid "Text system monitor: CPU, GPU, RAM, disks, network, health, actions"
-msgstr "Monitor de sistema en texto: CPU, GPU, RAM, discos, red, estado y acciones"
+msgstr ""
+"Monitor de sistema en texto: CPU, GPU, RAM, discos, red, estado y acciones"
 
 #: shared/config/SuitePage.qml:39
 msgctxt "suite widget role"
@@ -887,16 +1053,20 @@ msgstr "Clima: condiciones actuales, icono ASCII del cielo y pronóstico"
 #: shared/config/SuitePage.qml:63
 msgctxt "suite widget role"
 msgid "Wall calendar: 1 or 3 months, notes, reminders, CalDAV and holidays"
-msgstr "Calendario de pared: 1 o 3 meses, notas, recordatorios, CalDAV y festivos"
+msgstr ""
+"Calendario de pared: 1 o 3 meses, notas, recordatorios, CalDAV y festivos"
 
 #: shared/config/SuitePage.qml:71
 msgctxt "suite widget role"
 msgid "Bambu Lab 3D printer monitor: progress, temps, fans, AMS, camera"
-msgstr "Monitor de impresora 3D Bambu Lab: progreso, temperaturas, ventiladores, AMS y cámara"
+msgstr ""
+"Monitor de impresora 3D Bambu Lab: progreso, temperaturas, ventiladores, AMS "
+"y cámara"
 
 #: shared/config/SuitePage.qml:149
 msgid "Could not query installed widgets via kpackagetool6."
-msgstr "No se pudieron consultar los widgets instalados mediante kpackagetool6."
+msgstr ""
+"No se pudieron consultar los widgets instalados mediante kpackagetool6."
 
 #: shared/config/SuitePage.qml:232
 msgid "Needs local relay (see GitHub)"
@@ -925,7 +1095,9 @@ msgstr "Obtener…"
 msgid ""
 "In Plasma's Get New Widgets dialog, search for \"plaintop\" to see all 6 "
 "widgets together."
-msgstr "En «Obtener nuevos widgets» de Plasma, busque «plaintop» para ver los 6 widgets juntos."
+msgstr ""
+"En «Obtener nuevos widgets» de Plasma, busque «plaintop» para ver los 6 "
+"widgets juntos."
 
 #: shared/config/SuitePage.qml:319
 msgid "Browse in Get New Widgets"

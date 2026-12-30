@@ -298,7 +298,7 @@ KCM.SimpleKCM {
 
             CheckBox {
                 id: allowControlBox
-                text: i18n("Allow speed control (LAN Only + Developer Mode only)")
+                text: i18n("Allow printer control (pause/stop, light, speed, temps, fans, AMS dry — LAN + Dev Mode only)")
             }
 
             RowLayout {

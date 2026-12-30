@@ -8,6 +8,11 @@ Item {
 
     // ── Signals ───────────────────────────────────────────────────────────────
     signal openSpeedMenu(rect anchorRect)
+    signal requestJobAction(string action, rect anchorRect)
+    signal requestLightToggle(string nextMode)
+    signal openTempControl(string target, int currentTarget, int maxVal, rect anchorRect)
+    signal openFanControl(string fan, int currentPct, rect anchorRect)
+    signal openAmsDryControl(int amsId, bool isDrying, rect anchorRect)
     signal openUrl(string url)
     signal openSettings()
 
@@ -18,6 +23,7 @@ Item {
     property int previewHeight: 180
     property bool previewDefaultOpen: false
     property bool autoPoll: true
+    property bool controlBusy: false
 
     property bool showTemps: true
     property bool showFans: true
@@ -80,6 +86,9 @@ Item {
     // ── Derived model ─────────────────────────────────────────────────────────
     readonly property string connection: status ? String(status.connection || "offline") : (initialPollDone && !relayReachable ? "norelay" : "connecting")
     readonly property bool readOnly: status ? (status.read_only !== false) : true
+    readonly property bool canControl: !readOnly && relayReachable && connection === "online"
+    readonly property var limits: (status && status.limits) ? status.limits : ({ nozzle_max: 300, bed_max: 100, fan_pwm_max: 255, ams_dry_temp_min: 45, ams_dry_temp_max: 65, ams_dry_hours_min: 1, ams_dry_hours_max: 24 })
+    readonly property bool showJobControls: canControl && (rawState === "RUNNING" || rawState === "PREPARE" || rawState === "PAUSE")
     readonly property bool hasTelemetry: Boolean(status && status.has_telemetry)
     readonly property var job: (status && status.job) ? status.job : ({})
     readonly property var printerInfo: (status && status.printer) ? status.printer : ({})
@@ -249,7 +258,7 @@ Item {
 
     readonly property bool showAmsSection: Boolean(showAms && amsInfo && amsInfo.present && amsInfo.units && amsInfo.units.length > 0)
     readonly property bool showExternalLine: Boolean(showExternalSpool && extSpool && !extSpool.empty)
-    readonly property bool hasInteractiveControls: showCameraButton || showPlateButton || showConfigureButton || (showProgress && speedText.length > 0) || (diagEntries && diagEntries.length > 0)
+    readonly property bool hasInteractiveControls: showCameraButton || showPlateButton || showConfigureButton || showJobControls || (showProgress && speedText.length > 0) || (canControl && hasTelemetry) || (diagEntries && diagEntries.length > 0)
 
     readonly property string previewSource: {
         if (previewMode === "camera") {
@@ -291,7 +300,7 @@ Item {
 
     readonly property real contentHeight: col.implicitHeight
     readonly property rect controlsRect: {
-        const _deps = [view.width, col.implicitHeight, toggleRow.x, toggleRow.y, toggleRow.width, toggleRow.height, metaRow.y, speedHitItem.x, speedHitItem.width, diagCol.y, diagCol.height, view.padLeft, view.padTop, view.showCameraButton, view.showPlateButton, view.showConfigureButton, view.diagEntries.length]
+        const _deps = [view.width, col.implicitHeight, toggleRow.x, toggleRow.y, toggleRow.width, toggleRow.height, metaRow.y, speedHitItem.x, speedHitItem.width, lightHitItem.x, lightHitItem.width, tempsRow.y, nozzleTempHit.width, bedTempHit.width, fansRow.y, amsCol.y, amsCol.height, diagCol.y, diagCol.height, view.padLeft, view.padTop, view.showCameraButton, view.showPlateButton, view.showConfigureButton, view.showJobControls, view.canControl, view.diagEntries.length]
         if (!_deps)
             return Qt.rect(0, 0, 0, 0)
         return activeBounds()
@@ -304,6 +313,28 @@ Item {
             rects.push(toggleRow.mapToItem(view, 0, 0, toggleRow.width, toggleRow.height))
         if (view.showProgress && speedHitItem.visible && speedHitItem.width > 0 && speedHitItem.height > 0)
             rects.push(speedHitItem.mapToItem(view, 0, 0, speedHitItem.width, speedHitItem.height))
+        if (view.canControl && view.showProgress && lightHitItem.visible && lightHitItem.width > 0 && lightHitItem.height > 0)
+            rects.push(lightHitItem.mapToItem(view, 0, 0, lightHitItem.width, lightHitItem.height))
+        if (view.canControl && tempsRow.visible) {
+            if (nozzleTempHit.visible && nozzleTempHit.width > 0 && nozzleTempHit.height > 0)
+                rects.push(nozzleTempHit.mapToItem(view, 0, 0, nozzleTempHit.width, nozzleTempHit.height))
+            if (bedTempHit.visible && bedTempHit.width > 0 && bedTempHit.height > 0)
+                rects.push(bedTempHit.mapToItem(view, 0, 0, bedTempHit.width, bedTempHit.height))
+        }
+        if (view.canControl && fansRow.visible && fansControlsRow.children) {
+            for (let f = 0; f < fansControlsRow.children.length; f++) {
+                const fc = fansControlsRow.children[f]
+                if (fc && fc.isFanHit === true && fc.visible && fc.width > 0 && fc.height > 0)
+                    rects.push(fc.mapToItem(view, 0, 0, fc.width, fc.height))
+            }
+        }
+        if (view.canControl && amsCol.visible && amsCol.children) {
+            for (let u = 0; u < amsCol.children.length; u++) {
+                const uc = amsCol.children[u]
+                if (uc && uc.dryBtnItem && uc.dryBtnItem.visible && uc.dryBtnItem.width > 0 && uc.dryBtnItem.height > 0)
+                    rects.push(uc.dryBtnItem.mapToItem(view, 0, 0, uc.dryBtnItem.width, uc.dryBtnItem.height))
+            }
+        }
         if (diagCol.visible && diagCol.children) {
             for (let i = 0; i < diagCol.children.length; i++) {
                 const c = diagCol.children[i]
@@ -612,10 +643,69 @@ Item {
 
             Row {
                 id: toggleRow
-                visible: view.showConfigureButton || view.showCameraButton || view.showPlateButton
+                visible: view.showConfigureButton || view.showJobControls || view.showCameraButton || view.showPlateButton
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: Math.max(4, Math.round(view.charWidth))
+
+                Item {
+                    id: pauseResumeHit
+                    visible: view.showJobControls
+                    width: prBtnText.implicitWidth
+                    height: view.lineHeight
+
+                    Text {
+                        id: prBtnText
+                        anchors.centerIn: parent
+                        text: view.rawState === "PAUSE" ? "[▶]" : "[‖]"
+                        textFormat: Text.PlainText
+                        color: prMa.containsMouse ? view.colorAccent : view.colorFg
+                        opacity: view.controlBusy ? 0.45 : 1.0
+                        font.family: view.fontFamily
+                        font.pointSize: view.fontSize
+                        font.underline: prMa.containsMouse
+                        renderType: Text.NativeRendering
+                    }
+                    MouseArea {
+                        id: prMa
+                        anchors.fill: parent
+                        enabled: view.showJobControls && !view.controlBusy
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: {
+                            const act = view.rawState === "PAUSE" ? "resume" : "pause"
+                            view.requestJobAction(act, pauseResumeHit.mapToItem(view, 0, 0, pauseResumeHit.width, pauseResumeHit.height))
+                        }
+                    }
+                }
+
+                Item {
+                    id: stopHit
+                    visible: view.showJobControls
+                    width: stopBtnText.implicitWidth
+                    height: view.lineHeight
+
+                    Text {
+                        id: stopBtnText
+                        anchors.centerIn: parent
+                        text: "[■]"
+                        textFormat: Text.PlainText
+                        color: stopMa.containsMouse ? view.colorAccent : view.colorDim
+                        opacity: view.controlBusy ? 0.45 : 1.0
+                        font.family: view.fontFamily
+                        font.pointSize: view.fontSize
+                        font.underline: stopMa.containsMouse
+                        renderType: Text.NativeRendering
+                    }
+                    MouseArea {
+                        id: stopMa
+                        anchors.fill: parent
+                        enabled: view.showJobControls && !view.controlBusy
+                        hoverEnabled: true
+                        cursorShape: Qt.PointingHandCursor
+                        onClicked: view.requestJobAction("stop", stopHit.mapToItem(view, 0, 0, stopHit.width, stopHit.height))
+                    }
+                }
 
                 Item {
                     visible: view.showConfigureButton
@@ -824,22 +914,41 @@ Item {
                 font.pointSize: view.fontSize
                 renderType: Text.NativeRendering
             }
-            Text {
-                id: lightPart
+            Item {
+                id: lightHitItem
                 visible: view.lightText.length > 0
-                anchors.verticalCenter: parent.verticalCenter
-                text: view.lightText
-                textFormat: Text.PlainText
-                color: view.colorDim
-                font.family: view.fontFamily
-                font.pointSize: view.fontSize
-                renderType: Text.NativeRendering
+                width: lightPart.implicitWidth
+                height: view.lineHeight
+
+                Text {
+                    id: lightPart
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: view.lightText
+                    textFormat: Text.PlainText
+                    color: (view.canControl && lightMa.containsMouse) ? view.colorAccent : (view.canControl ? view.colorFg : view.colorDim)
+                    opacity: view.controlBusy && view.canControl ? 0.45 : 1.0
+                    font.family: view.fontFamily
+                    font.pointSize: view.fontSize
+                    font.underline: view.canControl && lightMa.containsMouse
+                    renderType: Text.NativeRendering
+                }
+                MouseArea {
+                    id: lightMa
+                    anchors.fill: parent
+                    enabled: view.canControl && !view.controlBusy
+                    hoverEnabled: view.canControl
+                    cursorShape: view.canControl ? Qt.PointingHandCursor : Qt.ArrowCursor
+                    onClicked: {
+                        const cur = String(view.mechanics.light || "")
+                        view.requestLightToggle(cur === "on" ? "off" : "on")
+                    }
+                }
             }
             Text {
                 id: stagePart
                 visible: view.stageText.length > 0
                 anchors.verticalCenter: parent.verticalCenter
-                width: Math.max(0, metaRow.width - (layerPart.visible ? layerPart.width : 0) - (sep1.visible ? sep1.width : 0) - (speedHitItem.visible ? speedHitItem.width : 0) - (sep2.visible ? sep2.width : 0) - (lightPart.visible ? lightPart.width : 0))
+                width: Math.max(0, metaRow.width - (layerPart.visible ? layerPart.width : 0) - (sep1.visible ? sep1.width : 0) - (speedHitItem.visible ? speedHitItem.width : 0) - (sep2.visible ? sep2.width : 0) - (lightHitItem.visible ? lightHitItem.width : 0))
                 text: ((view.layerText.length > 0 || view.speedText.length > 0 || view.lightText.length > 0) ? " · " : "") + view.stageText
                 textFormat: Text.PlainText
                 elide: Text.ElideRight
@@ -852,6 +961,7 @@ Item {
 
         // 5. Temperatures (chamber shown only when model reports real chamber sensor)
         Row {
+            id: tempsRow
             visible: view.showTemps && view.hasTelemetry
             width: col.width
             height: view.lineHeight
@@ -865,13 +975,31 @@ Item {
                 font.pointSize: view.fontSize
                 renderType: Text.NativeRendering
             }
-            Text {
-                text: view.fmtTemp(view.temps.nozzle)
-                textFormat: Text.PlainText
-                color: view.isHot(view.temps.nozzle) ? view.colorAccent : view.colorValue
-                font.family: view.fontFamily
-                font.pointSize: view.fontSize
-                renderType: Text.NativeRendering
+            Item {
+                id: nozzleTempHit
+                width: nozzleTempText.implicitWidth
+                height: view.lineHeight
+
+                Text {
+                    id: nozzleTempText
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: view.fmtTemp(view.temps.nozzle)
+                    textFormat: Text.PlainText
+                    color: (view.canControl && nzMa.containsMouse) ? view.colorAccent : (view.isHot(view.temps.nozzle) ? view.colorAccent : view.colorValue)
+                    opacity: view.controlBusy && view.canControl ? 0.45 : 1.0
+                    font.family: view.fontFamily
+                    font.pointSize: view.fontSize
+                    font.underline: view.canControl && nzMa.containsMouse
+                    renderType: Text.NativeRendering
+                }
+                MouseArea {
+                    id: nzMa
+                    anchors.fill: parent
+                    enabled: view.canControl && !view.controlBusy
+                    hoverEnabled: view.canControl
+                    cursorShape: view.canControl ? Qt.PointingHandCursor : Qt.ArrowCursor
+                    onClicked: view.openTempControl("nozzle", Math.round(Number(view.temps.nozzle?.target || 0)), Math.round(Number(view.limits.nozzle_max || 300)), nozzleTempHit.mapToItem(view, 0, 0, nozzleTempHit.width, nozzleTempHit.height))
+                }
             }
             Text {
                 text: "   " + i18n("Bed") + " "
@@ -881,13 +1009,31 @@ Item {
                 font.pointSize: view.fontSize
                 renderType: Text.NativeRendering
             }
-            Text {
-                text: view.fmtTemp(view.temps.bed)
-                textFormat: Text.PlainText
-                color: view.isHot(view.temps.bed) ? view.colorAccent : view.colorValue
-                font.family: view.fontFamily
-                font.pointSize: view.fontSize
-                renderType: Text.NativeRendering
+            Item {
+                id: bedTempHit
+                width: bedTempText.implicitWidth
+                height: view.lineHeight
+
+                Text {
+                    id: bedTempText
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: view.fmtTemp(view.temps.bed)
+                    textFormat: Text.PlainText
+                    color: (view.canControl && bedMa.containsMouse) ? view.colorAccent : (view.isHot(view.temps.bed) ? view.colorAccent : view.colorValue)
+                    opacity: view.controlBusy && view.canControl ? 0.45 : 1.0
+                    font.family: view.fontFamily
+                    font.pointSize: view.fontSize
+                    font.underline: view.canControl && bedMa.containsMouse
+                    renderType: Text.NativeRendering
+                }
+                MouseArea {
+                    id: bedMa
+                    anchors.fill: parent
+                    enabled: view.canControl && !view.controlBusy
+                    hoverEnabled: view.canControl
+                    cursorShape: view.canControl ? Qt.PointingHandCursor : Qt.ArrowCursor
+                    onClicked: view.openTempControl("bed", Math.round(Number(view.temps.bed?.target || 0)), Math.round(Number(view.limits.bed_max || 100)), bedTempHit.mapToItem(view, 0, 0, bedTempHit.width, bedTempHit.height))
+                }
             }
             Text {
                 visible: Boolean(view.temps.chamber && view.temps.chamber.supported)
@@ -909,8 +1055,9 @@ Item {
             }
         }
 
-        // 6. Fans
+        // 6. Fans (individual clickable items when control enabled)
         Row {
+            id: fansRow
             visible: view.showFans && view.hasTelemetry && view.fansLineText.length > 0
             width: col.width
             height: view.lineHeight
@@ -924,15 +1071,98 @@ Item {
                 font.pointSize: view.fontSize
                 renderType: Text.NativeRendering
             }
-            Text {
-                text: view.fansLineText
-                textFormat: Text.PlainText
-                elide: Text.ElideRight
-                width: Math.max(20, col.width - view.charWidth * 7)
-                color: view.colorFg
-                font.family: view.fontFamily
-                font.pointSize: view.fontSize
-                renderType: Text.NativeRendering
+
+            Row {
+                id: fansControlsRow
+                spacing: view.charWidth * 2
+                height: view.lineHeight
+
+                Item {
+                    id: fanCoolingHit
+                    readonly property bool isFanHit: true
+                    readonly property var val: view.mechanics.fans ? view.mechanics.fans.cooling : null
+                    visible: val !== undefined && val !== null
+                    width: fanCoolingText.implicitWidth
+                    height: view.lineHeight
+
+                    Text {
+                        id: fanCoolingText
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: i18nc("part cooling fan", "Part") + " " + Math.round(Number(fanCoolingHit.val || 0)) + "%"
+                        textFormat: Text.PlainText
+                        color: (view.canControl && fanCoolingMa.containsMouse) ? view.colorAccent : view.colorFg
+                        font.family: view.fontFamily
+                        font.pointSize: view.fontSize
+                        font.underline: view.canControl && fanCoolingMa.containsMouse
+                        renderType: Text.NativeRendering
+                    }
+                    MouseArea {
+                        id: fanCoolingMa
+                        anchors.fill: parent
+                        enabled: view.canControl && !view.controlBusy
+                        hoverEnabled: view.canControl
+                        cursorShape: view.canControl ? Qt.PointingHandCursor : Qt.ArrowCursor
+                        onClicked: view.openFanControl("cooling", Math.round(Number(fanCoolingHit.val || 0)), fanCoolingHit.mapToItem(view, 0, 0, fanCoolingHit.width, fanCoolingHit.height))
+                    }
+                }
+
+                Item {
+                    id: fanAuxHit
+                    readonly property bool isFanHit: true
+                    readonly property var val: view.mechanics.fans ? view.mechanics.fans.aux : null
+                    visible: val !== undefined && val !== null
+                    width: fanAuxText.implicitWidth
+                    height: view.lineHeight
+
+                    Text {
+                        id: fanAuxText
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: i18nc("auxiliary fan", "Aux") + " " + Math.round(Number(fanAuxHit.val || 0)) + "%"
+                        textFormat: Text.PlainText
+                        color: (view.canControl && fanAuxMa.containsMouse) ? view.colorAccent : view.colorFg
+                        font.family: view.fontFamily
+                        font.pointSize: view.fontSize
+                        font.underline: view.canControl && fanAuxMa.containsMouse
+                        renderType: Text.NativeRendering
+                    }
+                    MouseArea {
+                        id: fanAuxMa
+                        anchors.fill: parent
+                        enabled: view.canControl && !view.controlBusy
+                        hoverEnabled: view.canControl
+                        cursorShape: view.canControl ? Qt.PointingHandCursor : Qt.ArrowCursor
+                        onClicked: view.openFanControl("aux", Math.round(Number(fanAuxHit.val || 0)), fanAuxHit.mapToItem(view, 0, 0, fanAuxHit.width, fanAuxHit.height))
+                    }
+                }
+
+                Item {
+                    id: fanChamberHit
+                    readonly property bool isFanHit: true
+                    readonly property var val: view.mechanics.fans ? view.mechanics.fans.chamber : null
+                    visible: val !== undefined && val !== null
+                    width: fanChamberText.implicitWidth
+                    height: view.lineHeight
+
+                    Text {
+                        id: fanChamberText
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: i18nc("chamber fan", "Chmb") + " " + Math.round(Number(fanChamberHit.val || 0)) + "%"
+                        textFormat: Text.PlainText
+                        color: (view.canControl && fanChamberMa.containsMouse) ? view.colorAccent : view.colorFg
+                        font.family: view.fontFamily
+                        font.pointSize: view.fontSize
+                        font.underline: view.canControl && fanChamberMa.containsMouse
+                        renderType: Text.NativeRendering
+                    }
+                    MouseArea {
+                        id: fanChamberMa
+                        anchors.fill: parent
+                        enabled: view.canControl && !view.controlBusy
+                        hoverEnabled: view.canControl
+                        cursorShape: view.canControl ? Qt.PointingHandCursor : Qt.ArrowCursor
+                        onClicked: view.openFanControl("chamber", Math.round(Number(fanChamberHit.val || 0)), fanChamberHit.mapToItem(view, 0, 0, fanChamberHit.width, fanChamberHit.height))
+                    }
+                }
             }
         }
 
@@ -982,6 +1212,7 @@ Item {
 
         // 8. Auto-appearing AMS / AMS 2 Pro section
         Column {
+            id: amsCol
             visible: view.showAmsSection
             width: col.width
             spacing: Math.max(2, Math.round(view.lineHeight * 0.14))
@@ -993,18 +1224,57 @@ Item {
                     id: unitCol
                     required property var modelData
                     readonly property var unitData: modelData
+                    readonly property Item dryBtnItem: dryBtn
                     width: col.width
                     spacing: Math.max(1, Math.round(view.lineHeight * 0.1))
 
-                    Text {
+                    Item {
                         width: col.width
-                        text: view.amsHeaderText(unitCol.unitData)
-                        textFormat: Text.PlainText
-                        elide: Text.ElideRight
-                        color: unitCol.unitData.drying ? view.colorAccent : view.colorDim
-                        font.family: view.fontFamily
-                        font.pointSize: view.fontSize
-                        renderType: Text.NativeRendering
+                        height: view.lineHeight
+
+                        Text {
+                            anchors.left: parent.left
+                            anchors.right: dryBtn.visible ? dryBtn.left : parent.right
+                            anchors.rightMargin: dryBtn.visible ? view.charWidth : 0
+                            anchors.verticalCenter: parent.verticalCenter
+                            text: view.amsHeaderText(unitCol.unitData)
+                            textFormat: Text.PlainText
+                            elide: Text.ElideRight
+                            color: unitCol.unitData.drying ? view.colorAccent : view.colorDim
+                            font.family: view.fontFamily
+                            font.pointSize: view.fontSize
+                            renderType: Text.NativeRendering
+                        }
+
+                        Item {
+                            id: dryBtn
+                            visible: view.canControl
+                            anchors.right: parent.right
+                            anchors.verticalCenter: parent.verticalCenter
+                            width: dryBtnText.implicitWidth
+                            height: view.lineHeight
+
+                            Text {
+                                id: dryBtnText
+                                anchors.centerIn: parent
+                                text: unitCol.unitData.drying ? ("[" + i18nc("stop ams drying", "stop dry") + "]") : ("[" + i18nc("start ams drying", "dry") + "]")
+                                textFormat: Text.PlainText
+                                color: (unitCol.unitData.drying || dryMa.containsMouse) ? view.colorAccent : view.colorFg
+                                opacity: view.controlBusy ? 0.45 : 1.0
+                                font.family: view.fontFamily
+                                font.pointSize: view.fontSize
+                                font.underline: dryMa.containsMouse
+                                renderType: Text.NativeRendering
+                            }
+                            MouseArea {
+                                id: dryMa
+                                anchors.fill: parent
+                                enabled: view.canControl && !view.controlBusy
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: view.openAmsDryControl(Number(unitCol.unitData.id || 0), Boolean(unitCol.unitData.drying), dryBtn.mapToItem(view, 0, 0, dryBtn.width, dryBtn.height))
+                            }
+                        }
                     }
 
                     Grid {

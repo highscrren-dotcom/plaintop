@@ -241,4 +241,36 @@ TestCase {
         verify(settingsOpened, "openSettings signal emitted")
         view.destroy()
     }
+
+    function test_06_lan_dev_controls_and_hit_zones() {
+        const view = _makeView()
+        // Read-only mode: no job buttons, only toggles + speed + HMS in hitRects
+        view.applyStatus(_sampleStatus({ read_only: true }))
+        wait(30)
+        verify(!view.canControl, "read-only disables canControl")
+        verify(!view.showJobControls, "read-only hides job controls")
+        const roCount = view.hitRects().length
+
+        // Control enabled with AMS unit connected
+        view.applyStatus(_sampleStatus({
+            read_only: false,
+            limits: { nozzle_max: 300, bed_max: 100, fan_pwm_max: 255, ams_dry_temp_min: 45, ams_dry_temp_max: 65, ams_dry_hours_min: 1, ams_dry_hours_max: 24 },
+            ams: {
+                present: true,
+                tray_now: 0,
+                units: [{ id: "0", humidity_pct: 25, temp: 30, dry_time_min: 0, drying: false, trays: [] }]
+            }
+        }))
+        wait(40)
+        verify(view.canControl, "LAN+Dev mode enables canControl")
+        verify(view.showJobControls, "shows pause/stop controls while printing")
+        const rwRects = view.hitRects()
+        verify(rwRects.length >= roCount + 5, "adds light, nozzle, bed, fans, and AMS dry hit zones: " + roCount + " -> " + rwRects.length)
+        for (let i = 0; i < rwRects.length; i++) {
+            const r = rwRects[i]
+            verify(view.activeAt(r.x + r.width / 2, r.y + r.height / 2), "activeAt covers control zone " + i)
+        }
+        verify(!view.activeAt(4, 4), "empty top-left corner remains click-through")
+        view.destroy()
+    }
 }

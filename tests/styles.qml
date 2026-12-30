@@ -127,7 +127,7 @@ TestCase {
             },
             {
                 base: "../printer/package/contents/",
-                ui: ["main.qml", "PrinterView.qml", "SpeedSheet.qml", "configGeneral.qml",
+                ui: ["main.qml", "PrinterView.qml", "SpeedSheet.qml", "ControlSheet.qml", "configGeneral.qml",
                      "configPrinter.qml", "configMouse.qml", "configSuite.qml"]
             }
         ]

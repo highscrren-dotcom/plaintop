@@ -108,23 +108,31 @@ PlasmoidItem {
             function onFallbackChanged() { if (passthrough.fallback) boundsTimer.restart() }
         }
 
-        function sendSpeed(level) {
-            speedSheet.busy = true
-            speedSheet.errorText = ""
+        function sendControl(endpoint, payload, sheetRef) {
+            if (view.controlBusy)
+                return
+            view.controlBusy = true
+            if (sheetRef) {
+                sheetRef.busy = true
+                sheetRef.errorText = ""
+            }
             const xhr = new XMLHttpRequest()
-            xhr.open("POST", "http://127.0.0.1:" + root.cfg.relayPort + "/control/speed")
+            xhr.open("POST", "http://127.0.0.1:" + root.cfg.relayPort + endpoint)
             xhr.setRequestHeader("Content-Type", "application/json")
-            xhr.timeout = 4000
+            xhr.timeout = 6000
             xhr.onreadystatechange = function() {
                 if (xhr.readyState !== XMLHttpRequest.DONE)
                     return
-                speedSheet.busy = false
+                view.controlBusy = false
+                if (sheetRef)
+                    sheetRef.busy = false
                 if (xhr.status === 200) {
-                    speedSheet.visible = false
+                    if (sheetRef)
+                        sheetRef.visible = false
                     view.pollNow()
                     return
                 }
-                let msg = i18n("Speed change failed (HTTP %1)", xhr.status)
+                let msg = i18n("Command failed (HTTP %1)", xhr.status)
                 try {
                     const parsed = JSON.parse(xhr.responseText)
                     if (parsed && parsed.error)
@@ -132,14 +140,29 @@ PlasmoidItem {
                 } catch (_err) {
                     // keep HTTP fallback message
                 }
-                speedSheet.errorText = msg
+                if (sheetRef)
+                    sheetRef.errorText = msg
+                else
+                    controlSheet.showNotice(i18n("Printer Control"), msg, anchor)
             }
             xhr.onerror = function() {
-                speedSheet.busy = false
-                speedSheet.errorText = i18n("Relay unreachable")
+                view.controlBusy = false
+                if (sheetRef) {
+                    sheetRef.busy = false
+                    sheetRef.errorText = i18n("Relay unreachable")
+                } else {
+                    controlSheet.showNotice(i18n("Printer Control"), i18n("Relay unreachable"), anchor)
+                }
             }
             xhr.ontimeout = xhr.onerror
-            xhr.send(JSON.stringify({ level: level }))
+            xhr.send(JSON.stringify(payload || ({})))
+        }
+
+        function setAnchor(rect) {
+            anchor.x = rect.x
+            anchor.y = rect.y
+            anchor.width = rect.width
+            anchor.height = rect.height
         }
 
         StyleChrome {
@@ -203,11 +226,28 @@ PlasmoidItem {
 
             onOpenSettings: Plasmoid.internalAction("configure").trigger()
             onOpenSpeedMenu: rect => {
-                anchor.x = rect.x
-                anchor.y = rect.y
-                anchor.width = rect.width
-                anchor.height = rect.height
+                rep.setAnchor(rect)
                 speedSheet.openFor(view.speedLevel, view.readOnly, anchor)
+            }
+            onRequestJobAction: (action, rect) => {
+                rep.setAnchor(rect)
+                if (action === "stop")
+                    controlSheet.openStopConfirm(anchor)
+                else
+                    rep.sendControl("/control/job", { action: action }, null)
+            }
+            onRequestLightToggle: nextMode => rep.sendControl("/control/light", { mode: nextMode }, null)
+            onOpenTempControl: (target, currentTarget, maxVal, rect) => {
+                rep.setAnchor(rect)
+                controlSheet.openTemp(target, currentTarget, maxVal, anchor)
+            }
+            onOpenFanControl: (fan, currentPct, rect) => {
+                rep.setAnchor(rect)
+                controlSheet.openFan(fan, currentPct, anchor)
+            }
+            onOpenAmsDryControl: (amsId, isDrying, rect) => {
+                rep.setAnchor(rect)
+                controlSheet.openAmsDry(amsId, isDrying, anchor)
             }
         }
 
@@ -224,7 +264,21 @@ PlasmoidItem {
             colorValue: colors.value
             colorPaper: colors.paper
             paperOpacity: root.cfg.paperOpacity
-            onPickSpeed: level => rep.sendSpeed(level)
+            onPickSpeed: level => rep.sendControl("/control/speed", { level: level }, speedSheet)
+        }
+
+        ControlSheet {
+            id: controlSheet
+            designStyle: root.cfg.designStyle
+            fontFamily: root.face
+            fontSize: root.cfg.fontSize
+            colorFg: colors.fg
+            colorAccent: colors.accent
+            colorDim: colors.dim
+            colorValue: colors.value
+            colorPaper: colors.paper
+            paperOpacity: root.cfg.paperOpacity
+            onSubmitControl: (endpoint, payload) => rep.sendControl(endpoint, payload, controlSheet)
         }
     }
 }
