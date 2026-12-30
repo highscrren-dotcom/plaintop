@@ -825,19 +825,21 @@ Created 2026-12-18: https://store.kde.org/p/2384684/ (category Plasma 6 Extensio
 
 **0.2 — 2026-12-18 (sync with GitHub release `v0.9`).** What's new: Plaintop Suite tab in settings with local install detection and Get New Widgets deeplinks (kns://); unified Plaintop Suite metadata so searching plaintop finds all 6 widgets.
 
+**0.3 — 2026-12-30 (sync with GitHub release `v0.10`).** What's new: Validated opt-in LAN + Developer Mode printer controls (read-only by default, zero raw G-code): pause/resume/stop, chamber light, print speed, nozzle/bed temperatures within per-model hardware limits, cooling/aux/chamber fans, and AMS 2 Pro drying start/stop; new `ControlSheet.qml` with 2-step confirmation for stop, heating, and drying; relay WAN bind guard, report-based confirmation, double-click cooldown dedup (409), and `--test-write-light` diagnostic smoke test.
+
 - **File:** `dist/plainprinter-<version>.plasmoid`
 - **Category:** Plasma 6 Extensions → Monitoring
 - **License:** GPL-2.0-or-later
 - **Source / homepage:** https://github.com/highscrren-dotcom/plaintop
 - **Tags:** 3d-printer, ams, bambu-lab, mqtt, plaintop (Pling 5-user-tag limit; `monitor` swapped for `plaintop`; system tags are managed by Pling)
-- **Images:** rendered offscreen 2026-12-18 from `PrinterView.qml` with synthetic P1S + AMS 2 Pro telemetry: `dist/store/plainprinter-logo.png` (512×512), `dist/store/plainprinter-gallery.png` (1540×1080), and appended `dist/store/plaintop-suite.png` (`docs/suite.png`, 1540×1080)
+- **Images:** rendered offscreen 2026-12-18 from `PrinterView.qml` with synthetic P1S + AMS 2 Pro telemetry: `dist/store/plainprinter-logo.png` (512×512), refreshed 2026-12-30 `dist/store/plainprinter-gallery.png` (1540×1080, interactive LAN + Dev Mode controls shown), and `dist/store/plaintop-suite.png` (`docs/suite.png`, 1540×1080)
 
-**Summary:** Plaintop Suite: read-only Bambu Lab 3D printer monitor for Plasma 6. Needs its local relay.
+**Summary:** Plaintop Suite: Bambu Lab 3D printer monitor for Plasma 6 (read-only by default, optional validated LAN + Dev Mode controls). Needs its local relay.
 
 **Description:**
 
 ```
-Plaintop Suite: read-only Bambu Lab 3D printer monitor for Plasma 6. Needs its local relay.
+Plaintop Suite: Bambu Lab 3D printer monitor for Plasma 6 (read-only by default, optional validated LAN + Dev Mode controls). Needs its local relay.
 
 Plaintop Suite — 6 matching Plasma 6 widgets (11 styles, 25 palettes, one-click sync):
 • plaintop — system monitor: https://store.kde.org/p/2372814/
@@ -849,11 +851,13 @@ Plaintop Suite — 6 matching Plasma 6 widgets (11 styles, 25 palettes, one-clic
 Tip for Plasma: search "plaintop" in Get New Widgets to see all 6 together, or open the Plaintop Suite tab in widget settings.
 Install via repo (./install.sh --all for 5 desktop widgets, --printer for Bambu Lab): https://github.com/highscrren-dotcom/plaintop
 
-plainprinter — a read-only Bambu Lab 3D printer monitor for the Plasma 6 desktop as plain monospace text, in the spirit of plaintop. Works with Bambu Lab model profiles (X1/X1C/X1E/P1P/P1S/A1/A1 mini/H2D) over your local network: job state and progress bar, layer count, ETA, active stage, nozzle / bed / chamber (where supported) temperatures, scaled cooling / aux / chamber fans, Wi-Fi signal, and clickable HMS and print error links opening the official Bambu Lab error wiki (e.bambulab.com). Tested on P1S (01.11.00.00, Cloud Mode).
+plainprinter — a Bambu Lab 3D printer monitor for the Plasma 6 desktop as plain monospace text, in the spirit of plaintop. Read-only by default; works with Bambu Lab model profiles (X1/X1C/X1E/P1P/P1S/A1/A1 mini/H2D) over your local network: job state and progress bar, layer count, ETA, active stage, nozzle / bed / chamber (where supported) temperatures, scaled cooling / aux / chamber fans, Wi-Fi signal, and clickable HMS and print error links opening the official Bambu Lab error wiki (e.bambulab.com). Tested on P1S (01.11.00.00, Cloud Mode).
 
-When an AMS or AMS 2 Pro is reported, an AMS section appears automatically with slot colors, filament types, remaining percentages, humidity, chamber temperature, and drying timer. Collapsible on-demand [cam] live snapshot (port 6000 / RTSPS, idle shutdown) and [mod] plate_1.png model preview (implicit FTPS port 990 with bounded disk cache) keep idle usage minimal. Read-only by default; opt-in speed selector (Silent / Standard / Sport / Ludicrous) can be enabled for LAN + Developer Mode printers.
+When an AMS or AMS 2 Pro is reported, an AMS section appears automatically with slot colors, filament types, remaining percentages, humidity, chamber temperature, and drying timer. Collapsible on-demand [cam] live snapshot (port 6000 / RTSPS, idle shutdown) and [mod] plate_1.png model preview (implicit FTPS port 990 with bounded disk cache) keep idle usage minimal.
 
-Part of the plaintop suite: 11 unified visual styles (plainext, glass, terminal, cyberhud, card, paper, pill, neon, minimal, retro, sidebar), 25 built-in palettes with one-click desktop-wide apply, and 4 color modes (Manual Palette, Adaptive Contrast, Wallpaper Palette, System Accent) with per-widget local wallpaper sampling. Out of the box the widget takes clicks normally; the Mouse setting lets clicks pass through to the desktop everywhere except interactive controls ([cam], [mod], speed selector, HMS/error links, and [Configure]).
+Optional validated controls (LAN Only + Developer Mode only; strictly read-only until enabled): pause/resume/stop, chamber light toggle, print speed (Silent / Standard / Sport / Ludicrous), nozzle and bed temperatures within per-model hardware limits, cooling/aux/chamber fan speeds, and AMS 2 Pro drying start/stop. There is zero raw G-code input. Stop, nozzle/bed heating, and AMS drying require 2-step confirmation in ControlSheet.qml; the relay enforces a WAN bind guard, report-based confirmation, and double-click cooldown deduplication (HTTP 409).
+
+Part of the plaintop suite: 11 unified visual styles (plainext, glass, terminal, cyberhud, card, paper, pill, neon, minimal, retro, sidebar), 25 built-in palettes with one-click desktop-wide apply, and 4 color modes (Manual Palette, Adaptive Contrast, Wallpaper Palette, System Accent) with per-widget local wallpaper sampling. Out of the box the widget takes clicks normally; the Mouse setting lets clicks pass through to the desktop everywhere except interactive controls ([cam], [mod], speed/light/job/temp/fan/AMS drying controls, HMS/error links, and [Configure]).
 
 The interface follows Plasma's language: English, Russian, Ukrainian, German, French, Spanish, Brazilian Portuguese, Polish, Simplified Chinese, Japanese — all but English and Russian machine-translated, corrections welcome.
 
@@ -870,7 +874,7 @@ devlog: https://t.me/s1dd1_logs
 
 ———
 
-plainprinter — монитор 3D-принтера Bambu Lab (только чтение) для рабочего стола Plasma 6 простым моноширинным текстом в стиле plaintop. Поддерживает профили моделей Bambu Lab (X1/X1C/X1E/P1P/P1S/A1/A1 mini/H2D) в локальной сети: статус и полоса прогресса печати, слои, ETA, текущая стадия, температуры сопла / стола / камеры (если есть у модели), скорости вентиляторов (cooling / aux / chamber), сигнал Wi-Fi и кликабельные ссылки HMS и ошибок печати на официальную вики Bambu Lab (e.bambulab.com). Проверено на P1S (01.11.00.00, Cloud Mode).
+plainprinter — монитор 3D-принтера Bambu Lab (только чтение по умолчанию) для рабочего стола Plasma 6 простым моноширинным текстом в стиле plaintop. Поддерживает профили моделей Bambu Lab (X1/X1C/X1E/P1P/P1S/A1/A1 mini/H2D) в локальной сети: статус и полоса прогресса печати, слои, ETA, текущая стадия, температуры сопла / стола / камеры (если есть у модели), скорости вентиляторов (cooling / aux / chamber), сигнал Wi-Fi и кликабельные ссылки HMS и ошибок печати на официальную вики Bambu Lab (e.bambulab.com). Проверено на P1S (01.11.00.00, Cloud Mode).
 
 Семейство Plaintop — 6 единых виджетов Plasma 6 (11 стилей, 25 палитр, синхронизация в один клик):
 • plaintop — монитор системы: https://store.kde.org/p/2372814/
@@ -882,9 +886,11 @@ plainprinter — монитор 3D-принтера Bambu Lab (только чт
 В окне «Загрузить новые виджеты» в Plasma введите «plaintop», чтобы увидеть все 6 виджетов сразу, либо откройте вкладку «Семейство Plaintop» в настройках виджета.
 Установка из репозитория (./install.sh --all для 5 основных виджетов, --printer для Bambu Lab): https://github.com/highscrren-dotcom/plaintop
 
-При наличии AMS или AMS 2 Pro автоматически появляется секция AMS с цветами катушек, типом и остатком пластика, влажностью, температурой и таймером сушки. Сворачиваемые по запросу превью [cam] (камера на порту 6000 / RTSPS с автоотключением в простое) и [mod] (модель plate_1.png по FTPS 990 с ограниченным дисковым кэшем) не тратят ресурсы в фоне. По умолчанию виджет работает строго в режиме только чтения; опциональное переключение скорости (Silent / Standard / Sport / Ludicrous) включается отдельно для принтеров в LAN + Developer Mode.
+При наличии AMS или AMS 2 Pro автоматически появляется секция AMS с цветами катушек, типом и остатком пластика, влажностью, температурой и таймером сушки. Сворачиваемые по запросу превью [cam] (камера на порту 6000 / RTSPS с автоотключением в простое) и [mod] (модель plate_1.png по FTPS 990 с ограниченным дисковым кэшем) не тратят ресурсы в фоне.
 
-Часть семейства plaintop: 11 единых стилей оформления (plainext, glass, terminal, cyberhud, card, paper, pill, neon, minimal, retro, sidebar), 25 встроенных палитр с применением на весь стол в один клик и 4 режима цвета (Ручная палитра, Адаптивный контраст, Палитра из обоев, Системный акцент) с локальной выборкой участка обоев под виджетом. Сразу после установки виджет принимает клики как обычно; настройка «Мышь» пропускает клики на рабочий стол везде, кроме интерактивных элементов ([cam], [mod], скорость, ссылки HMS/ошибок и [Configure]).
+Опциональное управление с валидацией (только LAN Only + Developer Mode; по умолчанию виджет строго в режиме только чтения): пауза/возобновление/стоп печати, свет камеры, скорость (Silent / Standard / Sport / Ludicrous), температуры сопла и стола в аппаратных пределах модели, вентиляторы (cooling / aux / chamber) и запуск/остановка сушки AMS 2 Pro. Произвольного ввода G-code нет. Стоп, нагрев сопла/стола и сушка AMS требуют двухшагового подтверждения в ControlSheet.qml; релей блокирует не-LAN привязку (WAN bind guard), подтверждает команды по телеметрии и защищает от двойного клика (HTTP 409).
+
+Часть семейства plaintop: 11 единых стилей оформления (plainext, glass, terminal, cyberhud, card, paper, pill, neon, minimal, retro, sidebar), 25 встроенных палитр с применением на весь стол в один клик и 4 режима цвета (Ручная палитра, Адаптивный контраст, Палитра из обоев, Системный акцент) с локальной выборкой участка обоев под виджетом. Сразу после установки виджет принимает клики как обычно; настройка «Мышь» пропускает клики на рабочий стол везде, кроме интерактивных элементов ([cam], [mod], управление скоростью/светом/задачей/температурой/вентиляторами/сушкой AMS, ссылки HMS/ошибок и [Configure]).
 
 Интерфейс говорит на языке Plasma: английский, русский, украинский, немецкий, французский, испанский, португальский (Бразилия), польский, китайский и японский — всё, кроме английского и русского, переведено машинно, исправления приветствуются.
 
