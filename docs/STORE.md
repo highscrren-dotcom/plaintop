@@ -57,6 +57,18 @@ verified directly on `store.kde.org` and in Pling's uploader (API cache lag in p
 `https://store.kde.org/find?search=plaintop&f=tags` and OCS `categories=705&search=plaintop`
 both return all 6 widgets.
 
+✅ Uploaded & verified 2026-12-30 (sync with GitHub release `v0.10`, `plainprinter` `0.3`
+from commit `99a96e3` / `2d8905b`; MD5 `77b99e562af563d003ee6b2bf2dbc6cd`, SHA256
+`f140f02a3c6e3fac6dc2f9189ca148d2fbde222c6bdf17d4f7e662c5221474a6`):
+`https://store.kde.org/p/2384684/` now serves `plainprinter-0.3.plasmoid` as the single active
+file (`plainprinter-0.2.plasmoid` archived keeping 39 downloads), updated EN + RU Description
+and Changelog `0.3` (`Changelogs (3)`), refreshed primary gallery slide
+(`plainprinter-gallery1.png` first, `plaintop-suite1.png` second, square logo intact), and
+all 5 user tags (`3d-printer`, `ams`, `bambu-lab`, `mqtt`, `plaintop`) preserved. Live OCS API
+already serves `plainprinter-0.3.plasmoid` with matching MD5 `77b99e562af563d003ee6b2bf2dbc6cd`
+and `plaintop` + Pling system tags (API metadata fields `ver`/`summary`/`previews` lag behind
+the live page cache briefly).
+
 ## Uploading
 
 The store is run by Pling, not by KDE; there is no review before a product goes live.
