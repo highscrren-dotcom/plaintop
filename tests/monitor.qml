@@ -286,14 +286,14 @@ Item {
             monitor.publish("network/" + iface + "/totalDownload", 2 * 1073741824, true)
             monitor.publish("network/" + iface + "/totalUpload", 5 * 1048576, true)
             const lines = show([{ id: "n", type: "network", enabled: true,
-                                  params: { interface: "", address: true, totals: true, signal: true } }])
+                                  params: { "interface": "", address: true, totals: true, signal: true } }])
             compare(lines.length, 2, "the speed line and the extras: " + texts(lines))
             verify(/192\.168\.1\.10/.test(text(lines[1])), "the address: " + text(lines[1]))
             verify(/2[.,]0 GiB/.test(text(lines[1])) && /5 MiB/.test(text(lines[1])), "the totals: " + text(lines[1]))
             verify(!/signal/.test(text(lines[1])), "no signal sensor, no signal: " + text(lines[1]))
             monitor.publish("network/" + iface + "/signal", 78, true)
             const again = show([{ id: "n", type: "network", enabled: true,
-                                  params: { interface: "", address: false, totals: false, signal: true } }])
+                                  params: { "interface": "", address: false, totals: false, signal: true } }])
             verify(/78%/.test(text(again[1])), "the signal once the sensor answers: " + texts(again))
         }
 

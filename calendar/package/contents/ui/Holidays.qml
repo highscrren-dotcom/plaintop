@@ -57,7 +57,7 @@ Item {
                 const pub = publicSet[title] === true
                 if (kind === 0 ? !pub : kind === 1 && namedaySet[title] === true)
                     continue
-                (out[k] = out[k] || []).push({ title: title, public: pub, world: false })
+                (out[k] = out[k] || []).push({ title: title, "public": pub, world: false })
             }
         }
         if (world) {
@@ -69,7 +69,7 @@ Item {
                     const list = out[k] = out[k] || []
                     // A country's own day of the same name wins over the world's.
                     if (!list.some(x => x.title === w.title))
-                        list.push({ title: w.title, public: false, world: true })
+                        list.push({ title: w.title, "public": false, world: true })
                 }
             }
         }

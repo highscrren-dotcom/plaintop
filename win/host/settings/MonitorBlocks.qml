@@ -103,7 +103,7 @@ SettingsPage {
         const spec = Description.VOCAB[type]
         if (!spec) return
         const params = ({})
-        for (const key in (spec.params || {})) params[key] = spec.params[key].default
+        for (const key in (spec.params || {})) params[key] = spec.params[key]["default"]
         const copy = blocks.slice()
         const at = selected >= 0 ? selected + 1 : copy.length
         copy.splice(at, 0, { id: freshId(type, copy), type: type, enabled: true, params: params })
@@ -206,7 +206,7 @@ SettingsPage {
         const out = []
         for (const key in spec.params) {
             const d = spec.params[key]
-            const v = (b.params && b.params[key] !== undefined) ? b.params[key] : d.default
+            const v = (b.params && b.params[key] !== undefined) ? b.params[key] : d["default"]
             out.push({ key: key, name: d.name, type: d.type, value: v,
                        min: d.min !== undefined ? d.min : 0,
                        max: d.max !== undefined ? d.max : 999,

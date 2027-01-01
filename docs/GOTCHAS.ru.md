@@ -1350,8 +1350,12 @@ Qt 6.10, 05.10.2026.
 6.11.2 стола, где они написаны). JavaScript позволяет зарезервированное слово как имя
 свойства после точки; парсер Qt научился этому только в 6.11. Оба чтения стали
 `h["public"]`, а ключ `public:` в литерале объекта так же взят в кавычки в `Holidays.qml`
-хоста Windows — `Holidays.qml` плазмоида по-прежнему пишет `public: pub`, что загрузит
-только Plasma на 6.11. С этим стенд хостов проходит на 6.8.3, 6.10.1 и 6.11.3. А aqtinstall
+хоста Windows. В `calendar/package/contents/ui/Holidays.qml` плазмоида оставались
+`public: pub` (и `public: false`), что падало на Debian 13 / Plasma 6.3.6 (Qt 6.8) с ошибкой
+`Expected token '}'` (issue #9); теперь эти ключи тоже в кавычках, как и `["default"]` в
+`configBlocks.qml` / `MonitorBlocks.qml` и `"interface"` в `tests/monitor.qml`.
+Скрипт `tests/qml_compat.py` проверяет все Qt QML-файлы на зарезервированные слова JS без
+кавычек и несовместимые с Plasma 6.3 импорты. С этим стенд хостов проходит на 6.8.3, 6.10.1 и 6.11.3. А aqtinstall
 3.3 (его запускает `jurplel/install-qt-action`) архивов 6.11 для Windows не находит вовсе —
 «Failed to locate XML data for Qt version '6.11.3'», — хотя Linux 6.11.3 ставится; job CI
 берёт `6.10.*`. 05.10.2026.

@@ -1356,8 +1356,12 @@ load on Qt 6.10.1 with "Expected token `identifier'" at that line, and load on 6
 the desktop's 6.11.2, where they were written). JavaScript allows a reserved word as a
 property name after a dot; Qt's parser only learned it in 6.11. The two reads became
 `h["public"]`, and an object literal's key `public:` is quoted the same way in the Windows
-host's `Holidays.qml` — the plasmoid's `Holidays.qml` still writes `public: pub`, which only
-a Plasma on 6.11 loads. With that the hosts' stand passes on 6.8.3, 6.10.1 and 6.11.3.
+host's `Holidays.qml`. The plasmoid's `calendar/package/contents/ui/Holidays.qml` kept
+`public: pub` (and `public: false`), which failed on Debian 13 / Plasma 6.3.6 (Qt 6.8) with
+`Expected token '}'` (issue #9), so those keys were quoted too, along with `["default"]`
+in `configBlocks.qml` / `MonitorBlocks.qml` and `"interface"` in `tests/monitor.qml`.
+`tests/qml_compat.py` now guards all Qt QML files against unquoted JS reserved words and
+Plasma 6.3-incompatible imports. With that the hosts' stand passes on 6.8.3, 6.10.1 and 6.11.3.
 And aqtinstall 3.3 (what `jurplel/install-qt-action` runs) finds no Windows archives for
 6.11 at all — "Failed to locate XML data for Qt version '6.11.3'" — while Linux 6.11.3
 installs; the CI job takes `6.10.*`. 2026-10-05.

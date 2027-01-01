@@ -402,6 +402,8 @@ check_styles() {
     weather_prepare || return 1
     calendar_prepare || return 1
     printer_prepare || return 1
+    echo "== Qt 6.8 / Plasma 6.3 QML compatibility"
+    python3 "$REPO/tests/qml_compat.py" || { red "  ✗ Qt 6.8 / Plasma 6.3 QML compatibility check failed"; return 1; }
     run_qml_stand "Styles & QML stand" "tests/styles.qml" "all 11 styles, 25 palettes and prepared QML components passed"
 }
 

@@ -46,6 +46,9 @@ jobs:
       - name: palette keys match the widgets' settings
         run: python3 palettes/palette.py check
 
+      - name: Qt 6.8 / Plasma 6.3 QML compatibility
+        run: python3 tests/qml_compat.py
+
       - name: the calendar's notes stand
         run: python3 tests/notes.py
 
