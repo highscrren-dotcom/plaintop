@@ -69,6 +69,30 @@ already serves `plainprinter-0.3.plasmoid` with matching MD5 `77b99e562af563d003
 and `plaintop` + Pling system tags (API metadata fields `ver`/`summary`/`previews` lag behind
 the live page cache briefly).
 
+✅ Uploaded & verified 2027-01-01 (sync with GitHub release `v0.11`, commits `362b63f` /
+`72eb08a`):
+- `plaincalendar` `0.7` (`https://store.kde.org/p/2377077/`, MD5
+  `3f8aa5b9a1899e8508ba40974b54faed`, SHA256
+  `6faea5958d677cc17dbd1ae9b70371936744cfcf63cdf545a13408776a25958e`): serves
+  `plaincalendar-0.7.plasmoid` as the single active file (`plaincalendar-0.6.plasmoid` archived
+  keeping 210 downloads; `1 files ( 4 archived )`), Changelog `0.7` (`Changelogs (3)`,
+  `update_id` `125230`), category (`Plasma 6 Calendars`), EN + RU Description, logo, 2 gallery
+  slides (`plaincalendar-gallery1.png`, `plaintop-suite.png`), and all 5 user tags (`calendar`,
+  `month`, `plaintop`, `text`, `week`) preserved. Live OCS API already flushed to `ver: 0.7`,
+  `file: plaincalendar-0.7.plasmoid`, `file_ver: 0.7`, matching MD5
+  `3f8aa5b9a1899e8508ba40974b54faed`, and `plaintop` + all 5 user/system tags.
+- `plaintop` `0.10` (`https://store.kde.org/p/2372814/`, MD5
+  `98dc94ef6d7b8695d0c85b474b8a7e22`, SHA256
+  `f8197abb9eed2e38c51d9e9eeeae87c31f84891c7f8d9accd59a36c2516e4ac7`): serves
+  `plaintop-0.10.plasmoid` as the single active file (`plaintop-0.9.plasmoid` archived keeping
+  308 downloads; `1 files ( 10 archived )`), Changelog `0.10` (`Changelogs (6)`, `update_id`
+  `125231`), category (`Plasma 6 Extensions` → `Plasma 6 Monitoring`), EN + RU Description, logo,
+  3 gallery slides (`plaintop-gallery1.png`, `plaintop-gallery-styles.png`, `plaintop-suite.png`),
+  and all 5 user tags (`cpu`, `gpu`, `plaintop`, `sensors`, `system-monitor`) preserved. Live OCS
+  API was still serving cached `ver: 0.9`, `file: plaintop-0.9.plasmoid`, `file_ver: 0.9`, MD5
+  `5a845e41e10d6bcce66cc6964da2159b` ~1 minute after the update (typical Pling OCS API cache
+  lag; tags already include `plaintop` + all 5 user/system tags).
+
 ## Uploading
 
 The store is run by Pling, not by KDE; there is no review before a product goes live.
