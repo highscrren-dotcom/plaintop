@@ -2,6 +2,13 @@ import GdkPixbuf from 'gi://GdkPixbuf';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
+import {
+    ANCHORS,
+    colorSchemePrefersDark,
+    computeAnchorPosition,
+    normalizeAnchor,
+    textShadowForTheme,
+} from '../gnome/plaintop@s1dd1.org/core/layout_math.js';
 import {resolveTheme} from '../gnome/plaintop@s1dd1.org/core/theme.js';
 import {
     decodeFileUri,
@@ -155,5 +162,30 @@ const rawPx = typeof pb.read_pixel_bytes === 'function' ? pb.read_pixel_bytes().
 const denseRgba = normalizePixelsToRgba(rawPx, pb.get_width(), pb.get_height(), pb.get_n_channels(), pb.get_rowstride());
 const pixSample = AdaptiveColors.analyzePixels(denseRgba, 96, 54);
 check(pixSample && !pixSample.isAchromatic && pixSample.dominant.rgb[0] > 180, 'GdkPixbuf pixel sample preserves crimson dominant color');
+
+// ── WorkArea anchoring (Ubuntu Dock & top bar), color-scheme polarity & text shadow ──
+check(ANCHORS.length === 5 && normalizeAnchor('TOP-RIGHT') === 'top-right' && normalizeAnchor('bogus') === 'top-left', 'anchor normalization');
+check(colorSchemePrefersDark('default') === false, 'GNOME default color-scheme is light');
+check(colorSchemePrefersDark('prefer-light') === false, 'prefer-light color-scheme is light');
+check(colorSchemePrefersDark('prefer-dark') === true, 'prefer-dark color-scheme is dark');
+
+const ubuntuWa = {x: 70, y: 32, width: 1850, height: 1048};
+const actorBox = {width: 300, height: 200};
+const pTL = computeAnchorPosition(ubuntuWa, actorBox, 'top-left', 24, 24);
+const pTR = computeAnchorPosition(ubuntuWa, actorBox, 'top-right', 24, 24);
+const pBL = computeAnchorPosition(ubuntuWa, actorBox, 'bottom-left', 24, 24);
+const pBR = computeAnchorPosition(ubuntuWa, actorBox, 'bottom-right', 24, 24);
+const pC = computeAnchorPosition(ubuntuWa, actorBox, 'center', 0, 0);
+const pClamp = computeAnchorPosition(ubuntuWa, actorBox, 'top-left', 9999, 9999);
+check(pTL.x === 94 && pTL.y === 56, `top-left clears dock and top bar: ${pTL.x},${pTL.y}`);
+check(pTR.x === 1596 && pTR.y === 56, `top-right inside workArea: ${pTR.x},${pTR.y}`);
+check(pBL.x === 94 && pBL.y === 856, `bottom-left inside workArea: ${pBL.x},${pBL.y}`);
+check(pBR.x === 1596 && pBR.y === 856, `bottom-right inside workArea: ${pBR.x},${pBR.y}`);
+check(pC.x === 845 && pC.y === 456, `center inside workArea: ${pC.x},${pC.y}`);
+check(pClamp.x <= ubuntuWa.x + ubuntuWa.width - actorBox.width && pClamp.y <= ubuntuWa.y + ubuntuWa.height - actorBox.height, 'oversized margin clamps inside workArea');
+
+check(textShadowForTheme({surface: true}, '#161B22', AdaptiveColors.relLum, AdaptiveColors.parseHex) === 'none', 'surface styles skip text-shadow');
+check(textShadowForTheme({surface: false}, '#161B22', AdaptiveColors.relLum, AdaptiveColors.parseHex).includes('255, 255, 255'), 'dark borderless text gets light halo');
+check(textShadowForTheme({surface: false}, '#E6EDF3', AdaptiveColors.relLum, AdaptiveColors.parseHex).includes('0, 0, 0'), 'light borderless text gets dark shadow');
 
 log('GNOME wallpaper sampler: OK');

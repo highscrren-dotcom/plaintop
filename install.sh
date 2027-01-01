@@ -322,6 +322,16 @@ print(k["Name"] + "-" + k["Version"])' "$src/metadata.json") \
         fi
         rm -rf "$root"
     done
+    pack_gnome || return 1
+}
+
+pack_gnome() {
+    echo "== Building GNOME extension → dist/"
+    command -v glib-compile-schemas >/dev/null || { red "  ✗ glib-compile-schemas not found — install glib2"; return 1; }
+    command -v msgfmt >/dev/null || { red "  ✗ msgfmt not found — install gettext"; return 1; }
+    python3 "$REPO/gnome/build.py" --pack --check || { red "  ✗ dist/plaintop-gnome.zip failed to build"; return 1; }
+    [ -f "$REPO/dist/plaintop-gnome.zip" ] || { red "  ✗ dist/plaintop-gnome.zip missing"; return 1; }
+    PACKED+=("$REPO/dist/plaintop-gnome.zip")
 }
 
 clicks_set() {
@@ -441,7 +451,7 @@ release() {
     (cd "$REPO/dist" && sha256sum "${PACKED[@]##*/}" > SHA256SUMS) || { red "  ✗ no checksums"; return 1; }
     local notes="$REPO/dist/RELEASE-v$version.md" f
     {
-        echo "plaintop v$version — the six widgets as .plasmoid packages, the same files that go to the KDE Store."
+        echo "plaintop v$version — the six KDE Plasma 6 widgets (.plasmoid, also on the KDE Store) and the unified GNOME Shell extension (plaintop-gnome.zip)."
         echo
         echo "| Package | sha256 |"
         echo "|---|---|"
@@ -449,8 +459,9 @@ release() {
             printf '| %s | `%s` |\n' "$(basename "$f")" "$(sha256sum "$f" | cut -c1-64)"
         done
         echo
-        echo 'Install one with `kpackagetool6 --type Plasma/Applet --install NAME.plasmoid`, or through *Get New Widgets*.'
-        echo 'When upgrading an existing widget, restart Plasma (`systemctl --user restart plasma-plasmashell.service` or log out and back in) so `plasmashell` drops the cached QML from the previous version.'
+        echo 'KDE Plasma 6: install one with `kpackagetool6 --type Plasma/Applet --install NAME.plasmoid`, or through *Get New Widgets*.'
+        echo 'GNOME Shell: install with `gnome-extensions install --force plaintop-gnome.zip` (log out and back in on Wayland, then run `gnome-extensions enable plaintop@s1dd1.org`).'
+        echo 'When upgrading an existing Plasma widget, restart Plasma (`systemctl --user restart plasma-plasmashell.service` or log out and back in) so `plasmashell` drops the cached QML from the previous version.'
         echo 'What changed — docs/STORE.md (per widget) and docs/JOURNAL.md.'
     } > "$notes"
     git tag -a "v$version" -m "plaintop v$version" || return 1

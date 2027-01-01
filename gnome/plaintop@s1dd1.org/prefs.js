@@ -60,6 +60,16 @@ function addSpinRows(group, settings, specs) {
     }
 }
 
+function anchorChoices(_) {
+    return [
+        {id: 'top-left', label: _('Top-Left')},
+        {id: 'top-right', label: _('Top-Right')},
+        {id: 'bottom-left', label: _('Bottom-Left')},
+        {id: 'bottom-right', label: _('Bottom-Right')},
+        {id: 'center', label: _('Center')},
+    ];
+}
+
 export default class PlaintopPreferences extends ExtensionPreferences {
     fillPreferencesWindow(window) {
         const _ = s => this.gettext(s);
@@ -134,7 +144,7 @@ export default class PlaintopPreferences extends ExtensionPreferences {
 
         const placeGroup = new Adw.PreferencesGroup({
             title: _('Placement & Cadence'),
-            description: _('Offsets are relative to the selected monitor (-1 uses the primary display).'),
+            description: _('Anchored inside the monitor work area, clearing the top bar and dock (-1 = primary).'),
         });
         monitorPage.add(placeGroup);
 
@@ -142,10 +152,11 @@ export default class PlaintopPreferences extends ExtensionPreferences {
         placeGroup.add(enableMonRow);
         settings.bind('enable-monitor', enableMonRow, 'active', Gio.SettingsBindFlags.DEFAULT);
 
+        placeGroup.add(comboRow(settings, 'anchor', _('Corner / Anchor'), anchorChoices(_)));
         addSpinRows(placeGroup, settings, [
             ['monitor-index', _('Monitor Index (-1 = Primary)'), -1, 16, 1, 1],
-            ['offset-x', _('Left Offset (px)'), 0, 10000, 1, 20],
-            ['offset-y', _('Top Offset (px)'), 0, 10000, 1, 20],
+            ['offset-x', _('Horizontal Margin (px)'), 0, 10000, 1, 20],
+            ['offset-y', _('Vertical Margin (px)'), 0, 10000, 1, 20],
             ['refresh-seconds', _('Refresh Interval (seconds)'), 1, 60, 1, 5],
             ['process-interval', _('Process Walk Interval (seconds)'), 2, 120, 1, 5],
         ]);
@@ -195,10 +206,11 @@ export default class PlaintopPreferences extends ExtensionPreferences {
         playerGroup.add(enablePlayerRow);
         settings.bind('enable-player', enablePlayerRow, 'active', Gio.SettingsBindFlags.DEFAULT);
 
+        playerGroup.add(comboRow(settings, 'player-anchor', _('Corner / Anchor'), anchorChoices(_)));
         addSpinRows(playerGroup, settings, [
             ['player-monitor-index', _('Monitor Index (-1 = Primary)'), -1, 16, 1, 1],
-            ['player-offset-x', _('Left Offset (px)'), 0, 10000, 1, 20],
-            ['player-offset-y', _('Top Offset (px)'), 0, 10000, 1, 20],
+            ['player-offset-x', _('Horizontal Margin (px)'), 0, 10000, 1, 20],
+            ['player-offset-y', _('Vertical Margin (px)'), 0, 10000, 1, 20],
             ['player-columns', _('Width in Characters'), 20, 100, 1, 4],
         ]);
 
@@ -275,10 +287,11 @@ export default class PlaintopPreferences extends ExtensionPreferences {
             ],
             true
         ));
+        weatherOptGroup.add(comboRow(settings, 'weather-anchor', _('Corner / Anchor'), anchorChoices(_)));
         addSpinRows(weatherOptGroup, settings, [
             ['weather-monitor-index', _('Monitor Index (-1 = Primary)'), -1, 16, 1, 1],
-            ['weather-offset-x', _('Left Offset (px)'), 0, 10000, 1, 20],
-            ['weather-offset-y', _('Top Offset (px)'), 0, 10000, 1, 20],
+            ['weather-offset-x', _('Horizontal Margin (px)'), 0, 10000, 1, 20],
+            ['weather-offset-y', _('Vertical Margin (px)'), 0, 10000, 1, 20],
             ['weather-days', _('Forecast Days'), 1, 7, 1, 1],
             ['weather-columns', _('Width in Characters'), 24, 100, 1, 4],
         ]);
@@ -340,10 +353,11 @@ export default class PlaintopPreferences extends ExtensionPreferences {
             true
         ));
 
+        specGroup.add(comboRow(settings, 'spectrum-anchor', _('Corner / Anchor'), anchorChoices(_)));
         addSpinRows(specGroup, settings, [
             ['spectrum-monitor-index', _('Monitor Index (-1 = Primary)'), -1, 16, 1, 1],
-            ['spectrum-offset-x', _('Left Offset (px)'), 0, 10000, 1, 20],
-            ['spectrum-offset-y', _('Top Offset (px)'), 0, 10000, 1, 20],
+            ['spectrum-offset-x', _('Horizontal Margin (px)'), 0, 10000, 1, 20],
+            ['spectrum-offset-y', _('Vertical Margin (px)'), 0, 10000, 1, 20],
             ['spectrum-relay-port', _('Relay HTTP Port'), 1024, 65535, 1, 10],
             ['spectrum-bars', _('Bar Count'), 8, 256, 2, 16],
             ['spectrum-radius', _('Ring Radius (px)'), 40, 900, 5, 25],
@@ -390,10 +404,11 @@ export default class PlaintopPreferences extends ExtensionPreferences {
         calPlaceGroup.add(enableCalendarRow);
         settings.bind('enable-calendar', enableCalendarRow, 'active', Gio.SettingsBindFlags.DEFAULT);
 
+        calPlaceGroup.add(comboRow(settings, 'calendar-anchor', _('Corner / Anchor'), anchorChoices(_)));
         addSpinRows(calPlaceGroup, settings, [
             ['calendar-monitor-index', _('Monitor Index (-1 = Primary)'), -1, 16, 1, 1],
-            ['calendar-offset-x', _('Left Offset (px)'), 0, 10000, 1, 20],
-            ['calendar-offset-y', _('Top Offset (px)'), 0, 10000, 1, 20],
+            ['calendar-offset-x', _('Horizontal Margin (px)'), 0, 10000, 1, 20],
+            ['calendar-offset-y', _('Vertical Margin (px)'), 0, 10000, 1, 20],
             ['calendar-months', _('Months Shown'), 1, 3, 1, 1],
             ['calendar-cell-width', _('Cell Width (characters)'), 4, 6, 1, 1],
         ]);

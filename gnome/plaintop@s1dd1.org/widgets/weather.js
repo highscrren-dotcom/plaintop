@@ -3,10 +3,10 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Soup from 'gi://Soup';
 import St from 'gi://St';
-import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {
     applyBoxAndLabelTheme,
+    attachToDesktopBackground,
     connectThemeSource,
     positionBox,
     resolveWidgetTheme,
@@ -29,7 +29,7 @@ export class WeatherWidget {
         this._refreshTimer = 0;
         this._debounceTimer = 0;
         this._settingsId = 0;
-        this._monitorsId = 0;
+        this._mount = null;
         this._themeWatcher = null;
         this._theme = null;
 
@@ -69,9 +69,8 @@ export class WeatherWidget {
         });
         this._box.add_child(this._iconLabel);
         this._box.add_child(this._textLabel);
-        Main.layoutManager._backgroundGroup.add_child(this._box);
+        this._mount = attachToDesktopBackground(this._box, () => this.reposition());
 
-        this._monitorsId = Main.layoutManager.connect('monitors-changed', () => this.reposition());
         this._themeWatcher = connectThemeSource(this._themeService, () => {
             this.applyStyle();
             this._render();
@@ -131,7 +130,8 @@ export class WeatherWidget {
 
     _httpGet(url, headers = {}) {
         return new Promise((resolve, reject) => {
-            if (!this._session || !this._cancel || this._cancel.is_cancelled()) {
+            const cancel = this._cancel;
+            if (!this._session || !cancel || cancel.is_cancelled()) {
                 reject(new Error('cancelled'));
                 return;
             }
@@ -143,7 +143,11 @@ export class WeatherWidget {
                     msg.get_request_headers().append(k, String(v));
                 }
             }
-            this._session.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, this._cancel, (sess, res) => {
+            this._session.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, cancel, (sess, res) => {
+                if (!cancel || cancel !== this._cancel || cancel.is_cancelled()) {
+                    reject(new Error('cancelled'));
+                    return;
+                }
                 try {
                     const bytes = sess.send_and_read_finish(res);
                     const status = msg.get_status();
@@ -330,7 +334,8 @@ export class WeatherWidget {
             this._box,
             this._settings.get_int('weather-monitor-index'),
             this._settings.get_int('weather-offset-x'),
-            this._settings.get_int('weather-offset-y')
+            this._settings.get_int('weather-offset-y'),
+            this._settings.get_string('weather-anchor')
         );
     }
 
@@ -397,10 +402,6 @@ export class WeatherWidget {
             this._themeWatcher.destroy();
             this._themeWatcher = null;
         }
-        if (this._monitorsId) {
-            Main.layoutManager.disconnect(this._monitorsId);
-            this._monitorsId = 0;
-        }
         if (this._session) {
             this._session.abort();
             this._session = null;
@@ -409,10 +410,13 @@ export class WeatherWidget {
             this._cancel.cancel();
             this._cancel = null;
         }
-        if (this._box) {
+        if (this._mount) {
+            this._mount.destroy();
+            this._mount = null;
+        } else if (this._box) {
             this._box.destroy();
-            this._box = null;
         }
+        this._box = null;
         this._iconLabel = null;
         this._textLabel = null;
         this._weather = null;

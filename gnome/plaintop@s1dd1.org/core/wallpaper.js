@@ -4,6 +4,7 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
 import * as AdaptiveColors from '../shared/adaptive_colors.js';
+import {colorSchemePrefersDark} from './layout_math.js';
 import {resolveTheme} from './theme.js';
 import {
     decodeFileUri,
@@ -158,10 +159,7 @@ export class ThemeService {
         let gnomeAccent = 'blue';
         const schema = this._ifaceSettings?.settings_schema;
         if (schema?.has_key('color-scheme')) {
-            const scheme = this._ifaceSettings.get_string('color-scheme');
-            if (scheme === 'prefer-light' || scheme === 'default') {
-                preferDark = scheme !== 'prefer-light';
-            }
+            preferDark = colorSchemePrefersDark(this._ifaceSettings.get_string('color-scheme'), true);
         }
         if (schema?.has_key('accent-color')) {
             gnomeAccent = this._ifaceSettings.get_string('accent-color') || 'blue';

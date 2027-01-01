@@ -2,6 +2,8 @@
 import Gio from 'gi://Gio';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
+import * as AdaptiveColors from '../shared/adaptive_colors.js';
+import {colorSchemePrefersDark, computeAnchorPosition, textShadowForTheme} from './layout_math.js';
 import {resolveTheme} from './theme.js';
 
 export function readDesktopThemeHints(ifaceSettings) {
@@ -10,10 +12,7 @@ export function readDesktopThemeHints(ifaceSettings) {
     if (!ifaceSettings) return {preferDark, gnomeAccent};
     const schema = ifaceSettings.settings_schema;
     if (schema?.has_key('color-scheme')) {
-        const scheme = ifaceSettings.get_string('color-scheme');
-        if (scheme === 'prefer-light' || scheme === 'default') {
-            preferDark = scheme !== 'prefer-light';
-        }
+        preferDark = colorSchemePrefersDark(ifaceSettings.get_string('color-scheme'), true);
     }
     if (schema?.has_key('accent-color')) {
         gnomeAccent = ifaceSettings.get_string('accent-color') || 'blue';
@@ -51,6 +50,14 @@ export function connectThemeSource(themeService, onChange) {
     return createInterfaceThemeWatcher(onChange);
 }
 
+export function getMonitorIndex(monitorIndex = -1) {
+    const monitors = Main.layoutManager.monitors || [];
+    if (monitorIndex >= 0 && monitorIndex < monitors.length) {
+        return monitorIndex;
+    }
+    return Main.layoutManager.primaryIndex ?? 0;
+}
+
 export function getMonitorRect(monitorIndex = -1) {
     const monitors = Main.layoutManager.monitors || [];
     const m = (monitorIndex >= 0 && monitorIndex < monitors.length)
@@ -58,6 +65,19 @@ export function getMonitorRect(monitorIndex = -1) {
         : Main.layoutManager.primaryMonitor;
     if (!m) return null;
     return {x: m.x, y: m.y, width: m.width, height: m.height};
+}
+
+export function getWorkAreaRect(monitorIndex = -1) {
+    const idx = getMonitorIndex(monitorIndex);
+    try {
+        if (typeof Main.layoutManager.getWorkAreaForMonitor === 'function') {
+            const wa = Main.layoutManager.getWorkAreaForMonitor(idx);
+            if (wa && wa.width > 0 && wa.height > 0) {
+                return {x: wa.x, y: wa.y, width: wa.width, height: wa.height};
+            }
+        }
+    } catch (_) {}
+    return getMonitorRect(monitorIndex);
 }
 
 export function getActorRect(actor) {
@@ -97,23 +117,115 @@ export function applyBoxAndLabelTheme(box, label, settings, theme, sizeOverride 
     const fontFamily = settings.get_string('font-family') || 'monospace';
     const safeFamily = fontFamily.replace(/["\\;]/g, '');
     const fontSize = sizeOverride !== null ? sizeOverride : settings.get_int('font-size');
-    const textShadow = theme.styleSpec?.surface
-        ? 'none'
-        : '0 1px 2px rgba(0, 0, 0, 0.55)';
+    const textShadow = textShadowForTheme(
+        theme.styleSpec,
+        theme.colors.fg,
+        AdaptiveColors.relLum,
+        AdaptiveColors.parseHex
+    );
     label.set_style(
         `font-family: "${safeFamily}", monospace; font-size: ${fontSize}px; ` +
         `color: ${theme.colors.fg}; text-shadow: ${textShadow};`
     );
 }
 
-export function positionBox(box, monitorIndex, offX, offY) {
+export function positionBox(box, monitorIndex, offX, offY, anchor = 'top-left') {
     if (!box) return;
-    const monitors = Main.layoutManager.monitors || [];
-    const monitor = (monitorIndex >= 0 && monitorIndex < monitors.length)
-        ? monitors[monitorIndex]
-        : Main.layoutManager.primaryMonitor;
-    if (!monitor) return;
-    const x = monitor.x + Math.min(offX, Math.max(0, monitor.width - 32));
-    const y = monitor.y + Math.min(offY, Math.max(0, monitor.height - 32));
-    box.set_position(x, y);
+    const wa = getWorkAreaRect(monitorIndex);
+    if (!wa) return;
+    const pos = computeAnchorPosition(wa, getActorRect(box), anchor, offX, offY);
+    if (Math.round(box.x || 0) !== pos.x || Math.round(box.y || 0) !== pos.y) {
+        box.set_position(pos.x, pos.y);
+    }
+}
+
+export function attachToDesktopBackground(actor, onRelayout) {
+    const bgGroup = Main.layoutManager._backgroundGroup;
+    bgGroup.add_child(actor);
+
+    let destroyed = false;
+    let raising = false;
+    const raise = () => {
+        if (destroyed || raising) return;
+        if (actor.get_parent() !== bgGroup) return;
+        if (typeof bgGroup.set_child_above_sibling !== 'function') return;
+        raising = true;
+        try {
+            bgGroup.set_child_above_sibling(actor, null);
+        } finally {
+            raising = false;
+        }
+    };
+
+    raise();
+
+    let destroySig = actor.connect('destroy', () => {
+        destroyed = true;
+    });
+    let childAddedSig = bgGroup.connect('child-added', (_parent, child) => {
+        if (child && child !== actor && !String(child.style_class || '').startsWith('plaintop-')) {
+            raise();
+        }
+    });
+    let widthSig = actor.connect('notify::width', () => {
+        if (!destroyed) onRelayout?.();
+    });
+    let heightSig = actor.connect('notify::height', () => {
+        if (!destroyed) onRelayout?.();
+    });
+    let monitorsSig = Main.layoutManager.connect('monitors-changed', () => {
+        if (destroyed) return;
+        raise();
+        onRelayout?.();
+    });
+    let workareasSig = 0;
+    try {
+        if (typeof global !== 'undefined' && global.display && typeof global.display.connect === 'function') {
+            workareasSig = global.display.connect('workareas-changed', () => {
+                if (!destroyed) onRelayout?.();
+            });
+        }
+    } catch (_) {
+        workareasSig = 0;
+    }
+
+    return {
+        raise,
+        destroy() {
+            if (childAddedSig) {
+                bgGroup.disconnect(childAddedSig);
+                childAddedSig = 0;
+            }
+            if (monitorsSig) {
+                Main.layoutManager.disconnect(monitorsSig);
+                monitorsSig = 0;
+            }
+            if (workareasSig) {
+                try {
+                    global.display.disconnect(workareasSig);
+                } catch (_) {}
+                workareasSig = 0;
+            }
+            if (!destroyed) {
+                if (widthSig) {
+                    actor.disconnect(widthSig);
+                    widthSig = 0;
+                }
+                if (heightSig) {
+                    actor.disconnect(heightSig);
+                    heightSig = 0;
+                }
+                if (destroySig) {
+                    actor.disconnect(destroySig);
+                    destroySig = 0;
+                }
+                destroyed = true;
+                actor.destroy();
+            } else {
+                widthSig = 0;
+                heightSig = 0;
+                destroySig = 0;
+            }
+        },
+    };
 }

@@ -3,7 +3,6 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import Soup from 'gi://Soup';
 import St from 'gi://St';
-import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {
     bandRatio,
@@ -16,6 +15,7 @@ import {
 } from '../core/spectrum_math.js';
 import {hexToRgba} from '../core/theme.js';
 import {
+    attachToDesktopBackground,
     connectThemeSource,
     positionBox,
     resolveWidgetTheme,
@@ -33,7 +33,7 @@ export class SpectrumWidget {
         this._quietTimer = 0;
         this._smoothTimer = 0;
         this._settingsId = 0;
-        this._monitorsId = 0;
+        this._mount = null;
         this._themeWatcher = null;
         this._theme = null;
 
@@ -89,9 +89,8 @@ export class SpectrumWidget {
             can_focus: false,
         });
         this._repaintId = this._area.connect('repaint', area => this._onRepaint(area));
-        Main.layoutManager._backgroundGroup.add_child(this._area);
+        this._mount = attachToDesktopBackground(this._area, () => this.reposition());
 
-        this._monitorsId = Main.layoutManager.connect('monitors-changed', () => this.reposition());
         this._themeWatcher = connectThemeSource(this._themeService, () => {
             this.applyStyle();
             this._queueRepaint();
@@ -156,7 +155,8 @@ export class SpectrumWidget {
             this._area,
             this._settings.get_int('spectrum-monitor-index'),
             this._settings.get_int('spectrum-offset-x'),
-            this._settings.get_int('spectrum-offset-y')
+            this._settings.get_int('spectrum-offset-y'),
+            this._settings.get_string('spectrum-anchor')
         );
     }
 
@@ -452,10 +452,6 @@ export class SpectrumWidget {
             this._themeWatcher.destroy();
             this._themeWatcher = null;
         }
-        if (this._monitorsId) {
-            Main.layoutManager.disconnect(this._monitorsId);
-            this._monitorsId = 0;
-        }
         if (this._session) {
             this._session.abort();
             this._session = null;
@@ -464,10 +460,13 @@ export class SpectrumWidget {
             this._cancel.cancel();
             this._cancel = null;
         }
-        if (this._area) {
+        if (this._mount) {
+            this._mount.destroy();
+            this._mount = null;
+        } else if (this._area) {
             this._area.destroy();
-            this._area = null;
         }
+        this._area = null;
         this._opts = null;
         this._geom = null;
         this._targetLevels = [];

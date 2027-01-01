@@ -6,6 +6,8 @@ Based on the experimental GNOME Shell prototype started by [`chrl-hunter`](https
 
 ## Status (Phase 4 — Complete Feature Parity)
 - **Monitor widget (`Main.layoutManager._backgroundGroup`, `reactive: false`):** click-through desktop rendering for hostname, OS/kernel, 12h/24h clock, date, CPU + sparkline, hwmon CPU/NVMe temperatures, load averages, RAM/Swap, multi-mount disks (with `GiB`/`TiB` scaling), optional per-process write I/O, network throughput + sparkline, battery, and uptime.
+- **WorkArea-safe corner anchors & z-order retention (`core/layout_math.js`, `core/ui_helpers.js`):** every widget anchors inside `getWorkAreaForMonitor()` (`top-left`, `top-right`, `bottom-left`, `bottom-right`, `center`), automatically clearing the top bar and Ubuntu Dock, and stays raised above newly recreated wallpaper actors in `_backgroundGroup`.
+- **Adaptive-by-default contrast (`color-mode: 'adaptive'`):** follows GNOME `color-scheme` (`default`/`prefer-light` = light, `prefer-dark` = dark), `accent-color`, and local wallpaper luminance out of the box, with luminance-aware text shadow for borderless styles.
 - **Spectrum widget (`St.DrawingArea` + Cairo):** ring/arc and horizontal line layouts, solid bars or segmented block ladders, outward/inward/both-ways growth, gradient frequency tinting, style guide rings/halo, EMA smoothing, and silent auto-hide; polls the repo's `spectrum/relay.py` (`127.0.0.1:8788`, also bundled into `tools/relay.py` + `tools/plainspectrum-relay.service`).
 - **Player widget (`org.mpris.MediaPlayer2.*` via `Gio.DBus`):** tracks active MPRIS players with `NameOwnerChanged` / `PropertiesChanged` / `Seeked`, supports player filtering, `playerNameMode` (0–3), progress bar, and optional clickable `⏮ ⏯ ⏭` controls (`player-click-through` toggle).
 - **Weather widget (`Soup 3` + shared sources & icons):** reuses [Sources.js](../weather/package/contents/ui/Sources.js) (Open-Meteo, MET Norway with `If-Modified-Since`/304, WeatherAPI.com, Visual Crossing) and ASCII icons from [Icons.js](../weather/package/contents/ui/Icons.js), with automatic timezone geocoding fallback when coordinates are omitted.
@@ -46,8 +48,11 @@ gjs -m tests/gnome_wallpaper.js
 GSETTINGS_BACKEND=memory gjs -m tests/gnome_settings.js
 ```
 
-## Live GNOME Verification Checklist
-Since the maintainers primarily run KDE Plasma 6 and Windows, live testing on GNOME Shell (46–51, Wayland & X11) should verify:
-1. Extension loads cleanly with zero errors in `journalctl -f /usr/bin/gnome-shell`.
-2. Opening preferences (`gnome-extensions prefs plaintop@s1dd1.org`), changing styles/palettes/offsets/intervals, and restoring defaults.
-3. Screen lock/unlock cycle (`enable()` / `disable()`), multi-monitor hotplug (`monitors-changed`), and fractional scaling.
+## Live GNOME Verification & EGO Pre-Submission Checklist
+Since the maintainers primarily run KDE Plasma 6 and Windows, live testing on GNOME Shell (Wayland & X11) should verify:
+1. Extension loads cleanly with zero errors in `journalctl -f /usr/bin/gnome-shell` (including without `cava` installed).
+2. First-run placement clears the top bar and Ubuntu Dock; switching corner anchors (`top-left` / `top-right` / `bottom-left` / `bottom-right` / `center`) and margins updates immediately.
+3. Light/Dark mode (`color-scheme: default` / `prefer-light` / `prefer-dark`) and wallpaper changes trigger readable contrast and keep widgets raised above `_backgroundGroup`.
+4. Opening preferences (`gnome-extensions prefs plaintop@s1dd1.org`), changing styles/palettes/anchors/intervals, and restoring defaults.
+5. Screen lock/unlock cycle (`enable()` / `disable()`), multi-monitor hotplug (`monitors-changed`), and fractional scaling.
+6. Before uploading `dist/plaintop-gnome.zip` to `extensions.gnome.org`, trim `shell-version` in `gnome/plaintop@s1dd1.org/metadata.json` to only the GNOME Shell versions verified live.

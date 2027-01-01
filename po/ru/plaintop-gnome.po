@@ -738,3 +738,39 @@ msgstr "Заметка"
 #: gnome/plaintop@s1dd1.org/widgets/calendar.js:96
 msgid "Note for today (e.g. 14:30 Standup)…"
 msgstr "Заметка на сегодня (напр. 14:30 Созвон)…"
+
+#: gnome/plaintop@s1dd1.org/prefs.js:65
+msgid "Top-Left"
+msgstr "Сверху слева"
+
+#: gnome/plaintop@s1dd1.org/prefs.js:66
+msgid "Top-Right"
+msgstr "Сверху справа"
+
+#: gnome/plaintop@s1dd1.org/prefs.js:67
+msgid "Bottom-Left"
+msgstr "Снизу слева"
+
+#: gnome/plaintop@s1dd1.org/prefs.js:68
+msgid "Bottom-Right"
+msgstr "Снизу справа"
+
+#: gnome/plaintop@s1dd1.org/prefs.js:69
+msgid "Center"
+msgstr "По центру"
+
+#: gnome/plaintop@s1dd1.org/prefs.js:147
+msgid "Anchored inside the monitor work area, clearing the top bar and dock (-1 = primary)."
+msgstr "Привязка внутри рабочей области монитора с учётом верхней панели и дока (-1 = основной)."
+
+#: gnome/plaintop@s1dd1.org/prefs.js:155
+msgid "Corner / Anchor"
+msgstr "Угол / привязка"
+
+#: gnome/plaintop@s1dd1.org/prefs.js:158
+msgid "Horizontal Margin (px)"
+msgstr "Отступ по горизонтали (px)"
+
+#: gnome/plaintop@s1dd1.org/prefs.js:159
+msgid "Vertical Margin (px)"
+msgstr "Отступ по вертикали (px)"

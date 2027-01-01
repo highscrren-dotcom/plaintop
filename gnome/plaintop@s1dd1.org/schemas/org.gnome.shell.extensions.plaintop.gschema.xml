@@ -9,7 +9,7 @@
       <default>'stock'</default>
     </key>
     <key name="color-mode" type="s">
-      <default>'static'</default>
+      <default>'adaptive'</default>
     </key>
     <key name="adaptive-local" type="b">
       <default>true</default>
@@ -52,12 +52,22 @@
       <default>-1</default>
       <range min="-1" max="16"/>
     </key>
+    <key name="anchor" type="s">
+      <choices>
+        <choice value="top-left"/>
+        <choice value="top-right"/>
+        <choice value="bottom-left"/>
+        <choice value="bottom-right"/>
+        <choice value="center"/>
+      </choices>
+      <default>'top-left'</default>
+    </key>
     <key name="offset-x" type="i">
-      <default>32</default>
+      <default>24</default>
       <range min="0" max="10000"/>
     </key>
     <key name="offset-y" type="i">
-      <default>80</default>
+      <default>24</default>
       <range min="0" max="10000"/>
     </key>
     <key name="refresh-seconds" type="i">
@@ -96,12 +106,22 @@
       <default>-1</default>
       <range min="-1" max="16"/>
     </key>
+    <key name="player-anchor" type="s">
+      <choices>
+        <choice value="top-left"/>
+        <choice value="top-right"/>
+        <choice value="bottom-left"/>
+        <choice value="bottom-right"/>
+        <choice value="center"/>
+      </choices>
+      <default>'bottom-left'</default>
+    </key>
     <key name="player-offset-x" type="i">
-      <default>32</default>
+      <default>24</default>
       <range min="0" max="10000"/>
     </key>
     <key name="player-offset-y" type="i">
-      <default>680</default>
+      <default>24</default>
       <range min="0" max="10000"/>
     </key>
     <key name="player-filter" type="s">
@@ -124,12 +144,22 @@
       <default>-1</default>
       <range min="-1" max="16"/>
     </key>
+    <key name="weather-anchor" type="s">
+      <choices>
+        <choice value="top-left"/>
+        <choice value="top-right"/>
+        <choice value="bottom-left"/>
+        <choice value="bottom-right"/>
+        <choice value="center"/>
+      </choices>
+      <default>'top-right'</default>
+    </key>
     <key name="weather-offset-x" type="i">
-      <default>460</default>
+      <default>24</default>
       <range min="0" max="10000"/>
     </key>
     <key name="weather-offset-y" type="i">
-      <default>80</default>
+      <default>24</default>
       <range min="0" max="10000"/>
     </key>
     <key name="weather-source" type="s">
@@ -167,12 +197,22 @@
       <default>-1</default>
       <range min="-1" max="16"/>
     </key>
+    <key name="spectrum-anchor" type="s">
+      <choices>
+        <choice value="top-left"/>
+        <choice value="top-right"/>
+        <choice value="bottom-left"/>
+        <choice value="bottom-right"/>
+        <choice value="center"/>
+      </choices>
+      <default>'center'</default>
+    </key>
     <key name="spectrum-offset-x" type="i">
-      <default>640</default>
+      <default>0</default>
       <range min="0" max="10000"/>
     </key>
     <key name="spectrum-offset-y" type="i">
-      <default>220</default>
+      <default>0</default>
       <range min="0" max="10000"/>
     </key>
     <key name="spectrum-relay-port" type="i">
@@ -255,12 +295,22 @@
       <default>-1</default>
       <range min="-1" max="16"/>
     </key>
+    <key name="calendar-anchor" type="s">
+      <choices>
+        <choice value="top-left"/>
+        <choice value="top-right"/>
+        <choice value="bottom-left"/>
+        <choice value="bottom-right"/>
+        <choice value="center"/>
+      </choices>
+      <default>'bottom-right'</default>
+    </key>
     <key name="calendar-offset-x" type="i">
-      <default>460</default>
+      <default>24</default>
       <range min="0" max="10000"/>
     </key>
     <key name="calendar-offset-y" type="i">
-      <default>360</default>
+      <default>24</default>
       <range min="0" max="10000"/>
     </key>
     <key name="calendar-months" type="i">

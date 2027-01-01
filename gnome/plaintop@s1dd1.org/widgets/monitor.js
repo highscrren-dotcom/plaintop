@@ -2,7 +2,6 @@
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import St from 'gi://St';
-import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 import {formatMonitor} from '../core/format.js';
 import {
@@ -25,6 +24,7 @@ import {
 } from '../core/readings.js';
 import {
     applyBoxAndLabelTheme,
+    attachToDesktopBackground,
     connectThemeSource,
     positionBox,
     resolveWidgetTheme,
@@ -41,7 +41,7 @@ export class MonitorWidget {
         this._fastTimer = 0;
         this._procTimer = 0;
         this._settingsId = 0;
-        this._monitorsId = 0;
+        this._mount = null;
         this._themeWatcher = null;
 
         this._system = null;
@@ -73,7 +73,7 @@ export class MonitorWidget {
             can_focus: false,
         });
         this._box.add_child(this._label);
-        Main.layoutManager._backgroundGroup.add_child(this._box);
+        this._mount = attachToDesktopBackground(this._box, () => this.reposition());
 
         this._system = {
             hostname: GLib.get_host_name(),
@@ -86,7 +86,6 @@ export class MonitorWidget {
             this._system.kernel = k.trim();
         }).catch(() => {});
 
-        this._monitorsId = Main.layoutManager.connect('monitors-changed', () => this.reposition());
         this._themeWatcher = connectThemeSource(this._themeService, () => {
             this.applyStyle();
             this._updateFast();
@@ -127,7 +126,8 @@ export class MonitorWidget {
             this._box,
             this._settings.get_int('monitor-index'),
             this._settings.get_int('offset-x'),
-            this._settings.get_int('offset-y')
+            this._settings.get_int('offset-y'),
+            this._settings.get_string('anchor')
         );
     }
 
@@ -302,10 +302,6 @@ export class MonitorWidget {
             this._themeWatcher.destroy();
             this._themeWatcher = null;
         }
-        if (this._monitorsId) {
-            Main.layoutManager.disconnect(this._monitorsId);
-            this._monitorsId = 0;
-        }
         if (this._fastTimer) {
             GLib.source_remove(this._fastTimer);
             this._fastTimer = 0;
@@ -318,10 +314,13 @@ export class MonitorWidget {
             this._cancel.cancel();
             this._cancel = null;
         }
-        if (this._box) {
+        if (this._mount) {
+            this._mount.destroy();
+            this._mount = null;
+        } else if (this._box) {
             this._box.destroy();
-            this._box = null;
         }
+        this._box = null;
         this._label = null;
         this._system = null;
         this._cpu = null;

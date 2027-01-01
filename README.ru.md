@@ -2,8 +2,10 @@
 
 [English](README.md) · Русский · [![checks](https://github.com/highscrren-dotcom/plaintop/actions/workflows/check.yml/badge.svg)](https://github.com/highscrren-dotcom/plaintop/actions/workflows/check.yml)
 
-Текстовый монитор системы для рабочего стола KDE Plasma: моноширинный текст прямо на
-обоях — полоски нагрузки из слешей, топ процессов, никаких рамок и скруглений.
+Набор моноширинных текстовых виджетов для **KDE Plasma 6** и **GNOME Shell** на Linux
+(Wayland): системный монитор, аудиоспектр, MPRIS-плеер, погода и календарь прямо на
+обоях — полоски нагрузки из слешей, топ процессов, адаптивный контраст под обои, никаких
+рамок и скруглений.
 
 Внешний вид — от Rainmeter-скина
 [PlainExt](https://vsthemes.org/en/skins/rainmeter/41409-plainext.html); название — «plain»
@@ -49,6 +51,7 @@ zypper, flatpak), названные вами юниты systemd, любые в�
 | **`weather/`** | виджет погоды: сейчас и ближайшие дни текстом, из одного из четырёх источников по https — по умолчанию Open-Meteo — без своей службы | работает |
 | **`calendar/`** | виджет календаря: страница настенного календаря текстом — один месяц или три, номера недель, выходные и сегодняшний день — всё из локали, без службы | работает |
 | **`printer/`** | монитор 3D-принтера Bambu Lab (только чтение по умолчанию; опциональное управление в LAN + Developer Mode с двухшаговым подтверждением, без сырого G-code): прогресс, температуры, вентиляторы, диагностика HMS, авто-секция AMS/AMS 2 Pro, камера и превью `plate_1.png` через локальный релей на stdlib | работает (проверено на P1S `01.11.00.00` Cloud Mode) |
+| **`gnome/`** | нативное расширение GNOME Shell (`plaintop@s1dd1.org`, Wayland/X11): монитор, спектр, MPRIS-плеер, погода и календарь с привязкой к углам рабочей области, адаптивным контрастом под обои и настройками Adwaita — [gnome/README.md](gnome/README.md) | все фазы в `main`; ждёт живого теста и публикации на EGO ([#8](https://github.com/highscrren-dotcom/plaintop/issues/8)) |
 | **`win/`** | те же пять виджетов на Windows 11: оконные хосты на голом Qt за подменами модулей Plasma на чистом QML и одна служба на Python для показаний — [win/README.ru.md](win/README.ru.md) | работает — первый запуск с окнами на настоящей машине (пять окон и трей в одном движке QML; там же измерены бюджет простоя и настройки) |
 
 ⚠️ **Про мышь.** Настройка «Мышь» пропускает на рабочий стол обе кнопки: плазмоид
@@ -117,6 +120,31 @@ Plasma: модуль MPRIS, который он читает, идёт в plasma
 к хосту выбранного источника (по умолчанию `api.open-meteo.com`) и к
 `geocoding-api.open-meteo.com` для поиска места; календарю — ничего сверх Plasma;
 `lm_sensors` даёт монитору обороты вентиляторов и температуры чипов.
+
+### GNOME Shell
+
+Нативное Wayland-расширение (`plaintop@s1dd1.org`) с пятью виджетами (монитор, спектр, плеер,
+погода, календарь), сквозными кликами, привязкой к углам рабочей области (не перекрывает верхнюю
+панель и док Ubuntu), адаптивным контрастом под обои по умолчанию и настройками на Adwaita.
+Подробности — в [gnome/README.md](gnome/README.md) и трекинг-issue
+[#8](https://github.com/highscrren-dotcom/plaintop/issues/8) (публикация на *extensions.gnome.org*
+запланирована после живой проверки).
+
+Из [GitHub Release](https://github.com/highscrren-dotcom/plaintop/releases) (`plaintop-gnome.zip`):
+
+```bash
+gnome-extensions install --force plaintop-gnome.zip
+# Перезайдите в сессию на Wayland, затем:
+gnome-extensions enable plaintop@s1dd1.org
+gnome-extensions prefs plaintop@s1dd1.org
+```
+
+Или сборка и установка из исходников (нужны `python3`, `glib-compile-schemas`, `msgfmt`):
+
+```bash
+python3 gnome/build.py --install
+gnome-extensions enable plaintop@s1dd1.org
+```
 
 ## Под своё железо
 

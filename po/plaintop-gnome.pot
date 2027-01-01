@@ -741,3 +741,39 @@ msgstr ""
 #: gnome/plaintop@s1dd1.org/widgets/calendar.js:96
 msgid "Note for today (e.g. 14:30 Standup)…"
 msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:65
+msgid "Top-Left"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:66
+msgid "Top-Right"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:67
+msgid "Bottom-Left"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:68
+msgid "Bottom-Right"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:69
+msgid "Center"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:147
+msgid "Anchored inside the monitor work area, clearing the top bar and dock (-1 = primary)."
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:155
+msgid "Corner / Anchor"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:158
+msgid "Horizontal Margin (px)"
+msgstr ""
+
+#: gnome/plaintop@s1dd1.org/prefs.js:159
+msgid "Vertical Margin (px)"
+msgstr ""

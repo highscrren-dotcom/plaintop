@@ -192,12 +192,15 @@ def check_ego(check_zip=False):
         (re.compile(r"\bimports\.gi\."), "legacy GJS imports.gi usage"),
         (re.compile(r"\bMainloop\b"), "legacy Mainloop import"),
         (re.compile(r"\bspawn_command_line_sync\b"), "blocking GLib.spawn_command_line_sync"),
+        (re.compile(r"\bconsole\.log\s*\("), "noisy console.log in Shell runtime (use console.debug/warn/error)"),
     ]
     for path in runtime_files:
         txt = path.read_text(encoding="utf-8")
         for pat, desc in forbidden_runtime:
             if pat.search(txt):
                 errors.append(f"{path.relative_to(ROOT)}: {desc}")
+        if path.parent.name == "widgets" and not re.search(r"\bdisable\s*\(", txt):
+            errors.append(f"{path.relative_to(ROOT)}: widget module missing disable()")
 
     prefs_txt = (EXT / "prefs.js").read_text(encoding="utf-8")
     for pat, desc in [
@@ -235,6 +238,7 @@ def check_ego(check_zip=False):
                 "extension.js",
                 "prefs.js",
                 "stylesheet.css",
+                "core/layout_math.js",
                 "schemas/gschemas.compiled",
                 "tools/notes.py",
                 "tools/relay.py",
