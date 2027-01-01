@@ -4,11 +4,7 @@
   "description": "Plain, monospace desktop widgets on your wallpaper — system monitor, spectrum, player, weather, and calendar in the spirit of PlainExt.",
   "shell-version": [
     "46",
-    "47",
-    "48",
-    "49",
-    "50",
-    "51"
+    "48"
   ],
   "url": "https://github.com/highscrren-dotcom/plaintop",
   "settings-schema": "org.gnome.shell.extensions.plaintop",

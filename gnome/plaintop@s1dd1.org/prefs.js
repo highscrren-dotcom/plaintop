@@ -1,6 +1,7 @@
 // Native Adwaita preferences for the unified Plaintop GNOME Shell extension.
 import Adw from 'gi://Adw';
 import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
 import Gtk from 'gi://Gtk';
 import {ExtensionPreferences} from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
@@ -9,10 +10,15 @@ import * as Palettes from './shared/palettes.js';
 import * as Styles from './shared/styles.js';
 import * as Sources from './shared/weather_sources.js';
 
+// Libadwaita parses group/row titles, subtitles, and descriptions as Pango markup by default.
+function esc(text) {
+    return GLib.markup_escape_text(String(text ?? ''), -1);
+}
+
 function comboRow(settings, key, title, items, asInt = false) {
     const model = new Gtk.StringList();
     items.forEach(item => model.append(item.label));
-    const row = new Adw.ComboRow({title, model});
+    const row = new Adw.ComboRow({title: esc(title), model});
     const sync = () => {
         const cur = asInt ? settings.get_int(key) : settings.get_string(key);
         const idx = items.findIndex(item => item.id === cur);
@@ -34,7 +40,9 @@ function comboRow(settings, key, title, items, asInt = false) {
 }
 
 function bindEntryRow(settings, key, title, secret = false) {
-    const row = secret ? new Adw.PasswordEntryRow({title}) : new Adw.EntryRow({title});
+    const row = secret
+        ? new Adw.PasswordEntryRow({title: esc(title)})
+        : new Adw.EntryRow({title: esc(title)});
     row.text = settings.get_string(key);
     row.connect('notify::text', () => {
         if (settings.get_string(key) !== row.text) {
@@ -52,7 +60,7 @@ function bindEntryRow(settings, key, title, secret = false) {
 function addSpinRows(group, settings, specs) {
     for (const [key, title, lower, upper, step = 1, page = 5] of specs) {
         const row = new Adw.SpinRow({
-            title,
+            title: esc(title),
             adjustment: new Gtk.Adjustment({lower, upper, step_increment: step, page_increment: page}),
         });
         group.add(row);
@@ -84,8 +92,8 @@ export default class PlaintopPreferences extends ExtensionPreferences {
         window.add(appearancePage);
 
         const themeGroup = new Adw.PreferencesGroup({
-            title: _('Style, Palette & Color Mode'),
-            description: _('Shared visual theme across all active Plaintop widgets.'),
+            title: esc(_('Style, Palette & Color Mode')),
+            description: esc(_('Shared visual theme across all active Plaintop widgets.')),
         });
         appearancePage.add(themeGroup);
 
@@ -108,8 +116,8 @@ export default class PlaintopPreferences extends ExtensionPreferences {
             AdaptiveColors.MODES.map(m => ({id: m.id, label: m.name}))
         ));
         const localSampleRow = new Adw.SwitchRow({
-            title: _('Sample Wallpaper Behind Each Widget'),
-            subtitle: _('Analyze each widget\'s local desktop area instead of one screen-wide palette.'),
+            title: esc(_('Sample Wallpaper Behind Each Widget')),
+            subtitle: esc(_('Analyze each widget\'s local desktop area instead of one screen-wide palette.')),
         });
         themeGroup.add(localSampleRow);
         settings.bind('adaptive-local', localSampleRow, 'active', Gio.SettingsBindFlags.DEFAULT);
@@ -143,12 +151,12 @@ export default class PlaintopPreferences extends ExtensionPreferences {
         window.add(monitorPage);
 
         const placeGroup = new Adw.PreferencesGroup({
-            title: _('Placement & Cadence'),
-            description: _('Anchored inside the monitor work area, clearing the top bar and dock (-1 = primary).'),
+            title: esc(_('Placement & Cadence')),
+            description: esc(_('Anchored inside the monitor work area, clearing the top bar and dock (-1 = primary).')),
         });
         monitorPage.add(placeGroup);
 
-        const enableMonRow = new Adw.SwitchRow({title: _('Enable Monitor Widget')});
+        const enableMonRow = new Adw.SwitchRow({title: esc(_('Enable Monitor Widget'))});
         placeGroup.add(enableMonRow);
         settings.bind('enable-monitor', enableMonRow, 'active', Gio.SettingsBindFlags.DEFAULT);
 
@@ -161,12 +169,12 @@ export default class PlaintopPreferences extends ExtensionPreferences {
             ['process-interval', _('Process Walk Interval (seconds)'), 2, 120, 1, 5],
         ]);
 
-        const clockRow = new Adw.SwitchRow({title: _('12-Hour Clock (AM/PM)')});
+        const clockRow = new Adw.SwitchRow({title: esc(_('12-Hour Clock (AM/PM)'))});
         placeGroup.add(clockRow);
         settings.bind('clock-12h', clockRow, 'active', Gio.SettingsBindFlags.DEFAULT);
         placeGroup.add(bindEntryRow(settings, 'disk-mounts', _('Disk Mounts (comma-separated, e.g. /, /home)')));
 
-        const sectionsGroup = new Adw.PreferencesGroup({title: _('Visible Sections')});
+        const sectionsGroup = new Adw.PreferencesGroup({title: esc(_('Visible Sections'))});
         monitorPage.add(sectionsGroup);
         for (const [key, title] of [
             ['date', _('Date & Clock')],
@@ -184,7 +192,7 @@ export default class PlaintopPreferences extends ExtensionPreferences {
             ['processes', _('Top Processes (CPU / RAM)')],
             ['sparklines', _('Inline Sparklines')],
         ]) {
-            const row = new Adw.SwitchRow({title});
+            const row = new Adw.SwitchRow({title: esc(title)});
             sectionsGroup.add(row);
             settings.bind(`show-${key}`, row, 'active', Gio.SettingsBindFlags.DEFAULT);
         }
@@ -197,12 +205,12 @@ export default class PlaintopPreferences extends ExtensionPreferences {
         window.add(playerPage);
 
         const playerGroup = new Adw.PreferencesGroup({
-            title: _('MPRIS2 Player Widget'),
-            description: _('Reads active media players over the session D-Bus.'),
+            title: esc(_('MPRIS2 Player Widget')),
+            description: esc(_('Reads active media players over the session D-Bus.')),
         });
         playerPage.add(playerGroup);
 
-        const enablePlayerRow = new Adw.SwitchRow({title: _('Enable Player Widget')});
+        const enablePlayerRow = new Adw.SwitchRow({title: esc(_('Enable Player Widget'))});
         playerGroup.add(enablePlayerRow);
         settings.bind('enable-player', enablePlayerRow, 'active', Gio.SettingsBindFlags.DEFAULT);
 
@@ -233,7 +241,7 @@ export default class PlaintopPreferences extends ExtensionPreferences {
             ['player-show-controls', _('Show Playback Controls')],
             ['player-click-through', _('Click-Through (Pass Clicks to Desktop)')],
         ]) {
-            const row = new Adw.SwitchRow({title});
+            const row = new Adw.SwitchRow({title: esc(title)});
             playerGroup.add(row);
             settings.bind(key, row, 'active', Gio.SettingsBindFlags.DEFAULT);
         }
@@ -246,12 +254,12 @@ export default class PlaintopPreferences extends ExtensionPreferences {
         window.add(weatherPage);
 
         const weatherPlaceGroup = new Adw.PreferencesGroup({
-            title: _('Weather Source & Location'),
-            description: _('Leave coordinates empty to auto-detect from your local timezone.'),
+            title: esc(_('Weather Source & Location')),
+            description: esc(_('Leave coordinates empty to auto-detect from your local timezone.')),
         });
         weatherPage.add(weatherPlaceGroup);
 
-        const enableWeatherRow = new Adw.SwitchRow({title: _('Enable Weather Widget')});
+        const enableWeatherRow = new Adw.SwitchRow({title: esc(_('Enable Weather Widget'))});
         weatherPlaceGroup.add(enableWeatherRow);
         settings.bind('enable-weather', enableWeatherRow, 'active', Gio.SettingsBindFlags.DEFAULT);
 
@@ -272,7 +280,7 @@ export default class PlaintopPreferences extends ExtensionPreferences {
         weatherPlaceGroup.add(bindEntryRow(settings, 'weather-latitude', _('Latitude')));
         weatherPlaceGroup.add(bindEntryRow(settings, 'weather-longitude', _('Longitude')));
 
-        const weatherOptGroup = new Adw.PreferencesGroup({title: _('Layout & Units')});
+        const weatherOptGroup = new Adw.PreferencesGroup({title: esc(_('Layout & Units'))});
         weatherPage.add(weatherOptGroup);
 
         weatherOptGroup.add(comboRow(
@@ -299,7 +307,7 @@ export default class PlaintopPreferences extends ExtensionPreferences {
             ['weather-show-icon', _('Show ASCII Weather Icon')],
             ['weather-attribution', _('Show Provider Attribution')],
         ]) {
-            const row = new Adw.SwitchRow({title});
+            const row = new Adw.SwitchRow({title: esc(title)});
             weatherOptGroup.add(row);
             settings.bind(key, row, 'active', Gio.SettingsBindFlags.DEFAULT);
         }
@@ -312,12 +320,12 @@ export default class PlaintopPreferences extends ExtensionPreferences {
         window.add(spectrumPage);
 
         const specGroup = new Adw.PreferencesGroup({
-            title: _('Audio Visualizer'),
-            description: _('Reads live FFT bands from spectrum/relay.py over local HTTP.'),
+            title: esc(_('Audio Visualizer')),
+            description: esc(_('Reads live FFT bands from spectrum/relay.py over local HTTP.')),
         });
         spectrumPage.add(specGroup);
 
-        const enableSpectrumRow = new Adw.SwitchRow({title: _('Enable Spectrum Widget')});
+        const enableSpectrumRow = new Adw.SwitchRow({title: esc(_('Enable Spectrum Widget'))});
         specGroup.add(enableSpectrumRow);
         settings.bind('enable-spectrum', enableSpectrumRow, 'active', Gio.SettingsBindFlags.DEFAULT);
 
@@ -382,7 +390,7 @@ export default class PlaintopPreferences extends ExtensionPreferences {
             ['spectrum-reverse', _('Reverse Band Order')],
             ['spectrum-hide-when-quiet', _('Hide When Silent')],
         ]) {
-            const row = new Adw.SwitchRow({title});
+            const row = new Adw.SwitchRow({title: esc(title)});
             specGroup.add(row);
             settings.bind(key, row, 'active', Gio.SettingsBindFlags.DEFAULT);
         }
@@ -395,12 +403,12 @@ export default class PlaintopPreferences extends ExtensionPreferences {
         window.add(calendarPage);
 
         const calPlaceGroup = new Adw.PreferencesGroup({
-            title: _('Calendar Grid & Notes'),
-            description: _('Uses bundled tools/notes.py for local .ics notes and CalDAV/Google sync.'),
+            title: esc(_('Calendar Grid & Notes')),
+            description: esc(_('Uses bundled tools/notes.py for local .ics notes and CalDAV/Google sync.')),
         });
         calendarPage.add(calPlaceGroup);
 
-        const enableCalendarRow = new Adw.SwitchRow({title: _('Enable Calendar Widget')});
+        const enableCalendarRow = new Adw.SwitchRow({title: esc(_('Enable Calendar Widget'))});
         calPlaceGroup.add(enableCalendarRow);
         settings.bind('enable-calendar', enableCalendarRow, 'active', Gio.SettingsBindFlags.DEFAULT);
 
@@ -431,15 +439,15 @@ export default class PlaintopPreferences extends ExtensionPreferences {
             ['calendar-fill-days', _('Fill Adjacent Month Days')],
             ['calendar-weekend-accent', _('Highlight Weekends')],
         ]) {
-            const row = new Adw.SwitchRow({title});
+            const row = new Adw.SwitchRow({title: esc(title)});
             calPlaceGroup.add(row);
             settings.bind(key, row, 'active', Gio.SettingsBindFlags.DEFAULT);
         }
 
-        const calNotesGroup = new Adw.PreferencesGroup({title: _('Notes & Synchronization')});
+        const calNotesGroup = new Adw.PreferencesGroup({title: esc(_('Notes & Synchronization'))});
         calendarPage.add(calNotesGroup);
 
-        const enableNotesRow = new Adw.SwitchRow({title: _('Enable Notes Integration')});
+        const enableNotesRow = new Adw.SwitchRow({title: esc(_('Enable Notes Integration'))});
         calNotesGroup.add(enableNotesRow);
         settings.bind('calendar-notes-enabled', enableNotesRow, 'active', Gio.SettingsBindFlags.DEFAULT);
 
@@ -448,7 +456,7 @@ export default class PlaintopPreferences extends ExtensionPreferences {
             ['calendar-sync-minutes', _('Sync Interval (minutes)'), 1, 120, 1, 5],
             ['calendar-upcoming', _('Upcoming Lines'), 0, 10, 1, 1],
         ]);
-        const calClickThroughRow = new Adw.SwitchRow({title: _('Click-Through (Hide Quick Note Bar)')});
+        const calClickThroughRow = new Adw.SwitchRow({title: esc(_('Click-Through (Hide Quick Note Bar)'))});
         calNotesGroup.add(calClickThroughRow);
         settings.bind('calendar-click-through', calClickThroughRow, 'active', Gio.SettingsBindFlags.DEFAULT);
     }

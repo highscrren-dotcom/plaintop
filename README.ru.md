@@ -51,7 +51,7 @@ zypper, flatpak), названные вами юниты systemd, любые в�
 | **`weather/`** | виджет погоды: сейчас и ближайшие дни текстом, из одного из четырёх источников по https — по умолчанию Open-Meteo — без своей службы | работает |
 | **`calendar/`** | виджет календаря: страница настенного календаря текстом — один месяц или три, номера недель, выходные и сегодняшний день — всё из локали, без службы | работает |
 | **`printer/`** | монитор 3D-принтера Bambu Lab (только чтение по умолчанию; опциональное управление в LAN + Developer Mode с двухшаговым подтверждением, без сырого G-code): прогресс, температуры, вентиляторы, диагностика HMS, авто-секция AMS/AMS 2 Pro, камера и превью `plate_1.png` через локальный релей на stdlib | работает (проверено на P1S `01.11.00.00` Cloud Mode) |
-| **`gnome/`** | нативное расширение GNOME Shell (`plaintop@s1dd1.org`, Wayland/X11): монитор, спектр, MPRIS-плеер, погода и календарь с привязкой к углам рабочей области, адаптивным контрастом под обои и настройками Adwaita — [gnome/README.md](gnome/README.md) | все фазы в `main`; ждёт живого теста и публикации на EGO ([#8](https://github.com/highscrren-dotcom/plaintop/issues/8)) |
+| **`gnome/`** | нативное расширение GNOME Shell (`plaintop@s1dd1.org`, Wayland/X11): монитор, спектр, MPRIS-плеер, погода и календарь с привязкой к углам рабочей области, адаптивным контрастом под обои и настройками Adwaita — [gnome/README.md](gnome/README.md) | проверено вживую на GNOME 46 и 48 (Wayland); готово к подаче на EGO ([#8](https://github.com/highscrren-dotcom/plaintop/issues/8)) |
 | **`win/`** | те же пять виджетов на Windows 11: оконные хосты на голом Qt за подменами модулей Plasma на чистом QML и одна служба на Python для показаний — [win/README.ru.md](win/README.ru.md) | работает — первый запуск с окнами на настоящей машине (пять окон и трей в одном движке QML; там же измерены бюджет простоя и настройки) |
 
 ⚠️ **Про мышь.** Настройка «Мышь» пропускает на рабочий стол обе кнопки: плазмоид
@@ -123,12 +123,14 @@ Plasma: модуль MPRIS, который он читает, идёт в plasma
 
 ### GNOME Shell
 
+![Plaintop в GNOME Shell 48 — Glass / Nord](docs/gnome-dark-glass.png)
+
 Нативное Wayland-расширение (`plaintop@s1dd1.org`) с пятью виджетами (монитор, спектр, плеер,
 погода, календарь), сквозными кликами, привязкой к углам рабочей области (не перекрывает верхнюю
 панель и док Ubuntu), адаптивным контрастом под обои по умолчанию и настройками на Adwaita.
-Подробности — в [gnome/README.md](gnome/README.md) и трекинг-issue
-[#8](https://github.com/highscrren-dotcom/plaintop/issues/8) (публикация на *extensions.gnome.org*
-запланирована после живой проверки).
+Проверено вживую на **GNOME Shell 46** (Ubuntu 24.04.5 LTS) и **GNOME Shell 48** (Debian 13)
+— скриншоты светлой темы и настроек Adwaita в [gnome/README.md](gnome/README.md), трекинг-issue
+[#8](https://github.com/highscrren-dotcom/plaintop/issues/8) (подготовлено к подаче на *extensions.gnome.org*).
 
 Из [GitHub Release](https://github.com/highscrren-dotcom/plaintop/releases) (`plaintop-gnome.zip`):
 

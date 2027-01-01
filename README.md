@@ -50,7 +50,7 @@ What is in the repository:
 | **`weather/`** | the weather widget: now and the next days as text, from one of four sources over https — Open-Meteo by default — no service of its own | works |
 | **`calendar/`** | the calendar widget: a wall calendar's page as text — one month or three, week numbers, the weekends and today marked — everything from the locale, no service | works |
 | **`printer/`** | the Bambu Lab 3D printer monitor (read-only by default; opt-in validated LAN + Developer Mode controls with 2-step confirmation, zero raw G-code): progress, temperatures, fans, HMS diagnostics, auto AMS/AMS 2 Pro, on-demand camera and `plate_1.png` preview via a stdlib local relay | works (tested on P1S `01.11.00.00` Cloud Mode) |
-| **`gnome/`** | native GNOME Shell extension (`plaintop@s1dd1.org`, Wayland/X11): Monitor, Spectrum, MPRIS Player, Weather, and Calendar with workArea-safe corner anchors, adaptive wallpaper contrast, and Adwaita preferences — [gnome/README.md](gnome/README.md) | feature-complete; awaiting live testing & EGO submission ([#8](https://github.com/highscrren-dotcom/plaintop/issues/8)) |
+| **`gnome/`** | native GNOME Shell extension (`plaintop@s1dd1.org`, Wayland/X11): Monitor, Spectrum, MPRIS Player, Weather, and Calendar with workArea-safe corner anchors, adaptive wallpaper contrast, and Adwaita preferences — [gnome/README.md](gnome/README.md) | verified live on GNOME 46 & 48 (Wayland); ready for EGO submission ([#8](https://github.com/highscrren-dotcom/plaintop/issues/8)) |
 | **`win/`** | the same five widgets on Windows 11: bare-Qt window hosts behind QML-only shims of the Plasma modules, and one Python service for the readings — [win/README.md](win/README.md) | works — first run with windows on a real machine (the five windows and the tray in one QML engine; the idle budget and the settings measured there) |
 
 ⚠️ **About the mouse.** The *Mouse* setting lets both buttons through to the desktop: the
@@ -122,12 +122,15 @@ access to the chosen source's host (`api.open-meteo.com` by default) and to
 
 ### GNOME Shell
 
+![Plaintop on GNOME Shell 48 — Glass / Nord](docs/gnome-dark-glass.png)
+
 A native Wayland-ready extension (`plaintop@s1dd1.org`) bundling Monitor, Spectrum, Player,
 Weather, and Calendar with click-through rendering, workArea-aware corner anchors (clearing the
 top bar and Ubuntu Dock), adaptive wallpaper contrast by default, and Adwaita preferences.
-See [gnome/README.md](gnome/README.md) and tracking issue
-[#8](https://github.com/highscrren-dotcom/plaintop/issues/8) (*extensions.gnome.org* listing
-planned after live GNOME verification).
+Verified live on **GNOME Shell 46** (Ubuntu 24.04.5 LTS) and **GNOME Shell 48** (Debian 13)
+— see light-mode & preferences screenshots in [gnome/README.md](gnome/README.md) and tracking
+issue [#8](https://github.com/highscrren-dotcom/plaintop/issues/8) (*extensions.gnome.org*
+submission prepared).
 
 From a [GitHub Release](https://github.com/highscrren-dotcom/plaintop/releases) (`plaintop-gnome.zip`):
 

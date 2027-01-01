@@ -1,6 +1,6 @@
 # Plaintop for GNOME Shell (`plaintop@s1dd1.org`)
 
-Unified native GNOME Shell extension bringing Plaintop desktop widgets to GNOME 46–51 alongside the KDE Plasma 6 plasmoids and Windows 11 desktop hosts.
+Unified native GNOME Shell extension bringing Plaintop desktop widgets to GNOME 46 & 48 (verified live on Ubuntu 24.04 LTS and Debian 13; reports for 47/49/50 welcome in #8) alongside the KDE Plasma 6 plasmoids and Windows 11 desktop hosts.
 
 Based on the experimental GNOME Shell prototype started by [`chrl-hunter`](https://github.com/chrl-hunter/plaintop-gnome) under GPL-2.0, refactored into a single unified extension sharing Plaintop's palettes, visual style definitions, adaptive contrast engine, and schema blocks.
 
@@ -15,6 +15,14 @@ Based on the experimental GNOME Shell prototype started by [`chrl-hunter`](https
 - **Wallpaper pixel sampling & adaptive contrast (`core/wallpaper.js`):** shared `ThemeService` asynchronously loads `org.gnome.desktop.background` (`picture-uri`, `picture-uri-dark`, XML slideshows, or synthetic gradients when `picture-options=none`) via `GdkPixbuf` at `96×54`, analyzes either per-widget regions (`adaptive-local`) or the full screen, and feeds `shared/AdaptiveColors.js` with `org.gnome.desktop.interface` hints (`color-scheme`, `accent-color`).
 - **Compositor-friendly async I/O (`core/probes.js`, `core/wallpaper.js`):** zero synchronous file reads in Shell runtime; `/proc`/`/sys`, HTTP, and wallpaper decoding run asynchronously, and the `/proc/<pid>` walk runs on its own slower `process-interval` timer (default 8 s).
 - **Full `gettext` i18n (`plaintop-gnome`) & EGO checks:** compiled `.mo` catalogs for all 9 repo languages (`de`, `es`, `fr`, `ja`, `pl`, `pt_BR`, `ru`, `uk`, `zh_CN`) and strict `extensions.gnome.org` static/bundle verification (`gnome/build.py --pack --check`).
+
+## Screenshots
+
+![Dark mode — Glass style, Nord palette, Adaptive Contrast](../docs/gnome-dark-glass.png)
+
+![Light mode — PlainExt borderless with automatic dark ink](../docs/gnome-light-adaptive.png)
+
+![Native libadwaita preferences](../docs/gnome-prefs.png)
 
 ## Build, Install, and Package
 
@@ -55,4 +63,4 @@ Since the maintainers primarily run KDE Plasma 6 and Windows, live testing on GN
 3. Light/Dark mode (`color-scheme: default` / `prefer-light` / `prefer-dark`) and wallpaper changes trigger readable contrast and keep widgets raised above `_backgroundGroup`.
 4. Opening preferences (`gnome-extensions prefs plaintop@s1dd1.org`), changing styles/palettes/anchors/intervals, and restoring defaults.
 5. Screen lock/unlock cycle (`enable()` / `disable()`), multi-monitor hotplug (`monitors-changed`), and fractional scaling.
-6. Before uploading `dist/plaintop-gnome.zip` to `extensions.gnome.org`, trim `shell-version` in `gnome/plaintop@s1dd1.org/metadata.json` to only the GNOME Shell versions verified live.
+6. `metadata.json` is scoped to live-verified `shell-version` (`["46", "48"]`); add 47/49/50 as they are verified live.
