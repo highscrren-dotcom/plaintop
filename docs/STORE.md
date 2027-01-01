@@ -142,6 +142,8 @@ so edits are not dropped when clicking Apply/OK without pressing Enter.
 
 **0.9 — 2026-12-18 (sync with GitHub release `v0.9`).** What's new: Plaintop Suite tab in settings with local install detection and Get New Widgets deeplinks (kns://); unified Plaintop Suite metadata for 6/6 local Add Widgets search; sparkline warmup alignment and brighter accent separator rule.
 
+**0.10 — 2027-01-01 (sync with GitHub release `v0.11`).** What's new: Qt 6.8 / Plasma 6.3 QML parser compatibility fix in *Blocks* settings (`["default"]` bracket access instead of `.default`).
+
 - **File:** `dist/plaintop-<version>.plasmoid`
 - **Category:** Plasma 6 Extensions → Monitoring
 - **License:** GPL-2.0-or-later
@@ -691,6 +693,8 @@ Checked on the desktop 2026-10-04, Yandex included.
 sampling, and redesigned settings pages.
 
 **0.6 — 2026-12-18 (sync with GitHub release `v0.9`).** What's new: Plaintop Suite tab in settings with local install detection and Get New Widgets deeplinks (kns://); unified Plaintop Suite metadata so searching plaintop finds all 6 widgets.
+
+**0.7 — 2027-01-01 (sync with GitHub release `v0.11`).** What's new: Qt 6.8 / Plasma 6.3 QML parser compatibility fix in `Holidays.qml` (quoted `"public"` object keys, fixes Debian 13 / Plasma 6.3.6 load error #9).
 
 - **File:** `dist/plaincalendar-<version>.plasmoid`
 - **Category:** Plasma 6 Calendars (as set on the store page)
