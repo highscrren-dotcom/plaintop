@@ -720,6 +720,8 @@ sampling, and redesigned settings pages.
 
 **0.7 — 2027-01-01 (sync with GitHub release `v0.11`).** What's new: Qt 6.8 / Plasma 6.3 QML parser compatibility fix in `Holidays.qml` (quoted `"public"` object keys, fixes Debian 13 / Plasma 6.3.6 load error #9).
 
+**0.8 — 2027-01-01 (sync with GitHub release `v0.13`).** What's new: made `org.kde.i18n.localeData` an optional lazy `Qt.createQmlObject` probe in `configHolidays.qml` (falls back to KHolidays' built-in region names when `qml6-module-org-kde-i18n-localedata` is not installed, fixing the Holidays settings tab on Debian 13 / Plasma 6.3.6, #10).
+
 - **File:** `dist/plaincalendar-<version>.plasmoid`
 - **Category:** Plasma 6 Calendars (as set on the store page)
 - **License:** GPL-2.0-or-later

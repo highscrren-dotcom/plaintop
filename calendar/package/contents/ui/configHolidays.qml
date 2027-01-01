@@ -5,7 +5,6 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import org.kde.kcmutils as KCM
 import org.kde.kholidays as KHolidays
-import org.kde.i18n.localeData as LocaleData
 import org.kde.plasma.private.holidayevents as HolidayEvents
 
 // Holidays: what to mark, and the regions (KHolidays, shared with Plasma's clock).
@@ -66,18 +65,42 @@ KCM.SimpleKCM {
         all = out
     }
 
+    property var localeData: null
+    property bool localeDataChecked: false
+
+    // qml6-module-org-kde-i18n-localedata is split out from ki18n on Debian 13 and not pulled
+    // in by plasma-workspace/plasma-desktop; probe it lazily so the tab still opens without it.
+    function ensureLocaleData() {
+        if (localeDataChecked)
+            return localeData
+        localeDataChecked = true
+        try {
+            localeData = Qt.createQmlObject(
+                'import QtQuick; import org.kde.i18n.localeData as LD; QtObject { ' +
+                'function countryName(a2) { const c = LD.Country.fromAlpha2(a2); return (c && c.name) ? c.name : ""; } ' +
+                'function subdivisionName(code) { const s = LD.CountrySubdivision.fromCode(code); return (s && s.name) ? s.name : ""; } ' +
+                '}',
+                page,
+                "localeDataProbe"
+            )
+        } catch (e) {
+            localeData = null
+        }
+        return localeData
+    }
+
     // "de-by_de" → "Germany, Bavaria" in the interface's language; "gr_el_nameday" → "Greece —
-    // name days".
+    // name days". Falls back to KHolidays' own English title when localeData is unavailable.
     function titleOf(code, english) {
         const m = /^([a-z]{2})(?:-([a-z0-9]+))?_/.exec(code)
-        const country = m ? LocaleData.Country.fromAlpha2(m[1].toUpperCase()) : null
+        const ld = ensureLocaleData()
+        const localized = (m && ld) ? ld.countryName(m[1].toUpperCase()) : ""
         let title = english.split(" - ")[0]
-        if (country && country.name) {
-            title = country.name
+        if (localized) {
+            title = localized
             if (m[2]) {
-                const part = LocaleData.CountrySubdivision.fromCode((m[1] + "-" + m[2]).toUpperCase())
-                title += ", " + (part && part.name ? part.name
-                                 : english.split(" - ")[0].split(", ").slice(1).join(", ") || m[2].toUpperCase())
+                const sub = ld.subdivisionName((m[1] + "-" + m[2]).toUpperCase())
+                title += ", " + (sub || english.split(" - ")[0].split(", ").slice(1).join(", ") || m[2].toUpperCase())
             }
         }
         const kind = code.split("_")[2]

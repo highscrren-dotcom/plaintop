@@ -8,7 +8,9 @@ but fail on Debian 13 / Plasma 6.3.6 (Qt 6.8):
   1. Unquoted strict-mode JS reserved words used as labels/keys (`public:`, ...).
   2. Unquoted JS reserved words used as object-literal keys (`{ interface: ... }`).
   3. Unquoted JS reserved words after a dot (`h.public`, `d.default`).
-  4. Plasma 6.3-incompatible imports (`org.kde.ki18n`, `org.kde.kirigamiaddons`).
+  4. Plasma 6.3-incompatible or optional split-package top-level imports
+     (`org.kde.ki18n`, `org.kde.kirigamiaddons`, `org.kde.i18n.localeData` —
+     probe `localeData` lazily with `Qt.createQmlObject` instead).
 
     python3 tests/qml_compat.py
 """
@@ -107,7 +109,9 @@ REGEX_PREFIX_CHARS = frozenset("=(,[!&|?:;{}~+-*%^<>")
 STRICT_KEY_RE = re.compile(r"\b(" + "|".join(STRICT_RESERVED) + r")\s*:(?!:)")
 OBJ_KEY_RE = re.compile(r"[\{,]\s*\b(" + "|".join(JS_RESERVED) + r")\s*:(?!:)")
 DOT_KEY_RE = re.compile(r"(?<!\.)\.(?!\.)\s*\b(" + "|".join(JS_RESERVED) + r")\b")
-BAD_IMPORT_RE = re.compile(r"^\s*import\s+(org\.kde\.ki18n|org\.kde\.kirigamiaddons)\b")
+BAD_IMPORT_RE = re.compile(
+    r"^\s*import\s+(org\.kde\.ki18n|org\.kde\.kirigamiaddons|org\.kde\.i18n\.localeData)\b"
+)
 
 
 def strip_comments_and_strings(src: str) -> str:
@@ -301,8 +305,16 @@ def run_self_tests() -> int:
         bool(check_source("t.qml", "import org.kde.kirigamiaddons.formcard")),
         "catches org.kde.kirigamiaddons.formcard import",
     )
+    ok(
+        bool(check_source("t.qml", "import org.kde.i18n.localeData as LocaleData")),
+        "catches top-level org.kde.i18n.localeData import",
+    )
 
     # Must allow
+    ok(
+        not check_source("t.qml", "const q = 'import org.kde.i18n.localeData as LD'"),
+        "allows lazy org.kde.i18n.localeData string probe",
+    )
     ok(not check_source("t.qml", 'x = { title: t, "public": pub }'), "allows quoted \"public\":")
     ok(not check_source("t.qml", 'x = { "interface": "" }'), "allows quoted \"interface\":")
     ok(not check_source("t.qml", 'const v = h["public"]'), "allows bracket [\"public\"]")

@@ -1291,7 +1291,12 @@ Seen in an offscreen render of the page; Plasma's own holidays page avoids it by
 Федерация", not "Россия". For a code it does not know it returns `undefined`, not an invalid
 object: `.name` on it throws. `Qt.locale("ru_UZ")`, a locale Qt lacks, silently answers
 `ru_RU` — its `nativeTerritoryName` is then "Россия" for Uzbekistan; check that `name` ends
-with the territory asked for. 2026-10-04.
+with the territory asked for. Third trap (issue #10): on Debian 13 (Plasma 6.3.6) and other
+distros that split KF6 QML packages, `qml6-module-org-kde-i18n-localedata` is **not** pulled
+in by `plasma-workspace` or `plasma-desktop`; a top-level `import org.kde.i18n.localeData`
+silently prevents the Holidays config tab from opening at all. Probe it lazily via
+`Qt.createQmlObject` inside `try/catch` and fall back to KHolidays' own names. 2026-10-04 /
+2027-01-01.
 
 ## A C++ model's rows from QML: neither `roleNames()` nor `roleForName()` is callable
 
