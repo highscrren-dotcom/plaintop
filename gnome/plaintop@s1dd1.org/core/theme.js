@@ -94,8 +94,7 @@ export function resolveTheme({
     const themeBg = preferDark ? '#1E1E1E' : '#FAFAFA';
     const themeAccent = resolveGnomeAccent(gnomeAccent);
 
-    // Desktop wallpaper pixel sampling is scheduled for Phase 4; until then, synthesize
-    // a polarity-aware background descriptor when wallpaper/adaptive mode is chosen without a sample.
+    // Fallback polarity-aware descriptor when adaptive/wallpaper/accent mode is resolved without a pixel sample.
     let effSample = sample;
     if (!effSample && (colorMode === 'wallpaper' || colorMode === 'adaptive' || colorMode === 'accent')) {
         const bgRgb = AdaptiveColors.parseHex(themeBg);

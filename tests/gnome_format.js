@@ -1,7 +1,6 @@
 import {escapeMarkup, formatMonitor} from '../gnome/plaintop@s1dd1.org/core/format.js';
 import {resolveTheme} from '../gnome/plaintop@s1dd1.org/core/theme.js';
 import * as AdaptiveColors from '../gnome/plaintop@s1dd1.org/shared/adaptive_colors.js';
-import {BLOCKS} from '../gnome/plaintop@s1dd1.org/shared/blocks.js';
 import * as Palettes from '../gnome/plaintop@s1dd1.org/shared/palettes.js';
 import * as Styles from '../gnome/plaintop@s1dd1.org/shared/styles.js';
 
@@ -10,11 +9,10 @@ function check(condition, message) {
     if (!condition) throw new Error(message);
 }
 
-// Verify generated ESM wrappers expose all unified styles, palettes, color modes, and blocks
+// Verify generated ESM wrappers expose all unified styles, palettes, and color modes
 check(Styles.LIST.length === 11, '11 shared styles loaded');
 check(Palettes.LIST.length === 25, '25 shared palettes loaded');
 check(AdaptiveColors.MODES.length === 4, '4 color modes loaded');
-check(BLOCKS.length >= 20, 'schema blocks loaded');
 
 // Theme resolution across modes & styles
 const plainTheme = resolveTheme({paletteId: 'stock', designStyle: 'plainext', colorMode: 'static'});

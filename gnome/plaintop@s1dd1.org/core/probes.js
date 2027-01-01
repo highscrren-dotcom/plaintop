@@ -51,7 +51,7 @@ async function listChildNames(dirPath, cancel = null) {
         }
     } finally {
         try {
-            enumerator.close(null);
+            enumerator.close_async(GLib.PRIORITY_DEFAULT, null, null);
         } catch (_) {}
     }
     return names;

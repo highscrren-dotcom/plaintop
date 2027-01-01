@@ -58,7 +58,7 @@ function decodePixbufAsync(bytes, width, height, cancel) {
                     reject(err);
                 } finally {
                     try {
-                        stream.close(null);
+                        stream.close_async(GLib.PRIORITY_DEFAULT, null, null);
                     } catch (_) {}
                 }
             }
@@ -324,5 +324,6 @@ export class ThemeService {
         this._listeners.clear();
         this._pixels = null;
         this._globalSample = null;
+        this._settings = null;
     }
 }

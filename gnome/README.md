@@ -8,13 +8,13 @@ Based on the experimental GNOME Shell prototype started by [`chrl-hunter`](https
 - **Monitor widget (`Main.layoutManager._backgroundGroup`, `reactive: false`):** click-through desktop rendering for hostname, OS/kernel, 12h/24h clock, date, CPU + sparkline, hwmon CPU/NVMe temperatures, load averages, RAM/Swap, multi-mount disks (with `GiB`/`TiB` scaling), optional per-process write I/O, network throughput + sparkline, battery, and uptime.
 - **WorkArea-safe corner anchors & z-order retention (`core/layout_math.js`, `core/ui_helpers.js`):** every widget anchors inside `getWorkAreaForMonitor()` (`top-left`, `top-right`, `bottom-left`, `bottom-right`, `center`), automatically clearing the top bar and Ubuntu Dock, and stays raised above newly recreated wallpaper actors in `_backgroundGroup`.
 - **Adaptive-by-default contrast (`color-mode: 'adaptive'`):** follows GNOME `color-scheme` (`default`/`prefer-light` = light, `prefer-dark` = dark), `accent-color`, and local wallpaper luminance out of the box, with luminance-aware text shadow for borderless styles.
-- **Spectrum widget (`St.DrawingArea` + Cairo):** ring/arc and horizontal line layouts, solid bars or segmented block ladders, outward/inward/both-ways growth, gradient frequency tinting, style guide rings/halo, EMA smoothing, and silent auto-hide; polls the repo's `spectrum/relay.py` (`127.0.0.1:8788`, also bundled into `tools/relay.py` + `tools/plainspectrum-relay.service`).
+- **Spectrum widget (`St.DrawingArea` + Cairo):** ring/arc and horizontal line layouts, solid bars or segmented block ladders, outward/inward/both-ways growth, gradient frequency tinting, style guide rings/halo, EMA smoothing, and silent auto-hide; polls the optional user-run [spectrum/relay.py](../spectrum/relay.py) (`127.0.0.1:8788`).
 - **Player widget (`org.mpris.MediaPlayer2.*` via `Gio.DBus`):** tracks active MPRIS players with `NameOwnerChanged` / `PropertiesChanged` / `Seeked`, supports player filtering, `playerNameMode` (0–3), progress bar, and optional clickable `⏮ ⏯ ⏭` controls (`player-click-through` toggle).
 - **Weather widget (`Soup 3` + shared sources & icons):** reuses [Sources.js](../weather/package/contents/ui/Sources.js) (Open-Meteo, MET Norway with `If-Modified-Since`/304, WeatherAPI.com, Visual Crossing) and ASCII icons from [Icons.js](../weather/package/contents/ui/Icons.js), with automatic timezone geocoding fallback when coordinates are omitted.
-- **Calendar widget (`tools/notes.py` via `Gio.Subprocess`):** 1- or 3-month grid with ISO week numbers, locale first day of week, styled today badges (`brackets`, `invert`, `underline`, etc.), upcoming events/todos list, and an optional quick-note bar writing via the bundled [notes.py](../calendar/package/contents/code/notes.py).
+- **Calendar widget (pure async GJS local `.ics` notes):** 1- or 3-month grid with ISO week numbers, locale first day of week, styled today badges (`brackets`, `invert`, `underline`, etc.), upcoming events/todos list, and an optional quick-note bar reading/writing RFC 5545 `.ics` files in `~/.local/share/plaincalendar/notes/` (compatible with KDE `plaincalendar`, zero Python or subprocesses).
 - **Wallpaper pixel sampling & adaptive contrast (`core/wallpaper.js`):** shared `ThemeService` asynchronously loads `org.gnome.desktop.background` (`picture-uri`, `picture-uri-dark`, XML slideshows, or synthetic gradients when `picture-options=none`) via `GdkPixbuf` at `96×54`, analyzes either per-widget regions (`adaptive-local`) or the full screen, and feeds `shared/AdaptiveColors.js` with `org.gnome.desktop.interface` hints (`color-scheme`, `accent-color`).
-- **Compositor-friendly async I/O (`core/probes.js`, `core/wallpaper.js`):** zero synchronous file reads in Shell runtime; `/proc`/`/sys`, HTTP, and wallpaper decoding run asynchronously, and the `/proc/<pid>` walk runs on its own slower `process-interval` timer (default 8 s).
-- **Full `gettext` i18n (`plaintop-gnome`) & EGO checks:** compiled `.mo` catalogs for all 9 repo languages (`de`, `es`, `fr`, `ja`, `pl`, `pt_BR`, `ru`, `uk`, `zh_CN`) and strict `extensions.gnome.org` static/bundle verification (`gnome/build.py --pack --check`).
+- **Compositor-friendly async I/O (`core/probes.js`, `core/wallpaper.js`, `core/local_notes.js`):** 100% pure async GJS with zero bundled Python/helper scripts, zero subprocesses, and zero synchronous file reads; `/proc`/`/sys`, `.ics` notes, HTTP, and wallpaper decoding run asynchronously, and the `/proc/<pid>` walk runs on its own slower `process-interval` timer (default 8 s).
+- **Full `gettext` i18n (`plaintop-gnome`) & EGO checks:** compiled `.mo` catalogs for all 9 repo languages (`de`, `es`, `fr`, `ja`, `pl`, `pt_BR`, `ru`, `uk`, `zh_CN`) and strict `extensions.gnome.org` static/bundle verification (`gnome/build.py --pack --check`, including ES import reachability and no pre-compiled `gschemas.compiled` in the zip).
 
 ## Screenshots
 
@@ -29,9 +29,9 @@ Based on the experimental GNOME Shell prototype started by [`chrl-hunter`](https
 Requires `python3`, `glib-compile-schemas` (`libglib2.0-bin` / `glib2`), and `msgfmt` (`gettext`).
 
 ```sh
-python3 gnome/build.py --check    # build shared/, tools/, locale/, schemas and run EGO checks
+python3 gnome/build.py --check    # build shared/, locale/, schemas and run EGO checks
 python3 gnome/build.py --install  # build and install to ~/.local/share/gnome-shell/extensions/plaintop@s1dd1.org
-python3 gnome/build.py --pack     # build, run EGO checks, and create dist/plaintop-gnome.zip
+python3 gnome/build.py --pack     # build, run EGO checks, and create dist/plaintop-gnome.zip (source schema XML only)
 ```
 
 Enable and open preferences in a live GNOME Shell session (restart session / log out and back in after first install on Wayland):
@@ -41,7 +41,7 @@ gnome-extensions enable plaintop@s1dd1.org
 gnome-extensions prefs plaintop@s1dd1.org
 ```
 
-If you enable the **Spectrum** widget without the Plasma plasmoid installed, start the bundled relay (`tools/relay.py` or `tools/plainspectrum-relay.service` with `cava` installed) so `http://127.0.0.1:8788/bands` is live.
+If you enable the **Spectrum** widget without the Plasma plasmoid installed, start [spectrum/relay.py](../spectrum/relay.py) (or `spectrum/plainspectrum-relay.service` with `cava` installed) from this repository so `http://127.0.0.1:8788/bands` is live.
 
 ## Development Checks
 

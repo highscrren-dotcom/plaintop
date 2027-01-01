@@ -663,7 +663,7 @@ msgid "Calendar Grid & Notes"
 msgstr ""
 
 #: gnome/plaintop@s1dd1.org/prefs.js:385
-msgid "Uses bundled tools/notes.py for local .ics notes and CalDAV/Google sync."
+msgid "Reads and writes local .ics notes in ~/.local/share/plaincalendar/notes/."
 msgstr ""
 
 #: gnome/plaintop@s1dd1.org/prefs.js:389

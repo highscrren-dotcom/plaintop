@@ -1,15 +1,11 @@
-// Calendar widget backed asynchronously by bundled tools/notes.py via Gio.Subprocess.
+// Calendar widget backed asynchronously by pure-GJS local RFC 5545 .ics notes.
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 import St from 'gi://St';
 
-import {
-    buildNotesSyncArgs,
-    buildNotesWriteArgs,
-    dayKey,
-    formatCalendar,
-} from '../core/calendar_format.js';
+import {dayKey, formatCalendar} from '../core/calendar_format.js';
+import {loadLocalNotes, writeLocalNote} from '../core/local_notes.js';
 import {
     applyBoxAndLabelTheme,
     attachToDesktopBackground,
@@ -19,11 +15,10 @@ import {
 } from '../core/ui_helpers.js';
 
 export class CalendarWidget {
-    constructor(settings, gettextFn, extPath = '', themeService = null) {
+    constructor(settings, gettextFn, themeService = null) {
         this._settings = settings;
         this._ = gettextFn || (s => s);
         this._themeService = themeService;
-        this._notesScript = extPath ? GLib.build_filenamev([extPath, 'tools', 'notes.py']) : '';
 
         this._cancel = null;
         this._box = null;
@@ -34,7 +29,6 @@ export class CalendarWidget {
         this._entry = null;
 
         this._tickTimer = 0;
-        this._killTimer = 0;
         this._settingsId = 0;
         this._mount = null;
         this._themeWatcher = null;
@@ -44,7 +38,6 @@ export class CalendarWidget {
         this._todayKey = dayKey(new Date());
         this._lastSyncMin = 0;
         this._notesDoc = {days: {}, upcoming: [], accounts: []};
-        this._activeProc = null;
         this._inFlight = false;
     }
 
@@ -154,86 +147,51 @@ export class CalendarWidget {
         }
     }
 
-    _submitEntry() {
+    async _submitEntry() {
         if (!this._entry) return;
         const text = this._entry.get_text().trim();
         this._entry.set_text('');
         this._entry.visible = false;
         if (!text) return;
 
-        const args = buildNotesWriteArgs({
-            account: this._settings.get_string('calendar-note-account'),
-            dateKey: dayKey(new Date()),
-            text,
-            uid: 'new',
-            upcoming: this._settings.get_int('calendar-upcoming'),
-        });
-        this._runNotes(args);
-    }
-
-    _syncNotes(force = false) {
-        if (!this._settings.get_boolean('calendar-notes-enabled')) return;
-        this._lastSyncMin = Math.floor(GLib.get_monotonic_time() / 60000000);
-        const args = buildNotesSyncArgs({
-            syncMinutes: this._settings.get_int('calendar-sync-minutes'),
-            upcoming: this._settings.get_int('calendar-upcoming'),
-            force,
-        });
-        this._runNotes(args);
-    }
-
-    _runNotes(argv) {
         const cancel = this._cancel;
-        if (!cancel || cancel.is_cancelled() || !this._notesScript || this._inFlight) return;
+        if (!cancel || cancel.is_cancelled() || this._inFlight) return;
         this._inFlight = true;
-
         try {
-            const proc = Gio.Subprocess.new(
-                ['python3', this._notesScript, ...argv],
-                Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE
-            );
-            this._activeProc = proc;
-
-            if (this._killTimer) {
-                GLib.source_remove(this._killTimer);
-                this._killTimer = 0;
-            }
-            this._killTimer = GLib.timeout_add_seconds(GLib.PRIORITY_DEFAULT, 25, () => {
-                this._killTimer = 0;
-                if (this._activeProc === proc) {
-                    try {
-                        proc.force_exit();
-                    } catch (_) {}
-                }
-                return GLib.SOURCE_REMOVE;
+            const doc = await writeLocalNote(dayKey(new Date()), text, cancel, {
+                upcoming: this._settings.get_int('calendar-upcoming'),
             });
-
-            proc.communicate_utf8_async(null, cancel, (p, res) => {
-                if (this._killTimer) {
-                    GLib.source_remove(this._killTimer);
-                    this._killTimer = 0;
-                }
-                if (this._activeProc === p) this._activeProc = null;
-                this._inFlight = false;
-                if (!cancel || cancel !== this._cancel || cancel.is_cancelled()) return;
-
-                try {
-                    const [ok, stdout] = p.communicate_utf8_finish(res);
-                    if (ok && p.get_successful() && stdout) {
-                        const doc = JSON.parse(stdout);
-                        if (doc && doc.days) {
-                            this._notesDoc = doc;
-                            this._render();
-                        }
-                    }
-                } catch (_) {}
-            });
+            if (!cancel || cancel !== this._cancel || cancel.is_cancelled()) return;
+            this._notesDoc = doc;
+            this._render();
         } catch (error) {
-            this._activeProc = null;
-            this._inFlight = false;
-            if (cancel && !cancel.is_cancelled()) {
-                console.error(`plaintop calendar notes.py: ${error.message}`);
+            if (cancel && cancel === this._cancel && !cancel.is_cancelled()) {
+                console.error(`plaintop calendar write: ${error.message}`);
             }
+        } finally {
+            if (cancel === this._cancel) this._inFlight = false;
+        }
+    }
+
+    async _syncNotes() {
+        if (!this._settings.get_boolean('calendar-notes-enabled')) return;
+        const cancel = this._cancel;
+        if (!cancel || cancel.is_cancelled() || this._inFlight) return;
+        this._lastSyncMin = Math.floor(GLib.get_monotonic_time() / 60000000);
+        this._inFlight = true;
+        try {
+            const doc = await loadLocalNotes(cancel, {
+                upcoming: this._settings.get_int('calendar-upcoming'),
+            });
+            if (!cancel || cancel !== this._cancel || cancel.is_cancelled()) return;
+            this._notesDoc = doc;
+            this._render();
+        } catch (error) {
+            if (cancel && cancel === this._cancel && !cancel.is_cancelled()) {
+                console.error(`plaintop calendar load: ${error.message}`);
+            }
+        } finally {
+            if (cancel === this._cancel) this._inFlight = false;
         }
     }
 
@@ -308,10 +266,6 @@ export class CalendarWidget {
             GLib.source_remove(this._tickTimer);
             this._tickTimer = 0;
         }
-        if (this._killTimer) {
-            GLib.source_remove(this._killTimer);
-            this._killTimer = 0;
-        }
         if (this._settingsId && this._settings) {
             this._settings.disconnect(this._settingsId);
             this._settingsId = 0;
@@ -323,12 +277,6 @@ export class CalendarWidget {
         if (this._cancel) {
             this._cancel.cancel();
             this._cancel = null;
-        }
-        if (this._activeProc) {
-            try {
-                this._activeProc.force_exit();
-            } catch (_) {}
-            this._activeProc = null;
         }
         if (this._mount) {
             this._mount.destroy();
@@ -345,5 +293,7 @@ export class CalendarWidget {
         this._notesDoc = {days: {}, upcoming: [], accounts: []};
         this._inFlight = false;
         this._theme = null;
+        this._themeService = null;
+        this._settings = null;
     }
 }

@@ -249,10 +249,16 @@ export class SpectrumWidget {
         const count = Math.max(2, opts.bars);
         const url = `http://127.0.0.1:${opts.port}/bands?bars=${count}${opts.mono ? '&mono=1' : ''}`;
         const msg = Soup.Message.new('GET', url);
+        if (!msg) {
+            this._inFlight = false;
+            this._handlePollFailure();
+            this._scheduleNextPoll();
+            return;
+        }
 
         this._session.send_and_read_async(msg, GLib.PRIORITY_DEFAULT, cancel, (sess, res) => {
-            this._inFlight = false;
             if (!cancel || cancel !== this._cancel || cancel.is_cancelled()) return;
+            this._inFlight = false;
 
             try {
                 const bytes = sess.send_and_read_finish(res);
@@ -476,5 +482,7 @@ export class SpectrumWidget {
         this._failCount = 0;
         this._inFlight = false;
         this._theme = null;
+        this._themeService = null;
+        this._settings = null;
     }
 }

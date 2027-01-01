@@ -39,7 +39,7 @@ export default class PlaintopExtension extends Extension {
             calendar: {
                 key: 'enable-calendar',
                 instance: null,
-                create: () => new CalendarWidget(this._settings, _, this.path, this._themeService),
+                create: () => new CalendarWidget(this._settings, _, this._themeService),
             },
         };
 

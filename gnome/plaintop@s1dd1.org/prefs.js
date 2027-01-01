@@ -404,7 +404,7 @@ export default class PlaintopPreferences extends ExtensionPreferences {
 
         const calPlaceGroup = new Adw.PreferencesGroup({
             title: esc(_('Calendar Grid & Notes')),
-            description: esc(_('Uses bundled tools/notes.py for local .ics notes and CalDAV/Google sync.')),
+            description: esc(_('Reads and writes local .ics notes in ~/.local/share/plaincalendar/notes/.')),
         });
         calendarPage.add(calPlaceGroup);
 
@@ -451,7 +451,6 @@ export default class PlaintopPreferences extends ExtensionPreferences {
         calNotesGroup.add(enableNotesRow);
         settings.bind('calendar-notes-enabled', enableNotesRow, 'active', Gio.SettingsBindFlags.DEFAULT);
 
-        calNotesGroup.add(bindEntryRow(settings, 'calendar-note-account', _('Note Account ID')));
         addSpinRows(calNotesGroup, settings, [
             ['calendar-sync-minutes', _('Sync Interval (minutes)'), 1, 120, 1, 5],
             ['calendar-upcoming', _('Upcoming Lines'), 0, 10, 1, 1],

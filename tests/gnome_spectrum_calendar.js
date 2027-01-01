@@ -2,14 +2,16 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
 import {
-    buildNotesSyncArgs,
-    buildNotesWriteArgs,
+    buildNotesDoc,
     dayKey,
-    encodeBase64Utf8,
     formatCalendar,
     isoWeek,
+    parseIcsText,
+    parseNoteHead,
     resolveFirstDay,
+    serializeNoteIcs,
 } from '../gnome/plaintop@s1dd1.org/core/calendar_format.js';
+import {loadLocalNotes, writeLocalNote} from '../gnome/plaintop@s1dd1.org/core/local_notes.js';
 import {
     bandRatio,
     blendRgb,
@@ -92,19 +94,45 @@ check(hR > 0 && hG > 0 && hB > 0 && Math.abs(hA - 0.5) < 1e-6, 'hexToRgba conver
 const cTheme = resolveTheme({pluginId: 'org.s1dd1.plaincalendar', paletteId: 'catppuccin-mocha', designStyle: 'card'});
 check(Boolean(cTheme.colors.today) && Boolean(cTheme.colors.note) && Boolean(cTheme.colors.holiday), 'calendar theme resolves special roles');
 
-// ── Calendar formatter & notes.py argv helpers ─────────────────────────────────
+// ── Calendar formatter & RFC 5545 pure-JS .ics helpers ─────────────────────────
 const sampleDate = new Date(2026, 11, 11); // 2026-12-11
 check(dayKey(sampleDate) === '2026-12-11', 'dayKey zero-pads date');
 check(isoWeek(new Date(2026, 0, 1)) === 1 && isoWeek(new Date(2026, 11, 28)) === 53, 'isoWeek handles year boundaries');
 check(resolveFirstDay(0, 'en-US') === 7 && resolveFirstDay(0, 'ru-RU') === 1 && resolveFirstDay(6, 'en-US') === 6, 'resolveFirstDay follows locale or explicit setting');
-check(encodeBase64Utf8('Hello') === 'SGVsbG8=', 'encodeBase64Utf8 ASCII');
 
-const syncArgs = buildNotesSyncArgs({syncMinutes: 10, upcoming: 4, force: true});
-check(syncArgs.join(' ') === 'sync --every 10 --upcoming 4 --force', 'buildNotesSyncArgs with force');
-const setArgs = buildNotesWriteArgs({account: 'local', dateKey: '2026-12-11', text: '14:30 Standup', uid: 'new', upcoming: 3});
-check(setArgs[0] === 'set' && setArgs[1] === 'local' && setArgs[2] === '2026-12-11', 'buildNotesWriteArgs set');
-const delArgs = buildNotesWriteArgs({account: 'local', dateKey: '2026-12-11', text: '   ', uid: 'u1', upcoming: 3});
-check(delArgs[0] === 'delete' && delArgs[3] === '--uid' && delArgs[4] === 'u1', 'buildNotesWriteArgs empty text triggers delete');
+const headTimed = parseNoteHead('14:30-15:15 Dentist');
+check(headTimed.start?.[0] === 14 && headTimed.start?.[1] === 30 && headTimed.end?.[0] === 15 && headTimed.summary === 'Dentist', 'parseNoteHead timed range');
+const headBang = parseNoteHead('!Buy milk');
+check(headBang.bang === '!' && headBang.start === null && headBang.summary === 'Buy milk', 'parseNoteHead exclamation reminder');
+
+const icsTimed = serializeNoteIcs('2026-12-11', '14:30 Standup, daily; team\\ops\nBring notes', {
+    uid: 'plaincalendar-2026-12-11-abc123@test',
+    hostname: 'test',
+    nowDate: new Date('2026-12-11T10:00:00Z'),
+});
+check(icsTimed.includes('BEGIN:VEVENT') && icsTimed.includes('TRIGGER:-PT10M') && icsTimed.includes('Standup\\, daily\\; team\\\\ops'), 'serializeNoteIcs escapes and adds VALARM');
+const parsedTimed = parseIcsText(icsTimed);
+check(parsedTimed.length === 1 && parsedTimed[0].summary === 'Standup, daily; team\\ops' && parsedTimed[0].own === true, 'parseIcsText roundtrips escaped UTF-8 timed note');
+
+const icsTodo = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'BEGIN:VTODO',
+    'UID:todo-1',
+    'DUE;VALUE=DATE:20261212',
+    'SUMMARY:Submit EGO v2',
+    'STATUS:NEEDS-ACTION',
+    'END:VTODO',
+    'BEGIN:VTODO',
+    'UID:todo-2',
+    'DUE;VALUE=DATE:20261212',
+    'SUMMARY:Old done task',
+    'STATUS:COMPLETED',
+    'END:VTODO',
+    'END:VCALENDAR',
+].join('\r\n');
+const docTodo = buildNotesDoc(parseIcsText(icsTodo), sampleDate, 3);
+check(docTodo.upcoming.length === 1 && docTodo.upcoming[0].summary === 'Submit EGO v2', 'buildNotesDoc excludes completed todos from upcoming');
 
 const cal1 = formatCalendar(sampleDate, null, {
     months: 1,
@@ -135,7 +163,7 @@ const calUnderline = formatCalendar(sampleDate, null, {
 });
 check(calUnderline.markup.includes('underline="single"'), 'underline todayMode renders Pango underline');
 
-// ── End-to-end Gio.Subprocess smoke against bundled tools/notes.py ─────────────
+// ── End-to-end pure-GJS async local .ics roundtrip ────────────────────────────
 function removeTree(dirFile) {
     try {
         const iter = dirFile.enumerate_children('standard::name,standard::type', Gio.FileQueryInfoFlags.NONE, null);
@@ -150,46 +178,50 @@ function removeTree(dirFile) {
     } catch (_) {}
 }
 
+function runAsync(promise) {
+    const loop = new GLib.MainLoop(null, false);
+    let result;
+    let failure = null;
+    promise.then(
+        val => {
+            result = val;
+            loop.quit();
+        },
+        err => {
+            failure = err;
+            loop.quit();
+        }
+    );
+    loop.run();
+    if (failure) throw failure;
+    return result;
+}
+
 const tmpRoot = GLib.dir_make_tmp('plaintop-gnome-cal-XXXXXX');
 try {
-    const cfgDir = GLib.build_filenamev([tmpRoot, 'config']);
-    const cacheDir = GLib.build_filenamev([tmpRoot, 'cache']);
-    const dataDir = GLib.build_filenamev([tmpRoot, 'data']);
-    const notesPath = GLib.build_filenamev([GLib.get_current_dir(), 'gnome/plaintop@s1dd1.org/tools/notes.py']);
-
-    const runNotes = argv => {
-        const launcher = new Gio.SubprocessLauncher({
-            flags: Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE,
-        });
-        launcher.setenv('XDG_CONFIG_HOME', cfgDir, true);
-        launcher.setenv('XDG_CACHE_HOME', cacheDir, true);
-        launcher.setenv('XDG_DATA_HOME', dataDir, true);
-        const proc = launcher.spawnv(['python3', notesPath, ...argv]);
-        const [ok, stdout, stderr] = proc.communicate_utf8(null, null);
-        check(ok && proc.get_successful(), `notes.py ${argv[0]} failed: ${stderr}`);
-        return JSON.parse(stdout);
-    };
+    const notesDir = GLib.build_filenamev([tmpRoot, 'plaincalendar', 'notes']);
+    const missing = runAsync(loadLocalNotes(null, {upcoming: 3, dirPath: notesDir}));
+    check(missing.upcoming.length === 0 && Object.keys(missing.days).length === 0, 'missing notes dir returns empty doc');
 
     const todayStr = dayKey(new Date());
-    runNotes(buildNotesWriteArgs({
-        account: 'local',
-        dateKey: todayStr,
-        text: '!Встреча команды',
-        uid: 'new',
+    const written = runAsync(writeLocalNote(todayStr, '!Встреча команды\nОбсудить релиз', null, {
         upcoming: 3,
+        dirPath: notesDir,
     }));
-    const dumped = runNotes(['dump', '--upcoming', '3']);
-    check(Boolean(dumped.days[todayStr]?.length), 'notes.py stores UTF-8 note for today');
-    check(dumped.upcoming.some(u => u.summary === 'Встреча команды'), 'notes.py exposes upcoming event');
+    check(Boolean(written.days[todayStr]?.length), 'local_notes stores UTF-8 note for today');
+    check(written.upcoming.some(u => u.summary === 'Встреча команды'), 'local_notes exposes upcoming event');
 
-    const withNotes = formatCalendar(new Date(), dumped, {
+    const reloaded = runAsync(loadLocalNotes(null, {upcoming: 3, dirPath: notesDir}));
+    check(reloaded.upcoming.some(u => u.summary === 'Встреча команды'), 'local_notes reloads saved .ics file');
+
+    const withNotes = formatCalendar(new Date(), reloaded, {
         months: 1,
         locale: 'en-US',
         notesOn: true,
         upcoming: 3,
         colors: cTheme.colors,
     });
-    check(withNotes.upcomingCount >= 1 && withNotes.plainLines.some(l => l.includes('Встреча команды')), 'calendar renders UTF-8 note from notes.py');
+    check(withNotes.upcomingCount >= 1 && withNotes.plainLines.some(l => l.includes('Встреча команды')), 'calendar renders UTF-8 note from local_notes.js');
 } finally {
     removeTree(Gio.File.new_for_path(tmpRoot));
 }

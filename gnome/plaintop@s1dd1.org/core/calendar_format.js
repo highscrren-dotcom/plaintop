@@ -1,8 +1,10 @@
-// Pure JS calendar grid, notes.py argv helpers, and Pango markup formatter (GJS and Node safe).
+// Pure JS calendar grid, RFC 5545 local .ics helpers, and Pango markup formatter (GJS and Node safe).
 import {escapeMarkup, fitParts, span} from './format.js';
 
-const B64_ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
 const SUNDAY_FIRST_COUNTRIES = new Set(['US', 'CA', 'MX', 'BR', 'CO', 'PE', 'VE', 'JP', 'TW', 'IL', 'SA', 'AE', 'PH']);
+const NOTE_HEAD_RE = /^(!?)\s*(\d{1,2})[:.](\d{2})(?:\s*[-\u2013\u2014]\s*(\d{1,2})[:.](\d{2}))?(?:\s+(.*))?$/;
+const ICS_PRODID = '-//s1dd1//plaintop-gnome//EN';
+const UTF8_ENCODER = new TextEncoder();
 
 export function dayKey(d) {
     const dt = d instanceof Date ? d : new Date(d);
@@ -32,50 +34,245 @@ export function weekendSet() {
     return [6, 0];
 }
 
-export function encodeBase64Utf8(text) {
-    const bytes = new TextEncoder().encode(String(text ?? ''));
-    let out = '';
-    for (let i = 0; i < bytes.length; i += 3) {
-        const b0 = bytes[i];
-        const has1 = i + 1 < bytes.length;
-        const has2 = i + 2 < bytes.length;
-        const b1 = has1 ? bytes[i + 1] : 0;
-        const b2 = has2 ? bytes[i + 2] : 0;
-        const n = (b0 << 16) | (b1 << 8) | b2;
-        out += B64_ALPHA[(n >> 18) & 63];
-        out += B64_ALPHA[(n >> 12) & 63];
-        out += has1 ? B64_ALPHA[(n >> 6) & 63] : '=';
-        out += has2 ? B64_ALPHA[n & 63] : '=';
+export function parseNoteHead(line) {
+    const clean = String(line ?? '').trim();
+    const m = NOTE_HEAD_RE.exec(clean);
+    if (m) {
+        const [, bang, h1, m1, h2, m2, rest] = m;
+        const start = [Number(h1), Number(m1)];
+        const end = h2 !== undefined ? [Number(h2), Number(m2)] : null;
+        if (start[0] < 24 && start[1] < 60 && (!end || (end[0] < 24 && end[1] < 60))) {
+            return {bang, start, end, summary: (rest || '').trim()};
+        }
     }
-    return out;
+    if (clean.startsWith('!')) {
+        return {bang: '!', start: null, end: null, summary: clean.slice(1).trim()};
+    }
+    return {bang: '', start: null, end: null, summary: clean};
 }
 
-export function buildNotesSyncArgs({syncMinutes = 15, upcoming = 3, force = false} = {}) {
-    const args = [
-        'sync',
-        '--every',
-        String(Math.max(1, Number(syncMinutes) || 15)),
-        '--upcoming',
-        String(Math.max(1, Number(upcoming) || 3)),
+function escapeIcsText(text) {
+    return String(text ?? '')
+        .replace(/\r/g, '')
+        .replace(/\\/g, '\\\\')
+        .replace(/\n/g, '\\n')
+        .replace(/,/g, '\\,')
+        .replace(/;/g, '\\;');
+}
+
+function unescapeIcsText(text) {
+    return String(text ?? '').replace(/\\([\\nN,;])/g, (_m, ch) => {
+        if (ch === 'n' || ch === 'N') return '\n';
+        return ch;
+    });
+}
+
+function foldIcsLine(line) {
+    const out = [];
+    let cur = '';
+    for (const ch of String(line ?? '')) {
+        if (UTF8_ENCODER.encode(cur + ch).length > 74) {
+            out.push(cur);
+            cur = ` ${ch}`;
+        } else {
+            cur += ch;
+        }
+    }
+    out.push(cur);
+    return out.join('\r\n');
+}
+
+function formatUtcStamp(dateObj) {
+    const d = dateObj instanceof Date ? dateObj : new Date();
+    const p = n => String(n).padStart(2, '0');
+    return `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}` +
+        `T${p(d.getUTCHours())}${p(d.getUTCMinutes())}${p(d.getUTCSeconds())}Z`;
+}
+
+function formatDateCompact(dateObj) {
+    const p = n => String(n).padStart(2, '0');
+    return `${dateObj.getFullYear()}${p(dateObj.getMonth() + 1)}${p(dateObj.getDate())}`;
+}
+
+export function serializeNoteIcs(dateKeyStr, text, {uid = '', hostname = 'host', nowDate = new Date()} = {}) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateKeyStr || '').trim());
+    if (!m) throw new Error(`Invalid note date: ${dateKeyStr}`);
+    const year = Number(m[1]);
+    const month = Number(m[2]) - 1;
+    const day = Number(m[3]);
+    const safeHost = String(hostname || 'host').replace(/[^A-Za-z0-9.-]/g, '') || 'host';
+    const noteUid = uid || `plaincalendar-${dateKeyStr}-${Math.floor(Math.random() * 0x1000000).toString(16).padStart(6, '0')}@${safeHost}`;
+
+    const lines = String(text ?? '').trim().split('\n').map(l => l.replace(/\s+$/, ''));
+    const head = parseNoteHead(lines[0] || '');
+    const description = lines.slice(1).join('\n').trim();
+    const props = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        `PRODID:${ICS_PRODID}`,
+        'BEGIN:VEVENT',
+        `UID:${noteUid}`,
+        `DTSTAMP:${formatUtcStamp(nowDate)}`,
     ];
-    if (force) args.push('--force');
-    return args;
+
+    let alarm = '';
+    if (head.start) {
+        const begins = new Date(year, month, day, head.start[0], head.start[1], 0);
+        let ends = head.end
+            ? new Date(year, month, day, head.end[0], head.end[1], 0)
+            : new Date(begins.getTime() + 3600000);
+        if (ends <= begins) ends = new Date(begins.getTime() + 3600000);
+        props.push(`DTSTART:${formatUtcStamp(begins)}`);
+        props.push(`DTEND:${formatUtcStamp(ends)}`);
+        alarm = 'TRIGGER:-PT10M';
+    } else {
+        const startDay = new Date(year, month, day);
+        const nextDay = new Date(year, month, day + 1);
+        props.push(`DTSTART;VALUE=DATE:${formatDateCompact(startDay)}`);
+        props.push(`DTEND;VALUE=DATE:${formatDateCompact(nextDay)}`);
+        if (head.bang) {
+            alarm = `TRIGGER;VALUE=DATE-TIME:${formatUtcStamp(new Date(year, month, day, 9, 0, 0))}`;
+        }
+    }
+
+    props.push(`SUMMARY:${escapeIcsText(head.summary)}`);
+    if (description) {
+        props.push(`DESCRIPTION:${escapeIcsText(description)}`);
+    }
+    if (alarm) {
+        props.push(
+            'BEGIN:VALARM',
+            'ACTION:DISPLAY',
+            `DESCRIPTION:${escapeIcsText(head.summary || 'plaintop')}`,
+            alarm,
+            'END:VALARM'
+        );
+    }
+    props.push('END:VEVENT', 'END:VCALENDAR');
+    return `${props.map(foldIcsLine).join('\r\n')}\r\n`;
 }
 
-export function buildNotesWriteArgs({account = 'local', dateKey, text, uid = 'new', upcoming = 3} = {}) {
-    const acc = String(account || '').trim() || 'local';
-    const up = String(Math.max(1, Number(upcoming) || 3));
-    const body = String(text ?? '');
-    if (!body.trim()) {
-        const args = ['delete', acc, String(dateKey)];
-        if (uid) args.push('--uid', String(uid));
-        args.push('--upcoming', up);
-        return args;
+function parseIcsDateProp(params, value) {
+    const raw = String(value || '').trim();
+    const isDateOnly = /(?:^|;)VALUE=DATE(?:;|$)/i.test(params) || /^\d{8}$/.test(raw);
+    if (isDateOnly) {
+        const dm = /^(\d{4})(\d{2})(\d{2})/.exec(raw);
+        if (!dm) return null;
+        return {date: `${dm[1]}-${dm[2]}-${dm[3]}`, time: ''};
     }
-    const args = ['set', acc, String(dateKey), encodeBase64Utf8(body)];
-    if (uid) args.push('--uid', String(uid));
-    args.push('--upcoming', up);
-    return args;
+    const tm = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})?(Z)?$/i.exec(raw);
+    if (!tm) return null;
+    const [, y, mo, d, h, mi, s = '00', z] = tm;
+    const dt = z
+        ? new Date(Date.UTC(Number(y), Number(mo) - 1, Number(d), Number(h), Number(mi), Number(s)))
+        : new Date(Number(y), Number(mo) - 1, Number(d), Number(h), Number(mi), Number(s));
+    const p = n => String(n).padStart(2, '0');
+    return {
+        date: dayKey(dt),
+        time: `${p(dt.getHours())}:${p(dt.getMinutes())}`,
+    };
+}
+
+export function parseIcsText(icsText) {
+    const unfolded = String(icsText ?? '').replace(/\r?\n[ \t]/g, '');
+    const entries = [];
+    let current = null;
+    let inAlarm = false;
+
+    for (const rawLine of unfolded.split(/\r?\n/)) {
+        const line = rawLine.trim();
+        if (!line) continue;
+        const upper = line.toUpperCase();
+        if (upper === 'BEGIN:VALARM') {
+            if (current) inAlarm = true;
+            continue;
+        }
+        if (upper === 'END:VALARM') {
+            inAlarm = false;
+            continue;
+        }
+        if (upper === 'BEGIN:VEVENT' || upper === 'BEGIN:VTODO') {
+            current = {
+                kind: upper === 'BEGIN:VTODO' ? 'todo' : 'event',
+                uid: '',
+                summary: '',
+                dtstart: null,
+                due: null,
+                status: '',
+            };
+            inAlarm = false;
+            continue;
+        }
+        if (upper === 'END:VEVENT' || upper === 'END:VTODO') {
+            if (current) {
+                const when = current.kind === 'todo' ? (current.due || current.dtstart) : current.dtstart;
+                if (when && when.date) {
+                    const uid = current.uid || '';
+                    entries.push({
+                        uid,
+                        date: when.date,
+                        time: when.time || '',
+                        summary: current.summary || '',
+                        kind: current.kind,
+                        done: current.status.toUpperCase() === 'COMPLETED',
+                        own: uid.startsWith('plaincalendar-'),
+                        account: 'local',
+                    });
+                }
+            }
+            current = null;
+            inAlarm = false;
+            continue;
+        }
+        if (!current || inAlarm) continue;
+
+        const colon = line.indexOf(':');
+        if (colon < 0) continue;
+        const left = line.slice(0, colon);
+        const value = line.slice(colon + 1);
+        const semi = left.indexOf(';');
+        const name = (semi >= 0 ? left.slice(0, semi) : left).toUpperCase();
+        const params = semi >= 0 ? left.slice(semi + 1) : '';
+
+        if (name === 'UID') current.uid = value.trim();
+        else if (name === 'SUMMARY') current.summary = unescapeIcsText(value).trim();
+        else if (name === 'STATUS') current.status = value.trim();
+        else if (name === 'DTSTART') current.dtstart = parseIcsDateProp(params, value);
+        else if (name === 'DUE') current.due = parseIcsDateProp(params, value);
+    }
+
+    return entries;
+}
+
+export function buildNotesDoc(entries, nowDate = new Date(), upcomingLimit = 3) {
+    const todayStr = dayKey(nowDate);
+    const days = {};
+    const future = [];
+    const list = Array.isArray(entries) ? entries : [];
+
+    for (const entry of list) {
+        if (!entry || !entry.date) continue;
+        if (!days[entry.date]) days[entry.date] = [];
+        days[entry.date].push(entry);
+        if (entry.date >= todayStr && !entry.done) {
+            future.push(entry);
+        }
+    }
+
+    future.sort((a, b) => {
+        if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+        const ta = a.time || '';
+        const tb = b.time || '';
+        if (ta !== tb) return ta < tb ? -1 : 1;
+        return String(a.summary || '').localeCompare(String(b.summary || ''));
+    });
+
+    const limit = Math.max(0, Number(upcomingLimit) || 0);
+    return {
+        days,
+        upcoming: future.slice(0, limit),
+        accounts: [],
+    };
 }
 
 function pushPart(parts, text, role, rawMarkup = '') {

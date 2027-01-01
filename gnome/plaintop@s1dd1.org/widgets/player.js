@@ -497,5 +497,7 @@ export class PlayerWidget {
         this._players.clear();
         this._activeBus = '';
         this._theme = null;
+        this._themeService = null;
+        this._settings = null;
     }
 }

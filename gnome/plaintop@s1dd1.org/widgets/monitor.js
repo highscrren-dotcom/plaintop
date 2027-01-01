@@ -335,5 +335,7 @@ export class MonitorWidget {
         this._fastBusy = false;
         this._procBusy = false;
         this._theme = null;
+        this._themeService = null;
+        this._settings = null;
     }
 }

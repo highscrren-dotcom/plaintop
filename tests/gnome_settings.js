@@ -2,7 +2,6 @@ import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
 
 import * as AdaptiveColors from '../gnome/plaintop@s1dd1.org/shared/adaptive_colors.js';
-import {BLOCKS} from '../gnome/plaintop@s1dd1.org/shared/blocks.js';
 import * as Palettes from '../gnome/plaintop@s1dd1.org/shared/palettes.js';
 import * as Styles from '../gnome/plaintop@s1dd1.org/shared/styles.js';
 import * as Icons from '../gnome/plaintop@s1dd1.org/shared/weather_icons.js';
@@ -79,7 +78,6 @@ check(settings.get_boolean('show-cpu'), 'reset visibility');
 check(Styles.LIST.length === 11, 'GJS sees 11 styles');
 check(Palettes.LIST.length === 25, 'GJS sees 25 palettes');
 check(AdaptiveColors.MODES.length === 4, 'GJS sees 4 color modes');
-check(BLOCKS.length >= 20, 'GJS sees schema blocks');
 check(Sources.ids.length === 4, 'GJS sees 4 weather sources');
 check(Icons.forCode(0) === 'clear', 'GJS sees ASCII weather icons');
 

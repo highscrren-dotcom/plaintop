@@ -136,6 +136,10 @@ export class WeatherWidget {
                 return;
             }
             const msg = Soup.Message.new('GET', url);
+            if (!msg) {
+                reject(new Error('invalid url'));
+                return;
+            }
             for (const [k, v] of Object.entries(headers)) {
                 if (k.toLowerCase() === 'user-agent') {
                     this._session.user_agent = String(v);
@@ -176,7 +180,7 @@ export class WeatherWidget {
             const city = parts[parts.length - 1].replace(/_/g, ' ');
             const res = await this._httpGet(
                 `${GEOCODER_URL}?name=${encodeURIComponent(city)}&count=1&format=json`,
-                {'User-Agent': 'plainweather/0.1 github.com/highscrren-dotcom/plaintop'}
+                {'User-Agent': 'plaintop-gnome/1.0 (+https://github.com/highscrren-dotcom/plaintop)'}
             );
             if (res.status !== 200) return;
             const doc = JSON.parse(res.text);
@@ -422,5 +426,7 @@ export class WeatherWidget {
         this._weather = null;
         this._lastBody = null;
         this._theme = null;
+        this._themeService = null;
+        this._settings = null;
     }
 }

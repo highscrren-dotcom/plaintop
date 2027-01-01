@@ -664,8 +664,8 @@ msgid "Calendar Grid & Notes"
 msgstr "Сетка календаря и заметки"
 
 #: gnome/plaintop@s1dd1.org/prefs.js:385
-msgid "Uses bundled tools/notes.py for local .ics notes and CalDAV/Google sync."
-msgstr "Использует встроенный tools/notes.py для локальных заметок .ics и CalDAV/Google."
+msgid "Reads and writes local .ics notes in ~/.local/share/plaincalendar/notes/."
+msgstr "Читает и сохраняет локальные заметки .ics в ~/.local/share/plaincalendar/notes/."
 
 #: gnome/plaintop@s1dd1.org/prefs.js:389
 msgid "Enable Calendar Widget"
