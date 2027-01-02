@@ -939,9 +939,9 @@ def lead_of(e):
 def shown(e, account_id, day):
     return {"account": account_id, "uid": e.get("uid", ""), "kind": e["kind"],
             "summary": e.get("summary", ""), "description": e.get("description", ""),
-            "time": e.get("time", ""), "end": e.get("end", ""), "done": bool(e.get("done")),
-            "own": is_own(e), "alarm": bool(e.get("alarms")), "lead": lead_of(e),
-            "text": own_text(e) if is_own(e) else "",
+            "time": e.get("time", ""), "end": e.get("end", ""), "minutes": int(e.get("minutes") or 0),
+            "done": bool(e.get("done")), "own": is_own(e), "alarm": bool(e.get("alarms")),
+            "lead": lead_of(e), "text": own_text(e) if is_own(e) else "",
             "date": day.isoformat(), "start": e["start"]}
 
 
@@ -1060,7 +1060,9 @@ def ended(item, now):
         day = dt.date.fromisoformat(item["date"])
         start = dt.datetime.combine(day, dt.datetime.strptime(item["time"], "%H:%M").time())
         end = start
-        if item.get("end"):
+        if int(item.get("minutes") or 0) > 0:
+            end = start + dt.timedelta(minutes=int(item["minutes"]))
+        elif item.get("end"):
             end = dt.datetime.combine(day, dt.datetime.strptime(item["end"], "%H:%M").time())
             if end < start:
                 end += dt.timedelta(days=1)

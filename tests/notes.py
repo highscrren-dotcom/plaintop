@@ -563,6 +563,11 @@ def test_reminders():
     ok(notes.own_text(back) == "!Купить молоко", "…and the bang comes back: " + repr(notes.own_text(back)))
     back = notes.parse_ics(notes.own_ics("2026-10-09", "Просто заметка"))[0]
     ok(back["alarms"] == [] and notes.own_text(back) == "Просто заметка", "plain text stays plain")
+    midnight_e = notes.parse_ics(notes.own_ics("2026-10-09", "23:30 Полночь", lead=-1))[0]
+    midnight_item = notes.shown(midnight_e, "local", dt.date(2026, 10, 9))
+    ok(midnight_item["minutes"] == 60, "shown preserves duration in minutes across midnight")
+    ok(not notes.ended(midnight_item, dt.datetime(2026, 10, 9, 23, 45)), "midnight event still going at 23:45")
+    ok(notes.ended(midnight_item, dt.datetime(2026, 10, 10, 0, 35)), "midnight event ended at 00:35")
 
     # Through the CLI: a timed note tomorrow at 12:00 rings at 11:50; ack, snooze, claim.
     tomorrow = (dt.date.today() + dt.timedelta(days=1)).isoformat()
