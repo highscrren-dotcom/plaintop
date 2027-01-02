@@ -93,6 +93,20 @@ the live page cache briefly).
   `5a845e41e10d6bcce66cc6964da2159b` ~1 minute after the update (typical Pling OCS API cache
   lag; tags already include `plaintop` + all 5 user/system tags).
 
+✅ Uploaded & verified 2027-01-02 (sync with GitHub release `v0.13`, commit `5d2ed69`):
+- `plaincalendar` `0.8` (`https://store.kde.org/p/2377077/`, MD5
+  `0d6b1dfbe6c179dc3118c6956519c42b`, SHA256
+  `4d5e90c1f82f1bb1d2b6028f59abf5679d4f7bb0e1e7af498c95ba631465bd3d`): serves
+  `plaincalendar-0.8.plasmoid` (`0.29 MB`, file ID `1798876532`, displayed MD5 `0d6b...9c42`) as
+  the single active file (`plaincalendar-0.7.plasmoid` archived keeping 34 downloads; `1 files ( 5
+  archived ) 1.38 MB`), Details `version: 0.8`, Changelog `0.8` (`Changelogs (4)`, `update_id`
+  `125266`), category (`Plasma 6 Calendars`), EN + RU Description, logo, 2 gallery slides
+  (`plaincalendar-gallery1.png`, `plaintop-suite.png`), and all 5 user tags (`calendar`, `month`,
+  `plaintop`, `text`, `week`) + 8 system tags preserved. Live OCS API was still serving cached
+  `version: 0.7`, `downloadname1: plaincalendar-0.7.plasmoid`, `downloadmd5sum1:
+  3f8aa5b9a1899e8508ba40974b54faed`, `changed: 2027-01-01T15:52:30+00:00` ~1 minute after upload
+  (typical Pling OCS API cache lag).
+
 ## Uploading
 
 The store is run by Pling, not by KDE; there is no review before a product goes live.
